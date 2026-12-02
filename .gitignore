@@ -5,3 +5,5 @@ dist/
 .env
 .env.*
 coverage/
+# Original photos from the photographer (web copies live in the F-02 prototype)
+/photos/
