@@ -27,6 +27,7 @@ You are the orchestrator and run in the main session. Follow the steps in order.
 Glob `spec/specifications/F-XX-*/progress.md` (glob the file, not the folder). If none exists, start at Step 2. Otherwise read the Phase Status table and **Current Task**:
 
 - Specify pending → Step 2. UX pending → Step 3 (a feature with no user-facing criteria marks UX ➖ Not needed and moves on to Plan). Plan pending → Step 3a.
+- A **design-only** feature (its entry in `features.md` says so) has no Plan or Build: after the UX approval, mark Plan and Build ➖ Not needed, skip Verify's test agent, and go to Step 6.
 - Build pending or in progress → Step 4. If Current Task is set, resume that task at its next step (`implemented` → review, `reviewed` → test, `tested` → commit).
 - Verify pending → Step 5.
 - Every phase ✅ Complete → tell the user the feature is already complete and stop.

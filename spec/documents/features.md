@@ -9,7 +9,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 | ID | Title | Depends on |
 |---|---|---|
 | F-01 | Project scaffolding: workspace, TypeScript strict, lint, format, Vitest, `task-check.sh` | — |
-| F-02 | Brand identity: logo, palette, type, watermark, UI reference sheets | — |
+| F-02 | Brand identity and clickable prototype: logo, palette, type, watermark, an HTML prototype of the site for the photographer's approval | — |
 | F-03 | Azure infrastructure and deployment: Bicep, custom domain, CI/CD | F-01 |
 | F-04 | Domain model: packages, prices, totals, booking and order states, retention dates | F-01 |
 | F-05 | Site frame and languages: layout, navigation, footer, English and Spanish | F-01, F-02 |
@@ -48,10 +48,11 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 **Scope:** npm workspaces for `source/apps/web` (Next.js), `source/apps/jobs` (Azure Functions), `source/packages/core` and `source/packages/server`; TypeScript strict settings shared by all; ESLint and Prettier; Vitest in each workspace with one smoke test; `source/scripts/task-check.sh` running type check, lint, format check and tests and failing on any missing step; `.claude/rules/typescript.md`; the setup lines in `CLAUDE.md` and `README.md`.
 **Where:** workspace root, all modules.
 
-### F-02 — Brand identity
+### F-02 — Brand identity and clickable prototype
 
-**Scope:** the Wild Canine Studios brand, led by the pet focus and the name, in the warm, playful, personal tone of the references (idea decision 22): logo (full and a small mark), colour palette with contrast checked, type scale, the watermark (logo and name, its size, place and opacity on light and dark photos), and UI reference sheets (buttons, fields, cards, galleries, notices) for every later screen. A design feature: SVG sheets in `spec/design/features/F-02-brand-identity/`, no application code.
-**Where:** design only.
+**Scope:** the Wild Canine Studios brand, led by the pet focus and the name, in the warm, playful, personal tone of the references (idea decision 22): logo (full and a small mark), colour palette with contrast checked, type scale, the watermark (logo and name, its size, place and opacity on light and dark photos), and a UI reference page (buttons, fields, cards, galleries, notices) for every later screen. The brand is shown in a **clickable HTML prototype** of the site that the owner shows to the photographer for approval: the public pages and the client's path (booking request, gallery with watermarked previews, selection, payment, download), on desktop and phone, with sample content and no real back end. Later features take their look from the approved prototype.
+**Deliverable:** static HTML, CSS and a little JavaScript in `spec/design/features/F-02-brand-identity/prototype/`, opened from `index.html` with no build step and no server; no application code under `source/`.
+**Where:** design only. Phases: Specify → UX (the prototype is the screens) → Complete; Plan and Build are ➖ Not needed.
 
 ### F-03 — Azure infrastructure and deployment
 
@@ -135,4 +136,4 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 
 ## 4. Order
 
-F-01 and F-02 can run in parallel (F-02 is design only). Then F-03 and F-04, then the site (F-05, F-06), then the admin base and email (F-07, F-08). F-09 and F-10 can go in any order. F-11 to F-17 follow the client's path and must go in order. F-18 comes last.
+F-01 and F-02 can run in parallel (F-02 is design only). Features with screens (F-05 onwards) follow the approved F-02 prototype. Then F-03 and F-04, then the site (F-05, F-06), then the admin base and email (F-07, F-08). F-09 and F-10 can go in any order. F-11 to F-17 follow the client's path and must go in order. F-18 comes last.
