@@ -1,0 +1,58 @@
+# WildCaNineStudios — Claude Code
+
+The website of Wild Canine Studios, a pet photography studio in the Chicago suburbs: a portfolio, booking requests with a $20 deposit, watermarked previews in a private client gallery, package orders paid through Stripe, and secure downloads. English and Spanish. Hosted on Azure. TypeScript monorepo: Next.js app (pages and HTTP API), Azure Functions jobs, pure `core` (`spec/documents/architecture.md`).
+
+Documents are **not** auto-loaded. Read only the part you need, with `grep -n '^## ' <file>` to find sections:
+
+- Idea, decisions and open questions: `spec/documents/idea.md`
+- Components, data flow, technology, decisions: `spec/documents/architecture.md`
+- Feature list and dependencies: `spec/documents/features.md`
+- Working process: `spec/documents/process.md`
+- Screen wireframes per feature: `spec/design/features/F-XX-<slug>/` (one folder per feature, with its `screens.md`)
+
+## Layout
+
+```
+source/apps/web/        Next.js: public site, client gallery, admin area, HTTP API
+source/apps/jobs/       background jobs (Azure Functions): previews, zips, retention
+source/packages/core/   domain model and rules (pure TypeScript)
+source/packages/server/ adapters: database, Blob Storage, Stripe, email
+source/scripts/         task-check.sh: the check every task must pass
+infra/                  Azure resources (Bicep) and deployment
+spec/documents/         project documentation
+spec/specifications/    one folder per feature; F-00-template is the starting point
+spec/design/features/   UX screens (SVG) per feature, approved before Plan and Build
+.claude/                commands, agents and rules of the process
+```
+
+## Working rules
+
+- Respect the dependency direction and module boundaries in `spec/documents/architecture.md` §1: `web → server → core`, `jobs → server → core`; `core` is pure (no I/O, no clock); browser code never imports `server`.
+- Money is integer cents, computed only in `core`. A payment changes state only on a verified Stripe webhook.
+- Originals are never public: only server code issues short-lived SAS URLs, previews before payment and originals after.
+- Client personal data (names, emails, addresses, pet details) and gallery codes are never logged.
+- Secrets (Stripe keys, webhook secret, email connection) live in Key Vault or the environment only. Never put them in source, a log line, a fixture or a commit.
+- Every feature is `F-XX`; commit messages start with the feature ID.
+- Never push, force, or rewrite history without being asked.
+
+## Setup
+
+```
+source/scripts/task-check.sh      # build, lint, format check and tests of the whole project
+```
+
+_Add the install and run commands once the stack is chosen._
+
+## Commands and agents
+
+Commands in `.claude/commands/`: `/research`, `/specify`, `/ux`, `/plan`, `/implement`, `/review`, `/test`, `/commit`, `/pipeline`. The UX step (`/ux`) draws the feature's screens as SVG under `spec/design/features/F-XX-<slug>/` after Specify, reviews them with the `usability` agent and then the `visual` agent, and waits for the user's approval before Plan and Build. Agents in `.claude/agents/`: `usability`, `visual` (UX review), `implement` (builds one task, UI tasks from the approved screens), `review`, `test` (verify mode). Details in `spec/documents/process.md`.
+
+Commands and agents run only in a git repository on `main` with a clean tree.
+
+## Rules
+
+Read per task (not auto-loaded):
+
+- Any code: `.claude/rules/general.md`
+- Writing tests and acceptance criteria: `.claude/rules/qa.md`
+- Language and area rules: add them to `.claude/rules/` once the stack is chosen (for example `<language>.md`, `ui-styling.md`) and list them here.
