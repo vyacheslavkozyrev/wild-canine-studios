@@ -12,4 +12,5 @@ export * from "./booking-state";
 export * from "./booking-transitions";
 export * from "./delivery";
 export * from "./reschedule";
+export * from "./gallery";
 export type * from "./entities";

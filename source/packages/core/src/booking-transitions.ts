@@ -150,6 +150,13 @@ function guardAndEffects(input: BookingChangeInput): Result<Guarded> {
           ? [{ kind: "earnReferralShare", referrerId: referral.referrerId }]
           : [],
       );
+    case "close":
+    case "closeAgain":
+      // The table allows only these two states here; restoring returns to it.
+      return done([], {
+        statusBeforeClose:
+          booking.status === "delivered" ? "delivered" : "gallery_open",
+      });
     default:
       return done([]);
   }

@@ -35,6 +35,8 @@ export const ERROR_CODES = [
   "deposit_deadline_not_reached",
   "client_reschedule_used",
   "client_reschedule_too_late",
+  "gallery_not_closed",
+  "storage_period_over",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
