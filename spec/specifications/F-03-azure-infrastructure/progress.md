@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 48 criteria (35 auto, 13 device); decisions D1–D7 |
 | UX       | ➖ Not needed | 2026-12-03 | Infrastructure only; no screens (the `www` redirect and health route have no UI) |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 14 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 2 of 14 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 3 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -27,12 +27,15 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | ---- | ------- | ------ | ----- |
 | T001 | F-03 research recorded in architecture and CLAUDE.md setup | 2 suggestions fixed | 1186 passed (31 files) |
 | T002 | Health route, www redirect, workspace file tracing | 1 warning, 2 suggestions fixed | 1199 passed (33 files) |
+| T003 | Dockerfile and .dockerignore for the web image | 3 suggestions fixed, 1 deferred | 1209 passed (34 files) |
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- T003 `source/apps/web/Dockerfile:28` — a container runtime that injects its own `HOSTNAME` (the replica name) would make `server.js` bind to that host's address instead of `0.0.0.0`; traffic and probes to the replica IP still reach it, and overriding it needs an `ENTRYPOINT` or shell form that AC-005 rules out, so confirm during the AC-009 device check.
 
 ---
 
