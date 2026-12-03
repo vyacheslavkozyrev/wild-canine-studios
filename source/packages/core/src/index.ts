@@ -16,4 +16,8 @@ export * from "./gallery";
 export * from "./review";
 export * from "./schemas/signature";
 export * from "./schemas/booking-request";
+export * from "./schemas/approval";
+export * from "./schemas/selection";
+export * from "./schemas/review-submission";
+export * from "./schemas/errors";
 export type * from "./entities";

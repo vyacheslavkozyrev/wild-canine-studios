@@ -49,6 +49,10 @@ export const ERROR_CODES = [
   "consent_required",
   "rules_not_accepted",
   "age_not_confirmed",
+  "agreed_time_not_allowed",
+  "photo_id_duplicate",
+  "photo_not_in_gallery",
+  "invalid_rating",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
