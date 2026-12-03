@@ -7,8 +7,8 @@
 | Research | ➖ Optional |      |       |
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 47 criteria (46 auto, 1 device); decisions D1–D6 |
 | UX       | ➖ Not needed | 2026-12-03 | `core` only; no user interface |
-| Plan     | ⏳ Pending  |      | Approved by the user before any code is written |
-| Build    | ⏳ Pending  |      | 0 of N tasks committed |
+| Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 16 tasks; `package-lock.json` left out of the size guard |
+| Build    | ⏳ Pending  |      | 0 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
