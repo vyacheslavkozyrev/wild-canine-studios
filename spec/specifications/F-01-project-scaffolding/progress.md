@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 29 criteria (24 auto, 5 device); decisions D1–D4 |
 | UX       | ➖ Not needed | 2026-12-03 | Developer tooling; the only page is a placeholder replaced by F-05 |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 9 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 8 of 10 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 9 of 10 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -33,6 +33,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T006 | Workspace and format tests | 2 warnings, 2 suggestions fixed | 60 passed (7 files) |
 | T007 | Module boundary and core purity lint rules (split by amendment) | 3 warnings fixed | 101 passed (8 files) |
 | T008 | Local lint rule: client components never import server | 1 warning, 2 suggestions fixed | 117 passed (8 files) |
+| T009 | Hardened task-check.sh with tests | 1 warning, 1 suggestion fixed | 136 passed (9 files) |
 
 ---
 
