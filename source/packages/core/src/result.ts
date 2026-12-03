@@ -37,6 +37,7 @@ export const ERROR_CODES = [
   "client_reschedule_too_late",
   "gallery_not_closed",
   "storage_period_over",
+  "removal_reason_invalid",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
