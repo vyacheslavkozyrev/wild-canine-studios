@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 29 criteria (24 auto, 5 device); decisions D1–D4 |
 | UX       | ➖ Not needed | 2026-12-03 | Developer tooling; the only page is a placeholder replaced by F-05 |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 9 tasks; `package-lock.json` left out of the size guard |
-| Build    | ⏳ Pending  |      | 0 of 9 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 1 of 9 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -25,6 +25,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
+| T001 | Toolchain recorded in architecture.md §5 | 1 warning, 2 suggestions fixed | n/a: docs only, check configured in T002 (approved by the user) |
 
 ---
 

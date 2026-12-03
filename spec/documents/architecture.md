@@ -107,13 +107,13 @@ Money is always integer cents. Totals are computed only in `core`, never in brow
 
 | Area | Choice |
 |---|---|
-| Language | TypeScript (strict) everywhere, Node.js 20 LTS or later |
-| Workspace | npm workspaces: `source/apps/web`, `source/apps/jobs`, `source/packages/core`, `source/packages/server` |
+| Language | TypeScript (strict) everywhere, `typescript` with `tsc --noEmit` for the type check, and the type definitions `@types/node` (not in `core`), `@types/react` and `@types/react-dom` (`web`); Node.js 22 LTS or later (the minimum in the root `engines` field and `.nvmrc`, F-01) |
+| Workspace | npm workspaces with the workspace root at `source/` (one `package.json` and one `package-lock.json` there): `source/apps/web` (`@wcs/web`), `source/apps/jobs` (`@wcs/jobs`), `source/packages/core` (`@wcs/core`), `source/packages/server` (`@wcs/server`) |
 | Web | Next.js (App Router, React, Server Components), standalone output; static generation for public pages, server rendering for the gallery and admin |
 | Languages | `next-intl`, routes `/` (English, default) and `/es/` (Spanish) |
 | Styling | CSS Modules with design tokens from the brand (F-02); no UI kit _(proposal)_ |
 | Admin sign-in | Auth.js (NextAuth) with the Google provider, restricted to the studio's account _(proposal; Container Apps built-in authentication with Google is the alternative, decided in F-07 research)_ |
-| Jobs | Azure Functions (Node.js, TypeScript), Event Grid (blob created), queue and timer triggers |
+| Jobs | Azure Functions (Node.js, TypeScript, programming model v4 with `@azure/functions`), Event Grid (blob created), queue and timer triggers |
 | Images | `sharp` for resizing and the watermark |
 | Zip | a streaming zip library (chosen in the delivery feature's research) |
 | Signed copies | `pdf-lib` for the PDF copy of each signed release _(proposal; confirmed in F-14 research)_ |
@@ -121,8 +121,8 @@ Money is always integer cents. Totals are computed only in `core`, never in brow
 | Payments | `stripe` Node SDK, Stripe Checkout |
 | Email | `@azure/communication-email` |
 | Storage | `@azure/storage-blob` (user-delegation SAS) |
-| Tests | Vitest (with React Testing Library for components) in every workspace; no browser end-to-end tests in the MVP unless a feature asks |
-| Quality | ESLint (Next.js config), Prettier, `tsc --noEmit`; all run by `source/scripts/task-check.sh` |
+| Tests | Vitest in every workspace (one root config listing the workspaces as projects); React Testing Library (`@testing-library/react`, `@testing-library/jest-dom`) with `jsdom` and `@vitejs/plugin-react` for components in `web`; no browser end-to-end tests in the MVP unless a feature asks |
+| Quality | ESLint (flat config, no warnings allowed) with `typescript-eslint` for the TypeScript rules, `eslint-config-next` for the Next.js rules in `web`, `eslint-plugin-import-x` for the import boundaries of §1 (no package outside a workspace's own dependencies, no Node.js built-in modules in `core`), a local rule for `"use client"` files importing `@wcs/server`, and ESLint's built-in restrictions for the clock and outside state in `core`; Prettier for formatting; `tsc --noEmit`; all run by `source/scripts/task-check.sh` (F-01) |
 | Infrastructure | Bicep, deployed by GitHub Actions |
 | Hosting | Azure Container Apps (Consumption plan) for `web`: the Next.js standalone output in a Docker image, 0.25 vCPU and 0.5 GiB, one replica kept running, the studio's domain with a free managed certificate (decision 9); Azure Functions (consumption) for `jobs` |
 | Container images | GitHub Container Registry (private), pulled by Container Apps _(verify the free storage limit; Azure Container Registry Basic, about $5 a month, is the fallback)_ |
