@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 47 criteria (46 auto, 1 device); decisions D1–D6 |
 | UX       | ➖ Not needed | 2026-12-03 | `core` only; no user interface |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 16 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 3 of 16 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 4 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -28,6 +28,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T001 | F-04 decisions recorded in architecture, idea and features | 3 warnings, 2 suggestions fixed; 1 deferred | 136 passed (9 files) |
 | T002 | Result type, money and Chicago calendar helpers; zod added | 2 warnings fixed | 205 passed (11 files) |
 | T003 | Entity types for every §3 entity (size exception) | 1 warning, 1 suggestion fixed | 211 passed (12 files) |
+| T004 | Price settings, launch services and service rules (size exception) | 1 warning, 2 suggestions fixed; 1 deferred | 247 passed (14 files) |
 
 ---
 
@@ -36,6 +37,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 _Review suggestions intentionally not applied, with the reason._
 
 - T001 SUGGESTION `spec/documents/policies.md:111` — the gallery policy says a restore is requested by email and does not say the $20 is paid online or that the gallery reopens for 14 days. Not changed here: policy texts are versioned, need the owner's approval, and belong to F-20, which builds the restore flow.
+- T004 SUGGESTION `source/packages/core/src/validate.ts:18` — `parseWith` copies the Zod issue path; a future `z.record` schema would put user-supplied keys in the path (D6). Not changed now: no T004 schema uses records; check it when a task adds one.
 
 ---
 
@@ -46,6 +48,11 @@ _Criteria coverage matrix and manual checklist outcome._
 ---
 
 ## Amendments
+
+### Amendment — 2026-12-03
+**Changed**: size guard for T004 only.
+**Reason**: T004 (bilingual service data and test tables) staged 402 changed lines, just over the 400-line guard. The user allowed a one-off exception. After review the code is 401 lines.
+**Impact**: none on other tasks; review must not grow the change much further.
 
 ### Amendment — 2026-12-03
 **Changed**: size guard for T003 only.

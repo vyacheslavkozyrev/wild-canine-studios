@@ -2,12 +2,25 @@
  * Stable error codes returned by `core` rules. A code names what is wrong;
  * it never carries the submitted value (architecture.md §3, F-04 D6).
  */
-export type ErrorCode =
-  | "invalid_amount"
-  | "invalid_percent"
-  | "invalid_time"
-  | "invalid_date"
-  | "invalid_days";
+export const ERROR_CODES = [
+  "invalid_input",
+  "invalid_amount",
+  "invalid_percent",
+  "invalid_time",
+  "invalid_date",
+  "invalid_days",
+  "invalid_hours",
+  "invalid_count",
+  "invalid_text",
+  "price_below_deposit",
+  "service_inactive",
+  "holiday_slot_required",
+  "holiday_slot_not_allowed",
+  "preferred_times_required",
+  "preferred_times_not_allowed",
+] as const;
+
+export type ErrorCode = (typeof ERROR_CODES)[number];
 
 /** Where the error is in the input, e.g. `["pets", 0, "name"]`. */
 export type FieldPath = readonly (string | number)[];
