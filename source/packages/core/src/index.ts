@@ -14,4 +14,6 @@ export * from "./delivery";
 export * from "./reschedule";
 export * from "./gallery";
 export * from "./review";
+export * from "./schemas/signature";
+export * from "./schemas/booking-request";
 export type * from "./entities";

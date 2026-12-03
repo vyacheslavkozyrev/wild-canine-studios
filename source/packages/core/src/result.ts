@@ -38,6 +38,17 @@ export const ERROR_CODES = [
   "gallery_not_closed",
   "storage_period_over",
   "removal_reason_invalid",
+  "required",
+  "too_long",
+  "invalid_email",
+  "invalid_phone",
+  "invalid_language",
+  "time_in_past",
+  "date_choice_required",
+  "date_choice_conflict",
+  "consent_required",
+  "rules_not_accepted",
+  "age_not_confirmed",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
