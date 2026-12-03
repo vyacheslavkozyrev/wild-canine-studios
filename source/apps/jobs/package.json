@@ -1,0 +1,19 @@
+{
+  "name": "@wcs/jobs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.17.1",
+    "@wcs/core": "0.0.0",
+    "@wcs/server": "0.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7"
+  }
+}

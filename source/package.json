@@ -4,6 +4,7 @@
   "type": "module",
   "workspaces": [
     "apps/web",
+    "apps/jobs",
     "packages/core",
     "packages/server"
   ],
