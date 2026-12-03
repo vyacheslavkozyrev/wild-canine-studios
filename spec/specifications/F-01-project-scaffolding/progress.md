@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 29 criteria (24 auto, 5 device); decisions D1–D4 |
 | UX       | ➖ Not needed | 2026-12-03 | Developer tooling; the only page is a placeholder replaced by F-05 |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 9 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 6 of 9 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 7 of 10 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -31,6 +31,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T004 | Next.js shell for @wcs/web with the placeholder page | 2 warnings fixed | 23 passed (4 files) |
 | T005 | Azure Functions v4 shell for @wcs/jobs | 2 suggestions fixed | 30 passed (5 files) |
 | T006 | Workspace and format tests | 2 warnings, 2 suggestions fixed | 60 passed (7 files) |
+| T007 | Module boundary and core purity lint rules (split by amendment) | 3 warnings fixed | 101 passed (8 files) |
 
 ---
 
@@ -47,6 +48,11 @@ _Criteria coverage matrix and manual checklist outcome._
 ---
 
 ## Amendments
+
+### Amendment — 2026-12-03
+**Changed**: `plan.md` — T007 split; the `"use client"` rule (AC-012) becomes the new T008; the old T008 and T009 become T009 and T010.
+**Reason**: the staged T007 was 414 changed lines without the lock file, over the 400-line size guard. Split approved by the user.
+**Impact**: Build has 10 tasks. T007 now covers AC-009, AC-010, AC-011, AC-013.
 
 ```
 ### Amendment — YYYY-MM-DD

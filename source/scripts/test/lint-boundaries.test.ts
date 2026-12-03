@@ -1,0 +1,190 @@
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { ESLint } from "eslint";
+import { describe, expect, it } from "vitest";
+
+const root = resolve(import.meta.dirname, "../..");
+const eslint = new ESLint({ cwd: root });
+
+// Lints code given as text, as if it were a file at `path` inside the repository; nothing is written to disk.
+async function lint(path: string, code: string): Promise<string[]> {
+  const results = await eslint.lintText(code, { filePath: join(root, path) });
+  return results
+    .flatMap((result) => result.messages)
+    .map((message) => message.ruleId ?? message.message);
+}
+
+const coreFile = "packages/core/src/boundary.ts";
+const serverFile = "packages/server/src/boundary.ts";
+const webFile = "apps/web/app/boundary.tsx";
+const jobsFile = "apps/jobs/src/boundary.ts";
+
+describe("lint configuration", () => {
+  it("F-01 AC-009 the lint step fails on any warning", () => {
+    const manifest = JSON.parse(
+      readFileSync(join(root, "package.json"), "utf8"),
+    ) as { scripts: Record<string, string> };
+    expect(manifest.scripts.lint).toMatch(/^eslint \. .*--max-warnings=0\b/);
+  });
+
+  it("F-01 AC-009 one configuration covers every workspace with the TypeScript rules", async () => {
+    const code = "export const value: any = 1;\n";
+    for (const file of [coreFile, serverFile, webFile, jobsFile]) {
+      expect(await lint(file, code)).toContain(
+        "@typescript-eslint/no-explicit-any",
+      );
+    }
+  });
+
+  it("F-01 AC-009 applies the Next.js rules in web only", async () => {
+    const code = 'export const link = <a href="/">Home</a>;\n';
+    expect(await lint(webFile, code)).toContain(
+      "@next/next/no-html-link-for-pages",
+    );
+    expect(await lint("apps/jobs/src/boundary.tsx", code)).not.toContain(
+      "@next/next/no-html-link-for-pages",
+    );
+  });
+});
+
+describe("core imports", () => {
+  it.each([
+    ["@wcs/server", 'import { a } from "@wcs/server";\nexport { a };\n'],
+    ["@wcs/web", 'import { a } from "@wcs/web";\nexport { a };\n'],
+    ["@wcs/jobs", 'import { a } from "@wcs/jobs/src/index";\nexport { a };\n'],
+  ])("F-01 AC-010 fails when core imports %s", async (_name, code) => {
+    expect(await lint(coreFile, code)).toContain("no-restricted-imports");
+  });
+
+  it("F-01 AC-010 fails when core imports another workspace dynamically", async () => {
+    const code = 'export const a = import("@wcs/server");\n';
+    expect(await lint(coreFile, code)).toContain("no-restricted-syntax");
+  });
+
+  it("F-01 AC-010 fails when core reaches another workspace by a relative path", async () => {
+    const code = 'import { a } from "../../server/src/index";\nexport { a };\n';
+    expect(await lint(coreFile, code)).toContain(
+      "import-x/no-restricted-paths",
+    );
+  });
+
+  it.each([
+    ["fs", 'import fs from "fs";\nexport { fs };\n'],
+    [
+      "node:fs",
+      'import { readFileSync } from "node:fs";\nexport { readFileSync };\n',
+    ],
+    ["node:crypto", 'export * from "node:crypto";\n'],
+  ])(
+    "F-01 AC-010 fails when core imports the Node.js built-in %s",
+    async (_name, code) => {
+      expect(await lint(coreFile, code)).toContain(
+        "import-x/no-nodejs-modules",
+      );
+    },
+  );
+
+  it.each([
+    ["react", 'import { useState } from "react";\nexport { useState };\n'],
+    [
+      "@azure/functions",
+      'import { app } from "@azure/functions";\nexport { app };\n',
+    ],
+    ["vitest", 'import { it } from "vitest";\nexport { it };\n'],
+  ])(
+    "F-01 AC-010 fails when core source imports %s, outside its dependencies",
+    async (_name, code) => {
+      expect(await lint(coreFile, code)).toContain(
+        "import-x/no-extraneous-dependencies",
+      );
+    },
+  );
+
+  it("F-01 AC-010 passes when a core test imports the test runner", async () => {
+    const code = 'import { it } from "vitest";\nexport { it };\n';
+    expect(await lint("packages/core/test/boundary.test.ts", code)).toEqual([]);
+  });
+
+  it("F-01 AC-010 passes when core imports its own modules", async () => {
+    const code = 'export * from "./index";\n';
+    expect(await lint(coreFile, code)).toEqual([]);
+  });
+});
+
+describe("server, web and jobs imports", () => {
+  it.each([
+    [serverFile, "@wcs/web"],
+    [serverFile, "@wcs/jobs"],
+    [webFile, "@wcs/jobs"],
+    [jobsFile, "@wcs/web"],
+  ])("F-01 AC-011 fails when %s imports %s", async (file, name) => {
+    const code = `import { a } from "${name}";\nexport { a };\n`;
+    expect(await lint(file, code)).toContain("no-restricted-imports");
+  });
+
+  it.each([
+    [serverFile, "@wcs/web/app/page"],
+    [serverFile, "@wcs/jobs"],
+    [webFile, "@wcs/jobs"],
+    [jobsFile, "@wcs/web"],
+  ])("F-01 AC-011 fails when %s imports %s dynamically", async (file, name) => {
+    const code = `export const a = import("${name}");\n`;
+    expect(await lint(file, code)).toContain("no-restricted-syntax");
+  });
+
+  it("F-01 AC-011 passes for a dynamic import of a similarly named package", async () => {
+    const code = 'export const a = import("@wcs/webhooks");\n';
+    expect(await lint(serverFile, code)).not.toContain("no-restricted-syntax");
+  });
+
+  it.each([
+    [serverFile, "../../../apps/web/app/page"],
+    [serverFile, "../../../apps/jobs/src/index"],
+    [webFile, "../../jobs/src/index"],
+    [jobsFile, "../../web/app/page"],
+  ])(
+    "F-01 AC-011 fails when %s reaches %s by a relative path",
+    async (file, path) => {
+      const code = `import * as a from "${path}";\nexport { a };\n`;
+      expect(await lint(file, code)).toContain("import-x/no-restricted-paths");
+    },
+  );
+
+  it.each([
+    [serverFile, "@wcs/core"],
+    [webFile, "@wcs/server"],
+    [jobsFile, "@wcs/server"],
+  ])(
+    "F-01 AC-011 passes when %s imports %s, in the allowed direction",
+    async (file, name) => {
+      const code = `import * as a from "${name}";\nexport { a };\n`;
+      expect(await lint(file, code)).toEqual([]);
+    },
+  );
+});
+
+describe("clock and outside state in core", () => {
+  it.each([
+    ["Date.now()", "no-restricted-properties"],
+    ["new Date()", "no-restricted-syntax"],
+    ["Date()", "no-restricted-syntax"],
+    ["Math.random()", "no-restricted-properties"],
+    ["process.env.STRIPE_KEY", "no-restricted-properties"],
+    ["globalThis.Date.now()", "no-restricted-globals"],
+    ["new globalThis.Date()", "no-restricted-globals"],
+  ])("F-01 AC-013 fails when core reads %s", async (expression, rule) => {
+    expect(
+      await lint(coreFile, `export const value = ${expression};\n`),
+    ).toContain(rule);
+  });
+
+  it("F-01 AC-013 passes for new Date(value) with an argument", async () => {
+    const code = "export const at = (value: number) => new Date(value);\n";
+    expect(await lint(coreFile, code)).toEqual([]);
+  });
+
+  it("F-01 AC-013 allows the clock outside core", async () => {
+    const code = "export const now = () => Date.now();\n";
+    expect(await lint(serverFile, code)).toEqual([]);
+  });
+});
