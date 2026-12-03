@@ -56,7 +56,7 @@ export interface BookingChangeInput {
   readonly reopened?: boolean;
 }
 
-const isTime = (t: unknown): t is Date =>
+export const isTime = (t: unknown): t is Date =>
   t instanceof Date && !Number.isNaN(t.getTime());
 
 /** Holding the slot is the only effect of a request (F-04 AC-024). */

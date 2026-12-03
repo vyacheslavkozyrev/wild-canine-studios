@@ -10,4 +10,6 @@ export * from "./holiday";
 export * from "./release";
 export * from "./booking-state";
 export * from "./booking-transitions";
+export * from "./delivery";
+export * from "./reschedule";
 export type * from "./entities";
