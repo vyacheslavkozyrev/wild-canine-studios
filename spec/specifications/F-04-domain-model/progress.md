@@ -2,6 +2,8 @@
 
 ## Phase Status
 
+**Feature status: ✅ Complete (2026-12-03)**
+
 | Phase    | Status     | Date | Notes |
 | -------- | ---------- | ---- | ----- |
 | Research | ➖ Optional |      |       |
@@ -9,7 +11,7 @@
 | UX       | ➖ Not needed | 2026-12-03 | `core` only; no user interface |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 16 tasks; `package-lock.json` left out of the size guard |
 | Build    | ✅ Complete | 2026-12-03 | 16 of 16 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | ✅ Complete | 2026-12-03 | 46 auto criteria pass; AC-047 confirmed PASS by the user |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -58,7 +60,61 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-_Criteria coverage matrix and manual checklist outcome._
+Verify run 2026-12-03 on `main` at `35315f4`: `source/scripts/task-check.sh` exit 0 (type check, lint, format check, tests, build); `PASS — tests: 31 files, 1186 passed`, 0 failed, 0 skipped. Covering tests found by the name `F-04 AC-###` in the per-test results (counts in brackets).
+
+| Criterion | Tag | Covering tests | Result |
+| --------- | --- | -------------- | ------ |
+| AC-001 | auto | `source/packages/core/test/entities.test.ts` (3) | Pass |
+| AC-002 | auto | `source/packages/core/test/entities.test.ts` (3) | Pass |
+| AC-003 | auto | `source/packages/core/test/pricing.test.ts` (1) | Pass |
+| AC-004 | auto | `source/packages/core/test/pricing.test.ts` (14) | Pass |
+| AC-005 | auto | `source/packages/core/test/services.test.ts` (3) | Pass |
+| AC-006 | auto | `source/packages/core/test/services.test.ts` (11) | Pass |
+| AC-007 | auto | `source/packages/core/test/services.test.ts` (7) | Pass |
+| AC-008 | auto | `source/packages/core/test/order-total.test.ts` (5) | Pass |
+| AC-009 | auto | `source/packages/core/test/money.test.ts` (32); `source/packages/core/test/order-total.test.ts` (3) | Pass |
+| AC-010 | auto | `source/packages/core/test/order-total.test.ts` (1) | Pass |
+| AC-011 | auto | `source/packages/core/test/order-total.test.ts` (6) | Pass |
+| AC-012 | auto | `source/packages/core/test/order-total.test.ts` (12) | Pass |
+| AC-013 | auto | `source/packages/core/test/referral.test.ts` (12) | Pass |
+| AC-014 | auto | `source/packages/core/test/referral.test.ts` (9) | Pass |
+| AC-015 | auto | `source/packages/core/test/referral.test.ts` (13) | Pass |
+| AC-016 | auto | `source/packages/core/test/referral.test.ts` (14) | Pass |
+| AC-017 | auto | `source/packages/core/test/holiday.test.ts` (15) | Pass |
+| AC-018 | auto | `source/packages/core/test/holiday.test.ts` (19) | Pass |
+| AC-019 | auto | `source/packages/core/test/calendar.test.ts` (12); `source/packages/core/test/holiday.test.ts` (9) | Pass |
+| AC-020 | auto | `source/packages/core/test/booking-state.test.ts` (19) | Pass |
+| AC-021 | auto | `source/packages/core/test/booking-state.test.ts` (537) | Pass |
+| AC-022 | auto | `source/packages/core/test/booking-transitions.test.ts` (11) | Pass |
+| AC-023 | auto | `source/packages/core/test/booking-transitions.test.ts` (3) | Pass |
+| AC-024 | auto | `source/packages/core/test/booking-transitions.test.ts` (11) | Pass |
+| AC-025 | auto | `source/packages/core/test/booking-transitions.test.ts` (1) | Pass |
+| AC-026 | auto | `source/packages/core/test/reschedule.test.ts` (17) | Pass |
+| AC-027 | auto | `source/packages/core/test/calendar.test.ts` (37); `source/packages/core/test/gallery.test.ts` (3) | Pass |
+| AC-028 | auto | `source/packages/core/test/gallery.test.ts` (10) | Pass |
+| AC-029 | auto | `source/packages/core/test/gallery.test.ts` (4) | Pass |
+| AC-030 | auto | `source/packages/core/test/gallery.test.ts` (2) | Pass |
+| AC-031 | auto | `source/packages/core/test/delivery.test.ts` (5) | Pass |
+| AC-032 | auto | `source/packages/core/test/delivery.test.ts` (5) | Pass |
+| AC-033 | auto | `source/packages/core/test/release.test.ts` (12) | Pass |
+| AC-034 | auto | `source/packages/core/test/release.test.ts` (3) | Pass |
+| AC-035 | auto | `source/packages/core/test/release.test.ts` (8) | Pass |
+| AC-036 | auto | `source/packages/core/test/release.test.ts` (12) | Pass |
+| AC-037 | auto | `source/packages/core/test/review.test.ts` (17) | Pass |
+| AC-038 | auto | `source/packages/core/test/review.test.ts` (14) | Pass |
+| AC-039 | auto | `source/packages/core/test/review.test.ts` (4) | Pass |
+| AC-040 | auto | `source/packages/core/test/schemas/booking-request.test.ts` (40) | Pass |
+| AC-041 | auto | `source/packages/core/test/schemas/signature.test.ts` (13) | Pass |
+| AC-042 | auto | `source/packages/core/test/schemas/approval.test.ts` (13) | Pass |
+| AC-043 | auto | `source/packages/core/test/schemas/selection.test.ts` (9) | Pass |
+| AC-044 | auto | `source/packages/core/test/schemas/review-submission.test.ts` (13) | Pass |
+| AC-045 | auto | `source/packages/core/test/schemas/booking-request.test.ts` (1); `source/packages/core/test/schemas/errors.test.ts` (12) | Pass |
+| AC-046 | auto | `source/packages/core/test/service-area.test.ts` (10) | Pass |
+| AC-047 | device | checklist | Pass (user, 2026-12-03) |
+
+Scope of F-04 in `features.md` (entities and state machine, service and price rules, order totals, referral shares, holiday slots, releases and signers, transitions and actors, gallery window, restoring and storage, review states and removal reasons, delivery due dates, validation of every request shape, service area as data) is covered by S1–S12 in `stories.md`. No gaps.
+
+Manual checklist: `checklist.md`, 1 item (AC-047), confirmed PASS by the user on 2026-12-03.
 
 ---
 
