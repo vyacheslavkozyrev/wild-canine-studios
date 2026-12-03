@@ -4,6 +4,7 @@ import {
   endOfStudioDay,
   endOfStudioDayAfter,
   studioDateOf,
+  studioInstant,
 } from "../src/calendar";
 
 const at = (iso: string) => new Date(iso);
@@ -128,5 +129,30 @@ describe("endOfStudioDayAfter", () => {
       ok: false,
       error: { code: "invalid_days", path: ["days"] },
     });
+  });
+});
+
+describe("studioInstant", () => {
+  it.each([
+    ["2026-03-07", "10:00", "2026-03-07T16:00:00.000Z"],
+    ["2026-03-08", "10:00", "2026-03-08T15:00:00.000Z"],
+    ["2026-11-01", "00:00", "2026-11-01T05:00:00.000Z"],
+    ["2026-11-01", "23:59", "2026-11-02T05:59:00.000Z"],
+    ["2026-03-08", "01:59", "2026-03-08T07:59:00.000Z"],
+    ["2026-03-08", "02:30", "2026-03-08T08:30:00.000Z"],
+    ["2026-03-08", "03:00", "2026-03-08T08:00:00.000Z"],
+    ["2026-11-01", "01:30", "2026-11-01T06:30:00.000Z"],
+    ["2026-11-01", "02:00", "2026-11-01T08:00:00.000Z"],
+  ])("F-04 AC-019 %s %s in Chicago is %s", (date, time, iso) => {
+    expect(studioInstant(date, time)).toEqual({ ok: true, value: at(iso) });
+  });
+
+  it.each([
+    ["2026-02-29", "10:00", "invalid_date", ["d"]],
+    ["2026-03-01", "9:00", "invalid_time", ["t"]],
+    ["2026-03-01", "12:60", "invalid_time", ["t"]],
+  ])("F-04 AC-019 rejects %s %s", (date, time, code, path) => {
+    const result = studioInstant(date, time, { date: ["d"], time: ["t"] });
+    expect(result).toEqual({ ok: false, error: { code, path } });
   });
 });

@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 47 criteria (46 auto, 1 device); decisions D1–D6 |
 | UX       | ➖ Not needed | 2026-12-03 | `core` only; no user interface |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 16 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 6 of 16 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 7 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -31,6 +31,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T004 | Price settings, launch services and service rules (size exception) | 1 warning, 2 suggestions fixed; 1 deferred | 247 passed (14 files) |
 | T005 | Order totals and extras (deposit credited as paid) | 1 blocker, 1 warning fixed | 274 passed (15 files) |
 | T006 | Referral codes, shares and payouts | 2 warnings, 1 suggestion fixed | 322 passed (16 files) |
+| T007 | Holiday dates and slots; Chicago wall-time instants | 2 warnings, 1 suggestion fixed; 1 deferred | 377 passed (17 files) |
 
 ---
 
@@ -40,6 +41,7 @@ _Review suggestions intentionally not applied, with the reason._
 
 - T001 SUGGESTION `spec/documents/policies.md:111` — the gallery policy says a restore is requested by email and does not say the $20 is paid online or that the gallery reopens for 14 days. Not changed here: policy texts are versioned, need the owner's approval, and belong to F-20, which builds the restore flow.
 - T004 SUGGESTION `source/packages/core/src/validate.ts:18` — `parseWith` copies the Zod issue path; a future `z.record` schema would put user-supplied keys in the path (D6). Not changed now: no T004 schema uses records; check it when a task adds one.
+- T007 SUGGESTION `source/packages/core/src/holiday.ts:23` — `addDays(date, 0)` is used only to validate a calendar date; a named `parseCalendarDate` in `calendar.ts` would read better. Not changed now: T007 is near the 400-line size guard; pick it up when another task needs date validation.
 
 ---
 

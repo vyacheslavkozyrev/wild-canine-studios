@@ -21,6 +21,10 @@ export const ERROR_CODES = [
   "referral_code_invalid",
   "referral_code_duplicate",
   "payout_exceeds_owed",
+  "slot_change_invalid",
+  "slot_not_free",
+  "holiday_date_not_published",
+  "slot_started",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
