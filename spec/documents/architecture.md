@@ -51,7 +51,7 @@ infra/                    Azure resources as code (Bicep) and the deployment wor
 
 **Reviews.** After delivery `web` emails the client a review invitation link (a random token, stored hashed, one review per booking). The review is stored as `submitted` and the photographer is notified. The photographer publishes it unchanged or removes it with one of the reasons `core` allows; the reviews page is revalidated.
 
-**Closing and retention.** A daily timer job in `jobs` asks `core` which galleries are past their close date (closes them: the gallery page then explains restoring) and which sessions are past their deletion date (deletes their originals, previews and zips). The photographer can reopen a closed gallery whose photos are still stored, for a set number of days. Booking, order and payment records and the signed releases are kept, without photos.
+**Closing and retention.** A daily timer job in `jobs` asks `core` which galleries are past their close date (closes them: the gallery page then explains restoring) and which sessions are past their deletion date (deletes their originals, previews and zips). A closed gallery whose photos are still stored reopens for 14 days (setting `reopenDays`) when the client pays the restoring fee through Stripe and the webhook is verified (decision 16). Booking, order and payment records and the signed releases are kept, without photos.
 
 ## 3. Domain model
 
@@ -60,18 +60,18 @@ All shapes live in `source/packages/core`; other modules import them.
 | Entity | Main fields and rules |
 |---|---|
 | `Service` | id, name and description (en, es), session length, photo count, price in cents (USD), seasonal (holiday mini) or any date, sort order, active. |
-| `PricingSettings` | deposit in cents ($20), extra photo price in cents ($10), referral discount in percent (10), restoring fee in cents ($20), delivery time in days (7), gallery window in days (60), storage period (1 year). |
+| `PricingSettings` | deposit in cents ($20), extra photo price in cents ($10), referral discount in percent (10), restoring fee in cents ($20), delivery time in days (7), gallery window in days (60), storage period in days (365, one year), deposit wait in hours (48: how long an approved booking waits for its deposit), reopen days (14: how long a restored gallery stays open). |
 | `Referrer` | name, contact, code (unique, case-insensitive), share in percent of the service price after the discount, active. |
 | `ReferralShare` | referrer, booking, amount in cents, earned at (when the balance is paid). |
 | `Payout` | referrer, amount in cents, paid at, note; paid outside the site and recorded by the photographer. Owed = shares − payouts. |
 | `HolidayDate` | date, start and end time, slot length (20 minutes), delivery date, published; its slots are free, held (by a request) or booked (deposit paid), or closed. |
-| `Booking` | client contact, pets (name, breed, age), behaviour or health concerns, location, preferred times or holiday slot, agreed time, service, referrer (from the code, with the discount rate at the time of the request), notes, language, status, deposit payment, delivery due date. |
+| `Booking` | client contact, pets (name, breed, age), behaviour or health concerns, location, preferred times or holiday slot, agreed time, service, referrer (from the code, with the discount rate at the time of the request), notes, language, status, deposit payment, delivery due date, deposit deadline (approval + the deposit wait), reschedules (each with its date, old and new time, and reason: client, weather or studio). |
 | `Release` | booking, signer (name, email, role: client, parent or guardian, other adult), choice (private, pet only, portfolio only, full promotion; never defaulted), partner sharing (yes or no, partner name), rules accepted, signed at, text version, signed copy blob; changes recorded later with their date, for future use only. Kept after the photos are deleted. |
 | `SignatureRequest` | booking, adult's name and email, token hash, signed (release) or pending. |
-| `Session gallery` | booking, photos, published at, closes at (publishing + 60 days), reopened until, delete after, access (link token hash, password hash). |
+| `Session gallery` | booking, photos, published at, closes at (end of the day, Chicago, 60 days after publishing), reopened until (end of the day 14 days after the restoring payment, never past delete after), delete after (end of the day 365 days after publishing), access (link token hash, password hash). |
 | `Photo` | original blob, preview blob, file name, size, uploaded at, selected, delivered. |
 | `Order` | gallery, service, extra photo count, totals (service, referral discount, deposit credited, extras, balance), balance payment, status. |
-| `Payment` | kind (deposit, balance, refund), Stripe ids, amount in cents, status, time. |
+| `Payment` | kind (deposit, balance, refund, restoring), Stripe ids, amount in cents, status, time. |
 | `Review` | booking, invitation token hash, name as shown, rating, text, disclosures (discount or gift, connection to the business), status (invited, submitted, published, removed), removal reason. Never edited after submission. |
 | `Portfolio` | images (web size, description and caption en and es, filters: dogs, pets with people, holiday, gotcha day; order, published, best photo, source booking if any). |
 
@@ -84,13 +84,19 @@ requested ──approve──▶ awaiting_deposit ──deposit paid──▶ co
                                                             ├──cancelled_by_client (deposit kept)
                                                             └──cancelled_by_studio (deposit refunded)
 in_editing ──publish──▶ gallery_open ──balance paid──▶ delivered
-gallery_open, delivered ──60 days after publishing──▶ closed ──reopen──▶ (back to the state before closing, for a set number of days)
+gallery_open, delivered ──60 days after publishing──▶ closed ──restoring paid──▶ (back to the state before closing, for 14 days)
 closed ──end of the storage period──▶ expired (photos deleted; records and releases kept)
 ```
 
+A booking in `awaiting_deposit` expires (declined, holiday slot freed) once the deposit deadline passes. The photographer can reschedule a confirmed booking: reason `client` once, and only at least 48 hours before the agreed time; reasons `weather` and `studio` at any time and not counted. A closed gallery is restored only on a verified Stripe payment of kind `restoring` (the restoring fee), before its deletion date.
+
 A booking cannot be approved while a required release is missing from the client; releases of other adults are shown as missing and must be signed before the session (the photographer checks before shooting).
 
-Money is always integer cents. Totals are computed only in `core`, never in browser code, and the server sends Stripe the amount `core` computed.
+Money is always integer cents. Totals are computed only in `core`, never in browser code, and the server sends Stripe the amount `core` computed. A percentage of an amount in cents is rounded half up to the whole cent.
+
+Calendar rules use the studio's time zone, America/Chicago: "N days from a date" ends at the end of that calendar day (23:59:59.999 local time), across daylight-saving changes. `core` never reads the clock; the caller passes the current time.
+
+Request shapes are validated in `core` with Zod schemas, which also give their TypeScript types. A rule that fails returns an error result with a stable code and the field path, never the submitted value.
 
 ## 4. External services
 
@@ -125,6 +131,7 @@ Money is always integer cents. Totals are computed only in `core`, never in brow
 | Storage | `@azure/storage-blob` (user-delegation SAS) |
 | Tests | Vitest in every workspace (one root config listing the workspaces as projects); React Testing Library (`@testing-library/react`) with `jsdom` and `@vitejs/plugin-react` for components in `web`; no browser end-to-end tests in the MVP unless a feature asks |
 | Quality | ESLint (flat config, no warnings allowed) with its recommended rules from `@eslint/js`, `typescript-eslint` for the TypeScript rules, `eslint-config-next` for the Next.js rules in `web`, `eslint-plugin-import-x` for the import boundaries of §1 (no package outside a workspace's own dependencies, no Node.js built-in modules in `core`), a local rule for `"use client"` files importing `@wcs/server`, and ESLint's built-in restrictions for the clock and outside state in `core`; Prettier for formatting; `tsc --noEmit`; all run by `source/scripts/task-check.sh` (F-01) |
+| Validation | `zod` in `core` for the request shapes and settings: one schema gives both the runtime check and the TypeScript type, with no I/O, so `core` stays pure (F-04, decision 14) |
 | Infrastructure | Bicep, deployed by GitHub Actions |
 | Hosting | Azure Container Apps (Consumption plan) for `web`: the Next.js standalone output in a Docker image, 0.25 vCPU and 0.5 GiB, one replica kept running, the studio's domain with a free managed certificate (decision 9); Azure Functions (consumption) for `jobs` |
 | Container images | GitHub Container Registry (private), pulled by Container Apps _(verify the free storage limit; Azure Container Registry Basic, about $5 a month, is the fallback)_ |
@@ -160,7 +167,7 @@ Storage is the cost that grows. The design keeps it low by: cool tier for origin
 5. **The webhook is the source of truth for payments.** A booking or order changes state only on a verified Stripe webhook, never on the browser's return from Checkout.
 6. **Next.js for the whole web app, API included.** Chosen by the owner (2026-12-02). Pages and the HTTP API live in one app with one sign-in; heavy or scheduled work runs in `jobs` so a web request never processes photos.
 7. **Gallery access by link and password, stored hashed.** The link token is long and random; the password is short for the client to type; both are stored as hashes, and failed attempts are rate-limited. The same token pattern serves the signing links and review invitations. (idea decisions 4, 29, 31)
-8. **Closing and retention by a daily job, not storage lifecycle rules.** Close and deletion dates depend on the publishing date of each gallery and can move when the photographer reopens one, which lifecycle rules (based on blob age) cannot express. (idea decisions 14 and 15)
+8. **Closing and retention by a daily job, not storage lifecycle rules.** Close and deletion dates depend on the publishing date of each gallery and can move when a closed gallery is restored, which lifecycle rules (based on blob age) cannot express. (idea decisions 14 and 15)
 9. **Azure Container Apps for Next.js.** Chosen by the owner (2026-12-02) as the middle ground for a low workload, after comparing three options. Next.js needs a Node server for server rendering, route handlers and revalidation; all three run it.
 
    | Option | Monthly cost | Upkeep | Notes |
@@ -177,7 +184,13 @@ Storage is the cost that grows. The design keeps it low by: cool tier for origin
 11. **Releases are versioned texts.** The rules and release texts live in the site's texts with a version; a signature points to the version signed, and a changed text never changes an earlier signature. A change of choice after signing is a new, dated record that applies to future use only. (idea decision 29)
 12. **Reviews only by invitation.** Each delivered booking gets one review link, so every review comes from a real session without client accounts, and the open form needs no moderation for fakes. Reviews are stored as submitted and never edited; removal needs a reason from the policy. (idea decision 31, decided by the owner 2026-12-02)
 13. **Spam protection without a paid service.** A honeypot field and rate limiting per address on every public form; a free challenge service is added only if spam gets through. (idea decision 36, proposed)
+14. **Zod for validation in `core`.** Request shapes and settings are Zod schemas in `core`; each gives the runtime check and its TypeScript type, so `web`, `server` and `jobs` validate the same way. Zod has no I/O and no dependencies, which keeps `core` pure. (F-04 D1, owner 2026-12-03)
+15. **An approved booking waits 48 hours for its deposit.** After approval the booking stays in `awaiting_deposit` until approval + the deposit wait (setting, 48 hours); then a daily or scheduled job expires it (declined, holiday slot freed). A deposit that arrives later is refunded. (F-04 D2, owner 2026-12-03)
+16. **Restoring a closed gallery is paid online.** The client pays the restoring fee (setting, $20) through Stripe Checkout as a payment of kind `restoring`; on the verified webhook the gallery reopens for 14 days (setting `reopenDays`), never past its deletion date. (F-04 D3, owner 2026-12-03; idea decision 15)
+17. **The photographer can reschedule a confirmed booking.** Reason `client` is allowed once and only at least 48 hours before the agreed time; reasons `weather` and `studio` are always allowed and not counted. Each change is recorded with its date, and the delivery due date is recomputed. Client self-service rescheduling is F-24. (F-04 D4, owner 2026-12-03)
+18. **Rounding and time zone.** A percentage of cents (referral discount, referral share) is rounded half up to the whole cent. Calendar rules use America/Chicago, and "N days from a date" ends at 23:59:59.999 local time on that day, across daylight-saving changes. (F-04 D5, 2026-12-03, proposed by Claude and approved with the specification)
+19. **`core` is pure and returns errors as values.** Functions take the current time and every record they need as arguments; nothing is stored or sent. Expected failures return an error result with a stable code and the field path, never the submitted value, so personal data cannot leak into logs through errors. (F-04 D6, 2026-12-03, proposed by Claude and approved with the specification)
 
 ## 7. Out of scope
 
-For the MVP: studio sessions, client self-service cancellation and rescheduling, prints and products ordered online (and the sales tax they would need), gift cards and other discount codes, paying referral shares online, collecting the restoring fee online, client accounts, SMS, calendar sync, blog. See `features.md` §2.
+For the MVP: studio sessions, client self-service cancellation and rescheduling, prints and products ordered online (and the sales tax they would need), gift cards and other discount codes, paying referral shares online, client accounts, SMS, calendar sync, blog. See `features.md` §2.

@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 47 criteria (46 auto, 1 device); decisions D1–D6 |
 | UX       | ➖ Not needed | 2026-12-03 | `core` only; no user interface |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 16 tasks; `package-lock.json` left out of the size guard |
-| Build    | ⏳ Pending  |      | 0 of 16 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 1 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -25,12 +25,15 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
+| T001 | F-04 decisions recorded in architecture, idea and features | 3 warnings, 2 suggestions fixed; 1 deferred | 136 passed (9 files) |
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- T001 SUGGESTION `spec/documents/policies.md:111` — the gallery policy says a restore is requested by email and does not say the $20 is paid online or that the gallery reopens for 14 days. Not changed here: policy texts are versioned, need the owner's approval, and belong to F-20, which builds the restore flow.
 
 ---
 

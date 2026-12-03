@@ -143,7 +143,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 
 ### F-20 — Gallery closing, restoring and retention
 
-**Scope:** a daily job closes galleries 60 days after publishing (the gallery page then explains how to ask for restoring, the fee and that it is not guaranteed); the photographer can reopen a closed gallery for a set number of days while its photos are stored (the fee is collected outside the site in the MVP); the job deletes the originals, previews and zips when the storage period ends (idea decision 15); the records and the signed releases stay; the admin area shows each session's close and deletion dates.
+**Scope:** a daily job closes galleries 60 days after publishing (the gallery page then explains how to ask for restoring, the fee and that it is not guaranteed); a closed gallery whose photos are still stored reopens for 14 days when the client pays the restoring fee through Stripe (payment kind `restoring`, on the verified webhook; architecture decision 16); the job deletes the originals, previews and zips when the storage period ends (idea decision 15); the records and the signed releases stay; the admin area shows each session's close and deletion dates.
 **Where:** `jobs`, `web`, `server`, `core`.
 
 ### F-21 — Reviews

@@ -52,7 +52,7 @@ The main tasks, in the order a client goes through them:
 8. **Pay the rest.** The client pays the service price (less the referral discount, if any) minus the $20 deposit, plus any extras, in USD through Stripe (decisions 3 and 12). The site never stores card numbers.
 9. **Download.** Once the payment is confirmed, the client downloads the full-size photos without watermarks, one by one or as a zip, and is asked to back them up (decision 14). The gallery rules apply (decision 30).
 10. **Review.** After delivery the client is invited to leave a review (decision 31).
-11. **Close.** The gallery is open for 60 days, then closes. The photographer can restore a closed gallery for $20, without a guarantee, while the photos are still stored (one year after publishing; decisions 14 and 15).
+11. **Close.** The gallery is open for 60 days, then closes. A closed gallery can be restored for $20, paid online, without a guarantee, while the photos are still stored (one year after publishing; decisions 14 and 15).
 
 Supporting rules:
 
@@ -132,7 +132,7 @@ Decided by the owner on 2026-12-02. Decisions 2, 4, 5, 14, 15, 17 and 22 were up
 12. **Currency: USD.** All prices and payments are in US dollars.
 13. **On location only in the MVP.** Every session takes place at a location the client gives. Studio sessions come after the MVP.
 14. **The gallery is open for 60 days.** A client's gallery (previews, selection, payment and downloads) is open for 60 days from the day it is published, then closes. The gallery, the delivery email and the gallery rules tell the client to back up their photos.
-15. **Restoring a closed gallery.** The photographer can reopen a closed gallery on request for $20; restoring is not guaranteed. The photos are stored for one year after the gallery is published, then deleted.
+15. **Restoring a closed gallery.** A closed gallery can be restored on request for $20, paid online through Stripe; the gallery reopens for 14 days once the payment is confirmed, never past the deletion date. Restoring is not guaranteed. The photos are stored for one year after the gallery is published, then deleted.
 16. **Spanish texts by Claude.** Claude writes the Spanish texts of the site and the emails.
 17. **Launch prices.** Holiday mini $100, Gotcha Day $175, Standard $200 (from the photographer's brainstorm); extra photo $10; restoring a closed gallery $20; referral discount 10%.
 18. **Deposit refund.** The deposit is refunded in full when the photographer cancels or declines a paid booking.
