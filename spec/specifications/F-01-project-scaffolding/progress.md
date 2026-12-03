@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 29 criteria (24 auto, 5 device); decisions D1–D4 |
 | UX       | ➖ Not needed | 2026-12-03 | Developer tooling; the only page is a placeholder replaced by F-05 |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 9 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 5 of 9 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 6 of 9 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -30,6 +30,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T003 | @wcs/server and TypeScript configuration tests | 2 suggestions fixed | 17 passed (3 files) |
 | T004 | Next.js shell for @wcs/web with the placeholder page | 2 warnings fixed | 23 passed (4 files) |
 | T005 | Azure Functions v4 shell for @wcs/jobs | 2 suggestions fixed | 30 passed (5 files) |
+| T006 | Workspace and format tests | 2 warnings, 2 suggestions fixed | 60 passed (7 files) |
 
 ---
 
