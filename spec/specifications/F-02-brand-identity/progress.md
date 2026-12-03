@@ -5,8 +5,8 @@
 | Phase    | Status     | Date | Notes |
 | -------- | ---------- | ---- | ----- |
 | Research | ➖ Optional |      |       |
-| Specify  | ✅ Complete | 2026-12-02 | Approved by the user; 33 criteria (4 auto, 29 device) |
-| UX       | ⏳ Pending  |      | Screens (SVG) approved by the user before Plan and Build; ➖ Not needed when the feature has no user interface |
+| Specify  | ✅ Complete | 2026-12-02 | Revision 2 approved by the user: 38 criteria (4 auto, 34 device), after the photographer's brainstorm and the owner's answers |
+| UX       | ⏳ Pending  |      | The prototype of revision 1 is built and reviewed but not approved; it is reworked for revision 2 after the stories are approved |
 | Plan     | ⏳ Pending  |      | Approved by the user before any code is written |
 | Build    | ⏳ Pending  |      | 0 of N tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
@@ -48,3 +48,14 @@ _Criteria coverage matrix and manual checklist outcome._
 **Reason**: [why]
 **Impact**: [tasks or phases that must re-run]
 ```
+
+### Amendment — 2026-12-02
+**Changed**: `idea.md` (decisions 2, 4, 5, 14, 15, 17, 22 updated; 25–36 added; open questions 1–8), `features.md` (holiday minis, release and signature, reviews and policy pages moved into the MVP; F-03 onwards renumbered), `architecture.md` (§2, §3, decisions 10–13), F-02 `stories.md` (revision 2).
+**Reason**: the photographer's brainstorm: new services and prices, holiday dates, portfolio filters, booking form fields, session rules and photo release with an electronic signature, 60-day gallery, reviews, policy pages, nothing invented.
+**Impact**: Specify needs the user's approval again; the prototype (UX) is reworked for revision 2 before its approval.
+
+### Amendment — 2026-12-02 (owner's answers)
+**Changed**: `idea.md` (decisions 2, 15, 17, 25, 29, 31, 33 updated; 37 referral codes, 38 draft legal texts; no open questions), `features.md` (F-12 Referral program added; F-12 onwards renumbered), `architecture.md` (referral data), new `policies.md` (draft texts v0.1), F-02 `stories.md`.
+**Reason**: the owner's answers to the eight open questions.
+**Impact**: the stories of revision 2 include them; approval still pending.
+

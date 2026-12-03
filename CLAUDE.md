@@ -1,12 +1,13 @@
 # WildCaNineStudios — Claude Code
 
-The website of Wild Canine Studios, a pet photography studio in the Chicago suburbs: a portfolio, booking requests with a $20 deposit, watermarked previews in a private client gallery, package orders paid through Stripe, and secure downloads. English and Spanish. Hosted on Azure. TypeScript monorepo: Next.js app (pages and HTTP API), Azure Functions jobs, pure `core` (`spec/documents/architecture.md`).
+The website of Wild Canine Studios, a part-time, on-location pet photography studio in Buffalo Grove, IL: a portfolio, booking requests with a signed photo release and a $20 deposit, watermarked previews in a private client gallery, orders paid through Stripe, downloads while the gallery is open (60 days), and client reviews. English and Spanish. Hosted on Azure. TypeScript monorepo: Next.js app (pages and HTTP API), Azure Functions jobs, pure `core` (`spec/documents/architecture.md`).
 
 Documents are **not** auto-loaded. Read only the part you need, with `grep -n '^## ' <file>` to find sections:
 
 - Idea, decisions and open questions: `spec/documents/idea.md`
 - Components, data flow, technology, decisions: `spec/documents/architecture.md`
 - Feature list and dependencies: `spec/documents/features.md`
+- Policy texts (booking, rules, release, liability, gallery, reviews, terms, privacy; drafts with versions): `spec/documents/policies.md`
 - Working process: `spec/documents/process.md`
 - Screen wireframes per feature: `spec/design/features/F-XX-<slug>/` (one folder per feature, with its `screens.md`)
 
@@ -30,7 +31,7 @@ spec/design/features/   UX screens (SVG) per feature, approved before Plan and B
 - Respect the dependency direction and module boundaries in `spec/documents/architecture.md` §1: `web → server → core`, `jobs → server → core`; `core` is pure (no I/O, no clock); browser code never imports `server`.
 - Money is integer cents, computed only in `core`. A payment changes state only on a verified Stripe webhook.
 - Originals are never public: only server code issues short-lived SAS URLs, previews before payment and originals after.
-- Client personal data (names, emails, addresses, pet details) and gallery codes are never logged.
+- Client personal data (names, emails, addresses, pet details, signatures, release choices) and secrets of access (gallery passwords, gallery, signing and review link tokens) are never logged.
 - Secrets (Stripe keys, webhook secret, email connection) live in Key Vault or the environment only. Never put them in source, a log line, a fixture or a commit.
 - Every feature is `F-XX`; commit messages start with the feature ID.
 - Never push, force, or rewrite history without being asked.
