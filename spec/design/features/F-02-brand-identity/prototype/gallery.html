@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose your photos · Wild Canine Studios</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&amp;family=Nunito:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="gallery" data-nav="">
+<main>
+<section class="section-tight">
+  <div class="wrap">
+    <p class="eyebrow">Private gallery · session of December 6, 2026</p>
+    <h1>Maple, Juniper &amp; Snow</h1>
+    <div class="facts"><span>Service: <strong id="s-service"></strong> (<span id="s-included"></span>)</span><span>Previews are watermarked</span><span>Gallery open until <strong id="closes"></strong>: download and back up your photos before then</span></div>
+    <div class="gallery-layout">
+      <div class="photo-grid" id="g-grid"></div>
+      <aside class="card summary" aria-label="Your order">
+        <h3>Your order</h3>
+        <div class="small" id="s-count"></div>
+        <div class="meter" aria-hidden="true"><span></span></div>
+        <div class="help" id="s-hint"></div>
+        <dl>
+          <dt>Service</dt><dd id="s-price"></dd>
+          <dt id="s-discount-row">Referral discount (10%)</dt><dd id="s-discount-row2"><span id="s-discount"></span></dd>
+          <dt>Deposit paid</dt><dd id="s-deposit"></dd>
+          <dt>Extra photos</dt><dd id="s-extras"></dd>
+          <dt class="total">To pay now</dt><dd class="total" id="s-balance"></dd>
+        </dl>
+        <a class="btn btn-primary pay-btn" href="payment.html?for=balance" style="width:100%"><span>Pay <span class="pay-amount"></span> and download</span></a>
+        <p class="disabled-reason" id="pay-reason">Choose at least one photo to continue.</p>
+        <p class="help" style="margin-top:12px">By downloading you agree to the <a href="policy.html?p=gallery">gallery rules</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<div class="mobile-pay" aria-label="Your order, short">
+  <span class="small"><strong id="m-count"></strong><br><span id="m-sub">To pay now: <strong class="pay-amount"></strong></span><span id="m-reason" hidden>Choose at least one photo to continue.</span></span>
+  <a class="btn btn-primary pay-btn" href="payment.html?for=balance">Pay and download</a>
+</div>
+<div class="dialog" id="limit-dialog" role="dialog" aria-modal="true" aria-labelledby="d-title">
+  <div class="card">
+    <h3 id="d-title">Your service is full</h3>
+    <p class="muted small">You've chosen all the photos your service includes. Add this one as an extra?</p>
+    <button class="option" id="d-extra" type="button"><span><strong>Add as an extra photo</strong><span class="small muted">Each extra photo is $10</span></span><span class="price-tag">+$10</span></button>
+    <button class="btn btn-ghost" id="d-cancel" type="button">Don't add this photo</button>
+  </div>
+</div>
+</main>
+</body>
+</html>

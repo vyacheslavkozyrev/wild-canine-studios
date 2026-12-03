@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Wild Canine Studios</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&amp;family=Nunito:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="portfolio" data-nav="portfolio">
+<main>
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio</p>
+    <h1>The work</h1>
+    <p class="muted" style="max-width:680px">Real sessions only. Choose a filter to see one kind of session; click a photo to see it larger.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter photos"></div>
+    <p class="small muted" id="p-count" aria-live="polite"></p>
+    <div class="photo-grid photo-grid-4" id="p-grid"></div>
+    <div class="card empty-state" id="p-empty" hidden>
+      <img src="assets/mark.svg" alt="" width="64">
+      <h2 style="font-size:1.375rem">No “<span id="p-empty-name"></span>” photos yet</h2>
+      <p class="muted">We only show real photos from real sessions. This part of the portfolio fills up as these sessions happen.</p>
+      <span class="placeholder"><span class="ph-tag">Placeholder</span> The photographer adds photos from these sessions.</span>
+      <button class="btn btn-secondary" id="p-show-all" type="button">Show all photos</button>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

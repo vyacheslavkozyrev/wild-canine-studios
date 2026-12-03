@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign your photo release · Wild Canine Studios</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&amp;family=Nunito:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="sign" data-nav="">
+<main>
+<section class="section">
+  <div class="wrap" style="max-width:860px">
+    <div id="sign-wrap">
+      <p class="eyebrow">Photo release</p>
+      <h1>Sign your photo release</h1>
+      <p class="muted">Dana named you as an adult who will be in the photos. Please sign your own release before the session.</p>
+      <div class="card-inset" style="margin:16px 0">
+        <dl class="facts-list"><dt>Session</dt><dd><strong>Gotcha Day</strong> for Biscuit</dd><dt>Date</dt><dd><strong>Saturday, December 19, 2026</strong>, 3:00 PM</dd><dt>Booked by</dt><dd>Dana</dd></dl>
+      </div>
+      <div class="notice notice-error" id="error-summary" tabindex="-1" hidden><div><strong>Please fix the highlighted fields</strong><ul></ul></div></div>
+      <form class="form card" id="sign-form" novalidate style="margin-top:24px">
+        <div class="field" data-field="rules">
+          <div class="card-inset small">
+            <strong>Session rules, in short</strong>
+            <ul style="margin:8px 0 0"><li>You stay with your pet and keep it under control the whole time.</li><li>You tell us about any aggression, fear, bite history, illness or injury.</li><li>Dogs stay leashed wherever it's required.</li><li>A session may stop if a pet or a person is at risk.</li></ul>
+          </div>
+          <label class="checkbox" style="margin-top:12px"><input type="checkbox" id="f-rules" name="rules"> <span>I accept the <a href="policy.html?p=rules" target="_blank">session rules</a>, the <a href="policy.html?p=booking" target="_blank">booking policies</a> and the <a href="policy.html?p=liability" target="_blank">liability terms</a> <span class="req" aria-hidden="true">*</span></span></label>
+          <span class="error-text"></span>
+        </div>
+        <fieldset class="field" data-field="release">
+          <legend>How may we use photos from this session? <span class="req" aria-hidden="true">*</span></legend>
+          <p class="help">Choose one. Nothing is preselected. You can change this later in writing; a change applies to future use.</p>
+          <div class="choice-cards choice-cards-2" id="f-release" tabindex="-1">
+            <label class="choice"><input type="radio" name="release" value="private"><span><strong>Private</strong><span class="small muted">Publish nothing.</span></span></label>
+            <label class="choice"><input type="radio" name="release" value="pet"><span><strong>Pet only</strong><span class="small muted">Pet photos, no people and no family names.</span></span></label>
+            <label class="choice"><input type="radio" name="release" value="portfolio"><span><strong>Portfolio only</strong><span class="small muted">Selected photos on this website.</span></span></label>
+            <label class="choice"><input type="radio" name="release" value="full"><span><strong>Full promotion</strong><span class="small muted">Website, social media, ads and print.</span></span></label>
+          </div>
+          <span class="error-text"></span>
+        </fieldset>
+        <div class="field"><label class="checkbox"><input type="checkbox" id="f-partner" name="partner"> <span>Also share selected photos with a partner or shelter, for the same uses <span class="help">(optional)</span></span></label></div>
+        <div class="field" data-field="partnerName"><label for="f-partnerName">Partner or shelter name <span class="req" aria-hidden="true">*</span></label><input type="text" id="f-partnerName" name="partnerName"><span class="error-text"></span></div>
+        <p class="small muted">Always: no home address is ever published, and you are not paid for the use of photos. Full text: <a href="policy.html?p=release" target="_blank">photo release</a>.</p>
+        <div class="field" data-field="adult"><label class="checkbox"><input type="checkbox" id="f-adult" name="adult"> <span>I am 18 or older <span class="req" aria-hidden="true">*</span></span></label><span class="error-text"></span></div>
+        <div class="signature card-inset">
+          <div class="field" data-field="signature" style="margin:0"><label for="f-signature">Type your full name to sign <span class="req" aria-hidden="true">*</span></label><input type="text" id="f-signature" name="signature" autocomplete="off" class="sig-input"><span class="help">Typing your name is your signature. Date: <strong class="today"></strong> · Text version 0.1</span><span class="error-text"></span></div>
+        </div>
+        <div class="btn-row" style="justify-content:space-between;margin-top:20px">
+          <span class="help"><span class="req">*</span> Required · A dated copy of the signed form is emailed to you.</span>
+          <button class="btn btn-primary" type="submit">Sign release</button>
+        </div>
+      </form>
+    </div>
+    <div id="signed" hidden tabindex="-1">
+      <div class="notice notice-success"><div><strong>Thank you, your release is signed.</strong>A dated copy has been emailed to you. To change your choice later, write to info@wildcaninestudios.com.</div></div>
+      <div class="btn-row" style="margin-top:24px"><a class="btn btn-secondary" href="index.html">Visit the site</a></div>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

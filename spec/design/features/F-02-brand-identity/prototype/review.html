@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave a review · Wild Canine Studios</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&amp;family=Nunito:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="review" data-nav="">
+<main>
+<section class="section">
+  <div class="wrap" style="max-width:760px">
+    <div id="review-wrap">
+      <p class="eyebrow">Your review invitation</p>
+      <h1>How was your session?</h1>
+      <p class="muted">For Maple, Juniper &amp; Snow's Holiday mini on December 6, 2026. Your review is published as you write it, without editing.</p>
+      <div class="notice notice-error" id="error-summary" tabindex="-1" hidden><div><strong>Please fix the highlighted fields</strong><ul></ul></div></div>
+      <form class="form card" id="review-form" novalidate style="margin-top:24px">
+        <div class="field" data-field="shownName"><label for="f-shownName">Name to show <span class="req" aria-hidden="true">*</span></label><span class="help">For example your first name and last initial.</span><input type="text" id="f-shownName" name="shownName" placeholder="e.g. Anna R."><span class="error-text"></span></div>
+        <fieldset class="field" data-field="rating"><legend>Your rating <span class="req" aria-hidden="true">*</span></legend><div class="stars" id="f-rating" tabindex="-1"><label class="star"><input type="radio" name="rating" value="1"><span aria-hidden="true">★</span><span class="sr">1 star</span></label><label class="star"><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><span class="sr">2 stars</span></label><label class="star"><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><span class="sr">3 stars</span></label><label class="star"><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><span class="sr">4 stars</span></label><label class="star"><input type="radio" name="rating" value="5"><span aria-hidden="true">★</span><span class="sr">5 stars</span></label></div><span class="help" id="rating-text"></span><span class="error-text"></span></fieldset>
+        <div class="field" data-field="text"><label for="f-text">Your review <span class="req" aria-hidden="true">*</span></label><textarea id="f-text" name="text" placeholder="What was the session like? How did your dog do?"></textarea><span class="error-text"></span></div>
+        <fieldset class="field" data-field="gift"><legend>Did you receive a discount or gift from the studio? <span class="req" aria-hidden="true">*</span></legend>
+          <div class="radio-list" id="f-gift" tabindex="-1"><label class="checkbox"><input type="radio" name="gift" value="no"> <span>No</span></label><label class="checkbox"><input type="radio" name="gift" value="yes"> <span>Yes (for example a referral discount). This is shown with my review.</span></label></div><span class="error-text"></span></fieldset>
+        <fieldset class="field" data-field="connected"><legend>Are you connected to the business? <span class="req" aria-hidden="true">*</span></legend>
+          <div class="radio-list" id="f-connected" tabindex="-1"><label class="checkbox"><input type="radio" name="connected" value="no"> <span>No</span></label><label class="checkbox"><input type="radio" name="connected" value="yes"> <span>Yes: family, friend, partner or referrer. This is shown with my review.</span></label></div><span class="error-text"></span></fieldset>
+        <div class="field" data-field="adult"><label class="checkbox"><input type="checkbox" id="f-adult" name="adult"> <span>I am 18 or older <span class="req" aria-hidden="true">*</span></span></label><span class="error-text"></span></div>
+        <p class="small muted">See the <a href="policy.html?p=reviews">review policy</a>. A discount or gift never depends on your rating.</p>
+        <div class="btn-row" style="justify-content:space-between"><span class="help"><span class="req">*</span> Required</span><button class="btn btn-primary" type="submit">Send review</button></div>
+      </form>
+    </div>
+    <div id="review-sent" hidden tabindex="-1">
+      <div class="notice notice-success"><div><strong>Thank you for your review!</strong>We publish every review after a quick check for spam, exactly as you wrote it.</div></div>
+      <div class="btn-row" style="margin-top:24px"><a class="btn btn-secondary" href="reviews.html">See the reviews page</a><a class="btn btn-ghost" href="index.html">Back to home</a></div>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a session · Wild Canine Studios</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&amp;family=Nunito:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="request" data-nav="">
+<main>
+<section class="section">
+  <div class="wrap" style="max-width:860px">
+    <p class="eyebrow">Book a session</p>
+    <h1>Tell us about your pets</h1>
+    <p class="muted">This is a request. Timofey confirms the time and place first, and only then sends a link for the $20 deposit.</p>
+    <div class="notice notice-error" id="error-summary" tabindex="-1" hidden><div><strong>Please fix the highlighted fields</strong><ul></ul></div></div>
+    <form class="form card" id="request-form" novalidate style="margin-top:24px">
+      <fieldset>
+        <legend>1. Service <span class="req" aria-hidden="true">*</span></legend>
+        <div class="field" data-field="service"><div class="choice-cards" id="f-service" tabindex="-1"><label class="choice"><input type="radio" name="service" value="holiday"><span><strong>Holiday mini · $100</strong><span class="small muted">20 min, holiday dates · 5 photos</span></span></label><label class="choice"><input type="radio" name="service" value="gotcha"><span><strong>Gotcha Day · $175</strong><span class="small muted">45 min · 10 photos</span></span></label><label class="choice"><input type="radio" name="service" value="standard"><span><strong>Standard · $200</strong><span class="small muted">60 min · 15 photos</span></span></label></div><span class="error-text"></span></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. When</legend>
+        <div id="when-holiday">
+          <p class="help" style="margin-top:-6px">Holiday minis run on four dates. Pick a free 20-minute slot; photos are delivered by December 19. Slots marked 'taken' are already booked by another client and can't be chosen.</p>
+          <span id="f-slot" tabindex="-1"></span>
+          <div class="field" data-field="slot"><div class="slots" id="slots"></div><span class="error-text"></span></div>
+        </div>
+        <div id="when-dates">
+          <p class="help" style="margin-top:-6px">Give up to three dates and times that work. We confirm one of them, or suggest another.</p>
+          <div class="row-2">
+          <div class="field" data-field="date1"><label for="f-date1">Preferred date 1 <span class="req" aria-hidden="true">*</span></label><input type="date" id="f-date1" name="date1"><span class="error-text"></span></div>
+          <div class="field" data-field="time1"><label for="f-time1">Time<span class="sr"> for date 1</span> <span class="req" aria-hidden="true">*</span></label><select id="f-time1" name="time1"><option value="">Choose a time</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>Sunset (golden hour)</option></select><span class="error-text"></span></div>
+        </div>
+          <div class="row-2">
+          <div class="field" data-field="date2"><label for="f-date2">Preferred date 2 <span class="help">(optional)</span></label><input type="date" id="f-date2" name="date2"><span class="error-text"></span></div>
+          <div class="field" data-field="time2"><label for="f-time2">Time<span class="sr"> for date 2</span> <span class="help">(optional)</span></label><select id="f-time2" name="time2"><option value="">Choose a time</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>Sunset (golden hour)</option></select><span class="error-text"></span></div>
+        </div>
+          <div class="row-2">
+          <div class="field" data-field="date3"><label for="f-date3">Preferred date 3 <span class="help">(optional)</span></label><input type="date" id="f-date3" name="date3"><span class="error-text"></span></div>
+          <div class="field" data-field="time3"><label for="f-time3">Time<span class="sr"> for date 3</span> <span class="help">(optional)</span></label><select id="f-time3" name="time3"><option value="">Choose a time</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>Sunset (golden hour)</option></select><span class="error-text"></span></div>
+        </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Where</legend>
+        <div class="notice notice-info" style="margin-bottom:16px"><div><strong>We come to you</strong>On location in Buffalo Grove and nearby suburbs, up to 30 miles. A park, a trail or your backyard all work. We never publish your address.</div></div>
+        <div class="row-2">
+          <div class="field" data-field="location"><label for="f-location">Place or street address <span class="req" aria-hidden="true">*</span></label><input type="text" id="f-location" name="location" autocomplete="street-address" placeholder="e.g. Lake Cook Park"><span class="error-text"></span></div>
+          <div class="field" data-field="city"><label for="f-city">City <span class="req" aria-hidden="true">*</span></label><input type="text" id="f-city" name="city" autocomplete="address-level2"><span class="error-text"></span></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>4. Your pets</legend>
+        <div id="pets"></div>
+        <button class="btn btn-ghost btn-small btn-add" id="add-pet" type="button">+ Add another pet</button>
+        <div class="field" data-field="concerns" style="margin-top:16px"><label for="f-concerns">Behaviour or health concerns <span class="req" aria-hidden="true">*</span></label><span class="help">Fear, reactivity, bite history, illness or injury. Write "None" if there's nothing.</span><textarea id="f-concerns" name="concerns"></textarea><span class="error-text"></span></div>
+      </fieldset>
+      <fieldset>
+        <legend>5. You</legend>
+        <div class="field" data-field="name"><label for="f-name">Your full name <span class="req" aria-hidden="true">*</span></label><input type="text" id="f-name" name="name" autocomplete="name"><span class="error-text"></span></div>
+        <div class="row-2">
+          <div class="field" data-field="email"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><span class="help">We send the confirmation and your gallery here.</span><input type="email" id="f-email" name="email" autocomplete="email"><span class="error-text"></span></div>
+          <div class="field" data-field="phone"><label for="f-phone">Phone <span class="req" aria-hidden="true">*</span></label><span class="help">For the day of the session.</span><input type="tel" id="f-phone" name="phone" autocomplete="tel"><span class="error-text"></span></div>
+        </div>
+        <div class="row-2">
+          <div class="field" data-field="referral"><label for="f-referral">Referral code <span class="help">(optional)</span></label><span class="help">From a friend or partner. Gives 10% off the service price.</span><input type="text" id="f-referral" name="referral" autocapitalize="characters" autocomplete="off"><span class="success-text" id="code-ok" hidden>✓ Code accepted: 10% off the service price.</span><span class="error-text"></span></div>
+          <div class="field" data-field="notes"><label for="f-notes">Notes <span class="help">(optional)</span></label><span class="help">Ideas for the session, or ask for a prints quote.</span><textarea id="f-notes" name="notes" style="min-height:48px"></textarea><span class="error-text"></span></div>
+        </div>
+        <p class="help">Prototype: the sample referral code is <strong>PAWS-GROOM</strong>.</p>
+      </fieldset>
+      <fieldset>
+        <legend>6. Rules and photo release</legend>
+        <div class="field" data-field="rules">
+          <div class="card-inset small">
+            <strong>Session rules, in short</strong>
+            <ul style="margin:8px 0 0"><li>You stay with your pet and keep it under control the whole time.</li><li>You tell us about any aggression, fear, bite history, illness or injury.</li><li>Dogs stay leashed wherever it's required.</li><li>A session may stop if a pet or a person is at risk.</li></ul>
+          </div>
+          <label class="checkbox" style="margin-top:12px"><input type="checkbox" id="f-rules" name="rules"> <span>I accept the <a href="policy.html?p=rules" target="_blank">session rules</a>, the <a href="policy.html?p=booking" target="_blank">booking policies</a> and the <a href="policy.html?p=liability" target="_blank">liability terms</a> <span class="req" aria-hidden="true">*</span></span></label>
+          <span class="error-text"></span>
+        </div>
+        <fieldset class="field" data-field="release">
+          <legend>How may we use photos from this session? <span class="req" aria-hidden="true">*</span></legend>
+          <p class="help">Choose one. Nothing is preselected. You can change this later in writing; a change applies to future use.</p>
+          <div class="choice-cards choice-cards-2" id="f-release" tabindex="-1">
+            <label class="choice"><input type="radio" name="release" value="private"><span><strong>Private</strong><span class="small muted">Publish nothing.</span></span></label>
+            <label class="choice"><input type="radio" name="release" value="pet"><span><strong>Pet only</strong><span class="small muted">Pet photos, no people and no family names.</span></span></label>
+            <label class="choice"><input type="radio" name="release" value="portfolio"><span><strong>Portfolio only</strong><span class="small muted">Selected photos on this website.</span></span></label>
+            <label class="choice"><input type="radio" name="release" value="full"><span><strong>Full promotion</strong><span class="small muted">Website, social media, ads and print.</span></span></label>
+          </div>
+          <span class="error-text"></span>
+        </fieldset>
+        <div class="field"><label class="checkbox"><input type="checkbox" id="f-partner" name="partner"> <span>Also share selected photos with a partner or shelter, for the same uses <span class="help">(optional)</span></span></label></div>
+        <div class="field" data-field="partnerName"><label for="f-partnerName">Partner or shelter name <span class="req" aria-hidden="true">*</span></label><input type="text" id="f-partnerName" name="partnerName"><span class="error-text"></span></div>
+        <p class="small muted">Always: no home address is ever published, and you are not paid for the use of photos. Full text: <a href="policy.html?p=release" target="_blank">photo release</a>.</p>
+        <div class="field"><label class="checkbox"><input type="checkbox" id="f-child" name="child"> <span>A child will be in the photos</span></label></div>
+        <div id="child-extra" class="card-inset">
+          <div class="field" data-field="childName"><label for="f-childName">Child's first name(s) <span class="req" aria-hidden="true">*</span></label><input type="text" id="f-childName" name="childName"><span class="error-text"></span></div>
+          <div class="field" data-field="guardian" style="margin:0"><label class="checkbox"><input type="checkbox" id="f-guardian" name="guardian"> <span>I am the child's parent or legal guardian, and I sign this release for them <span class="req" aria-hidden="true">*</span></span></label><span class="error-text"></span></div>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <strong class="small">Other adults in the photos</strong>
+          <p class="help" style="margin:4px 0 8px">Each other adult signs their own release before the session. We email each of them a link.</p>
+          <div id="adults"></div>
+          <button class="btn btn-ghost btn-small btn-add" id="add-adult" type="button">+ Add an adult</button>
+        </div>
+        <div class="field" data-field="adult"><label class="checkbox"><input type="checkbox" id="f-adult" name="adult"> <span>I am 18 or older <span class="req" aria-hidden="true">*</span></span></label><span class="error-text"></span></div>
+        <div class="signature card-inset">
+          <div class="field" data-field="signature" style="margin:0"><label for="f-signature">Type your full name to sign <span class="req" aria-hidden="true">*</span></label><input type="text" id="f-signature" name="signature" autocomplete="off" class="sig-input"><span class="help">Typing your name is your signature. Date: <strong class="today"></strong> · Text version 0.1</span><span class="error-text"></span></div>
+        </div>
+        <div class="btn-row" style="justify-content:space-between;margin-top:20px">
+          <span class="help"><span class="req">*</span> Required · A dated copy of the signed form is emailed to you.</span>
+          <button class="btn btn-primary" type="submit">Sign and send request</button>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</section>
+</main>
+</body>
+</html>

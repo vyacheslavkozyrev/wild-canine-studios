@@ -6,7 +6,7 @@
 | -------- | ---------- | ---- | ----- |
 | Research | ➖ Optional |      |       |
 | Specify  | ✅ Complete | 2026-12-02 | Revision 2 approved by the user: 38 criteria (4 auto, 34 device), after the photographer's brainstorm and the owner's answers |
-| UX       | ⏳ Pending  |      | The prototype of revision 1 is built and reviewed but not approved; it is reworked for revision 2 after the stories are approved |
+| UX       | ✅ Complete | 2026-12-03 | Clickable prototype of revision 2 approved by the user: 26 screens cover all 38 criteria; usability review (15 findings fixed) and visual review (17 findings fixed); open points 1–5 kept at their defaults |
 | Plan     | ⏳ Pending  |      | Approved by the user before any code is written |
 | Build    | ⏳ Pending  |      | 0 of N tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
