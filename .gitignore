@@ -11,3 +11,6 @@ coverage/
 next-env.d.ts
 *.tsbuildinfo
 local.settings.json
+
+# Written by `next dev` on every run
+source/apps/web/AGENTS.md
