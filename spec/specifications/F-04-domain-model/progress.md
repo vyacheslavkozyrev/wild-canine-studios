@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 47 criteria (46 auto, 1 device); decisions D1–D6 |
 | UX       | ➖ Not needed | 2026-12-03 | `core` only; no user interface |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 16 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 8 of 16 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 9 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -33,6 +33,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T006 | Referral codes, shares and payouts | 2 warnings, 1 suggestion fixed | 322 passed (16 files) |
 | T007 | Holiday dates and slots; Chicago wall-time instants | 2 warnings, 1 suggestion fixed; 1 deferred | 377 passed (17 files) |
 | T008 | Release choices, required signers, status, changes of choice | 1 warning, 1 suggestion fixed | 412 passed (18 files) |
+| T009 | Booking state machine table and exhaustive rejection | 2 warnings fixed | 968 passed (19 files) |
 
 ---
 

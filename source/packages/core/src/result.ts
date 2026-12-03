@@ -29,6 +29,8 @@ export const ERROR_CODES = [
   "partner_name_required",
   "partner_name_not_allowed",
   "already_signed",
+  "transition_not_allowed",
+  "actor_not_allowed",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

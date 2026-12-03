@@ -8,4 +8,5 @@ export * from "./order-total";
 export * from "./referral";
 export * from "./holiday";
 export * from "./release";
+export * from "./booking-state";
 export type * from "./entities";
