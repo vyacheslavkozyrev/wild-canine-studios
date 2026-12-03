@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import importX from "eslint-plugin-import-x";
 import tseslint from "typescript-eslint";
+import noServerInClient from "./eslint/no-server-in-client.mjs";
 
 const root = import.meta.dirname;
 const sourceFiles = "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}";
@@ -144,12 +145,16 @@ export default tseslint.config(
   },
   {
     files: webFiles,
-    rules: boundary({
-      target: "./apps/web",
-      packages: ["@wcs/jobs"],
-      folders: ["./apps/jobs"],
-      reason: "web and jobs never import each other (architecture.md §1).",
-    }),
+    plugins: { local: { rules: { "no-server-in-client": noServerInClient } } },
+    rules: {
+      ...boundary({
+        target: "./apps/web",
+        packages: ["@wcs/jobs"],
+        folders: ["./apps/jobs"],
+        reason: "web and jobs never import each other (architecture.md §1).",
+      }),
+      "local/no-server-in-client": "error",
+    },
   },
   {
     files: jobsFiles,

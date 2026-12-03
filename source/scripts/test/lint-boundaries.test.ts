@@ -163,6 +163,56 @@ describe("server, web and jobs imports", () => {
   );
 });
 
+describe("client components", () => {
+  it.each([
+    ['import * as a from "@wcs/server";\nexport { a };\n'],
+    ['import { a } from "@wcs/server/src/index";\nexport { a };\n'],
+    ['import "@wcs/server";\n'],
+    ['export * from "@wcs/server";\n'],
+    ['export { a } from "@wcs/server";\n'],
+    ['export const load = () => import("@wcs/server/src/index");\n'],
+    ["export const load = () => import(`@wcs/server`);\n"],
+    ['export const a = require("@wcs/server");\n'],
+    ['import a = require("@wcs/server");\nexport { a };\n'],
+    [
+      'import * as a from "../../../packages/server/src/index";\nexport { a };\n',
+    ],
+  ])(
+    'F-01 AC-012 fails when a "use client" file imports @wcs/server: %s',
+    async (body) => {
+      expect(await lint(webFile, `"use client";\n${body}`)).toContain(
+        "local/no-server-in-client",
+      );
+    },
+  );
+
+  it('F-01 AC-012 fails when "use client" follows another directive', async () => {
+    const code = '"use strict";\n"use client";\nexport * from "@wcs/server";\n';
+    expect(await lint(webFile, code)).toContain("local/no-server-in-client");
+  });
+
+  it("F-01 AC-012 passes when a server component imports @wcs/server", async () => {
+    const code = 'import * as a from "@wcs/server";\nexport { a };\n';
+    expect(await lint(webFile, code)).toEqual([]);
+  });
+
+  it('F-01 AC-012 passes when "use client" is not a leading directive', async () => {
+    const code =
+      'import * as a from "@wcs/server";\n"use client";\nexport { a };\n';
+    expect(await lint(webFile, code)).not.toContain(
+      "local/no-server-in-client",
+    );
+  });
+
+  it.each([
+    ['import * as a from "@wcs/core";\nexport { a };\n'],
+    ['export const load = () => import("@wcs/serverless");\n'],
+    ['import * as a from "./server";\nexport { a };\n'],
+  ])('F-01 AC-012 passes when a "use client" file imports %s', async (body) => {
+    expect(await lint(webFile, `"use client";\n${body}`)).toEqual([]);
+  });
+});
+
 describe("clock and outside state in core", () => {
   it.each([
     ["Date.now()", "no-restricted-properties"],
