@@ -1,5 +1,7 @@
 # Progress — Brand identity and clickable prototype (F-02)
 
+**Status: ✅ Complete (2026-12-03)**
+
 ## Phase Status
 
 | Phase    | Status     | Date | Notes |
@@ -7,9 +9,9 @@
 | Research | ➖ Optional |      |       |
 | Specify  | ✅ Complete | 2026-12-02 | Revision 2 approved by the user: 38 criteria (4 auto, 34 device), after the photographer's brainstorm and the owner's answers |
 | UX       | ✅ Complete | 2026-12-03 | Clickable prototype of revision 2 approved by the user: 26 screens cover all 38 criteria; usability review (15 findings fixed) and visual review (17 findings fixed); open points 1–5 kept at their defaults |
-| Plan     | ⏳ Pending  |      | Approved by the user before any code is written |
-| Build    | ⏳ Pending  |      | 0 of N tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Plan     | ➖ Not needed | 2026-12-03 | Design-only feature: the approved prototype is the deliverable |
+| Build    | ➖ Not needed | 2026-12-03 | No production code; the site is built from F-05 onwards |
+| Verify   | ✅ Complete | 2026-12-03 | Every criterion shown in the approved prototype; links, script syntax and photo sizes checked |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
