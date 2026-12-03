@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 48 criteria (35 auto, 13 device); decisions D1–D7 |
 | UX       | ➖ Not needed | 2026-12-03 | Infrastructure only; no screens (the `www` redirect and health route have no UI) |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 14 tasks; `package-lock.json` left out of the size guard |
-| Build    | ⏳ Pending  |      | 0 of 14 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 1 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -25,6 +25,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
+| T001 | F-03 research recorded in architecture and CLAUDE.md setup | 2 suggestions fixed | 1186 passed (31 files) |
 
 ---
 

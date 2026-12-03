@@ -46,7 +46,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 #### Acceptance Criteria
 
 - [ ] AC-001 `[device]`: `architecture.md` §4 names Cosmos DB for NoSQL with the free tier as the database (no longer "proposed"), with the confirmed free amount (throughput and storage), the limit of one free-tier account per subscription, and the included periodic backups, each with its source link and the date checked.
-- [ ] AC-002 `[device]`: `architecture.md` §5 decision 9 and the cost estimate give the confirmed Container Apps rates (active vCPU, memory, idle rate) and the monthly free grant, the Functions hosting plan chosen for `jobs` with its free grant, the container registry with its free limit (or the fallback taken), Log Analytics' free allowance, and a monthly total at the assumed load that stays under $50, each with its source link and the date checked.
+- [ ] AC-002 `[device]`: `architecture.md` §6 decision 9 and the §5 cost estimate give the confirmed Container Apps rates (active vCPU, memory, idle rate) and the monthly free grant, the Functions hosting plan chosen for `jobs` with its free grant, the container registry with its free limit (or the fallback taken), Log Analytics' free allowance, and a monthly total at the assumed load that stays under $50, each with its source link and the date checked.
 - [ ] AC-003 `[device]`: `architecture.md` §6 records the F-03 decisions D1–D7 as numbered decisions, and the chosen region with the reason.
 
 ### US-002: The web app as a container image

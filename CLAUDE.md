@@ -38,9 +38,10 @@ spec/design/features/   UX screens (SVG) per feature, approved before Plan and B
 
 ## Setup
 
-Node.js 22 LTS or later (`source/.nvmrc`; `engine-strict` refuses older versions). The npm workspace root is `source/`.
+Node.js 22 LTS or later (`source/.nvmrc`; `engine-strict` refuses older versions). The npm workspace root is `source/`. The infra tests compile the Bicep templates with the Azure CLI: install it and run `az bicep install` once (after that the tests run offline).
 
 ```
+az bicep install                       # Bicep for the infra tests (once, with the Azure CLI installed)
 (cd source && npm ci)                  # install dependencies (once, and after the lock file changes)
 source/scripts/task-check.sh           # type check, lint, format check, tests and build; last line `PASS — tests: …`
 (cd source && npm run dev -w @wcs/web) # run the web app locally (http://localhost:3000)
