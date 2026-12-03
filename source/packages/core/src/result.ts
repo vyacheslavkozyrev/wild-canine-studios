@@ -18,6 +18,9 @@ export const ERROR_CODES = [
   "holiday_slot_not_allowed",
   "preferred_times_required",
   "preferred_times_not_allowed",
+  "referral_code_invalid",
+  "referral_code_duplicate",
+  "payout_exceeds_owed",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

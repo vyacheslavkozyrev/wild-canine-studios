@@ -17,7 +17,7 @@ All code is in `source/packages/core/`; paths below are relative to it. Every ta
 - [x] T003 [Core] Entity types for every §3 entity, with the status and kind unions — `src/entities.ts` — tests `test/entities.test.ts` (type-level checks) — covers AC-001, AC-002
 - [x] T004 [Core] Price settings and services: defaults, settings and service schemas, the launch services, the "price after discount ≥ deposit" rule, which services can be requested — `src/pricing.ts`, `src/services.ts` — tests `test/pricing.test.ts`, `test/services.test.ts` — covers AC-003, AC-004, AC-005, AC-006, AC-007
 - [x] T005 [Core] Order totals and extras — `src/order-total.ts` — tests `test/order-total.test.ts` — covers AC-008, AC-009, AC-010, AC-011, AC-012
-- [ ] T006 [Core] Referral codes, shares and payouts — `src/referral.ts` — tests `test/referral.test.ts` — covers AC-013, AC-014, AC-015, AC-016
+- [x] T006 [Core] Referral codes, shares and payouts — `src/referral.ts` — tests `test/referral.test.ts` — covers AC-013, AC-014, AC-015, AC-016
 - [ ] T007 [Core] Holiday dates and slots — `src/holiday.ts` — tests `test/holiday.test.ts` — covers AC-017, AC-018, AC-019
 - [ ] T008 [Core] Releases, required signers, release status and changes of choice — `src/release.ts` — tests `test/release.test.ts` — covers AC-033, AC-034, AC-035, AC-036
 - [ ] T009 [Core] Booking state machine: the transition table with actors, rejection of every other state and event pair — `src/booking-state.ts` — tests `test/booking-state.test.ts` — covers AC-020, AC-021

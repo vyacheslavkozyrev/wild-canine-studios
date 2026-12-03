@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 47 criteria (46 auto, 1 device); decisions D1–D6 |
 | UX       | ➖ Not needed | 2026-12-03 | `core` only; no user interface |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 16 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 5 of 16 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 6 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -30,6 +30,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T003 | Entity types for every §3 entity (size exception) | 1 warning, 1 suggestion fixed | 211 passed (12 files) |
 | T004 | Price settings, launch services and service rules (size exception) | 1 warning, 2 suggestions fixed; 1 deferred | 247 passed (14 files) |
 | T005 | Order totals and extras (deposit credited as paid) | 1 blocker, 1 warning fixed | 274 passed (15 files) |
+| T006 | Referral codes, shares and payouts | 2 warnings, 1 suggestion fixed | 322 passed (16 files) |
 
 ---
 
