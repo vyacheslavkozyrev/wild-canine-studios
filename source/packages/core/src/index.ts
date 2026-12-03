@@ -7,4 +7,5 @@ export * from "./services";
 export * from "./order-total";
 export * from "./referral";
 export * from "./holiday";
+export * from "./release";
 export type * from "./entities";

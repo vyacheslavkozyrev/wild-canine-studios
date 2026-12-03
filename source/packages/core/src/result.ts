@@ -25,6 +25,10 @@ export const ERROR_CODES = [
   "slot_not_free",
   "holiday_date_not_published",
   "slot_started",
+  "release_choice_required",
+  "partner_name_required",
+  "partner_name_not_allowed",
+  "already_signed",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

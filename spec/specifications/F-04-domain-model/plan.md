@@ -19,7 +19,7 @@ All code is in `source/packages/core/`; paths below are relative to it. Every ta
 - [x] T005 [Core] Order totals and extras — `src/order-total.ts` — tests `test/order-total.test.ts` — covers AC-008, AC-009, AC-010, AC-011, AC-012
 - [x] T006 [Core] Referral codes, shares and payouts — `src/referral.ts` — tests `test/referral.test.ts` — covers AC-013, AC-014, AC-015, AC-016
 - [x] T007 [Core] Holiday dates and slots — `src/holiday.ts` — tests `test/holiday.test.ts` — covers AC-017, AC-018, AC-019
-- [ ] T008 [Core] Releases, required signers, release status and changes of choice — `src/release.ts` — tests `test/release.test.ts` — covers AC-033, AC-034, AC-035, AC-036
+- [x] T008 [Core] Releases, required signers, release status and changes of choice — `src/release.ts` — tests `test/release.test.ts` — covers AC-033, AC-034, AC-035, AC-036
 - [ ] T009 [Core] Booking state machine: the transition table with actors, rejection of every other state and event pair — `src/booking-state.ts` — tests `test/booking-state.test.ts` — covers AC-020, AC-021
 - [ ] T010 [Core] Booking transition guards and effects: approve (client release, agreed time, deposit deadline), expire, slot and refund and referral effects, a late deposit — `src/booking-transitions.ts` — tests `test/booking-transitions.test.ts` — covers AC-022, AC-023, AC-024, AC-025
 - [ ] T011 [Core] Rescheduling and delivery due dates — `src/reschedule.ts`, `src/delivery.ts` — tests `test/reschedule.test.ts`, `test/delivery.test.ts` — covers AC-026, AC-031, AC-032
