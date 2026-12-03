@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 47 criteria (46 auto, 1 device); decisions D1–D6 |
 | UX       | ➖ Not needed | 2026-12-03 | `core` only; no user interface |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 16 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 15 of 16 tasks committed |
+| Build    | ✅ Complete | 2026-12-03 | 16 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -40,6 +40,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T013 | Review states, removal reasons, referral disclosure | 2 suggestions fixed | 1075 passed (24 files) |
 | T014 | Booking request and signature schemas | 1 warning, 2 suggestions fixed; 1 deferred | 1129 passed (26 files) |
 | T015 | Approval, selection and review schemas; no values in errors | 1 warning, 2 suggestions fixed | 1176 passed (30 files) |
+| T016 | Service area as data | 2 warnings fixed | 1186 passed (31 files) |
 
 ---
 

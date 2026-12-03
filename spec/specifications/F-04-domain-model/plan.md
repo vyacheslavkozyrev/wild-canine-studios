@@ -27,7 +27,7 @@ All code is in `source/packages/core/`; paths below are relative to it. Every ta
 - [x] T013 [Core] Review states, removal reasons and the referral disclosure — `src/review.ts` — tests `test/review.test.ts` — covers AC-037, AC-038, AC-039
 - [x] T014 [Core] Request schemas, part 1: booking request and signature — `src/schemas/booking-request.ts`, `src/schemas/signature.ts` — tests `test/schemas/booking-request.test.ts`, `test/schemas/signature.test.ts` — covers AC-040, AC-041, AC-045 (these shapes)
 - [x] T015 [Core] Request schemas, part 2: approval and decline, photo selection, review submission; errors without values for every schema — `src/schemas/approval.ts`, `src/schemas/selection.ts`, `src/schemas/review-submission.ts`, `src/schemas/errors.ts` — tests `test/schemas/approval.test.ts`, `test/schemas/selection.test.ts`, `test/schemas/review-submission.test.ts`, `test/schemas/errors.test.ts` — covers AC-042, AC-043, AC-044, AC-045
-- [ ] T016 [Core] Service area as data — `src/service-area.ts` — tests `test/service-area.test.ts` — covers AC-046
+- [x] T016 [Core] Service area as data — `src/service-area.ts` — tests `test/service-area.test.ts` — covers AC-046
 
 ## Rationale
 
