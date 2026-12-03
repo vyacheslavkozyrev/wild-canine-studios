@@ -9,4 +9,5 @@ export * from "./referral";
 export * from "./holiday";
 export * from "./release";
 export * from "./booking-state";
+export * from "./booking-transitions";
 export type * from "./entities";

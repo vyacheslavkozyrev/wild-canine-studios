@@ -31,6 +31,8 @@ export const ERROR_CODES = [
   "already_signed",
   "transition_not_allowed",
   "actor_not_allowed",
+  "client_release_missing",
+  "deposit_deadline_not_reached",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
