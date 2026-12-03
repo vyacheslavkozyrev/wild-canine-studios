@@ -14,5 +14,12 @@ Built with a spec-driven development (SDD) process for Claude Code: every featur
 
 ## Getting started
 
-1. Read `spec/documents/idea.md`, `architecture.md` and `features.md` (drafts; `/research` audits the feature list).
-2. Run `/pipeline F-01` to build the project scaffolding, including `source/scripts/task-check.sh`.
+Requires Node.js 22 LTS or later (`source/.nvmrc`). The npm workspace root is `source/`.
+
+```
+(cd source && npm ci)                  # install dependencies
+source/scripts/task-check.sh           # type check, lint, format check, tests and build
+(cd source && npm run dev -w @wcs/web) # run the web app at http://localhost:3000
+```
+
+New features follow the process: read `spec/documents/idea.md`, `architecture.md` and `features.md`, then run `/pipeline F-XX`.

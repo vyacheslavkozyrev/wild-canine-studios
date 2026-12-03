@@ -7,9 +7,9 @@ Every task adds or updates the tests for the code it changes, in the same task. 
 
 | Level | Location |
 |---|---|
-| Unit | _to be set in `architecture.md` §1, e.g. `source/<module>/test/`_ |
-| Integration | _to be set_ |
-| UI | _to be set_; no end-to-end tests unless a feature asks for them |
+| Unit | `<workspace>/test/` next to its source (`source/packages/core/test/`, `source/packages/server/test/`, `source/apps/jobs/test/`, `source/apps/web/test/`), one Vitest project per workspace, all run from `source/vitest.config.ts` |
+| Integration | same `test/` folders, with fakes for every external service; repository-level tests (configuration, lint rules, `task-check.sh`) in `source/scripts/test/`, the `scripts` Vitest project, type-checked by `source/scripts/tsconfig.json` |
+| UI | React components in `source/apps/web/test/` with React Testing Library and jsdom; no end-to-end tests unless a feature asks for them |
 
 ## Naming acceptance criteria
 - Criterion IDs restart in every feature; every test that proves one carries the feature and criterion, e.g. `F-04 AC-003 rejects a block id that clashes with the catalog`.

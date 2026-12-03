@@ -38,11 +38,13 @@ spec/design/features/   UX screens (SVG) per feature, approved before Plan and B
 
 ## Setup
 
-```
-source/scripts/task-check.sh      # build, lint, format check and tests of the whole project
-```
+Node.js 22 LTS or later (`source/.nvmrc`; `engine-strict` refuses older versions). The npm workspace root is `source/`.
 
-_Add the install and run commands once the stack is chosen._
+```
+(cd source && npm ci)                  # install dependencies (once, and after the lock file changes)
+source/scripts/task-check.sh           # type check, lint, format check, tests and build; last line `PASS — tests: …`
+(cd source && npm run dev -w @wcs/web) # run the web app locally (http://localhost:3000)
+```
 
 ## Commands and agents
 
@@ -56,4 +58,5 @@ Read per task (not auto-loaded):
 
 - Any code: `.claude/rules/general.md`
 - Writing tests and acceptance criteria: `.claude/rules/qa.md`
-- Language and area rules: add them to `.claude/rules/` once the stack is chosen (for example `<language>.md`, `ui-styling.md`) and list them here.
+- TypeScript code (all workspaces): `.claude/rules/typescript.md`
+- Area rules (for example `ui-styling.md`): add them to `.claude/rules/` when a feature needs them and list them here.
