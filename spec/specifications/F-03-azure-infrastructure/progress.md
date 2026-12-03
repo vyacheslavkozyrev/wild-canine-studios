@@ -4,11 +4,11 @@
 
 | Phase    | Status     | Date | Notes |
 | -------- | ---------- | ---- | ----- |
-| Research | ➖ Optional |      |       |
+| Research | ✅ Complete | 2026-12-03 | `research.md`: region, rates, Functions plan, registry, Cosmos DB, logs, costs |
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 48 criteria (35 auto, 13 device); decisions D1–D7 |
 | UX       | ➖ Not needed | 2026-12-03 | Infrastructure only; no screens (the `www` redirect and health route have no UI) |
-| Plan     | ⏳ Pending  |      | Approved by the user before any code is written |
-| Build    | ⏳ Pending  |      | 0 of N tasks committed |
+| Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 14 tasks; `package-lock.json` left out of the size guard |
+| Build    | ⏳ Pending  |      | 0 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -41,6 +41,11 @@ _Criteria coverage matrix and manual checklist outcome._
 ---
 
 ## Amendments
+
+### Amendment — 2026-12-03
+**Changed**: `stories.md` AC-004 and AC-020 (Node.js 24 LTS instead of 22), AC-016 and AC-034 (Azure Container Registry Basic pulled by managed identity; no registry credential secret). Approved by the user with the plan.
+**Reason**: Research found Node.js 22 support on Azure Functions ends 2027-04-30 (Node.js 24 until 2029-04-30), and GitHub Container Registry would need a long-lived personal token stored and rotated by hand; Container Registry Basic (about $5 a month) needs none.
+**Impact**: none; made before Build. T001 records both in `architecture.md`.
 
 ```
 ### Amendment — YYYY-MM-DD

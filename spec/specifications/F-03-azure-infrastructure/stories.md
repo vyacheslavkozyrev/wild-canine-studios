@@ -59,7 +59,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 
 #### Acceptance Criteria
 
-- [ ] AC-004 `[auto]`: a multi-stage `Dockerfile` builds `@wcs/web` from the workspace with `npm ci` and the lock file, uses a Node.js 22 base image pinned to a version tag, and copies only the standalone output, `.next/static` and `public` into the final stage.
+- [ ] AC-004 `[auto]`: a multi-stage `Dockerfile` builds `@wcs/web` from the workspace with `npm ci` and the lock file, uses a Node.js 24 LTS base image pinned to a version tag, and copies only the standalone output, `.next/static` and `public` into the final stage.
 - [ ] AC-005 `[auto]`: the final stage runs as a non-root user, listens on port 3000 on all interfaces, and starts the standalone `server.js` with `node`.
 - [ ] AC-006 `[auto]`: no `ARG` or `ENV` in the Dockerfile carries a secret (no name containing `KEY`, `SECRET`, `TOKEN`, `PASSWORD` or `CONNECTION`), and a `.dockerignore` keeps `node_modules`, `.next`, `.git`, `.env*` and `local.settings.json` out of the build context.
 - [ ] AC-007 `[auto]`: the Next.js configuration traces files from the workspace root, so the standalone output includes the workspace packages `@wcs/web` imports.
@@ -93,7 +93,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 - [ ] AC-013 `[auto]`: a Container Apps environment (Consumption) sends its logs to a Log Analytics workspace that has a daily ingestion cap and a retention period within the free allowance confirmed in research.
 - [ ] AC-014 `[auto]`: the `web` container app requests 0.25 vCPU and 0.5 GiB, with at least and at most one replica, ingress on port 3000 with HTTPS only (HTTP is not allowed), and liveness and readiness probes on `/api/health`.
 - [ ] AC-015 `[auto]`: the `web` app is in multiple-revision mode and keeps few inactive revisions, so a staging revision can run beside the live one.
-- [ ] AC-016 `[auto]`: the `web` app has a managed identity, and its secrets (the registry credential and every application secret) are Key Vault references read through that identity, never values in the template.
+- [ ] AC-016 `[auto]`: the `web` app has a managed identity; it pulls its image from the Azure Container Registry with that identity (the registry's admin user is off, no registry password), and its application secrets are Key Vault references read through that identity, never values in the template.
 - [ ] AC-017 `[auto]`: the custom domains `wildcaninestudios.com` and `www.wildcaninestudios.com` are bound to the `web` app with free managed certificates, the domain given as a parameter.
 - [ ] AC-018 `[auto]`: a request to `www.wildcaninestudios.com/<path>?<query>` is answered with a permanent redirect to `https://wildcaninestudios.com/<path>?<query>`; a request to the apex domain is not redirected.
 - [ ] AC-019 `[device]`: `https://wildcaninestudios.com` serves the site with a valid certificate, `http://` is redirected to `https://`, and `https://www.wildcaninestudios.com` redirects to the apex domain.
@@ -108,7 +108,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 
 #### Acceptance Criteria
 
-- [ ] AC-020 `[auto]`: a Functions app for Node.js 22 on the plan chosen in research has a managed identity, HTTPS only, a minimum TLS version of 1.2, sends its logs to the same Log Analytics workspace, and reads its secrets as Key Vault references.
+- [ ] AC-020 `[auto]`: a Functions app for Node.js 24 on the plan chosen in research has a managed identity, HTTPS only, a minimum TLS version of 1.2, sends its logs to the same Log Analytics workspace, and reads its secrets as Key Vault references.
 - [ ] AC-021 `[auto]`: the Functions host storage is reached with the managed identity, not an account key or connection string.
 - [ ] AC-022 `[device]`: the `jobs` app deployed by the workflow starts without errors in the portal (no functions yet).
 
@@ -155,7 +155,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 
 - [ ] AC-032 `[auto]`: a Communication Services resource is linked to an Email Communication Service with the custom domain `wildcaninestudios.com` (customer managed) and the sender `info`.
 - [ ] AC-033 `[auto]`: a Key Vault uses Azure role-based access (no access policies), has soft delete and purge protection on, and the `web` and `jobs` identities have only the role to read secrets.
-- [ ] AC-034 `[auto]`: the apps reference the secrets the later features need by name (Stripe secret key, Stripe webhook secret, the email connection, the sign-in secret, the registry credential); the template creates no secret value, and the runbook lists each name for the owner to fill in.
+- [ ] AC-034 `[auto]`: the apps reference the secrets the later features need by name (Stripe secret key, Stripe webhook secret, the email connection, the sign-in secret); the template creates no secret value, and the runbook lists each name for the owner to fill in.
 - [ ] AC-035 `[device]`: the email domain shows verified (domain, SPF and DKIM records) in the portal.
 
 ### US-009: Build and deploy on push to `main`
