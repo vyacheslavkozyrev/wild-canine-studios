@@ -1,0 +1,106 @@
+/* Shared footer (F-05 screens 01, 02, 04, 07; the F-02 prototype's dark
+   footer). Mobile first: one column below 1024 px (screen 07), four columns
+   from 1024 px (screens 01, 04). */
+
+.footer {
+  background: var(--bark);
+  color: var(--cream);
+  font-size: var(--text-sm);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  /* About 40 px between the column blocks of screen 07. */
+  gap: calc(var(--space) * 5);
+  max-width: var(--page);
+  margin: 0 auto;
+  /* 40 px above the logo (screen 07, 56 px on desktop) and the side margins
+     of the header and body: 18 px on a phone, 24 px from the tablet. */
+  padding: calc(var(--space) * 5) clamp(18px, 4.6vw, calc(var(--space) * 3))
+    calc(var(--space) * 6);
+}
+
+.logo {
+  /* 240 × 69 px: the logo on dark at the prototype's 0.5714 scale. */
+  width: 240px;
+  height: auto;
+}
+
+.message {
+  margin: calc(var(--space) * 2) 0 0;
+}
+
+.heading {
+  margin: 0 0 calc(var(--space) * 1.5);
+  color: var(--amber);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1.4;
+  /* 1.2 px tracking on 15 px: the headings of screens 01 and 07. */
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.text {
+  margin: 0 0 calc(var(--space) * 1.5);
+}
+
+.link {
+  color: var(--amber);
+  text-decoration: underline;
+}
+
+.link:hover {
+  color: var(--amber-light);
+}
+
+.contactLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(var(--space) * 1.5);
+  margin: 0 0 calc(var(--space) * 1.5);
+}
+
+.label {
+  /* The placeholders of both lines start at the same x (screens 01, 07). */
+  min-width: 74px;
+}
+
+.placeholder {
+  display: inline-block;
+  /* 170 px wide, 21 px high dashed box (screens 01, 07). */
+  min-width: 170px;
+  padding: 1px 7px;
+  border: 1px dashed var(--amber-light);
+  border-radius: 6px;
+  color: var(--amber-light);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.policyList {
+  display: flex;
+  flex-direction: column;
+  /* Policy links 40 px apart on a phone (screen 07), 30 px from 1024 px. */
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    /* The F-02 prototype's footer grid (legend of screens.md). */
+    grid-template-columns: 1.2fr 1fr 1.1fr 1fr;
+    gap: calc(var(--space) * 4);
+    padding-top: calc(var(--space) * 7);
+  }
+
+  .policyList {
+    gap: calc(var(--space) * 0.75);
+  }
+}
