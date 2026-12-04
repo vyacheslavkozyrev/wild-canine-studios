@@ -1,9 +1,9 @@
 import { cleanup, screen, within } from "@testing-library/react";
-import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import GlobalNotFound, { generateMetadata } from "../app/global-not-found";
 import { dynamicParams, generateStaticParams } from "../app/[locale]/layout";
 import LocaleNotFound from "../app/[locale]/not-found";
+import { renderDocument } from "./frame-helpers";
 import { renderInLocale } from "./intl-helpers";
 
 const navigation = vi.hoisted(() => ({ pathname: "/" }));
@@ -42,36 +42,11 @@ const texts = {
 
 const locales = ["en", "es"] as const;
 
-function childrenOf(element: unknown): ReactNode {
-  if (!isValidElement(element)) throw new Error("Not an element");
-  return (element as ReactElement<{ children: ReactNode }>).props.children;
-}
-
-function childOf(element: unknown): ReactElement {
-  const child = childrenOf(element);
-  if (!isValidElement(child)) throw new Error("Not a single child");
-  return child;
-}
-
-/** Renders the global not-found page for an address in a language: the locale
- * layout it returns, unwrapped down to the provider's children (`<html>` and
- * `<body>` cannot be rendered into a test container). */
+/** Renders the global not-found page for an address in a language. */
 async function renderGlobalNotFound(locale: "en" | "es", pathname: string) {
   request.locale = locale;
   navigation.pathname = pathname;
-  const frame = await GlobalNotFound();
-  const { type: Layout, props } = frame as ReactElement<{
-    children: ReactNode;
-    params: Promise<{ locale: string }>;
-  }>;
-  if (typeof Layout !== "function") throw new Error("Not a component");
-  const html: unknown = await (
-    Layout as (p: typeof props) => Promise<ReactElement>
-  )(props);
-  if (!isValidElement(html)) throw new Error("Not an element");
-  const lang = (html as ReactElement<{ lang?: string }>).props.lang;
-  const provider = childOf(childOf(html));
-  renderInLocale(locale, childrenOf(provider));
+  const { lang } = await renderDocument(locale, await GlobalNotFound());
   return lang;
 }
 
