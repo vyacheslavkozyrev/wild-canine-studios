@@ -161,6 +161,21 @@ resource app 'Microsoft.Web/sites@2024-04-01' = {
     }
   }
   dependsOn: [hostRoles, metricsPublisher, hostAccount::blobService::deployments]
+
+  // Deployment by identity only: no basic (user name and password) credentials on SCM or FTP.
+  resource scmCredentials 'basicPublishingCredentialsPolicies' = {
+    name: 'scm'
+    properties: {
+      allow: false
+    }
+  }
+
+  resource ftpCredentials 'basicPublishingCredentialsPolicies' = {
+    name: 'ftp'
+    properties: {
+      allow: false
+    }
+  }
 }
 
 output appName string = app.name

@@ -15,6 +15,9 @@ param domain string
 @description('Address that receives the budget alerts.')
 param alertEmail string
 
+@description('First day of the monthly budget, yyyy-MM-01: a fixed date, never the deployment time, as Azure does not let an existing budget change its start date.')
+param budgetStartDate string
+
 @description('Link the email domain to Communication Services: off for the first deployment, on once the domain records are verified and in every deployment after that (off unlinks the domain).')
 param linkEmailDomain bool = false
 
@@ -129,7 +132,16 @@ module jobs 'modules/jobs.bicep' = {
   }
 }
 
-output alertEmail string = alertEmail
+module budget 'modules/budget.bicep' = {
+  name: 'budget'
+  params: {
+    prefix: prefix
+    alertEmail: alertEmail
+    startDate: budgetStartDate
+  }
+}
+
+output budgetName string = budget.outputs.budgetName
 output workspaceId string = monitoring.outputs.workspaceId
 output webIdentityId string = identities.outputs.webId
 output webIdentityClientId string = identities.outputs.webClientId

@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 48 criteria (35 auto, 13 device); decisions D1–D7 |
 | UX       | ➖ Not needed | 2026-12-03 | Infrastructure only; no screens (the `www` redirect and health route have no UI) |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 14 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 10 of 14 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 11 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -35,6 +35,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T008 | Email service, customer-managed domain, sender info, link switch | 1 warning fixed | 1269 passed (39 files) |
 | T009 | Container Apps env and web app: sizing, revisions, KV secrets, domains, bootstrap | 1 blocker, 1 warning, 2 suggestions fixed | 1280 passed (40 files) |
 | T010 | Functions Flex app for jobs: own host storage by identity, App Insights, KV refs | 2 warnings, 1 suggestion fixed; 2 deferred | 1287 passed (41 files) |
+| T011 | Budget $50/month with 80/100% actual and 100% forecast alerts; jobs basic auth off | 1 blocker, 2 suggestions fixed | 1291 passed (42 files) |
 
 ---
 
@@ -48,7 +49,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T006 `source/scripts/test/infra/base.test.ts:33` — a base64 value made only of letters and `/`, with no digit, `+` or padding, now passes the scan as a type path; a real key or token of 40+ characters almost never lacks all three, and tightening further would flag nested type paths again.
 - T006 `infra/main.bicep:10` — `prefix` checks only its length in Bicep (no character rule), so the storage account name is valid only for a lowercase alphanumeric prefix; the parameter file shape test (AC-011) enforces that for production, and Bicep has no pattern decorator.
 - T010 `infra/modules/jobs.bicep:131` — for later features, not this task: code using `DefaultAzureCredential` with a user-assigned identity needs `AZURE_CLIENT_ID` (the identity's client id) in the settings of both `web` and `jobs`; and the runbook must create the Key Vault secret `email-connection` before the first `jobs` deployment, or the `EMAIL_CONNECTION` reference stays unresolved.
-- T010 `infra/modules/jobs.bicep:113` — SCM and FTP basic publishing credentials (`basicPublishingCredentialsPolicies`) are left at the default; turn them off with T012 once the deploy method (OIDC) is fixed, as the size guard leaves no room here.
+- T010 `infra/modules/jobs.bicep:113` — SCM and FTP basic publishing credentials (`basicPublishingCredentialsPolicies`) are left at the default; turn them off with T012 once the deploy method (OIDC) is fixed, as the size guard leaves no room here. (Resolved in T011: both policies set to `allow: false`.)
 - T008 `infra/main.bicep:19` — `linkEmailDomain` defaults to off, so any deployment after the link that omits it sets `linkedDomains` to empty and unlinks the domain (email stops); the parameter descriptions now say so, and the runbook and deploy workflow (T012, T014) must keep it on once verified.
 - T005 `infra/modules/keyvault.bicep:18` — the vault name comes from `uniqueString(resourceGroup().id)` and purge protection is on, so recreating a deleted resource group under the same name meets the soft-deleted vault for 90 days and must recover it; the spec asks for purge protection, so the redeploy runbook (T014) should cover recovery.
 

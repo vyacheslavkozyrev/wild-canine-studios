@@ -22,7 +22,9 @@ const globalTypes = new Set([
   "Microsoft.Communication/emailServices/domains",
   "Microsoft.Communication/communicationServices",
 ]);
-const globalModules = new Set(["email"]);
+// Cost budgets have no location at all: their module takes none.
+const budgetType = "Microsoft.Consumption/budgets";
+const noLocationModules = new Set(["email", "budget"]);
 
 // Values that look like a secret: keys, tokens, connection strings, private keys.
 // Built from parts so this file is not itself flagged by a secret scanner.
@@ -65,8 +67,8 @@ describe("F-03 infrastructure base", () => {
         string,
         { value?: unknown }
       >;
-      // The email module holds only global resources: it takes no location.
-      const location = globalModules.has(module.name)
+      // The email (global) and budget (no location) modules take no location.
+      const location = noLocationModules.has(module.name)
         ? undefined
         : fromLocation;
       expect(passed["location"]?.value, module.name).toBe(location);
@@ -78,7 +80,10 @@ describe("F-03 infrastructure base", () => {
     const all = resources(template);
     expect(all.length).toBeGreaterThanOrEqual(3);
     for (const resource of all) {
-      if ("location" in resource) {
+      if (resource.type === budgetType) {
+        expect(resource, resource.type).not.toHaveProperty("location");
+        expect(resource.name, resource.type).toContain("parameters('prefix')");
+      } else if ("location" in resource) {
         const location = globalTypes.has(resource.type)
           ? "global"
           : fromLocation;
@@ -147,12 +152,13 @@ describe("F-03 infrastructure base", () => {
     expect(secretsIn(text)).toEqual([]);
   });
 
-  it("F-03 AC-011 the parameter file holds only names, the region, the domain, the alert email and identifiers", () => {
+  it("F-03 AC-011 the parameter file holds only names, the region, the domain, the alert email, the budget start and identifiers", () => {
     const shapes: Record<string, RegExp> = {
       location: /^[a-z0-9]+$/,
       prefix: /^[a-z][a-z0-9]{2,11}$/,
       domain: /^[a-z0-9-]+(\.[a-z0-9-]+)+$/,
       alertEmail: /^[^@\s]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/,
+      budgetStartDate: /^20\d\d-(0[1-9]|1[0-2])-01$/,
     };
     expect(Object.keys(parameters).sort()).toEqual(Object.keys(shapes).sort());
     for (const [name, { value }] of Object.entries(parameters)) {

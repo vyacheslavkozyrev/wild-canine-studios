@@ -179,6 +179,25 @@ describe("F-03 Functions app for jobs", () => {
       expect(waits).toContain(each);
   });
 
+  it("F-03 AC-020 basic publishing credentials are off for SCM and FTP", () => {
+    const policies = jobs.filter(
+      (each) =>
+        each.type === "Microsoft.Web/sites/basicPublishingCredentialsPolicies",
+    );
+    expect(
+      policies.map((each) => [each.name, each.properties?.["allow"]]),
+    ).toEqual([
+      [
+        "[format('{0}/{1}', format('{0}-jobs', parameters('prefix')), 'scm')]",
+        false,
+      ],
+      [
+        "[format('{0}/{1}', format('{0}-jobs', parameters('prefix')), 'ftp')]",
+        false,
+      ],
+    ]);
+  });
+
   it("F-03 AC-020 new resource names follow the prefix; main.bicep outputs them", () => {
     expect([insights, plan, app, account].map((each) => each.name)).toEqual([
       "[format('{0}-appi-jobs', parameters('prefix'))]",
