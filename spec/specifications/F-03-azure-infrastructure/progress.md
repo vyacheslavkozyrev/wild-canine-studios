@@ -9,7 +9,9 @@
 | UX       | ➖ Not needed | 2026-12-03 | Infrastructure only; no screens (the `www` redirect and health route have no UI) |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 14 tasks; `package-lock.json` left out of the size guard |
 | Build    | ✅ Complete | 2026-12-03 | 14 of 14 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | ⛔ Blocked | 2026-12-04 | 35/35 auto pass (1317 tests); the 13 device checks in `checklist.md` are not run: no Azure resources exist yet (the owner is freeing a subscription, earliest 2026-12-07). Resume with `/pipeline F-03` |
+
+**Paused 2026-12-04:** code is complete and pushed; still needed are all Azure resources (resource group, base deployment, secrets, GitHub identity and variables, DNS). F-07 and F-08 stay blocked until Verify is ✅ Complete.
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -65,6 +67,61 @@ _Review suggestions intentionally not applied, with the reason._
 ## Test Results
 
 _Criteria coverage matrix and manual checklist outcome._
+
+Verify run 2026-12-03 on `main` (383308c): `source/scripts/task-check.sh` → `PASS — tests: 45 files, 1317 passed` (no failures, no skipped tests). All 35 `[auto]` criteria have passing tests; the 13 `[device]` criteria are in `checklist.md`. Every F-03 scope item in `features.md` is covered (Requirement Coverage S1–S12).
+
+| Criterion | Tag | Covering tests (`F-03 AC-###`) | Status |
+| --- | --- | --- | --- |
+| AC-001 | device | `checklist.md` Part A | Awaiting owner |
+| AC-002 | device | `checklist.md` Part A | Awaiting owner |
+| AC-003 | device | `checklist.md` Part A | Awaiting owner |
+| AC-004 | auto | `scripts/test/infra/dockerfile.test.ts` (3) | Pass |
+| AC-005 | auto | `scripts/test/infra/dockerfile.test.ts` (1) | Pass |
+| AC-006 | auto | `scripts/test/infra/dockerfile.test.ts` (2) | Pass |
+| AC-007 | auto | `apps/web/test/next-config.test.ts` (1) | Pass |
+| AC-008 | auto | `apps/web/test/health.test.ts` (3) | Pass |
+| AC-009 | device | `checklist.md` Part C | Awaiting owner |
+| AC-010 | auto | `scripts/test/infra/base.test.ts` (4) | Pass |
+| AC-011 | auto | `scripts/test/infra/base.test.ts` (5) | Pass |
+| AC-012 | auto | `scripts/test/infra/base.test.ts` (1) | Pass |
+| AC-013 | auto | `scripts/test/infra/base.test.ts`, `web.test.ts` (2) | Pass |
+| AC-014 | auto | `scripts/test/infra/web.test.ts` (3) | Pass |
+| AC-015 | auto | `scripts/test/infra/web.test.ts` (1) | Pass |
+| AC-016 | auto | `scripts/test/infra/keyvault.test.ts`, `web.test.ts` (7) | Pass |
+| AC-017 | auto | `scripts/test/infra/web.test.ts` (4) | Pass |
+| AC-018 | auto | `apps/web/test/next-config.test.ts` (3) | Pass |
+| AC-019 | device | `checklist.md` Part D | Awaiting owner |
+| AC-020 | auto | `scripts/test/infra/jobs.test.ts` (6) | Pass |
+| AC-021 | auto | `scripts/test/infra/jobs.test.ts` (3) | Pass |
+| AC-022 | device | `checklist.md` Part C | Awaiting owner |
+| AC-023 | auto | `scripts/test/infra/storage.test.ts` (2) | Pass |
+| AC-024 | auto | `scripts/test/infra/storage.test.ts` (2) | Pass |
+| AC-025 | auto | `scripts/test/infra/storage.test.ts` (1) | Pass |
+| AC-026 | auto | `scripts/test/infra/storage.test.ts` (2) | Pass |
+| AC-027 | device | `checklist.md` Part B | Awaiting owner |
+| AC-028 | auto | `scripts/test/infra/cosmos.test.ts` (5) | Pass |
+| AC-029 | auto | `scripts/test/infra/cosmos.test.ts` (2) | Pass |
+| AC-030 | auto | `scripts/test/infra/cosmos.test.ts` (2) | Pass |
+| AC-031 | device | `checklist.md` Part B | Awaiting owner |
+| AC-032 | auto | `scripts/test/infra/email.test.ts` (8) | Pass |
+| AC-033 | auto | `scripts/test/infra/keyvault.test.ts` (5) | Pass |
+| AC-034 | auto | `scripts/test/infra/web.test.ts` ("F-03 AC-016 AC-034 every secret is a Key Vault reference…"); secret names in the runbook also by `runbook.test.ts` (AC-047) | Pass |
+| AC-035 | device | `checklist.md` Part D | Awaiting owner |
+| AC-036 | auto | `scripts/test/infra/deploy-workflow.test.ts` (3) | Pass |
+| AC-037 | auto | `scripts/test/infra/deploy-workflow.test.ts` (2) | Pass |
+| AC-038 | auto | `scripts/test/infra/deploy-workflow.test.ts` (4) | Pass |
+| AC-039 | auto | `scripts/test/infra/deploy-workflow.test.ts`, `promote.test.ts` (4) | Pass |
+| AC-040 | auto | `scripts/test/infra/deploy-workflow.test.ts`, `promote.test.ts` (2) | Pass |
+| AC-041 | device | `checklist.md` Part E | Awaiting owner |
+| AC-042 | auto | `scripts/test/infra/promote.test.ts` (4) | Pass |
+| AC-043 | auto | `scripts/test/infra/promote.test.ts` (2) | Pass |
+| AC-044 | device | `checklist.md` Part E | Awaiting owner |
+| AC-045 | auto | `scripts/test/infra/budget.test.ts` (3) | Pass |
+| AC-046 | device | `checklist.md` Part B | Awaiting owner |
+| AC-047 | auto | `scripts/test/infra/runbook.test.ts` (4) | Pass |
+| AC-048 | device | `checklist.md` Part F | Awaiting owner |
+
+Test paths are relative to `source/`. Manual checklist: written, not yet run (AWAITING CONFIRMATION).
 
 ---
 
