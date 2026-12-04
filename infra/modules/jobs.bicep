@@ -1,0 +1,167 @@
+// Functions app for jobs on Flex Consumption (architecture.md §5), all by the jobs identity;
+// its own host storage, so the photo account never grants Storage Blob Data Owner.
+
+@description('Azure region of every resource.')
+param location string
+
+@description('Prefix of every resource name.')
+param prefix string
+
+@description('Resource id of the Log Analytics workspace that receives the logs.')
+param workspaceId string
+
+@description('Resource id of the jobs identity.')
+param identityId string
+
+@description('Principal id of the jobs identity.')
+param principalId string
+
+@description('Client id of the jobs identity.')
+param clientId string
+
+@description('Key Vault URI, ending with a slash.')
+param vaultUri string
+
+@description('Name of the photo storage account the jobs read and write.')
+param photoAccountName string
+
+// Built-in role "Storage Blob Data Owner": host containers and leases; host account only.
+var blobOwnerRoleId = 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b'
+// Built-in role "Storage Queue Data Contributor": host queues (blob triggers, retries).
+var queueContributorRoleId = '974c5e8b-45b9-4653-ba55-5f855dd0fb88'
+// Built-in role "Storage Table Data Contributor": host state tables.
+var tableContributorRoleId = '0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3'
+// Built-in role "Monitoring Metrics Publisher": send telemetry with Entra ID (local auth off).
+var metricsPublisherRoleId = '3913510d-42f4-4e42-8a64-420c390055eb'
+var hostRoleIds = [blobOwnerRoleId, queueContributorRoleId, tableContributorRoleId]
+var deploymentContainer = 'deployments'
+
+resource hostAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+  // Account names are global, 3–24 lowercase letters and digits: no hyphen.
+  name: take('${prefix}fn${uniqueString(resourceGroup().id)}', 24)
+  location: location
+  kind: 'StorageV2'
+  sku: {
+    name: 'Standard_LRS'
+  }
+  properties: {
+    allowBlobPublicAccess: false
+    allowSharedKeyAccess: false
+    defaultToOAuthAuthentication: true
+    supportsHttpsTrafficOnly: true
+    minimumTlsVersion: 'TLS1_2'
+  }
+
+  resource blobService 'blobServices' = {
+    name: 'default'
+
+    resource deployments 'containers' = {
+      name: deploymentContainer
+      properties: {
+        publicAccess: 'None'
+      }
+    }
+  }
+}
+
+resource hostRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [
+  for roleId in hostRoleIds: {
+    name: guid(hostAccount.id, principalId, roleId)
+    scope: hostAccount
+    properties: {
+      roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleId)
+      principalId: principalId
+      principalType: 'ServicePrincipal'
+    }
+  }
+]
+
+resource insights 'Microsoft.Insights/components@2020-02-02' = {
+  name: '${prefix}-appi-jobs'
+  location: location
+  kind: 'web'
+  properties: {
+    Application_Type: 'web'
+    WorkspaceResourceId: workspaceId
+    DisableLocalAuth: true
+  }
+}
+
+resource metricsPublisher 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(insights.id, principalId, metricsPublisherRoleId)
+  scope: insights
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', metricsPublisherRoleId)
+    principalId: principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
+  name: '${prefix}-plan-jobs'
+  location: location
+  kind: 'functionapp'
+  sku: {
+    name: 'FC1'
+    tier: 'FlexConsumption'
+  }
+  properties: {
+    reserved: true
+  }
+}
+
+resource app 'Microsoft.Web/sites@2024-04-01' = {
+  name: '${prefix}-jobs'
+  location: location
+  kind: 'functionapp,linux'
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: {
+      '${identityId}': {}
+    }
+  }
+  properties: {
+    serverFarmId: plan.id
+    httpsOnly: true
+    keyVaultReferenceIdentity: identityId
+    siteConfig: {
+      minTlsVersion: '1.2'
+      ftpsState: 'Disabled'
+      // Host storage by identity: no AzureWebJobsStorage connection string or account key.
+      appSettings: [
+        { name: 'AzureWebJobsStorage__accountName', value: hostAccount.name }
+        { name: 'AzureWebJobsStorage__credential', value: 'managedidentity' }
+        { name: 'AzureWebJobsStorage__clientId', value: clientId }
+        { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: insights.properties.ConnectionString }
+        { name: 'APPLICATIONINSIGHTS_AUTHENTICATION_STRING', value: 'ClientId=${clientId};Authorization=AAD' }
+        { name: 'STORAGE_ACCOUNT_NAME', value: photoAccountName }
+        // Secrets as Key Vault references read by the jobs identity; never values.
+        { name: 'EMAIL_CONNECTION', value: '@Microsoft.KeyVault(SecretUri=${vaultUri}secrets/email-connection)' }
+      ]
+    }
+    functionAppConfig: {
+      deployment: {
+        storage: {
+          type: 'blobContainer'
+          value: '${hostAccount.properties.primaryEndpoints.blob}${deploymentContainer}'
+          authentication: {
+            type: 'UserAssignedIdentity'
+            userAssignedIdentityResourceId: identityId
+          }
+        }
+      }
+      scaleAndConcurrency: {
+        maximumInstanceCount: 40
+        instanceMemoryMB: 2048
+      }
+      runtime: {
+        name: 'node'
+        version: '24'
+      }
+    }
+  }
+  dependsOn: [hostRoles, metricsPublisher, hostAccount::blobService::deployments]
+}
+
+output appName string = app.name
+output hostAccountName string = hostAccount.name

@@ -115,6 +115,20 @@ module web 'modules/web.bicep' = {
   }
 }
 
+module jobs 'modules/jobs.bicep' = {
+  name: 'jobs'
+  params: {
+    location: location
+    prefix: prefix
+    workspaceId: monitoring.outputs.workspaceId
+    identityId: identities.outputs.jobsId
+    principalId: identities.outputs.jobsPrincipalId
+    clientId: identities.outputs.jobsClientId
+    vaultUri: keyVault.outputs.vaultUri
+    photoAccountName: storage.outputs.accountName
+  }
+}
+
 output alertEmail string = alertEmail
 output workspaceId string = monitoring.outputs.workspaceId
 output webIdentityId string = identities.outputs.webId
@@ -136,3 +150,5 @@ output webEnvironmentName string = web.outputs.environmentName
 output webFqdn string = web.outputs.fqdn
 output webStaticIp string = web.outputs.staticIp
 output webVerificationId string = web.outputs.verificationId
+output jobsAppName string = jobs.outputs.appName
+output jobsHostStorageName string = jobs.outputs.hostAccountName

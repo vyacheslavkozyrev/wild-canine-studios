@@ -89,7 +89,7 @@ describe("F-03 Storage", () => {
       "portfolio",
       "agreements",
     ]);
-    const containers = ofType(template, containerType);
+    const containers = storage.filter((each) => each.type === containerType);
     expect(containers).toHaveLength(1);
     expect(containers[0]?.["copy"]).toMatchObject({
       count: "[length(variables('containerNames'))]",
@@ -167,15 +167,17 @@ describe("F-03 Storage", () => {
     }
   });
 
-  it("F-03 AC-026 no role assignment in the template grants an owner, management or account-key role", () => {
-    const text = JSON.stringify(template).toLowerCase();
+  it("F-03 AC-026 no role assignment outside the jobs host grants an owner, management or account-key role", () => {
+    const jobs = modules(template).find((each) => each.name === "jobs");
+    const text = JSON.stringify(template).replace(JSON.stringify(jobs), "");
     for (const [role, id] of Object.entries(forbiddenRoles)) {
       expect(text.includes(id), role).toBe(false);
     }
+    const host = resources(jobs?.properties?.["template"] as ArmTemplate);
     const onAccount = ofType(template, roleAssignmentType).filter((each) =>
       String(each["scope"]).includes(`'${accountType}'`),
     );
-    expect(onAccount).toHaveLength(2);
+    expect(onAccount.filter((x) => !host.includes(x))).toEqual(assignments);
   });
 
   it("F-03 AC-023 main.bicep exposes the account name and blob endpoint", () => {

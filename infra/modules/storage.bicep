@@ -20,7 +20,7 @@ param softDeleteDays int = 7
 
 // Built-in role "Storage Blob Data Contributor": read, write and delete blobs; it also
 // grants generateUserDelegationKey, so no Storage Blob Delegator role is needed for
-// user-delegation SAS. Host storage roles of the Functions app are left to T010 (jobs.bicep).
+// user-delegation SAS. The Functions host has its own account and roles (jobs.bicep).
 var blobContributorRoleId = 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
 // Built-in role "Storage Queue Data Contributor": read, write and delete queue messages.
 var queueContributorRoleId = '974c5e8b-45b9-4653-ba55-5f855dd0fb88'
