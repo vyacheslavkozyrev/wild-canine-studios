@@ -108,9 +108,11 @@ describe("F-05 message files", () => {
     expect(argumentMismatches(en, es)).toEqual([]);
   });
 
-  it("F-05 AC-024 the booking line names the studio email as an argument", () => {
+  it("F-05 AC-024 the booking line names the studio email as an argument inside the link tag", () => {
     for (const messages of [en, es]) {
-      expect(messages.get("Stub.bookingLine")).toContain("{email}");
+      expect(messages.get("Stub.bookingLine")).toContain(
+        "<link>{email}</link>",
+      );
     }
     expect(en.get("Brand.email")).toBe("info@wildcaninestudios.com");
   });

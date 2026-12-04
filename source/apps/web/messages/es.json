@@ -65,7 +65,7 @@
   "Stub": {
     "placeholderTag": "Pendiente",
     "comingSoon": "Próximamente: estamos preparando esta página.",
-    "bookingLine": "Mientras tanto, escríbanos a {email}"
+    "bookingLine": "Mientras tanto, escríbanos a <link>{email}</link>"
   },
   "NotFound": {
     "tag": "Error 404",

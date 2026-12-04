@@ -65,7 +65,7 @@
   "Stub": {
     "placeholderTag": "Placeholder",
     "comingSoon": "Coming soon: this page is being written.",
-    "bookingLine": "Until booking opens, write to {email}"
+    "bookingLine": "Until booking opens, write to <link>{email}</link>"
   },
   "NotFound": {
     "tag": "Error 404",
