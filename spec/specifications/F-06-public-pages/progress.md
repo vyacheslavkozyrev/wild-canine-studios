@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 45 criteria (40 auto, 5 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 13 screens; usability review (7 findings fixed) and visual review (15 findings fixed); AC-030 amended (tables) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 18 tasks; library markdown-it approved |
-| Build    | 🔄 In Progress | 2026-12-04 | 1 of 18 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-04 | 2 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -26,6 +26,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
 | T001 | Record the F-06 decisions (markdown-it, decision 29) | no findings | 59 files, 1810 passed |
+| T002 | Studio settings and the policy front matter schema | 1 warning, 2 suggestions fixed | 61 files, 1840 passed |
 
 ---
 

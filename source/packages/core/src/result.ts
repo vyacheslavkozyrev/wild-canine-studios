@@ -53,6 +53,8 @@ export const ERROR_CODES = [
   "photo_id_duplicate",
   "photo_not_in_gallery",
   "invalid_rating",
+  "invalid_version",
+  "invalid_status",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
