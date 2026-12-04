@@ -1,0 +1,76 @@
+{
+  "Brand": {
+    "name": "Wild Canine Studios",
+    "email": "info@wildcaninestudios.com"
+  },
+  "Metadata": {
+    "title": "{page} — Wild Canine Studios"
+  },
+  "Header": {
+    "skipToContent": "Saltar al contenido",
+    "homeLink": "Wild Canine Studios, inicio",
+    "mainNavigation": "Principal",
+    "book": "Reservar sesión",
+    "menuOpen": "Menú",
+    "menuClose": "Cerrar"
+  },
+  "Navigation": {
+    "portfolio": "Portafolio",
+    "services": "Servicios",
+    "about": "Acerca de",
+    "reviews": "Reseñas",
+    "faq": "Preguntas",
+    "contact": "Contacto"
+  },
+  "LanguageSwitch": {
+    "label": "Idioma",
+    "short": {
+      "en": "EN",
+      "es": "ES"
+    },
+    "name": {
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "Footer": {
+    "message": "Trato tranquilo para su perro y entrega rápida.",
+    "serviceAreaHeading": "Dónde trabajamos",
+    "contactHeading": "Escríbanos",
+    "policiesHeading": "Políticas",
+    "phoneLabel": "Teléfono:",
+    "instagramLabel": "Instagram:",
+    "toBeAdded": "Pendiente: se añadirá"
+  },
+  "Pages": {
+    "home": "Wild Canine Studios",
+    "portfolio": "Portafolio",
+    "services": "Servicios",
+    "about": "Acerca de",
+    "reviews": "Reseñas",
+    "faq": "Preguntas frecuentes",
+    "contact": "Contacto",
+    "book": "Reservar sesión",
+    "policies": {
+      "booking": "Políticas de reserva",
+      "rules": "Reglas de la sesión y seguridad",
+      "liability": "Responsabilidad",
+      "release": "Autorización de fotos",
+      "gallery": "Reglas de la galería y descargas",
+      "reviews": "Política de reseñas",
+      "terms": "Términos del sitio",
+      "privacy": "Política de privacidad"
+    }
+  },
+  "Stub": {
+    "placeholderTag": "Pendiente",
+    "comingSoon": "Próximamente: estamos preparando esta página.",
+    "bookingLine": "Mientras tanto, escríbanos a {email}"
+  },
+  "NotFound": {
+    "tag": "Error 404",
+    "title": "Página no encontrada",
+    "text": "La dirección que abrió no existe o ya no está disponible.",
+    "homeLink": "Volver al inicio"
+  }
+}

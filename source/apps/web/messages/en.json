@@ -1,0 +1,76 @@
+{
+  "Brand": {
+    "name": "Wild Canine Studios",
+    "email": "info@wildcaninestudios.com"
+  },
+  "Metadata": {
+    "title": "{page} — Wild Canine Studios"
+  },
+  "Header": {
+    "skipToContent": "Skip to content",
+    "homeLink": "Wild Canine Studios, home",
+    "mainNavigation": "Main",
+    "book": "Book a session",
+    "menuOpen": "Menu",
+    "menuClose": "Close"
+  },
+  "Navigation": {
+    "portfolio": "Portfolio",
+    "services": "Services",
+    "about": "About",
+    "reviews": "Reviews",
+    "faq": "FAQ",
+    "contact": "Contact"
+  },
+  "LanguageSwitch": {
+    "label": "Language",
+    "short": {
+      "en": "EN",
+      "es": "ES"
+    },
+    "name": {
+      "en": "English",
+      "es": "Español"
+    }
+  },
+  "Footer": {
+    "message": "Calm handling of dogs and fast delivery.",
+    "serviceAreaHeading": "Where we shoot",
+    "contactHeading": "Say hello",
+    "policiesHeading": "Policies",
+    "phoneLabel": "Phone:",
+    "instagramLabel": "Instagram:",
+    "toBeAdded": "Placeholder: to be added"
+  },
+  "Pages": {
+    "home": "Wild Canine Studios",
+    "portfolio": "Portfolio",
+    "services": "Services",
+    "about": "About",
+    "reviews": "Reviews",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "book": "Book a session",
+    "policies": {
+      "booking": "Booking policies",
+      "rules": "Session rules and safety",
+      "liability": "Liability",
+      "release": "Photo release",
+      "gallery": "Gallery and download rules",
+      "reviews": "Review policy",
+      "terms": "Site terms",
+      "privacy": "Privacy policy"
+    }
+  },
+  "Stub": {
+    "placeholderTag": "Placeholder",
+    "comingSoon": "Coming soon: this page is being written.",
+    "bookingLine": "Until booking opens, write to {email}"
+  },
+  "NotFound": {
+    "tag": "Error 404",
+    "title": "Page not found",
+    "text": "The address you opened does not exist or is no longer available.",
+    "homeLink": "Back to the home page"
+  }
+}

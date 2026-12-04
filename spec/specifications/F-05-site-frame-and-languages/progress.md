@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 36 criteria (28 auto, 8 device); decisions D1–D3 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 10 screens; usability review (4 + 2 findings fixed) and visual review (9 + 5 findings fixed); stories amended (AC-005, 010, 011, 013, 014, 024) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 12 tasks; font libraries @fontsource-variable/fraunces and /nunito approved |
-| Build    | 🔄 In Progress | 2026-12-04 | 2 of 12 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-04 | 3 of 12 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -27,6 +27,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | ---- | ------- | ------ | ----- |
 | T001 | Record the F-05 decisions and the ui-styling rule | 0 blockers, 0 warnings, 1 suggestion fixed | 45 files, 1317 passed |
 | T002 | Language routing with next-intl | 0 blockers, 1 warning, 1 suggestion fixed | 46 files, 1343 passed |
+| T003 | English and Spanish message files with parity tests | 0 blockers, 1 warning, 0 suggestions fixed | 47 files, 1360 passed |
 
 ---
 
