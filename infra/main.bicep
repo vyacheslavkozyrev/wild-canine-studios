@@ -15,6 +15,9 @@ param domain string
 @description('Address that receives the budget alerts.')
 param alertEmail string
 
+@description('Link the email domain to Communication Services: off for the first deployment, on once the domain records are verified and in every deployment after that (off unlinks the domain).')
+param linkEmailDomain bool = false
+
 module monitoring 'modules/monitoring.bicep' = {
   name: 'monitoring'
   params: {
@@ -77,7 +80,15 @@ module cosmos 'modules/cosmos.bicep' = {
   }
 }
 
-output domain string = domain
+module email 'modules/email.bicep' = {
+  name: 'email'
+  params: {
+    prefix: prefix
+    domain: domain
+    linkEmailDomain: linkEmailDomain
+  }
+}
+
 output alertEmail string = alertEmail
 output workspaceId string = monitoring.outputs.workspaceId
 output webIdentityId string = identities.outputs.webId
@@ -92,3 +103,5 @@ output storageAccountName string = storage.outputs.accountName
 output storageBlobEndpoint string = storage.outputs.blobEndpoint
 output cosmosEndpoint string = cosmos.outputs.endpoint
 output cosmosDatabaseName string = cosmos.outputs.databaseName
+output emailServiceName string = email.outputs.emailServiceName
+output communicationServiceName string = email.outputs.communicationServiceName

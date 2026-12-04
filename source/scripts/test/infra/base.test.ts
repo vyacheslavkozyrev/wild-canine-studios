@@ -15,6 +15,14 @@ const { template, lint, parameters } = compile();
 
 const fromLocation = "[parameters('location')]";
 const fromPrefix = "[parameters('prefix')]";
+// Communication Services resources exist only in the 'global' location (their data
+// location is set apart); every other resource takes the location parameter.
+const globalTypes = new Set([
+  "Microsoft.Communication/emailServices",
+  "Microsoft.Communication/emailServices/domains",
+  "Microsoft.Communication/communicationServices",
+]);
+const globalModules = new Set(["email"]);
 
 // Values that look like a secret: keys, tokens, connection strings, private keys.
 // Built from parts so this file is not itself flagged by a secret scanner.
@@ -57,7 +65,11 @@ describe("F-03 infrastructure base", () => {
         string,
         { value?: unknown }
       >;
-      expect(passed["location"]?.value, module.name).toBe(fromLocation);
+      // The email module holds only global resources: it takes no location.
+      const location = globalModules.has(module.name)
+        ? undefined
+        : fromLocation;
+      expect(passed["location"]?.value, module.name).toBe(location);
       expect(passed["prefix"]?.value, module.name).toBe(fromPrefix);
     }
   });
@@ -67,7 +79,10 @@ describe("F-03 infrastructure base", () => {
     expect(all.length).toBeGreaterThanOrEqual(3);
     for (const resource of all) {
       if ("location" in resource) {
-        expect(resource.location, resource.type).toBe(fromLocation);
+        const location = globalTypes.has(resource.type)
+          ? "global"
+          : fromLocation;
+        expect(resource.location, resource.type).toBe(location);
         expect(resource.name, resource.type).toContain("parameters('prefix')");
       }
     }
