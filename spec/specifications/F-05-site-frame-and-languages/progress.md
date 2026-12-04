@@ -8,8 +8,8 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 36 criteria (28 auto, 8 device); decisions D1–D3 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 10 screens; usability review (4 + 2 findings fixed) and visual review (9 + 5 findings fixed); stories amended (AC-005, 010, 011, 013, 014, 024) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 12 tasks; font libraries @fontsource-variable/fraunces and /nunito approved |
-| Build    | ✅ Complete | 2026-12-04 | 12 of 12 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Build    | 🔄 In Progress | 2026-12-04 | 12 of 13 tasks committed (T013 added at Verify) |
+| Verify   | 🔄 In Progress | 2026-12-04 | 28 of 28 auto criteria pass; awaiting the manual checklist (8 device criteria) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -52,6 +52,52 @@ _Review suggestions intentionally not applied, with the reason._
 
 _Criteria coverage matrix and manual checklist outcome._
 
+### Verify — 2026-12-04
+
+`source/scripts/task-check.sh`: `PASS — tests: 58 files, 1802 passed` (type check, lint, format, tests, build; 0 failed).
+
+| Criterion | Tag | Covering tests (`source/apps/web/`) | Passed | Status |
+|---|---|---|---|---|
+| AC-001 | auto | `test/header.test.tsx` | 32 | Pass |
+| AC-002 | auto | `test/header.test.tsx` | 2 | Pass |
+| AC-003 | auto | `test/header.test.tsx` | 32 | Pass |
+| AC-004 | auto | `test/header.test.tsx` | 2 | Pass |
+| AC-005 | device | checklist | — | Awaiting |
+| AC-006 | auto | `test/footer.test.tsx` | 8 | Pass |
+| AC-007 | auto | `test/footer.test.tsx` | 2 | Pass |
+| AC-008 | auto | `test/footer.test.tsx` | 2 | Pass |
+| AC-009 | device | checklist | — | Awaiting |
+| AC-010 | auto | `test/menu.test.tsx` | 4 | Pass |
+| AC-011 | auto | `test/menu.test.tsx` | 20 | Pass |
+| AC-012 | auto | `test/menu.test.tsx` | 2 | Pass |
+| AC-013 | device | checklist | — | Awaiting |
+| AC-014 | device | checklist | — | Awaiting |
+| AC-015 | device | checklist (partly automated: `test/menu.test.tsx`, 2 passed) | — | Awaiting |
+| AC-016 | auto | `test/stub-page.test.tsx`, `test/stub-routes.test.tsx` | 7 | Pass |
+| AC-017 | auto | `test/routing.test.ts` | 18 | Pass |
+| AC-018 | auto | `test/routing.test.ts` | 8 | Pass |
+| AC-019 | auto | `test/language-switch.test.tsx` | 2 | Pass |
+| AC-020 | auto | `test/language-switch.test.tsx` | 67 | Pass |
+| AC-021 | auto | `test/metadata.test.ts` | 4 | Pass |
+| AC-022 | auto | `test/not-found.test.tsx`, `test/next-config.test.ts` | 11 | Pass |
+| AC-023 | device | checklist | — | Awaiting |
+| AC-024 | auto | `test/stub-page.test.tsx`, `test/stub-routes.test.tsx`, `test/metadata.test.ts`, `test/messages.test.ts` | 54 | Pass |
+| AC-025 | auto | `test/frame-links.test.tsx` | 48 | Pass |
+| AC-026 | auto | `test/stub-page.test.tsx`, `test/stub-routes.test.tsx` | 31 | Pass |
+| AC-027 | auto | `test/no-hardcoded-text.test.tsx` | 37 | Pass |
+| AC-028 | auto | `test/messages.test.ts` | 13 | Pass |
+| AC-029 | auto | `test/no-hardcoded-text.test.tsx` | 1 | Pass |
+| AC-030 | auto | `test/messages.test.ts` | 3 | Pass |
+| AC-031 | device | checklist | — | Awaiting |
+| AC-032 | auto | `test/brand.test.ts` | 94 | Pass |
+| AC-033 | auto | `test/brand.test.ts`, `test/header.test.tsx` | 10 | Pass |
+| AC-034 | auto | `test/brand.test.ts` | 26 | Pass |
+| AC-035 | auto | `test/brand.test.ts` | 12 | Pass |
+| AC-036 | device | checklist | — | Awaiting |
+
+Gaps: none. Scope of `features.md` F-05 is fully covered (see **Requirement Coverage** in `stories.md`).
+Manual checklist: `checklist.md`, 8 entries (AC-005, 009, 013, 014, 015, 023, 031, 036), results pending from the user.
+
 ---
 
 ## Amendments
@@ -82,3 +128,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: `plan.md` T011 files; `architecture.md` §5 Languages
 **Reason**: At review, the planned catch-all `app/[locale]/[...rest]/page.tsx` calling `notFound()` answered 404 with an empty `<html id="__next_error__">` document that only script filled (Next.js 16.5 does not server-render a `notFound()` raised during a request), and the root `not-found.tsx` reading the request locale made every page dynamic. The catch-all and the pass-through root layout are removed; `app/global-not-found.tsx` (Next.js `experimental.globalNotFound`) serves every address that matches no route, server-rendered in the request's language, and the locale layout gets `dynamicParams = false`; the pages stay prerendered
 **Impact**: T011 only; T012 checks the not-found page through `app/global-not-found.tsx`
+
+### Amendment — 2026-12-04 (footer at the bottom)
+**Changed**: `stories.md` AC-037 (new, `[device]`, under US-002) and Requirement Coverage; `plan.md` T013 (new)
+**Reason**: At the Verify manual check the user found that on short pages the footer stops mid-window: "footer should stay at the bottom if content is not enough to push it below"
+**Impact**: Build reopens for T013; Verify re-runs afterwards with AC-037 added to the manual checklist

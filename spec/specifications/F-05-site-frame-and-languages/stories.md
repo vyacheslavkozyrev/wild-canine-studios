@@ -5,7 +5,7 @@ Requirements owned by this feature: the F-05 scope items listed in **Requirement
 
 Decisions from Specify (owner, 2026-12-04):
 
-- **D1 — Stub pages.** F-05 creates every page the frame links to, in both languages: home, Portfolio, Services, About, Reviews, FAQ, Contact, Book a session and the eight policy pages. Each stub shows its page title and a labelled "Coming soon" placeholder; F-06 (public and policy pages) and F-13 (booking request) replace the bodies. Every link in the frame works from the first release.
+- **D1 — Stub pages.** F-05 creates every page the frame links to, in both languages: home, Portfolio, Services, About, Reviews, FAQ, Contact, Book a session and the eight policy pages. Each stub shows its page title and a labelled "Coming soon" placeholder; their own features replace the bodies: F-06 (home, services, about, FAQ, contact, policy pages), F-09 (portfolio), F-21 (reviews) and F-13 (booking request). Every link in the frame works from the first release.
 - **D2 — Same slugs in both languages.** A Spanish page has the English page's path with `/es` in front (`/services` ↔ `/es/services`, `/` ↔ `/es`); only the texts are translated.
 - **D3 — The address decides the language.** `/` and its pages are always English, `/es` and its pages always Spanish. No detection from the browser's language, no language cookie and no redirect between languages (`next-intl` locale detection off).
 
@@ -13,7 +13,7 @@ The frame follows the approved F-02 prototype (`spec/design/features/F-02-brand-
 
 ## Out of Scope
 
-- Page content: home, portfolio, services and prices, about, reviews, FAQ, contact and the policy texts (F-06); the booking form (F-13). F-05 delivers their routes as stubs (D1).
+- Page content: home, services and prices, about, FAQ, contact and the policy texts (F-06); the portfolio (F-09); the reviews page (F-21); the booking form (F-13). F-05 delivers their routes as stubs (D1).
 - Page titles and descriptions for search engines beyond each stub's title, structured data, the sitemap and the robots file (F-06).
 - The admin frame and admin sign-in (F-07); the client gallery's pages (F-17).
 - Email templates in both languages (F-08).
@@ -63,6 +63,7 @@ Every automated test names the feature and criterion it covers (`F-05 AC-003`).
 - [ ] AC-007 `[auto]`: The footer links to the eight policy pages, in this order and with these English names: Booking policies, Session rules and safety, Liability, Photo release, Gallery and download rules, Review policy, Site terms, Privacy policy; at `/policies/booking`, `/policies/rules`, `/policies/liability`, `/policies/release`, `/policies/gallery`, `/policies/reviews`, `/policies/terms` and `/policies/privacy`, with `/es` in front on Spanish pages.
 - [ ] AC-008 `[auto]`: No page of the frame shows a phone number, an Instagram handle, a street address or any other studio detail that is not in the texts of US-006 or in `core` (idea decision 35).
 - [ ] AC-009 `[device]`: At 1280 px the footer matches the approved prototype: dark background, four columns (logo and message, service area, contact, policies), the placeholders readable on the dark background, nothing overlapping or breaking awkwardly, in both languages.
+- [ ] AC-037 `[device]`: When a page's content is shorter than the window, the footer sits at the bottom of the window with no gap under it; when the content is longer, the footer follows the content. Checked on a stub page and the not-found page at 1280 × 800 and 390 × 844, in both languages. The layout makes the page column at least the window's height and lets `main` take the free space (an automated test checks these rules in the CSS).
 
 ### US-003: Mobile first, from phone to desktop
 
@@ -154,7 +155,7 @@ Every automated test names the feature and criterion it covers (`F-05 AC-003`).
 |---|---|
 | F-05 shared layout from the brand | AC-032, AC-033, AC-034, AC-035, AC-036 |
 | F-05 header: logo, navigation, "Book a session" button | AC-001, AC-002, AC-003, AC-004, AC-005 |
-| F-05 footer: email, phone, Instagram, service area, policy links | AC-006, AC-007, AC-008, AC-009 |
+| F-05 footer: email, phone, Instagram, service area, policy links | AC-006, AC-007, AC-008, AC-009, AC-037 |
 | F-05 mobile first, from phone to desktop | AC-010, AC-011, AC-012, AC-013, AC-014, AC-015 |
 | F-05 English at `/` and Spanish at `/es/` (`next-intl`) | AC-016, AC-018, AC-022 |
 | F-05 language switch on every page that keeps the current page | AC-019, AC-020, AC-021, AC-023 |
