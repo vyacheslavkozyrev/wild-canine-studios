@@ -4,12 +4,13 @@ import { Link } from "../../i18n/navigation";
 import { LanguageSwitch } from "../language-switch/language-switch";
 import { bookPage, homePage } from "../../site/pages";
 import styles from "./header.module.css";
+import { MenuButton } from "./menu-button";
 import { NavLinks } from "./nav-links";
 
-// The shared header of every page (F-05 US-001, screens 01–04): the skip link
-// first, the logo leading home, the main navigation, the language switch and
-// "Book a session". The links point to the current language through
-// next-intl's `Link` (AC-002).
+// The shared header of every page (F-05 US-001, screens 01–06 and 08): the
+// skip link first, the logo leading home, the main navigation, the language
+// switch and "Book a session", behind the menu button below 1024 px. The links
+// point to the current language through next-intl's `Link` (AC-002).
 export function Header() {
   const t = useTranslations();
   return (
@@ -36,13 +37,22 @@ export function Header() {
               <span className={styles.logoSub}>{t("Brand.logoSub")}</span>
             </span>
           </Link>
-          <NavLinks />
-          <div className={styles.switch}>
+          {/* The switch is rendered twice so the keyboard order follows each
+              layout: below 1024 px logo → switch → menu button → menu links
+              (screen 06), from 1024 px logo → navigation → switch → "Book a
+              session" (screen 03). CSS shows one of the two. */}
+          <div className={styles.menuSwitch}>
             <LanguageSwitch />
           </div>
-          <Link href={bookPage.path} className={styles.book}>
-            {t("Header.book")}
-          </Link>
+          <MenuButton>
+            <NavLinks />
+            <div className={styles.switch}>
+              <LanguageSwitch />
+            </div>
+            <Link href={bookPage.path} className={styles.book}>
+              {t("Header.book")}
+            </Link>
+          </MenuButton>
         </div>
       </header>
     </>

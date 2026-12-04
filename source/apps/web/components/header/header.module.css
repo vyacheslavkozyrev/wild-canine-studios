@@ -1,5 +1,7 @@
 /* Shared header (F-05 screens 01–05, the F-02 prototype's `.site-header`).
-   Mobile first; the phone and tablet menu is added by F-05 T009. */
+   Mobile first: below 1024 px the logo, the language switch and the menu
+   button, with the navigation and "Book a session" in the menu (screens 05,
+   06, 08). */
 
 .skipLink {
   position: absolute;
@@ -37,8 +39,9 @@
   align-items: center;
   gap: calc(var(--space) * 1.5);
   max-width: var(--page);
-  /* 64 px on a phone (screen 05). */
-  height: 64px;
+  /* 64 px on a phone at 390 px (screen 05) growing to 72 px on a tablet at
+     768 px (screen 08), without another breakpoint. */
+  height: clamp(64px, calc(55.75px + 2.116vw), 72px);
   margin: 0 auto;
   /* The side margins of the stub body: 18 px on a phone, 24 px from the tablet. */
   padding-inline: clamp(18px, 4.6vw, calc(var(--space) * 3));
@@ -87,19 +90,70 @@
   text-transform: uppercase;
 }
 
-.nav,
-.book {
-  display: none;
-}
-
-/* Below 1024 px the switch sits at the right, before the menu button (screen 05). */
-.switch {
+/* Below 1024 px the switch sits at the right, 8 px before the menu button
+   (screens 05, 06); the one between the navigation and "Book a session" is
+   the desktop header's. */
+.menuSwitch {
   display: flex;
   margin-left: auto;
 }
 
+.switch {
+  display: none;
+}
+
+.menuButton {
+  /* 64 × 44 px for "Menu", "Menú" and "Cerrar" alike (screens 05, 06, 08). */
+  width: 64px;
+  height: 44px;
+  margin-left: calc(var(--space) * -0.5);
+  padding: 0;
+  border: 2px solid var(--bark);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* The open menu under the header (screen 06): the links one under another,
+   then "Book a session"; hidden until the menu button opens it. */
+.panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  /* 14 px above the first link and 20 px below the button (screen 06). */
+  padding: 14px clamp(18px, 4.6vw, calc(var(--space) * 3)) 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.panel.open {
+  display: block;
+}
+
+/* The page under the open menu, dimmed (screen 06); a tap on it closes the
+   menu. It ends at the bottom of the screen (the screen's height less the
+   header's), so it adds no scrolling to the page. */
+.backdrop {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: calc(100dvh - 100%);
+  background: var(--bark);
+  opacity: 0.35;
+}
+
 .navList {
   display: flex;
+  flex-direction: column;
   /* 4 px between links: the F-02 `.nav` gap. */
   gap: calc(var(--space) / 2);
   margin: 0;
@@ -108,11 +162,14 @@
 }
 
 .navLink {
-  display: block;
-  /* 4 px × 10 px: the 34 px high current-link box of screen 01. */
-  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  /* 48 px rows in the menu (screen 06). */
+  min-height: 48px;
+  padding: 0 12px;
   border-radius: var(--radius-sm);
   color: var(--bark);
+  font-size: var(--text-md);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -129,8 +186,12 @@
 }
 
 .book {
+  display: flex;
   align-items: center;
-  /* 48 px high rust pill (screens 01, 04). */
+  justify-content: center;
+  /* 14 px between the last link and the button in the menu (screen 06). */
+  margin-top: 14px;
+  /* 48 px high rust pill (screens 01, 04, 06). */
   min-height: 48px;
   padding: 0 22px;
   border-radius: 999px;
@@ -157,6 +218,23 @@
     height: 76px;
   }
 
+  /* The menu's contents sit in the header line; the menu button, the phone
+     switch and the dimmed page are gone. */
+  .panel,
+  .panel.open {
+    display: contents;
+  }
+
+  .menuSwitch,
+  .menuButton,
+  .backdrop {
+    display: none;
+  }
+
+  .navList {
+    flex-direction: row;
+  }
+
   .mark {
     width: 48px;
     height: 48px;
@@ -172,15 +250,20 @@
   }
 
   .switch {
-    margin-left: 0;
+    display: flex;
   }
 
   .navLink {
+    display: block;
+    min-height: 0;
+    /* 4 px × 10 px: the 34 px high current-link box of screen 01. */
+    padding: 4px 10px;
     font-size: var(--text-sm);
   }
 
   .book {
     display: inline-flex;
+    margin-top: 0;
   }
 }
 

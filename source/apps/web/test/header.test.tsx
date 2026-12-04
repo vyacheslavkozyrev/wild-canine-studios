@@ -114,10 +114,17 @@ describe("F-05 header", () => {
         expect(
           within(banner).getByRole("link", { name: text.book }),
         ).toBeTruthy();
-        const languageSwitch = within(banner).getByRole("group", {
+        // One switch for the phone and tablet header, one for the desktop
+        // header between the navigation and "Book a session"; CSS shows one.
+        const switches = within(banner).getAllByRole("group", {
           name: text.language,
         });
-        expect(languageSwitch.textContent).toBe("ENES");
+        expect(switches.map((group) => group.textContent)).toEqual([
+          "ENES",
+          "ENES",
+        ]);
+        const languageSwitch = switches[1];
+        if (languageSwitch === undefined) throw new Error("No desktop switch");
         expect(
           nav.compareDocumentPosition(languageSwitch) &
             Node.DOCUMENT_POSITION_FOLLOWING,
