@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 36 criteria (28 auto, 8 device); decisions D1–D3 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 10 screens; usability review (4 + 2 findings fixed) and visual review (9 + 5 findings fixed); stories amended (AC-005, 010, 011, 013, 014, 024) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 12 tasks; font libraries @fontsource-variable/fraunces and /nunito approved |
-| Build    | 🔄 In Progress | 2026-12-04 | 1 of 12 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-04 | 2 of 12 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -26,12 +26,15 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
 | T001 | Record the F-05 decisions and the ui-styling rule | 0 blockers, 0 warnings, 1 suggestion fixed | 45 files, 1317 passed |
+| T002 | Language routing with next-intl | 0 blockers, 1 warning, 1 suggestion fixed | 46 files, 1343 passed |
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- T002 `source/apps/web/proxy.ts:19` — the proxy rewrites `/` to `/en`, but the app is not yet under `app/[locale]/`, so the home page answers not found until T005 moves it; not changed because the plan orders the move in T005, and no deployment exists yet (F-03 paused).
 
 ---
 
