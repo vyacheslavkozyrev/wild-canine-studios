@@ -25,13 +25,19 @@ const secretPatterns: RegExp[] = [
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
   /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/,
   /(password|secret|token|apikey|api_key)\s*[:=]\s*['"][^'"]+['"]/i,
-  /[A-Za-z0-9+/]{40,}={0,2}/,
 ];
+// A long base64 run (a key or a token), unless it is letter-only words joined by "/":
+// that is a resource type path such as Microsoft.Storage/storageAccounts/blobServices.
+const base64Run = /[A-Za-z0-9+/]{40,}={0,2}/g;
+const typePath = /^[A-Za-z]+(\/[A-Za-z]+)+$/;
 
 function secretsIn(text: string): string[] {
-  return secretPatterns
+  const found = secretPatterns
     .filter((pattern) => pattern.test(text))
     .map((pattern) => pattern.source);
+  const runs = text.match(base64Run) ?? [];
+  if (runs.some((run) => !typePath.test(run))) found.push(base64Run.source);
+  return found;
 }
 
 describe("F-03 infrastructure base", () => {
@@ -107,8 +113,23 @@ describe("F-03 infrastructure base", () => {
     ["a storage connection string", "AccountKey" + "=abc"],
     ["a password value", "password = 'hunter2'"],
     ["a long base64 value", "QUJD".repeat(12)],
+    ["a base64 value with slashes", "QUJD/".repeat(8) + "a1+b2c3d4=="],
+    ["a base64 value of letters and slashes", "QUJD/".repeat(9) + "=="],
   ])("F-03 AC-011 the secret scan flags %s", (_label, text) => {
     expect(secretsIn(text)).not.toEqual([]);
+  });
+
+  it.each([
+    [
+      "a nested resource type",
+      "Microsoft.Storage/storageAccounts/blobServices/containers",
+    ],
+    [
+      "a Cosmos DB container type",
+      "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers",
+    ],
+  ])("F-03 AC-011 the secret scan passes %s", (_label, text) => {
+    expect(secretsIn(text)).toEqual([]);
   });
 
   it("F-03 AC-011 the parameter file holds only names, the region, the domain, the alert email and identifiers", () => {

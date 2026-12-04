@@ -52,6 +52,19 @@ module registry 'modules/registry.bicep' = {
   }
 }
 
+module storage 'modules/storage.bicep' = {
+  name: 'storage'
+  params: {
+    location: location
+    prefix: prefix
+    blobPrincipalIds: [
+      identities.outputs.webPrincipalId
+      identities.outputs.jobsPrincipalId
+    ]
+    queuePrincipalId: identities.outputs.jobsPrincipalId
+  }
+}
+
 output domain string = domain
 output alertEmail string = alertEmail
 output workspaceId string = monitoring.outputs.workspaceId
@@ -63,3 +76,5 @@ output vaultName string = keyVault.outputs.vaultName
 output vaultUri string = keyVault.outputs.vaultUri
 output registryName string = registry.outputs.registryName
 output registryLoginServer string = registry.outputs.registryLoginServer
+output storageAccountName string = storage.outputs.accountName
+output storageBlobEndpoint string = storage.outputs.blobEndpoint
