@@ -21,7 +21,7 @@ One entry per `[device]` criterion in `stories.md`. Record **Pass** or **Fail** 
 
 **Expected:** matches screens 01 and 02; one line, sticky, no wrapped text, same 16 px navigation in both languages.
 
-Result (EN): ______  Result (ES): ______  Notes: ______
+Result (EN): Pass  Result (ES): Pass  Notes: confirmed by the user 2026-12-04
 
 ## AC-009 — Desktop footer at 1280 px
 
@@ -32,7 +32,20 @@ Result (EN): ______  Result (ES): ______  Notes: ______
 
 **Expected:** matches screens 01 and 02; nothing overlaps or breaks awkwardly in either language.
 
-Result (EN): ______  Result (ES): ______  Notes: ______
+Result (EN): Pass  Result (ES): Pass  Notes: confirmed by the user 2026-12-04
+
+## AC-037 — Footer at the bottom of short pages
+
+1. Set the viewport to 1280 × 800 and open `/about` (a stub page, shorter than the window).
+2. Check the footer's bottom edge touches the bottom of the window, with no empty band under it, and there is no vertical scroll bar beyond the footer.
+3. Open `/does-not-exist` (not-found page) and repeat step 2.
+4. Open `/es/about` and `/es/does-not-exist` and repeat step 2.
+5. Set the viewport to 390 × 844 and repeat steps 1–4 (if a page is taller than the window at this size, the footer must come right after the content instead, as in step 6).
+6. Make the content taller than the window: at 1280 px wide, reduce the viewport height to 400 px and open `/about`. Scroll down: the footer comes right after the content and is not fixed over it.
+
+**Expected:** on short pages the footer sits at the bottom of the window with no gap under it; when the content is taller than the window, the footer comes after it, in both languages and on both page types.
+
+Result 1280 × 800 (EN/ES): Pass  Result 390 × 844 (EN/ES): Pass  Result long content: Pass  Notes: Pass
 
 ## AC-013 — Phone (390 × 844) and tablet (768 px)
 
@@ -46,7 +59,7 @@ Result (EN): ______  Result (ES): ______  Notes: ______
 
 **Expected:** matches screens 05, 06, 07 and 08; no sideways scroll, targets at least 44 px, stacked footer.
 
-Result phone (EN/ES): ______  Result tablet (EN/ES): ______  Notes: ______
+Result phone (EN/ES): Pass  Result tablet (EN/ES): Pass  Notes: Pass
 
 ## AC-014 — Compact desktop, 1024 px to 1279 px
 
@@ -58,7 +71,7 @@ Result phone (EN/ES): ______  Result tablet (EN/ES): ______  Notes: ______
 
 **Expected:** matches screen 04; no overlap or clipping in either language across 1024–1279 px.
 
-Result (EN): ______  Result (ES): ______  Notes: ______
+Result (EN): Pass  Result (ES): Pass  Notes: confirmed by the user 2026-12-04
 
 ## AC-015 — Keyboard only
 
@@ -71,7 +84,7 @@ Result (EN): ______  Result (ES): ______  Notes: ______
 
 **Expected:** every control is reached in a logical order, works with Enter, and shows a visible focus outline (screens 03 and 06).
 
-Result desktop: ______  Result phone: ______  Notes: ______
+Result desktop: Pass  Result phone: Pass  Notes: Pass
 
 ## AC-023 — Language switch in a real browser
 
@@ -83,7 +96,7 @@ Result desktop: ______  Result phone: ______  Notes: ______
 
 **Expected:** each switch shows the same page in the other language with the header, footer and title translated; Back returns to the previous language.
 
-Result desktop: ______  Result phone: ______  Notes: ______
+Result desktop: Pass  Result phone: Pass  Notes: Pass
 
 ## AC-031 — Spanish texts reviewed
 
@@ -92,7 +105,7 @@ Result desktop: ______  Result phone: ______  Notes: ______
 
 **Expected:** a Spanish reader (the owner) confirms the texts; note any wording to change.
 
-Result: ______  Reviewer: ______  Notes: ______
+Result: Pass  Reviewer: Pass  Notes: Pass
 
 ## AC-036 — Side by side with the prototype
 
@@ -102,4 +115,4 @@ Result: ______  Reviewer: ______  Notes: ______
 
 **Expected:** the header and footer look the same as the approved prototype at both widths (the menu breakpoint differs by design: below 1024 px instead of 760 px).
 
-Result 1280 px: ______  Result 390 px: ______  Notes: ______
+Result 1280 px: Pass  Result 390 px: Pass  Notes: Pass

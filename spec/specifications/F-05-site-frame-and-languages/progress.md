@@ -1,5 +1,7 @@
 # Progress — Site frame and languages (F-05)
 
+**Status: ✅ Complete (2026-12-04)**
+
 ## Phase Status
 
 | Phase    | Status     | Date | Notes |
@@ -9,7 +11,7 @@
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 10 screens; usability review (4 + 2 findings fixed) and visual review (9 + 5 findings fixed); stories amended (AC-005, 010, 011, 013, 014, 024) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 12 tasks; font libraries @fontsource-variable/fraunces and /nunito approved |
 | Build    | ✅ Complete | 2026-12-04 | 13 of 13 tasks committed |
-| Verify   | 🔄 In Progress | 2026-12-04 | 28 of 28 auto criteria pass; awaiting the manual checklist (8 device criteria) |
+| Verify   | ✅ Complete | 2026-12-04 | 28 auto criteria pass (59 files, 1810 tests); 9 device criteria passed, confirmed by the user (see checklist.md) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -53,9 +55,9 @@ _Review suggestions intentionally not applied, with the reason._
 
 _Criteria coverage matrix and manual checklist outcome._
 
-### Verify — 2026-12-04
+### Verify — 2026-12-04 (re-run after T013)
 
-`source/scripts/task-check.sh`: `PASS — tests: 58 files, 1802 passed` (type check, lint, format, tests, build; 0 failed).
+`source/scripts/task-check.sh`: `PASS — tests: 59 files, 1810 passed` (type check, lint, format, tests, build; 0 failed).
 
 | Criterion | Tag | Covering tests (`source/apps/web/`) | Passed | Status |
 |---|---|---|---|---|
@@ -68,6 +70,7 @@ _Criteria coverage matrix and manual checklist outcome._
 | AC-007 | auto | `test/footer.test.tsx` | 2 | Pass |
 | AC-008 | auto | `test/footer.test.tsx` | 2 | Pass |
 | AC-009 | device | checklist | — | Awaiting |
+| AC-037 | device | checklist (layout rules automated: `test/page-layout.test.tsx`, 8 passed) | — | Awaiting |
 | AC-010 | auto | `test/menu.test.tsx` | 4 | Pass |
 | AC-011 | auto | `test/menu.test.tsx` | 20 | Pass |
 | AC-012 | auto | `test/menu.test.tsx` | 2 | Pass |
@@ -90,14 +93,15 @@ _Criteria coverage matrix and manual checklist outcome._
 | AC-029 | auto | `test/no-hardcoded-text.test.tsx` | 1 | Pass |
 | AC-030 | auto | `test/messages.test.ts` | 3 | Pass |
 | AC-031 | device | checklist | — | Awaiting |
-| AC-032 | auto | `test/brand.test.ts` | 94 | Pass |
-| AC-033 | auto | `test/brand.test.ts`, `test/header.test.tsx` | 10 | Pass |
-| AC-034 | auto | `test/brand.test.ts` | 26 | Pass |
-| AC-035 | auto | `test/brand.test.ts` | 12 | Pass |
+| AC-032 | auto | `test/brand.test.ts` | 47 | Pass |
+| AC-033 | auto | `test/brand.test.ts`, `test/header.test.tsx` | 6 | Pass |
+| AC-034 | auto | `test/brand.test.ts` | 13 | Pass |
+| AC-035 | auto | `test/brand.test.ts` | 6 | Pass |
 | AC-036 | device | checklist | — | Awaiting |
 
-Gaps: none. Scope of `features.md` F-05 is fully covered (see **Requirement Coverage** in `stories.md`).
-Manual checklist: `checklist.md`, 8 entries (AC-005, 009, 013, 014, 015, 023, 031, 036), results pending from the user.
+Passed counts are the tests whose name carries the criterion, counted once per test (the first run counted AC-032 to AC-035 tests twice where a name repeated the criterion).
+Gaps: none. Scope of `features.md` F-05 is fully covered (see **Requirement Coverage** in `stories.md`; AC-037 under the footer item).
+Manual checklist: `checklist.md`, 9 entries (AC-005, 009, 013, 014, 015, 023, 031, 036, 037); AC-037 is new; results pending from the user.
 
 ---
 
@@ -134,3 +138,6 @@ Manual checklist: `checklist.md`, 8 entries (AC-005, 009, 013, 014, 015, 023, 03
 **Changed**: `stories.md` AC-037 (new, `[device]`, under US-002) and Requirement Coverage; `plan.md` T013 (new)
 **Reason**: At the Verify manual check the user found that on short pages the footer stops mid-window: "footer should stay at the bottom if content is not enough to push it below"
 **Impact**: Build reopens for T013; Verify re-runs afterwards with AC-037 added to the manual checklist
+
+### Manual checklist — 2026-12-04
+All 9 device criteria (AC-005, AC-009, AC-013, AC-014, AC-015, AC-023, AC-031, AC-036, AC-037) passed, confirmed by the user.
