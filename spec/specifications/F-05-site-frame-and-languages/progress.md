@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 36 criteria (28 auto, 8 device); decisions D1–D3 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 10 screens; usability review (4 + 2 findings fixed) and visual review (9 + 5 findings fixed); stories amended (AC-005, 010, 011, 013, 014, 024) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 12 tasks; font libraries @fontsource-variable/fraunces and /nunito approved |
-| Build    | 🔄 In Progress | 2026-12-04 | 12 of 13 tasks committed (T013 added at Verify) |
+| Build    | ✅ Complete | 2026-12-04 | 13 of 13 tasks committed |
 | Verify   | 🔄 In Progress | 2026-12-04 | 28 of 28 auto criteria pass; awaiting the manual checklist (8 device criteria) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -37,6 +37,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T010 | Footer with contact, service area and policy links | 0 blockers, 0 warnings, 1 suggestion fixed | 55 files, 1705 passed |
 | T011 | Not-found page in each language, server-rendered | 2 blockers, 1 warning, 2 suggestions fixed | 56 files, 1716 passed |
 | T012 | Whole-frame checks for links and texts | 0 blockers, 1 warning, 1 suggestion fixed | 58 files, 1802 passed |
+| T013 | Footer at the bottom of short pages | 0 blockers, 0 warnings, 1 suggestion fixed | 59 files, 1810 passed |
 
 ---
 

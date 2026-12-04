@@ -92,7 +92,8 @@ function childOf(element: unknown): ReactElement {
  * Renders a document whose root is the locale layout (a page wrapped in
  * `LocaleLayout`, or what `app/global-not-found.tsx` returns), unwrapped down
  * to the provider's children: `<html>` and `<body>` cannot be rendered into a
- * test container. Returns the `lang` of the `html` element and the render.
+ * test container. Returns the `lang` of the `html` element, the class of the
+ * `body` element and the render.
  */
 export async function renderDocument(locale: string, document: unknown) {
   if (!isValidElement(document) || document.type !== LocaleLayout) {
@@ -102,8 +103,12 @@ export async function renderDocument(locale: string, document: unknown) {
   const html: unknown = await LocaleLayout(props);
   if (!isValidElement(html)) throw new Error("Not an element");
   const lang = (html as ReactElement<{ lang?: string }>).props.lang;
-  const provider = childOf(childOf(html));
-  return { lang, ...renderInLocale(locale, childrenOf(provider)) };
+  const body = childOf(html);
+  if (body.type !== "body") throw new Error("The document has no body");
+  const bodyClass = (body as ReactElement<{ className?: string }>).props
+    .className;
+  const provider = childOf(body);
+  return { lang, bodyClass, ...renderInLocale(locale, childrenOf(provider)) };
 }
 
 /** Renders a page inside the locale layout, as its route answers it. */

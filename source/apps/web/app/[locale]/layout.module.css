@@ -1,0 +1,13 @@
+/* The page column of every page (F-05 AC-037): at least the window's height,
+   with `main` taking the free space, so the footer sits at the bottom of the
+   window on a short page and follows the content on a long one. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  flex: 1 0 auto;
+}

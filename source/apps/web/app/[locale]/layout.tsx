@@ -6,6 +6,7 @@ import { Footer } from "../../components/footer/footer";
 import { Header } from "../../components/header/header";
 import { routing } from "../../i18n/routing";
 import "../globals.css";
+import styles from "./layout.module.css";
 
 // Only `en` and `es` exist: any other first segment matches no route and gets
 // the server-rendered `app/global-not-found.tsx` (F-05 AC-022).
@@ -30,11 +31,11 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   return (
     <html lang={locale}>
-      <body>
+      <body className={styles.page}>
         <NextIntlClientProvider>
           <Header />
           {/* tabIndex -1: the skip link moves focus here (F-05 AC-004). */}
-          <main id="main" tabIndex={-1}>
+          <main id="main" className={styles.main} tabIndex={-1}>
             {children}
           </main>
           <Footer />
