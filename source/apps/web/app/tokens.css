@@ -1,0 +1,45 @@
+/* Wild Canine Studios — brand design tokens (F-02 prototype `styles.css`, F-05 AC-032).
+   The values are the approved prototype's; every stylesheet uses only these. */
+
+:root {
+  /* Palette */
+  --bark: #2b2118; /* text, dark surfaces, footer background */
+  --bark-soft: #5e4d40; /* secondary text */
+  --cream: #fbf6ee; /* page background */
+  --paper: #ffffff; /* cards, fields, text on rust */
+  --sand: #efe3d2; /* soft panels, current link background */
+  --line: #e2d4c1; /* borders, dividers */
+  --rust: #a4471f; /* primary action, brand, current page */
+  --rust-dark: #87391a; /* primary hover */
+  --amber: #e8a33d; /* accent: decoration, text on dark only, focus outline */
+  --amber-light: #f2c477; /* accent text on the green band, placeholders on dark */
+  --forest: #2f4a3a; /* secondary surfaces, links on light */
+  --forest-tint: #e7efe8; /* info background */
+  --error: #b42318;
+  --error-tint: #fdecea;
+  --success: #2e6b40;
+  --success-tint: #e6f2e8;
+  --warning: #7a4f00; /* labelled placeholder text */
+  --warning-tint: #fff3d6; /* labelled placeholder background */
+  --disabled: #8c7d70;
+  --disabled-fill: #ede5da;
+
+  /* Type: the self-hosted variable fonts first, then the prototype's stack */
+  --font-display:
+    "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito Variable", "Nunito", "Trebuchet MS", Arial, sans-serif;
+  --text-xs: 0.8125rem; /* 13 px: captions, notes, language switch */
+  --text-sm: 0.9375rem; /* 15 px: help, labels, footer, buttons */
+  --text-md: 1.0625rem; /* 17 px: body */
+  --text-lg: 1.375rem; /* 22 px: card titles */
+  --text-xl: 2rem; /* 32 px: section titles */
+  --text-2xl: 3rem; /* 48 px: page titles */
+
+  /* Shape and space */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 24px;
+  --shadow: 0 1px 2px rgba(43, 33, 24, 0.08), 0 6px 20px rgba(43, 33, 24, 0.08);
+  --space: 8px;
+  --page: 1180px;
+}
