@@ -10,6 +10,8 @@ type Flat = Map<string, unknown>;
 const sameInBothLanguages = new Set([
   "Brand.name",
   "Brand.email",
+  "Brand.logoName",
+  "Brand.logoSub",
   "Metadata.title",
   "LanguageSwitch.short.en",
   "LanguageSwitch.short.es",

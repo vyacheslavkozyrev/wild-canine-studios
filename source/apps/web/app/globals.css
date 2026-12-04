@@ -71,3 +71,9 @@ p {
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/* The skip link moves focus to `main` (tabindex -1, F-05 AC-004); the whole
+   page content needs no focus ring. */
+main:focus {
+  outline: none;
+}

@@ -1,0 +1,192 @@
+/* Shared header (F-05 screens 01–05, the F-02 prototype's `.site-header`).
+   Mobile first; the phone and tablet menu is added by F-05 T009. */
+
+.skipLink {
+  position: absolute;
+  top: var(--space);
+  left: -9999px;
+  z-index: 100;
+  /* 9 px × 16 px: the 42 px high box of screen 03. */
+  padding: 9px calc(var(--space) * 2);
+  border-radius: var(--radius-sm);
+  background: var(--bark);
+  color: var(--cream);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skipLink:focus {
+  left: var(--space);
+}
+
+.skipLink:hover {
+  color: var(--cream);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  max-width: var(--page);
+  /* 64 px on a phone (screen 05). */
+  height: 64px;
+  margin: 0 auto;
+  /* The side margins of the stub body: 18 px on a phone, 24 px from the tablet. */
+  padding-inline: clamp(18px, 4.6vw, calc(var(--space) * 3));
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  color: var(--bark);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--bark);
+}
+
+.mark {
+  /* 40 px on a phone (screen 05), 48 px on desktop (screen 01). */
+  width: 40px;
+  height: 40px;
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+}
+
+.logoName {
+  font-family: var(--font-display);
+  /* 20 px on a phone (screen 05). */
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.logoSub {
+  margin-top: calc(var(--space) / 2);
+  color: var(--rust);
+  /* 11 px with 0.3em tracking: the "STUDIOS" line of screens 01 and 05. */
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.nav,
+.book {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  /* 4 px between links: the F-02 `.nav` gap. */
+  gap: calc(var(--space) / 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: block;
+  /* 4 px × 10 px: the 34 px high current-link box of screen 01. */
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--bark);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  background: var(--sand);
+  color: var(--bark);
+}
+
+.navLink[aria-current="page"] {
+  background: var(--sand);
+  color: var(--rust);
+}
+
+.book {
+  align-items: center;
+  /* 48 px high rust pill (screens 01, 04). */
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--rust);
+  color: var(--paper);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.book:hover {
+  background: var(--rust-dark);
+  color: var(--paper);
+}
+
+/* Compact desktop header, 1024 to 1279 px (screen 04): the mark alone and
+   15 px navigation. */
+@media (min-width: 1024px) {
+  .inner {
+    gap: calc(var(--space) * 3);
+    /* 76 px on desktop (screens 01–04). */
+    height: 76px;
+  }
+
+  .mark {
+    width: 48px;
+    height: 48px;
+  }
+
+  .wordmark {
+    display: none;
+  }
+
+  .nav {
+    display: block;
+    margin-left: auto;
+  }
+
+  .navLink {
+    font-size: var(--text-sm);
+  }
+
+  .book {
+    display: inline-flex;
+  }
+}
+
+/* Full desktop header from 1280 px (screens 01–03): the logo with its name and
+   16 px navigation in both languages. */
+@media (min-width: 1280px) {
+  .wordmark {
+    display: flex;
+  }
+
+  .logoName {
+    font-size: var(--text-lg);
+  }
+
+  .navLink {
+    /* 16 px (screens 01, 02); no type token has this size. */
+    font-size: 1rem;
+  }
+}

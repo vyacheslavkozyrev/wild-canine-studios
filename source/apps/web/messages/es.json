@@ -1,7 +1,9 @@
 {
   "Brand": {
     "name": "Wild Canine Studios",
-    "email": "info@wildcaninestudios.com"
+    "email": "info@wildcaninestudios.com",
+    "logoName": "Wild Canine",
+    "logoSub": "Studios"
   },
   "Metadata": {
     "title": "{page} — Wild Canine Studios"

@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 36 criteria (28 auto, 8 device); decisions D1–D3 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 10 screens; usability review (4 + 2 findings fixed) and visual review (9 + 5 findings fixed); stories amended (AC-005, 010, 011, 013, 014, 024) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 12 tasks; font libraries @fontsource-variable/fraunces and /nunito approved |
-| Build    | 🔄 In Progress | 2026-12-04 | 6 of 12 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-04 | 7 of 12 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -31,6 +31,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T004 | Brand tokens, self-hosted fonts and logo files | 0 blockers, 0 warnings, 3 suggestions fixed | 48 files, 1430 passed |
 | T005 | Locale layout, page list, metadata and home stub | 0 blockers, 1 warning, 2 suggestions fixed | 50 files, 1461 passed |
 | T006 | Stub routes for every page of the frame | 0 blockers, 0 warnings, 2 suggestions fixed | 51 files, 1526 passed |
+| T007 | Desktop header with skip link, logo, navigation and booking link | 0 blockers, 0 warnings, 2 suggestions fixed | 52 files, 1596 passed |
 
 ---
 

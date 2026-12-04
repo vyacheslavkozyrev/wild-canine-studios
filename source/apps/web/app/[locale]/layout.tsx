@@ -2,6 +2,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { Header } from "../../components/header/header";
 import { routing } from "../../i18n/routing";
 import "../globals.css";
 
@@ -26,7 +27,11 @@ export default async function LocaleLayout({
     <html lang={locale}>
       <body>
         <NextIntlClientProvider>
-          <main id="main">{children}</main>
+          <Header />
+          {/* tabIndex -1: the skip link moves focus here (F-05 AC-004). */}
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
         </NextIntlClientProvider>
       </body>
     </html>
