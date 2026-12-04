@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 36 criteria (28 auto, 8 device); decisions D1–D3 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 10 screens; usability review (4 + 2 findings fixed) and visual review (9 + 5 findings fixed); stories amended (AC-005, 010, 011, 013, 014, 024) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 12 tasks; font libraries @fontsource-variable/fraunces and /nunito approved |
-| Build    | 🔄 In Progress | 2026-12-04 | 4 of 12 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-04 | 5 of 12 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -29,6 +29,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T002 | Language routing with next-intl | 0 blockers, 1 warning, 1 suggestion fixed | 46 files, 1343 passed |
 | T003 | English and Spanish message files with parity tests | 0 blockers, 1 warning, 0 suggestions fixed | 47 files, 1360 passed |
 | T004 | Brand tokens, self-hosted fonts and logo files | 0 blockers, 0 warnings, 3 suggestions fixed | 48 files, 1430 passed |
+| T005 | Locale layout, page list, metadata and home stub | 0 blockers, 1 warning, 2 suggestions fixed | 50 files, 1461 passed |
 
 ---
 
@@ -64,3 +65,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: none; the size guard is waived for T004 only
 **Reason**: T004's staged change is 454 lines without the lockfile (limit 400), mostly `test/brand.test.ts`; the user chose to keep it as one task rather than split it
 **Impact**: T004 is reviewed and committed as one task; the 400-line guard applies to every other task
+
+### Amendment — 2026-12-04 (size guard waived for the rest of F-05)
+**Changed**: none; the 400-line size guard is waived for T005 to T012 of F-05
+**Reason**: T005's staged change is 614 lines without the lockfile (about 270 code, 340 tests); the user chose to waive the guard for the rest of the feature rather than split tasks
+**Impact**: T005–T012 are reviewed and committed as planned, whatever their size; the guard still applies to other features

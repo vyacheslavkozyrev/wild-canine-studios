@@ -123,7 +123,7 @@ describe("server, web and jobs imports", () => {
   });
 
   it.each([
-    [serverFile, "@wcs/web/app/page"],
+    [serverFile, "@wcs/web/app/api/health/route"],
     [serverFile, "@wcs/jobs"],
     [webFile, "@wcs/jobs"],
     [jobsFile, "@wcs/web"],
@@ -138,10 +138,10 @@ describe("server, web and jobs imports", () => {
   });
 
   it.each([
-    [serverFile, "../../../apps/web/app/page"],
+    [serverFile, "../../../apps/web/app/api/health/route"],
     [serverFile, "../../../apps/jobs/src/index"],
     [webFile, "../../jobs/src/index"],
-    [jobsFile, "../../web/app/page"],
+    [jobsFile, "../../web/app/api/health/route"],
   ])(
     "F-01 AC-011 fails when %s reaches %s by a relative path",
     async (file, path) => {
