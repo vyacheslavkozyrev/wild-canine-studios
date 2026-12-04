@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 48 criteria (35 auto, 13 device); decisions D1–D7 |
 | UX       | ➖ Not needed | 2026-12-03 | Infrastructure only; no screens (the `www` redirect and health route have no UI) |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 14 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 12 of 14 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 13 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -37,6 +37,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T010 | Functions Flex app for jobs: own host storage by identity, App Insights, KV refs | 2 warnings, 1 suggestion fixed; 2 deferred | 1287 passed (41 files) |
 | T011 | Budget $50/month with 80/100% actual and 100% forecast alerts; jobs basic auth off | 1 blocker, 2 suggestions fixed | 1291 passed (42 files) |
 | T012 | Deploy workflow: check, image by SHA, staging revision, jobs package | 2 blockers, 1 warning, 1 suggestion fixed; 1 deferred | 1304 passed (43 files) |
+| T013 | Promote workflow: staging revision to 100%, old revisions deactivated | 2 warnings fixed; 2 deferred | 1313 passed (44 files) |
 
 ---
 
@@ -53,6 +54,8 @@ _Review suggestions intentionally not applied, with the reason._
 - T010 `infra/modules/jobs.bicep:113` — SCM and FTP basic publishing credentials (`basicPublishingCredentialsPolicies`) are left at the default; turn them off with T012 once the deploy method (OIDC) is fixed, as the size guard leaves no room here. (Resolved in T011: both policies set to `allow: false`.)
 - T008 `infra/main.bicep:19` — `linkEmailDomain` defaults to off, so any deployment after the link that omits it sets `linkedDomains` to empty and unlinks the domain (email stops); the parameter descriptions now say so, and the runbook and deploy workflow (T012, T014) must keep it on once verified.
 - T005 `infra/modules/keyvault.bicep:18` — the vault name comes from `uniqueString(resourceGroup().id)` and purge protection is on, so recreating a deleted resource group under the same name meets the soft-deleted vault for 90 days and must recover it; the spec asks for purge protection, so the redeploy runbook (T014) should cover recovery.
+- T013 `infra/scripts/promote.sh:20` — running promote twice with no deploy in between sends the same traffic list again, still holding the deactivated old revision at 0% (Azure CLI `traffic set` keeps the other entries at weight 0, it does not drop them); a deploy resets the list through Bicep. Whether the API accepts an inactive revision at 0% in that patch is unverified offline, so check it in the AC-044 device run.
+- T013 `.github/workflows/promote.yml:9` — sharing the `deploy-production` group means GitHub keeps only one pending run: a promote waiting behind a running deploy is cancelled if another push arrives (or the reverse). AC-039 asks for one deployment at a time, so the group stays shared; rerun the cancelled one by hand.
 - T012 `.github/workflows/deploy.yml:104` — the `jobs` package now carries its production `node_modules`, but `@wcs/core` and `@wcs/server` export TypeScript source, which Node.js will not run from `node_modules`; the first feature whose function imports them must build or bundle them.
 
 ---
