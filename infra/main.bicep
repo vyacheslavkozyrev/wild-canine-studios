@@ -65,6 +65,18 @@ module storage 'modules/storage.bicep' = {
   }
 }
 
+module cosmos 'modules/cosmos.bicep' = {
+  name: 'cosmos'
+  params: {
+    location: location
+    prefix: prefix
+    dataPrincipalIds: [
+      identities.outputs.webPrincipalId
+      identities.outputs.jobsPrincipalId
+    ]
+  }
+}
+
 output domain string = domain
 output alertEmail string = alertEmail
 output workspaceId string = monitoring.outputs.workspaceId
@@ -78,3 +90,5 @@ output registryName string = registry.outputs.registryName
 output registryLoginServer string = registry.outputs.registryLoginServer
 output storageAccountName string = storage.outputs.accountName
 output storageBlobEndpoint string = storage.outputs.blobEndpoint
+output cosmosEndpoint string = cosmos.outputs.endpoint
+output cosmosDatabaseName string = cosmos.outputs.databaseName
