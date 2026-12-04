@@ -11,6 +11,7 @@ Built with a spec-driven development (SDD) process for Claude Code: every featur
 - [Features](spec/documents/features.md)
 - [Policies (draft texts for the attorney)](spec/documents/policies.md)
 - [Working process](spec/documents/process.md)
+- [Deployment to Azure (infrastructure runbook)](infra/README.md)
 
 ## Getting started
 

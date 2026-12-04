@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 48 criteria (35 auto, 13 device); decisions D1–D7 |
 | UX       | ➖ Not needed | 2026-12-03 | Infrastructure only; no screens (the `www` redirect and health route have no UI) |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 14 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 13 of 14 tasks committed |
+| Build    | ✅ Complete | 2026-12-03 | 14 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -38,6 +38,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T011 | Budget $50/month with 80/100% actual and 100% forecast alerts; jobs basic auth off | 1 blocker, 2 suggestions fixed | 1291 passed (42 files) |
 | T012 | Deploy workflow: check, image by SHA, staging revision, jobs package | 2 blockers, 1 warning, 1 suggestion fixed; 1 deferred | 1304 passed (43 files) |
 | T013 | Promote workflow: staging revision to 100%, old revisions deactivated | 2 warnings fixed; 2 deferred | 1313 passed (44 files) |
+| T014 | Runbook infra/README.md; CLAUDE.md and README pointers | 5 warnings, 7 suggestions fixed; 1 deferred | 1317 passed (45 files) |
 
 ---
 
@@ -57,6 +58,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T013 `infra/scripts/promote.sh:20` — running promote twice with no deploy in between sends the same traffic list again, still holding the deactivated old revision at 0% (Azure CLI `traffic set` keeps the other entries at weight 0, it does not drop them); a deploy resets the list through Bicep. Whether the API accepts an inactive revision at 0% in that patch is unverified offline, so check it in the AC-044 device run.
 - T013 `.github/workflows/promote.yml:9` — sharing the `deploy-production` group means GitHub keeps only one pending run: a promote waiting behind a running deploy is cancelled if another push arrives (or the reverse). AC-039 asks for one deployment at a time, so the group stays shared; rerun the cancelled one by hand.
 - T012 `.github/workflows/deploy.yml:104` — the `jobs` package now carries its production `node_modules`, but `@wcs/core` and `@wcs/server` export TypeScript source, which Node.js will not run from `node_modules`; the first feature whose function imports them must build or bundle them.
+- T014 `infra/README.md` (GitHub setup, step 2) — the GitHub identity gets **Role Based Access Control Administrator** without a condition, so a workflow on `main` could grant any role in the group (Owner included); a condition limiting it to the role definitions the templates assign (AcrPull, Key Vault Secrets User and the storage and metrics roles) would close that, but it puts role GUIDs in the runbook, which its no-id check rejects, and Contributor already lets that identity reconfigure the apps; revisit with a small script that reads the role ids from the templates.
 
 ---
 

@@ -1,0 +1,169 @@
+# Infrastructure runbook (F-03)
+
+Everything runs in one resource group, deployed from `infra/main.bicep` with the values in `infra/main.bicepparam`. The first deployment is done by hand, once. After that every push to `main` deploys, and a person promotes the new version to the live site. Background: `spec/documents/architecture.md` §5 and `spec/specifications/F-03-azure-infrastructure/`.
+
+In the commands below, `<rg>` is the resource group name, `<vault>` the Key Vault name and `<owner>/<repo>` the GitHub repository.
+
+## Prerequisites
+
+- An Azure subscription where the **Cosmos DB free tier is not used yet**. Each subscription gets one free-tier account, and the template asks for it.
+- The Azure CLI, signed in with `az login` on the right subscription (`az account set --subscription <subscription>`), with Bicep installed (`az bicep install`).
+- For the person doing the first deployment: **Owner** of the subscription. It creates the resource group, lets the first deployment register the resource providers of an empty subscription (Container Apps, Cosmos DB, Communication Services and the others), creates the role assignments of the templates, and recovers a deleted vault.
+- A GitHub repository with this code, and permission to change its settings.
+- Access to the DNS of the domain (`wildcaninestudios.com`).
+- Region: **North Central US** (`northcentralus`, `location` in `main.bicepparam`). If the Cosmos DB free tier has no capacity there, use **Central US** (`centralus`). See step 2 below.
+
+## First deployment
+
+The templates need things done in this order. A resource that is missing a step stays switched off until a later deployment turns it on.
+
+1. **Create the resource group.**
+   `az group create -n <rg> -l northcentralus`
+2. **Deploy the base, with no web image.**
+   `az deployment group create -g <rg> -n main -f infra/main.bicep -p infra/main.bicepparam`
+   With `webImage` empty, the template skips the `web` container app and its certificates. It creates everything else: the logs workspace, the identities, Key Vault, the registry, storage, Cosmos DB, email, the Container Apps environment, the `jobs` Functions app and the budget.
+   If Cosmos DB fails because the free tier has no capacity, delete the group and start again from step 1 with a **new** group name in Central US (`az group create -n <new rg> -l centralus`), and set `param location = 'centralus'` in `main.bicepparam` (commit that change).
+3. **Let yourself write secrets.** The vault uses role-based access, so even an Owner cannot write secrets until they have this role:
+   ```
+   vault=$(az deployment group show -g <rg> -n main --query properties.outputs.vaultName.value -o tsv)
+   az role assignment create --role "Key Vault Secrets Officer" \
+     --assignee "$(az ad signed-in-user show --query id -o tsv)" \
+     --scope "$(az keyvault show -n "$vault" --query id -o tsv)"
+   ```
+   A new role can take a few minutes to apply.
+4. **Create every secret** listed under [Secrets](#secrets). Until the feature that uses a secret is built, give it a placeholder value. The `web` app cannot be created while one of its Key Vault references points to a missing secret. Then make `jobs` read `EMAIL_CONNECTION` again (see [Secrets](#secrets)).
+5. **Set up GitHub** (see [GitHub setup](#github-setup)), then **push to `main`**. If there is nothing new to push, re-run the latest Deploy run instead (Actions → Deploy → Re-run all jobs). The Deploy workflow builds the image, pushes it to the registry, and creates the `web` app with that image. On this first run the new image serves the site directly; there is no staging revision yet.
+6. **Custom domains.** Add the DNS records under [DNS records](#dns-records) (apex and `www`). Then change `customDomains` in `infra/main.bicepparam` in two steps, committing and pushing to `main` each time:
+   1. `'off'` → `'added'`: the host names are added to the app, without certificates.
+   2. `'added'` → `'bound'`: Azure issues managed certificates and binds them with SNI. It does this only for host names that are already on the app, which is why the previous step comes first.
+
+   Wait for each Deploy run to finish before the next step. Never set `customDomains` back. A lower value removes the host names or the certificates.
+7. **Email domain.** Add the email records (see [DNS records](#dns-records)) and verify each one in the portal: Email Communication Service → Provision domains → the domain. When the domain, SPF and DKIM all show *Verified*, set `param linkEmailDomain = true` in `infra/main.bicepparam`, commit and push. **Never set it back to `false`.** `false` unlinks the domain, and email stops.
+
+**Recreating the resource group.** The Key Vault name is derived from the resource group, so it is the same for every group with the same name. Purge protection is on. After you delete the group, the vault stays soft-deleted for 90 days, and its name cannot be used. After you create the group again (step 1) and before you deploy into it, recover the vault, which keeps its secrets:
+```
+az keyvault list-deleted --query "[].name" -o tsv
+az keyvault recover -n <vault>
+```
+
+## DNS records
+
+Read the deployment outputs:
+
+```
+az deployment group show -g <rg> -n main --query properties.outputs
+```
+
+Use `--query properties.outputs.webFqdn.value -o tsv` to read a single value. `webFqdn` and `webVerificationId` are empty until the first push has created the `web` app.
+
+| Host | Type | Value |
+| --- | --- | --- |
+| `@` (apex) | A | `webStaticIp` (static IP of the environment) |
+| `asuid` | TXT | `webVerificationId` |
+| `www` | CNAME | `webFqdn` (FQDN of the app) |
+| `asuid.www` | TXT | `webVerificationId` |
+| as shown in the portal | TXT | email domain verification |
+| `@` | TXT | SPF, as shown in the portal |
+| as shown in the portal (two records) | CNAME | DKIM, `selector1` and `selector2` |
+
+To find the email records in the portal, open the Email Communication Service (`emailServiceName`) → Provision domains → `wildcaninestudios.com`. The `www` host redirects to the apex (F-03 AC-018).
+
+- **One SPF record.** A domain may have only one SPF record. If the domain already has one (for example for the studio mailbox), add the `include:` from the portal to it instead of adding a second record.
+- **CAA.** If the domain has any CAA record, add `0 issue "digicert.com"` at `@`. Container Apps managed certificates come from DigiCert, and without it they are neither issued nor renewed.
+
+## Secrets
+
+The templates hold only the **names** of the secrets. The apps reference each one in Key Vault through their managed identities. Values are never committed, logged, put in a parameter file, or typed on a command line (shell history).
+
+| Key Vault secret | Used by | Filled in by |
+| --- | --- | --- |
+| `stripe-secret-key` | `web` | F-15 (Stripe deposit) |
+| `stripe-webhook-secret` | `web` | F-15 (verified Stripe webhook) |
+| `email-connection` | `web`, `jobs` (`EMAIL_CONNECTION`) | F-08 (email service) |
+| `auth-secret` | `web` | F-07 (admin sign-in) |
+
+To set a secret, read the value from a hidden prompt. `-o none` stops the CLI from printing the stored value back:
+
+```
+read -rs value
+az keyvault secret set --vault-name <vault> -n stripe-secret-key --value "$value" -o none
+unset value
+```
+
+For the first deployment, use any placeholder text as the value. Run the command again when the feature delivers the real value.
+
+The apps read the latest version of each secret. `web` picks up a new value by itself within 30 minutes and restarts its active revisions. `jobs` caches the values for up to 24 hours; make it read them now:
+
+```
+jobs=$(az functionapp show -g <rg> -n "$(az deployment group show -g <rg> -n main --query properties.outputs.jobsAppName.value -o tsv)" --query id -o tsv)
+az rest --method post --url "$jobs/config/configreferences/appsettings/refresh?api-version=2022-03-01"
+```
+
+## GitHub setup
+
+GitHub Actions signs in to Azure with OpenID Connect (OIDC). No client secret is stored anywhere.
+
+1. Create an identity for GitHub. The commands below use a user-assigned identity; an app registration works the same way. Then add a federated credential for the `main` branch. That one subject covers the Deploy workflow and the Promote workflow, because Promote is started by hand from `main`.
+   ```
+   az identity create -g <rg> -n wcs-github
+   az identity federated-credential create -g <rg> --identity-name wcs-github -n main \
+     --issuer https://token.actions.githubusercontent.com \
+     --subject repo:<owner>/<repo>:ref:refs/heads/main \
+     --audiences api://AzureADTokenExchange
+   ```
+2. Give the identity two roles on the resource group: **Contributor** and **Role Based Access Control Administrator**. The second is needed because the templates create role assignments.
+   ```
+   principal=$(az identity show -g <rg> -n wcs-github --query principalId -o tsv)
+   for role in "Contributor" "Role Based Access Control Administrator"; do
+     az role assignment create --assignee-object-id "$principal" --assignee-principal-type ServicePrincipal \
+       --role "$role" --scope "$(az group show -n <rg> --query id -o tsv)"
+   done
+   ```
+   Contributor also covers pushing and deleting images: the registry uses registry-level role permissions (the default), where Contributor includes push, pull and delete.
+3. Add the repository **variables**: Settings → Secrets and variables → Actions → Variables. They are variables, not secrets; none of them is a secret.
+
+| Variable | Value |
+| --- | --- |
+| `AZURE_CLIENT_ID` | `az identity show -g <rg> -n wcs-github --query clientId -o tsv` |
+| `AZURE_TENANT_ID` | `az account show --query tenantId -o tsv` |
+| `AZURE_SUBSCRIPTION_ID` | `az account show --query id -o tsv` |
+| `AZURE_RESOURCE_GROUP` | `<rg>` |
+
+You can also set them with the GitHub CLI, for example `gh variable set AZURE_RESOURCE_GROUP --body <rg>`.
+
+## Deploy and promote
+
+**A push to `main`** starts the Deploy workflow (`.github/workflows/deploy.yml`):
+
+1. `check` runs `source/scripts/task-check.sh`.
+2. `build` builds the `web` image, tags it with the commit SHA and pushes it to the registry. It keeps the 10 newest tags, plus the tag of every active revision.
+3. `deploy` runs `infra/scripts/deploy-web.sh`, which:
+   - deploys `infra/main.bicep` with the image and the revision that are live now, so traffic stays where it is;
+   - creates a new `web` revision with 0% of the traffic, labelled `staging`;
+   - prints its URL: `https://<app>---staging.<environment domain>`.
+4. `deploy` also deploys the `jobs` package to the Functions app.
+
+**To check the staging revision,** open the URL from the end of the `deploy` job log in a browser.
+
+**To promote it:** go to Actions → Promote → Run workflow (on `main`). `infra/scripts/promote.sh` gives the `staging` revision 100% of the traffic, then deactivates every other active revision. If no revision is labelled `staging`, it stops with a message and changes nothing.
+
+**One run at a time.** Deploy and Promote share the concurrency group `deploy-production`, so only one of them runs at a time. GitHub keeps only one waiting run: if a newer run arrives, the queued run is cancelled. If that happens, start the cancelled run again.
+
+## Costs
+
+The estimate in `architecture.md` §5 (Cost estimate) is **about $16–26 a month**:
+
+| Item | Monthly |
+| --- | --- |
+| Container Apps, one replica of 0.25 vCPU / 0.5 GiB | about $4–6 |
+| Container Registry Basic | about $5 |
+| Functions (Flex Consumption) | $0 |
+| Blob Storage (originals in cool tier, previews, zips) | about $7–12 |
+| Outbound traffic | about $0–2 |
+| Cosmos DB (free tier) | $0 |
+| Log Analytics | $0 |
+| Communication Services Email, Key Vault | under $1 |
+
+- **Budget alert.** There is a $50 monthly budget on the resource group. It emails `alertEmail` (the studio inbox) at 80% and 100% of actual spend, and at 100% of forecast spend. Its start date is `budgetStartDate` in `main.bicepparam`. That date is fixed: Azure does not let an existing budget change its start date, so do not edit it.
+- **Staging revision.** A staging revision that is not promoted keeps a second replica running. It adds about **$0.14 a day** until you promote it.
+- **Logs.** The Log Analytics workspace has a daily cap of **0.15 GB**, which keeps it inside the 5 GB a month free allowance, and keeps logs for 30 days. Once the cap is reached, logging stops until the next day.

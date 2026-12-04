@@ -19,7 +19,7 @@ source/apps/jobs/       background jobs (Azure Functions): previews, zips, reten
 source/packages/core/   domain model and rules (pure TypeScript)
 source/packages/server/ adapters: database, Blob Storage, Stripe, email
 source/scripts/         task-check.sh: the check every task must pass
-infra/                  Azure resources (Bicep) and deployment
+infra/                  Azure resources (Bicep) and deployment; runbook in infra/README.md
 spec/documents/         project documentation
 spec/specifications/    one folder per feature; F-00-template is the starting point
 spec/design/features/   UX screens (SVG) per feature, approved before Plan and Build
