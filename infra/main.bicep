@@ -18,6 +18,16 @@ param alertEmail string
 @description('Link the email domain to Communication Services: off for the first deployment, on once the domain records are verified and in every deployment after that (off unlinks the domain).')
 param linkEmailDomain bool = false
 
+@description('Image of the web container, <registry>/web:<tag>: the deploy workflow passes the live image so a redeployment does not change the running revision; empty (the first deployment, by hand) skips the web app and its certificates.')
+param webImage string = ''
+
+@description('Revision that keeps all the web traffic: the deploy workflow passes the live revision so an unpromoted staging revision gets none; empty sends it to the latest revision.')
+param liveRevision string = ''
+
+@description('Custom domains of web: off for the first deployment; added once the DNS records exist (host names on the app, no certificates); bound in a later deployment and every one after that (managed certificates, SNI), as Azure issues a managed certificate only for a host name already added.')
+@allowed(['off', 'added', 'bound'])
+param customDomains string = 'off'
+
 module monitoring 'modules/monitoring.bicep' = {
   name: 'monitoring'
   params: {
@@ -89,6 +99,22 @@ module email 'modules/email.bicep' = {
   }
 }
 
+module web 'modules/web.bicep' = {
+  name: 'web'
+  params: {
+    location: location
+    prefix: prefix
+    workspaceName: monitoring.outputs.workspaceName
+    identityId: identities.outputs.webId
+    registryLoginServer: registry.outputs.registryLoginServer
+    vaultUri: keyVault.outputs.vaultUri
+    domain: domain
+    webImage: webImage
+    liveRevision: liveRevision
+    customDomains: customDomains
+  }
+}
+
 output alertEmail string = alertEmail
 output workspaceId string = monitoring.outputs.workspaceId
 output webIdentityId string = identities.outputs.webId
@@ -105,3 +131,8 @@ output cosmosEndpoint string = cosmos.outputs.endpoint
 output cosmosDatabaseName string = cosmos.outputs.databaseName
 output emailServiceName string = email.outputs.emailServiceName
 output communicationServiceName string = email.outputs.communicationServiceName
+output webAppName string = web.outputs.appName
+output webEnvironmentName string = web.outputs.environmentName
+output webFqdn string = web.outputs.fqdn
+output webStaticIp string = web.outputs.staticIp
+output webVerificationId string = web.outputs.verificationId

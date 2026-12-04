@@ -1,0 +1,218 @@
+import { describe, expect, it } from "vitest";
+import { compile, modules, ofType, type ArmTemplate } from "./bicep";
+
+const { template, lint } = compile();
+
+const found = modules(template).find((each) => each.name === "web");
+if (!found) throw new Error("module web not found");
+const passed = found.properties?.["parameters"] as Record<
+  string,
+  { value?: unknown }
+>;
+const nested = found.properties?.["template"] as ArmTemplate & {
+  variables?: Record<string, unknown>;
+  outputs?: Record<string, { value?: unknown }>;
+};
+const variables = nested.variables ?? {};
+
+const environmentType = "Microsoft.App/managedEnvironments";
+const certificateType = `${environmentType}/managedCertificates`;
+const appType = "Microsoft.App/containerApps";
+const environment = ofType(template, environmentType)[0];
+const certificates = ofType(template, certificateType);
+const app = ofType(template, appType)[0];
+
+type Copies = { copy: { name: string; count: string; input: unknown }[] };
+type Loose = Copies & Record<string, unknown>;
+const { configuration, template: body } = app?.properties as {
+  configuration: Loose & { ingress: Loose; registries: unknown };
+  template: { containers: Loose[]; scale: unknown };
+};
+const container = body.containers[0];
+const copy = (of: Copies | undefined, name: string) =>
+  of?.copy.find((each) => each.name === name);
+const secrets = copy(configuration, "secrets");
+const domains = copy(configuration.ingress, "customDomains");
+
+const identityId = "[parameters('identityId')]";
+const workspaceId =
+  "resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspaceName'))";
+const hosts =
+  "if(equals(parameters('customDomains'), 'off'), createArray(), variables('hosts'))";
+
+describe("F-03 web container app", () => {
+  it("F-03 AC-013 the Consumption environment sends its logs to the workspace, key read in the template", () => {
+    expect(ofType(template, environmentType)).toHaveLength(1);
+    expect(environment?.properties).toEqual({
+      appLogsConfiguration: {
+        destination: "log-analytics",
+        logAnalyticsConfiguration: {
+          customerId: `[reference(${workspaceId}, '2023-09-01').customerId]`,
+          sharedKey: `[listKeys(${workspaceId}, '2023-09-01').primarySharedKey]`,
+        },
+      },
+    });
+    expect(passed["workspaceName"]?.value).toBe(
+      "[reference(resourceId('Microsoft.Resources/deployments', 'monitoring'), '2025-04-01').outputs.workspaceName.value]",
+    );
+    expect(JSON.stringify(nested.outputs)).not.toMatch(/listKeys|sharedKey/);
+    expect(lint).toEqual([]);
+  });
+
+  it("F-03 AC-014 the app deploys only once an image is given, the environment always", () => {
+    expect(template.parameters?.["webImage"]?.defaultValue).toBe("");
+    expect(passed["webImage"]?.value).toBe("[parameters('webImage')]");
+    expect(variables["deployed"]).toBe("[not(empty(parameters('webImage')))]");
+    expect(app?.["condition"]).toBe("[variables('deployed')]");
+    expect(environment).not.toHaveProperty("condition");
+  });
+
+  it("F-03 AC-014 one replica of 0.25 vCPU and 0.5 GiB, external ingress on port 3000, HTTPS only", () => {
+    expect(ofType(template, appType)).toHaveLength(1);
+    expect(variables["port"]).toBe(3000);
+    expect(container).toMatchObject({
+      name: "web",
+      image: "[parameters('webImage')]",
+      resources: { cpu: "[json('0.25')]", memory: "0.5Gi" },
+      env: [
+        { name: "PORT", value: "[string(variables('port'))]" },
+        { name: "HOSTNAME", value: "0.0.0.0" },
+      ],
+    });
+    expect(body.scale).toEqual({ minReplicas: 1, maxReplicas: 1 });
+    expect(configuration.ingress).toMatchObject({
+      external: true,
+      targetPort: "[variables('port')]",
+      allowInsecure: false,
+      transport: "auto",
+    });
+  });
+
+  it("F-03 AC-014 liveness and readiness probes call /api/health on port 3000", () => {
+    const probes = copy(container, "probes");
+    expect(probes?.count).toBe(
+      "[length(createArray('Liveness', 'Readiness'))]",
+    );
+    expect(probes?.input).toEqual({
+      type: "[createArray('Liveness', 'Readiness')[copyIndex('probes')]]",
+      httpGet: { path: "/api/health", port: "[variables('port')]" },
+    });
+  });
+
+  it("F-03 AC-015 multiple revisions, at most five inactive kept, traffic on the live revision", () => {
+    expect(configuration.activeRevisionsMode).toBe("Multiple");
+    expect(configuration.maxInactiveRevisions).toBe(5);
+    // A redeployment keeps the traffic on the live revision, else on the latest.
+    expect(template.parameters?.["liveRevision"]?.defaultValue).toBe("");
+    expect(passed["liveRevision"]?.value).toBe("[parameters('liveRevision')]");
+    expect(configuration.ingress["traffic"]).toBe(
+      "[if(empty(parameters('liveRevision')), createArray(createObject('latestRevision', true(), 'weight', 100)), createArray(createObject('revisionName', parameters('liveRevision'), 'weight', 100)))]",
+    );
+  });
+
+  it("F-03 AC-016 the app runs as the web identity and pulls from the registry with it, no password", () => {
+    expect(app?.["identity"]).toEqual({
+      type: "UserAssigned",
+      userAssignedIdentities: {
+        "[format('{0}', parameters('identityId'))]": {},
+      },
+    });
+    expect(passed["identityId"]?.value).toContain("outputs.webId.value");
+    expect(configuration.registries).toEqual([
+      { server: "[parameters('registryLoginServer')]", identity: identityId },
+    ]);
+  });
+
+  it("F-03 AC-016 AC-034 every secret is a Key Vault reference read by the web identity, none has a value", () => {
+    expect(secrets?.count).toBe("[length(variables('secretNames'))]");
+    expect(secrets?.input).toEqual({
+      name: "[variables('secretNames')[copyIndex('secrets')]]",
+      keyVaultUrl:
+        "[format('{0}secrets/{1}', parameters('vaultUri'), variables('secretNames')[copyIndex('secrets')])]",
+      identity: identityId,
+    });
+    expect(configuration).not.toHaveProperty("secrets");
+    expect(variables["secretNames"]).toEqual([
+      "stripe-secret-key",
+      "stripe-webhook-secret",
+      "email-connection",
+      "auth-secret",
+    ]);
+  });
+
+  it("F-03 AC-017 the apex and www host names, the domain given as a parameter", () => {
+    expect(passed["domain"]?.value).toBe("[parameters('domain')]");
+    expect(variables["hosts"]).toEqual([
+      { name: "[parameters('domain')]", validation: "HTTP", cert: "apex" },
+      {
+        name: "[format('www.{0}', parameters('domain'))]",
+        validation: "CNAME",
+        cert: "www",
+      },
+    ]);
+  });
+
+  it("F-03 AC-017 custom domains are off by default, added without certificates, or bound with managed certificates", () => {
+    expect(template.parameters?.["customDomains"]).toMatchObject({
+      type: "string",
+      defaultValue: "off",
+      allowedValues: ["off", "added", "bound"],
+    });
+    expect(passed["customDomains"]?.value).toBe(
+      "[parameters('customDomains')]",
+    );
+    // off: no host name; added and bound: both host names.
+    expect(domains?.count).toBe(`[length(${hosts})]`);
+    const name = `${hosts}[copyIndex('customDomains')].name`;
+    const certificateId = `resourceId('${certificateType}', format('{0}-env', parameters('prefix')), format('{0}-cert-{1}', parameters('prefix'), variables('hosts')[copyIndex('customDomains')].cert))`;
+    expect(domains?.input).toBe(
+      `[if(equals(parameters('customDomains'), 'bound'), createObject('name', ${name}, 'bindingType', 'SniEnabled', 'certificateId', ${certificateId}), createObject('name', ${name}, 'bindingType', 'Disabled'))]`,
+    );
+  });
+
+  it("F-03 AC-017 managed certificates exist only when bound and the app deploys, one per host name", () => {
+    expect(certificates).toHaveLength(1);
+    const certificate = certificates[0];
+    expect(certificate?.["condition"]).toBe(
+      "[and(variables('deployed'), equals(parameters('customDomains'), 'bound'))]",
+    );
+    expect(certificate?.["copy"]).toEqual({
+      name: "certificates",
+      count: "[length(variables('hosts'))]",
+    });
+    expect(certificate?.properties).toEqual({
+      subjectName: "[variables('hosts')[copyIndex()].name]",
+      domainControlValidation: "[variables('hosts')[copyIndex()].validation]",
+    });
+  });
+
+  it("F-03 AC-017 main.bicep outputs what the runbook and workflows need", () => {
+    const outputs = template["outputs"] as Record<string, { value?: unknown }>;
+    const moduleOutput = (name: string) =>
+      `[reference(resourceId('Microsoft.Resources/deployments', 'web'), '2025-04-01').outputs.${name}.value]`;
+    const names = {
+      webAppName: "appName",
+      webEnvironmentName: "environmentName",
+      webFqdn: "fqdn",
+      webStaticIp: "staticIp",
+      webVerificationId: "verificationId",
+    };
+    for (const [output, name] of Object.entries(names)) {
+      expect(outputs[output]?.value, output).toBe(moduleOutput(name));
+    }
+    // The app outputs are empty while the app is skipped; the static IP is not.
+    const ofApp = (path: string) =>
+      `[coalesce(tryGet(if(variables('deployed'), reference(resourceId('${appType}', format('{0}-web', parameters('prefix'))), '2024-03-01', 'full'), null()), 'properties', ${path}), '')]`;
+    expect(nested.outputs).toMatchObject({
+      appName: {
+        value:
+          "[if(variables('deployed'), format('{0}-web', parameters('prefix')), '')]",
+      },
+      fqdn: { value: ofApp("'configuration', 'ingress', 'fqdn'") },
+      verificationId: { value: ofApp("'customDomainVerificationId'") },
+      staticIp: {
+        value: `[reference(resourceId('${environmentType}', format('{0}-env', parameters('prefix'))), '2024-03-01').staticIp]`,
+      },
+    });
+  });
+});

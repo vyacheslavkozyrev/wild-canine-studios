@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-03 | Approved by the user: 48 criteria (35 auto, 13 device); decisions D1–D7 |
 | UX       | ➖ Not needed | 2026-12-03 | Infrastructure only; no screens (the `www` redirect and health route have no UI) |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 14 tasks; `package-lock.json` left out of the size guard |
-| Build    | 🔄 In Progress | 2026-12-03 | 8 of 14 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-03 | 9 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -33,6 +33,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T006 | Storage: private containers, no shared key, soft delete, data roles | 2 warnings, 1 suggestion fixed; 2 deferred | 1244 passed (37 files) |
 | T007 | Cosmos DB free tier, throughput cap, periodic backup, data roles | 3 suggestions fixed | 1257 passed (38 files) |
 | T008 | Email service, customer-managed domain, sender info, link switch | 1 warning fixed | 1269 passed (39 files) |
+| T009 | Container Apps env and web app: sizing, revisions, KV secrets, domains, bootstrap | 1 blocker, 1 warning, 2 suggestions fixed | 1280 passed (40 files) |
 
 ---
 
