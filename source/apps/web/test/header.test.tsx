@@ -11,6 +11,7 @@ const navigation = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
   usePathname: () => navigation.pathname,
+  useSearchParams: () => new URLSearchParams(),
 }));
 
 vi.mock(
@@ -28,6 +29,7 @@ const texts = {
   en: {
     home: "Wild Canine Studios, home",
     main: "Main",
+    language: "Language",
     book: "Book a session",
     skip: "Skip to content",
     links: ["Portfolio", "Services", "About", "Reviews", "FAQ", "Contact"],
@@ -35,6 +37,7 @@ const texts = {
   es: {
     home: "Wild Canine Studios, inicio",
     main: "Principal",
+    language: "Idioma",
     book: "Reservar sesión",
     skip: "Saltar al contenido",
     links: [
@@ -92,7 +95,7 @@ describe("F-05 header", () => {
     const text = texts[locale];
 
     it.each(sitePages.map((page) => [page.path]))(
-      `F-05 AC-001 on %s renders one header with the logo, the "${text.main}" navigation in order and "${text.book}"`,
+      `F-05 AC-001 on %s renders one header with the logo, the "${text.main}" navigation in order, the language switch and "${text.book}"`,
       (path) => {
         renderHeader(locale, path);
         expect(screen.getAllByRole("banner")).toHaveLength(1);
@@ -110,6 +113,19 @@ describe("F-05 header", () => {
         ).toEqual([...text.links]);
         expect(
           within(banner).getByRole("link", { name: text.book }),
+        ).toBeTruthy();
+        const languageSwitch = within(banner).getByRole("group", {
+          name: text.language,
+        });
+        expect(languageSwitch.textContent).toBe("ENES");
+        expect(
+          nav.compareDocumentPosition(languageSwitch) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+        expect(
+          languageSwitch.compareDocumentPosition(
+            within(banner).getByRole("link", { name: text.book }),
+          ) & Node.DOCUMENT_POSITION_FOLLOWING,
         ).toBeTruthy();
       },
     );

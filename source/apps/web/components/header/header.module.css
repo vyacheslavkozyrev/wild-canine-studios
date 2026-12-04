@@ -92,6 +92,12 @@
   display: none;
 }
 
+/* Below 1024 px the switch sits at the right, before the menu button (screen 05). */
+.switch {
+  display: flex;
+  margin-left: auto;
+}
+
 .navList {
   display: flex;
   /* 4 px between links: the F-02 `.nav` gap. */
@@ -163,6 +169,10 @@
   .nav {
     display: block;
     margin-left: auto;
+  }
+
+  .switch {
+    margin-left: 0;
   }
 
   .navLink {

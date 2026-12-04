@@ -1,0 +1,55 @@
+/* Language switch (F-05 screens 01, 02, 05, 06, 08, 09): a pill with two
+   choices, the current one filled dark, the other a link in the link colour.
+   Mobile first: 88 × 44 px, 44 × 44 px per choice (screens 05, 08). */
+
+.switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* 44 × 44 px: the touch target below 1024 px (screen 05). */
+  width: 44px;
+  height: 44px;
+  /* Over the group's 1 px border on the outer edges only, so the two choices
+     sit side by side and the pill is 88 × 44 px as drawn. */
+  margin-block: -1px;
+  border-radius: 999px;
+  color: var(--forest);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: underline;
+}
+
+.choice:first-child {
+  margin-inline-start: -1px;
+}
+
+.choice:last-child {
+  margin-inline-end: -1px;
+}
+
+.choice:hover {
+  background: var(--sand);
+  color: var(--forest);
+}
+
+.choice[aria-current="true"],
+.choice[aria-current="true"]:hover {
+  background: var(--bark);
+  color: var(--cream);
+  text-decoration: none;
+}
+
+/* Desktop header (screens 01–04): 72 × 30 px, 36 × 30 px per choice. */
+@media (min-width: 1024px) {
+  .choice {
+    width: 36px;
+    height: 30px;
+  }
+}
