@@ -7,6 +7,10 @@ import { Header } from "../../components/header/header";
 import { routing } from "../../i18n/routing";
 import "../globals.css";
 
+// Only `en` and `es` exist: any other first segment matches no route and gets
+// the server-rendered `app/global-not-found.tsx` (F-05 AC-022).
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

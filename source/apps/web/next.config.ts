@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
     "../..",
   ),
   images: { unoptimized: true },
+  // `app/global-not-found.tsx`: the server-rendered 404 page (F-05 AC-022).
+  experimental: { globalNotFound: true },
   redirects: () => [
     {
       source: "/:path*",

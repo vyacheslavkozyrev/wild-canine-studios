@@ -40,6 +40,10 @@ describe("@wcs/web Next.js configuration", () => {
     });
   });
 
+  it("F-05 AC-022 serves app/global-not-found.tsx for addresses that match no route", () => {
+    expect(nextConfig.experimental?.globalNotFound).toBe(true);
+  });
+
   it.each([
     ["https://www.wildcaninestudios.com/", "https://wildcaninestudios.com/"],
     [
