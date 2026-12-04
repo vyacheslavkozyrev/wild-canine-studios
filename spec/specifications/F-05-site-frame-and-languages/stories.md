@@ -9,7 +9,7 @@ Decisions from Specify (owner, 2026-12-04):
 - **D2 — Same slugs in both languages.** A Spanish page has the English page's path with `/es` in front (`/services` ↔ `/es/services`, `/` ↔ `/es`); only the texts are translated.
 - **D3 — The address decides the language.** `/` and its pages are always English, `/es` and its pages always Spanish. No detection from the browser's language, no language cookie and no redirect between languages (`next-intl` locale detection off).
 
-The frame follows the approved F-02 prototype (`spec/design/features/F-02-brand-identity/prototype/`, `screens.md` "Layout"): sticky header, page width 1180 px, dark footer, menu button at 760 px and below. Brand colours, type and the logo come from the prototype's `styles.css` and SVG files.
+The frame follows the approved F-02 prototype (`spec/design/features/F-02-brand-identity/prototype/`, `screens.md` "Layout"): sticky header, page width 1180 px, dark footer, menu button below 1024 px (amended at the UX approval; the prototype used 760 px). Brand colours, type and the logo come from the prototype's `styles.css` and SVG files.
 
 ## Out of Scope
 

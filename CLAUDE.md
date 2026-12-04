@@ -60,4 +60,5 @@ Read per task (not auto-loaded):
 - Any code: `.claude/rules/general.md`
 - Writing tests and acceptance criteria: `.claude/rules/qa.md`
 - TypeScript code (all workspaces): `.claude/rules/typescript.md`
-- Area rules (for example `ui-styling.md`): add them to `.claude/rules/` when a feature needs them and list them here.
+- Pages, components and stylesheets of `web` (CSS Modules, tokens, breakpoints, texts from the message files): `.claude/rules/ui-styling.md`
+- Other area rules: add them to `.claude/rules/` when a feature needs them and list them here.
