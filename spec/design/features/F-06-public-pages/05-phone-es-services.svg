@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="3764" viewBox="0 0 390 3764" role="img" aria-labelledby="t d">
+<title id="t">F-06 05 Phone 390, Spanish: services and prices</title>
+<desc id="d">/es/services on a phone: the services and the explanations in Spanish, one column.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="390" height="3764" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="64" rx="0" fill="#FBF6EE"/>
+<line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="18" y="12" width="40" height="40"/>
+<text x="70" y="35" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="71" y="51" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="3.3">STUDIOS</text>
+<rect x="212" y="10" width="88" height="44" rx="22" fill="none" stroke="#E2D4C1"/>
+<rect x="256" y="10" width="44" height="44" rx="22" fill="#2B2118"/>
+<text x="278" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">ES</text>
+<text x="234" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">EN</text>
+<rect x="308" y="10" width="64" height="44" rx="22" fill="none" stroke="#2B2118" stroke-width="2"/>
+<text x="340" y="36" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Menú</text>
+<text x="18" y="104" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="1.6">SERVICIOS</text>
+<text x="18" y="146" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" fill="#2B2118" text-anchor="start">Servicios y precios</text>
+<text x="18" y="182" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5E4D40" text-anchor="start">Todos los servicios son en el lugar que</text>
+<text x="18" y="209" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5E4D40" text-anchor="start">usted elija e incluyen una galería</text>
+<text x="18" y="236" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5E4D40" text-anchor="start">privada en línea. Usted elige sus fotos</text>
+<text x="18" y="263" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5E4D40" text-anchor="start">después de la sesión, entre vistas</text>
+<text x="18" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5E4D40" text-anchor="start">previas con marca de agua.</text>
+<g class="note-marker"><circle cx="10" cy="96" r="11" fill="#1D4ED8"/><text x="10" y="101" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text></g>
+<rect x="18" y="326" width="354" height="286" rx="14" fill="#FFFFFF" stroke="#E2D4C1"/>
+<text x="38" y="370" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" fill="#2B2118" text-anchor="start">Mini sesión festiva</text>
+<text x="38" y="420" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="40" font-weight="600" fill="#A4471F" text-anchor="start">$100</text>
+<text x="38" y="452" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="start">20 minutos · 5 fotos editadas</text>
+<text x="38" y="484" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">20 minutos en una de las fechas</text>
+<text x="38" y="508" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">festivas publicadas, 5 fotos</text>
+<text x="38" y="532" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">digitales editadas a su elección.</text>
+<rect x="39" y="545" width="312" height="46" rx="24.0" fill="none" stroke="#2B2118" stroke-width="2"/>
+<text x="195.0" y="573.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Reservar esta sesión</text>
+<g class="note-marker"><circle cx="10" cy="336" r="11" fill="#1D4ED8"/><text x="10" y="341" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text></g>
+<rect x="18" y="628" width="354" height="286" rx="14" fill="#FFFFFF" stroke="#E2D4C1"/>
+<text x="38" y="672" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" fill="#2B2118" text-anchor="start">Día de adopción</text>
+<text x="38" y="722" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="40" font-weight="600" fill="#A4471F" text-anchor="start">$175</text>
+<text x="38" y="754" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="start">45 minutos · 10 fotos editadas</text>
+<text x="38" y="786" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">45 minutos para celebrar un</text>
+<text x="38" y="810" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">aniversario de adopción, 10 fotos</text>
+<text x="38" y="834" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">digitales editadas a su elección.</text>
+<rect x="39" y="847" width="312" height="46" rx="24.0" fill="none" stroke="#2B2118" stroke-width="2"/>
+<text x="195.0" y="875.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Reservar esta sesión</text>
+<rect x="18" y="930" width="354" height="262" rx="14" fill="#FFFFFF" stroke="#E2D4C1"/>
+<text x="38" y="974" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" fill="#2B2118" text-anchor="start">Estándar</text>
+<text x="38" y="1024" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="40" font-weight="600" fill="#A4471F" text-anchor="start">$200</text>
+<text x="38" y="1056" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="start">60 minutos · 15 fotos editadas</text>
+<text x="38" y="1088" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">60 minutos, 15 fotos digitales</text>
+<text x="38" y="1112" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">editadas a su elección.</text>
+<rect x="39" y="1125" width="312" height="46" rx="24.0" fill="none" stroke="#2B2118" stroke-width="2"/>
+<text x="195.0" y="1153.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Reservar esta sesión</text>
+<rect x="18" y="1232" width="354" height="170" rx="14" fill="#FFFFFF" stroke="#E2D4C1"/>
+<text x="38" y="1272" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">¿Quiere más fotos?</text>
+<text x="38" y="1304" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Agregue cualquier foto adicional por</text>
+<text x="38" y="1329" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">$10 al elegir sus favoritas. Los</text>
+<text x="38" y="1354" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">archivos sin editar (RAW) no están</text>
+<text x="38" y="1379" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">incluidos.</text>
+<g class="note-marker"><circle cx="10" cy="1242" r="11" fill="#1D4ED8"/><text x="10" y="1247" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text></g>
+<rect x="18" y="1414" width="354" height="295" rx="14" fill="#EFE3D2"/>
+<text x="38" y="1454" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">El depósito de $20</text>
+<text x="38" y="1486" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Cuando confirmamos su fecha, un</text>
+<text x="38" y="1511" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">depósito de $20 la reserva y se</text>
+<text x="38" y="1536" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">descuenta de su precio. Puede cambiar</text>
+<text x="38" y="1561" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">la fecha una vez sin costo con 48</text>
+<text x="38" y="1586" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">horas de aviso; los cambios por el</text>
+<text x="38" y="1611" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">clima siempre son gratis. Si usted</text>
+<text x="38" y="1636" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">cancela, el depósito no se devuelve;</text>
+<text x="38" y="1661" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">si nosotros cancelamos o rechazamos,</text>
+<text x="38" y="1686" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">se lo devolvemos completo.</text>
+<rect x="18" y="1721" width="354" height="145" rx="14" fill="#FFFFFF" stroke="#E2D4C1"/>
+<text x="38" y="1761" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">¿Alguien le recomendó?</text>
+<text x="38" y="1793" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Escriba un código de recomendación al</text>
+<text x="38" y="1818" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">reservar y obtenga un 10% de</text>
+<text x="38" y="1843" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">descuento en el precio del servicio.</text>
+<rect x="18" y="1878" width="354" height="170" rx="14" fill="#FFFFFF" stroke="#E2D4C1"/>
+<text x="38" y="1918" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">Impresiones</text>
+<text x="38" y="1950" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Las impresiones son un extra</text>
+<text x="38" y="1975" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">opcional, con cotización a pedido.</text>
+<text x="38" y="2000" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Menciónelo en las notas de la reserva</text>
+<text x="38" y="2025" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">o <tspan font-weight="700" fill="#2F4A3A" text-decoration="underline">escríbanos</tspan>.</text>
+<rect x="18" y="2060" width="354" height="195" rx="14" fill="#FFFFFF" stroke="#E2D4C1"/>
+<text x="38" y="2100" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">Entrega rápida</text>
+<text x="38" y="2132" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Su galería está lista en un plazo de</text>
+<text x="38" y="2157" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">7 días después de la sesión. Las mini</text>
+<text x="38" y="2182" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">sesiones festivas se entregan en la</text>
+<text x="38" y="2207" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">fecha anunciada con las fechas</text>
+<text x="38" y="2232" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">festivas.</text>
+<text x="18" y="2295" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">Lea las políticas de reserva completas</text>
+<rect x="18" y="2323" width="354" height="48" rx="24.0" fill="#A4471F"/>
+<text x="195.0" y="2352.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Reservar sesión</text>
+<g class="note-marker"><circle cx="10" cy="2289" r="11" fill="#1D4ED8"/><text x="10" y="2294" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text></g>
+<rect x="0" y="2427" width="390" height="851" rx="0" fill="#2B2118"/>
+<g transform="translate(18 2467) scale(0.5714)"><use href="#mark" xlink:href="#mark" x="4" y="4" width="112" height="112"/><text x="132" y="66" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="44" font-weight="600" fill="#FBF6EE" text-anchor="start">Wild Canine</text><text x="134" y="96" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="700" fill="#E8A33D" text-anchor="start" letter-spacing="9">STUDIOS</text></g>
+<text x="18" y="2560" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Trato tranquilo para su perro y entrega rápida.</text>
+<text x="18" y="2624" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">DÓNDE TRABAJAMOS</text>
+<text x="18" y="2654" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Las sesiones se realizan en el lugar que</text>
+<text x="18" y="2677" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">usted elija, en Buffalo Grove, Illinois, y</text>
+<text x="18" y="2700" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">los suburbios cercanos (hasta 30 millas), sin</text>
+<text x="18" y="2723" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">costo de traslado.</text>
+<text x="18" y="2773" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">ESCRÍBANOS</text>
+<text x="18" y="2803" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">info@wildcaninestudios.com</text>
+<text x="18" y="2835" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Teléfono:</text>
+<rect x="104" y="2820" width="170" height="21" rx="6" fill="none" stroke="#F2C477" stroke-dasharray="4 3"/>
+<text x="111" y="2835" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#F2C477" text-anchor="start">Pendiente: se añadirá</text>
+<text x="18" y="2867" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Instagram:</text>
+<rect x="104" y="2852" width="170" height="21" rx="6" fill="none" stroke="#F2C477" stroke-dasharray="4 3"/>
+<text x="111" y="2867" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#F2C477" text-anchor="start">Pendiente: se añadirá</text>
+<text x="18" y="2919" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">POLÍTICAS</text>
+<text x="18" y="2949" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Políticas de reserva</text>
+<text x="18" y="2989" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Reglas de la sesión y seguridad</text>
+<text x="18" y="3029" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Responsabilidad</text>
+<text x="18" y="3069" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Autorización de fotos</text>
+<text x="18" y="3109" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Reglas de la galería y descargas</text>
+<text x="18" y="3149" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Política de reseñas</text>
+<text x="18" y="3189" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Términos del sitio</text>
+<text x="18" y="3229" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Política de privacidad</text>
+<rect x="18" y="3310" width="354" height="422" rx="10" fill="#EEF3FF" stroke="#1D4ED8" stroke-dasharray="5 4"/>
+<text x="34" y="3338" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start" letter-spacing="0.4">Notes for review (not part of the page)</text>
+<circle cx="44" cy="3363" r="10" fill="#1D4ED8"/>
+<text x="44" y="3368" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="62" y="3368" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Encabezado e introducción de</text>
+<text x="62" y="3388" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">content/es/services.md; Servicios es la</text>
+<text x="62" y="3408" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">página actual (en el menú).</text>
+<circle cx="44" cy="3433" r="10" fill="#1D4ED8"/>
+<text x="44" y="3438" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="62" y="3438" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Cards stacked; names and descriptions in</text>
+<text x="62" y="3458" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Spanish from the catalog reader; prices</text>
+<text x="62" y="3478" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">in the same "$100" form as in English</text>
+<text x="62" y="3498" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">(AC-012). "Reservar esta sesión" links to</text>
+<text x="62" y="3518" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">/es/book?service=&lt;id&gt;, full width, 48 px</text>
+<text x="62" y="3538" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">high.</text>
+<circle cx="44" cy="3563" r="10" fill="#1D4ED8"/>
+<text x="44" y="3568" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="62" y="3568" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Extras, deposit (sand), referral, prints</text>
+<text x="62" y="3588" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">and delivery, one under another, from</text>
+<text x="62" y="3608" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">content/es/services.md with value fields</text>
+<text x="62" y="3628" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">(D5); "escríbanos" links to /es/contact.</text>
+<circle cx="44" cy="3653" r="10" fill="#1D4ED8"/>
+<text x="44" y="3658" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="62" y="3658" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">"Lea las políticas de reserva completas"</text>
+<text x="62" y="3678" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">links to /es/policies/booking; "Reservar</text>
+<text x="62" y="3698" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">sesión" to /es/book.</text>
+</svg>

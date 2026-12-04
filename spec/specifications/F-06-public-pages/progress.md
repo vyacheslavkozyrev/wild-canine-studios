@@ -6,7 +6,7 @@
 | -------- | ---------- | ---- | ----- |
 | Research | ➖ Optional |      |       |
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 45 criteria (40 auto, 5 device); decisions D1–D8 |
-| UX       | ⏳ Pending  |      | Screens (SVG) approved by the user before Plan and Build; ➖ Not needed when the feature has no user interface |
+| UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 13 screens; usability review (7 findings fixed) and visual review (15 findings fixed); AC-030 amended (tables) |
 | Plan     | ⏳ Pending  |      | Approved by the user before any code is written |
 | Build    | ⏳ Pending  |      | 0 of N tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |

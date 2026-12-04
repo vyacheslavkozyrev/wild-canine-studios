@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="936" viewBox="0 0 1280 936" role="img" aria-labelledby="t d">
+<title id="t">F-06 03 Desktop 1280, English: home, no best photos (state)</title>
+<desc id="d">/ with a portfolio reader that returns no photos: the Our work section shows a labelled placeholder and the link to the portfolio.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="1280" height="936" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="76" rx="0" fill="#FBF6EE"/>
+<line x1="0" y1="76.5" x2="1280" y2="76.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="74" y="14" width="48" height="48"/>
+<text x="134" y="41" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="135" y="57" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="3.3">STUDIOS</text>
+<rect x="1042" y="14" width="164" height="48" rx="24" fill="#A4471F"/>
+<text x="1124" y="43" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Book a session</text>
+<rect x="946" y="23" width="72" height="30" rx="15" fill="none" stroke="#E2D4C1"/>
+<rect x="946" y="23" width="36" height="30" rx="15" fill="#2B2118"/>
+<text x="964" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">EN</text>
+<text x="1000" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">ES</text>
+<text x="504" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Portfolio</text>
+<text x="592" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Services</text>
+<text x="669" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">About</text>
+<text x="746" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Reviews</text>
+<text x="815" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">FAQ</text>
+<text x="883" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Contact</text>
+<text x="74" y="148" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="1.6">PET PHOTOGRAPHY · BUFFALO GROVE &amp; NEARBY SUBURBS</text>
+<text x="74" y="206" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="56" font-weight="600" fill="#2B2118" text-anchor="start">Calm sessions. Fast photos.</text>
+<text x="74" y="272" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="56" font-weight="600" fill="#2B2118" text-anchor="start">Portraits of the dogs you love.</text>
+<text x="74" y="346" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="400" fill="#5E4D40" text-anchor="start">Timofey photographs dogs on location, at an easy pace that lets</text>
+<text x="74" y="376" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="400" fill="#5E4D40" text-anchor="start">nervous and excited pups relax. Your private gallery arrives</text>
+<text x="74" y="406" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="400" fill="#5E4D40" text-anchor="start">within 7 days.</text>
+<rect x="74" y="436" width="172" height="48" rx="24.0" fill="#A4471F"/>
+<text x="160.0" y="465.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Book a session</text>
+<rect x="263" y="437" width="148" height="46" rx="24.0" fill="none" stroke="#2B2118" stroke-width="2"/>
+<text x="337.0" y="465.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">See the work</text>
+<g class="note-marker"><circle cx="60" cy="140" r="11" fill="#1D4ED8"/><text x="60" y="145" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text></g>
+<line x1="74" y1="512" x2="1206" y2="512" stroke="#1D4ED8" stroke-dasharray="5 4"/>
+<text x="640" y="506" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="middle">Holiday offer place (F-11): nothing is rendered while there is no offer</text>
+<g class="note-marker"><circle cx="60" cy="512" r="11" fill="#1D4ED8"/><text x="60" y="517" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text></g>
+<text x="74" y="572" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="1.6">OUR WORK</text>
+<text x="74" y="612" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="36" font-weight="600" fill="#2B2118" text-anchor="start">Some favourites</text>
+<text x="1206" y="608" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="700" fill="#2F4A3A" text-anchor="end" text-decoration="underline">Full portfolio →</text>
+<g class="note-marker"><circle cx="60" cy="566" r="11" fill="#1D4ED8"/><text x="60" y="571" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text></g>
+<rect x="74" y="640" width="1132" height="60" rx="8" fill="#FFF3D6" stroke="#E8A33D" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="86" y="675" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#7A4F00" text-anchor="start" letter-spacing="1.04">PLACEHOLDER</text>
+<text x="201.4" y="675" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#7A4F00" text-anchor="start">Photos coming soon</text>
+<rect x="74" y="732" width="1132" height="172" rx="10" fill="#EEF3FF" stroke="#1D4ED8" stroke-dasharray="5 4"/>
+<text x="90" y="760" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start" letter-spacing="0.4">Notes for review (not part of the page)</text>
+<circle cx="100" cy="785" r="10" fill="#1D4ED8"/>
+<text x="100" y="790" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="118" y="790" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Same page as screen 01 from the top; the rest of the page is unchanged.</text>
+<circle cx="100" cy="815" r="10" fill="#1D4ED8"/>
+<text x="100" y="820" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="118" y="820" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">The holiday offer's place renders nothing.</text>
+<circle cx="100" cy="845" r="10" fill="#1D4ED8"/>
+<text x="100" y="850" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="118" y="850" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">State: the portfolio reader returns no photos (a test fixture; the launch mock returns 6). "Our work" shows a labelled placeholder ("Placeholder" +</text>
+<text x="118" y="870" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">"Photos coming soon"; Spanish "Pendiente" + "Fotos próximamente") and keeps the "Full portfolio" link; no image is rendered.</text>
+</svg>
