@@ -94,7 +94,7 @@ describe("F-03 email", () => {
       defaultValue: false,
       metadata: expect.any(Object),
     });
-    expect(parameters).not.toHaveProperty("linkEmailDomain");
+    expect(parameters["linkEmailDomain"]?.value).toBe(false);
     expect(moduleParameters["linkEmailDomain"]?.value).toBe(
       "[parameters('linkEmailDomain')]",
     );

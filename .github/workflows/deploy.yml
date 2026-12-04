@@ -1,0 +1,112 @@
+# Deploy on push to main (F-03): check, build, deploy; web gets a 0% staging revision.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: source/.nvmrc
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+      - run: az bicep install
+      - run: npm ci
+        working-directory: source
+      - run: source/scripts/task-check.sh
+
+  build:
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      image: ${{ steps.push.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - id: push
+        env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          SHA: ${{ github.sha }}
+        run: |
+          registry=$(az acr list -g "$RESOURCE_GROUP" --query "[0].name" -o tsv)
+          server=$(az acr list -g "$RESOURCE_GROUP" --query "[0].loginServer" -o tsv)
+          az acr login -n "$registry"
+          image="$server/web:$SHA"
+          docker build -f source/apps/web/Dockerfile -t "$image" source/
+          docker push "$image"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+      - env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+        run: |
+          # Keep the 10 newest web tags and the tag of every active revision; delete the rest.
+          set -o pipefail
+          registry=$(az acr list -g "$RESOURCE_GROUP" --query "[0].name" -o tsv)
+          app=$(az containerapp list -g "$RESOURCE_GROUP" --query "[?ends_with(name, '-web')].name | [0]" -o tsv)
+          active=""
+          if [[ -n "$app" ]]; then
+            active=$(az containerapp revision list -n "$app" -g "$RESOURCE_GROUP" \
+              --query "[?properties.active].properties.template.containers[0].image" -o tsv | sed 's/.*://')
+          fi
+          az acr repository show-tags -n "$registry" --repository web --orderby time_desc -o tsv | tail -n +11 \
+            | while read -r tag; do
+              grep -qxF "$tag" <<<"$active" || az acr repository delete -n "$registry" --image "web:$tag" --yes
+            done
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: source/.nvmrc
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          IMAGE: ${{ needs.build.outputs.image }}
+        run: infra/scripts/deploy-web.sh "$RESOURCE_GROUP" "$IMAGE"
+      - env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+        working-directory: source
+        run: |
+          npm ci
+          npm run build -w @wcs/jobs
+          # Production dependencies only, hoisted into source/node_modules; copied with links resolved.
+          npm ci --omit=dev -w @wcs/jobs
+          pkg="$RUNNER_TEMP/jobs"
+          mkdir -p "$pkg"
+          cp -R apps/jobs/host.json apps/jobs/package.json apps/jobs/dist "$pkg/"
+          cp -RL node_modules "$pkg/"
+          rm -rf "$pkg/node_modules/@wcs/jobs"
+          (cd "$pkg" && zip -qr "$RUNNER_TEMP/jobs.zip" .)
+          app=$(az functionapp list -g "$RESOURCE_GROUP" --query "[0].name" -o tsv)
+          az functionapp deployment source config-zip -g "$RESOURCE_GROUP" -n "$app" --src "$RUNNER_TEMP/jobs.zip"
