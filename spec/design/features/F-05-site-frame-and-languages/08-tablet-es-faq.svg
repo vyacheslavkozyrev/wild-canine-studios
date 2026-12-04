@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="1271" viewBox="0 0 768 1271" role="img" aria-labelledby="t d">
+<title id="t">F-05 08 Tablet 768 px, Spanish: Preguntas frecuentes</title>
+<desc id="d">/es/faq on a tablet. Tablet (768 px): the phone header with the language switch (ES current; EN links to /faq) and "Menú"; the full navigation is shown from 1024 px. The page uses the screen with 24 px margins; no horizontal scrolling. Footer columns stack in one column, as on the phone.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect width="768" height="1271" fill="#FBF6EE"/>
+<rect x="0" y="0" width="768" height="72" fill="#FBF6EE"/>
+<line x1="0" y1="72.5" x2="768" y2="72.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="24" y="16" width="40" height="40"/>
+<text x="76" y="39" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="77" y="55" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="3.3">STUDIOS</text>
+<rect x="584" y="14" width="88" height="44" rx="22" fill="none" stroke="#E2D4C1"/>
+<rect x="628" y="14" width="44" height="44" rx="22" fill="#2B2118"/>
+<text x="606" y="41" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">EN</text>
+<text x="650" y="41" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">ES</text>
+<rect x="680" y="14" width="64" height="44" rx="22" fill="none" stroke="#2B2118" stroke-width="2"/>
+<text x="712" y="40" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Menú</text>
+<text x="24" y="154" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="40" font-weight="600" fill="#2B2118" text-anchor="start">Preguntas frecuentes</text>
+<rect x="24" y="184" width="493" height="38" rx="8" fill="#FFF3D6" stroke="#E8A33D" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="36" y="210" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#7A4F00" text-anchor="start" letter-spacing="1.04">PENDIENTE</text>
+<text x="120" y="210" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#7A4F00" text-anchor="start">Próximamente: estamos preparando esta página.</text>
+<rect x="24" y="254" width="560" height="172" rx="10" fill="#EEF3FF" stroke="#1D4ED8" stroke-dasharray="5 4"/>
+<text x="40" y="280" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start" letter-spacing="0.4">Notes for review (not part of the page)</text>
+<circle cx="50" cy="299" r="10" fill="#1D4ED8"/>
+<text x="50" y="304" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="68" y="304" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Tablet (768 px): the phone header with the language switch (ES</text>
+<text x="68" y="324" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">current; EN links to /faq) and "Menú"; the full navigation is shown</text>
+<text x="68" y="344" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">from 1024 px.</text>
+<circle cx="50" cy="367" r="10" fill="#1D4ED8"/>
+<text x="50" y="372" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="68" y="372" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">The page uses the screen with 24 px margins; no horizontal scrolling.</text>
+<circle cx="50" cy="395" r="10" fill="#1D4ED8"/>
+<text x="50" y="400" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="68" y="400" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Footer columns stack in one column, as on the phone.</text>
+<rect x="0" y="466" width="768" height="805" fill="#2B2118"/>
+<g transform="translate(24 506) scale(0.5714)"><use href="#mark" xlink:href="#mark" x="4" y="4" width="112" height="112"/><text x="132" y="66" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="44" font-weight="600" fill="#FBF6EE" text-anchor="start">Wild Canine</text><text x="134" y="96" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="700" fill="#E8A33D" text-anchor="start" letter-spacing="9">STUDIOS</text></g>
+<text x="24" y="599" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Trato tranquilo para su perro y entrega rápida.</text>
+<text x="24" y="663" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">DÓNDE TRABAJAMOS</text>
+<text x="24" y="693" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Las sesiones se realizan en el lugar que usted elija, en Buffalo Grove, Illinois, y los</text>
+<text x="24" y="716" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">suburbios cercanos (hasta 30 millas), sin costo de traslado.</text>
+<text x="24" y="766" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">ESCRÍBANOS</text>
+<text x="24" y="796" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">info@wildcaninestudios.com</text>
+<text x="24" y="828" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Teléfono:</text>
+<rect x="110" y="813" width="170" height="21" rx="6" fill="none" stroke="#F2C477" stroke-dasharray="4 3"/>
+<text x="117" y="828" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#F2C477" text-anchor="start">Pendiente: se añadirá</text>
+<text x="24" y="860" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Instagram:</text>
+<rect x="110" y="845" width="170" height="21" rx="6" fill="none" stroke="#F2C477" stroke-dasharray="4 3"/>
+<text x="117" y="860" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#F2C477" text-anchor="start">Pendiente: se añadirá</text>
+<text x="24" y="912" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">POLÍTICAS</text>
+<text x="24" y="942" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Políticas de reserva</text>
+<text x="24" y="982" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Reglas de la sesión y seguridad</text>
+<text x="24" y="1022" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Responsabilidad</text>
+<text x="24" y="1062" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Autorización de fotos</text>
+<text x="24" y="1102" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Reglas de la galería y descargas</text>
+<text x="24" y="1142" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Política de reseñas</text>
+<text x="24" y="1182" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Términos del sitio</text>
+<text x="24" y="1222" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Política de privacidad</text>
+<g class="note-marker"><circle cx="628" cy="72" r="11" fill="#1D4ED8"/><text x="628" y="77" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text></g>
+<g class="note-marker"><circle cx="744" cy="486" r="11" fill="#1D4ED8"/><text x="744" y="491" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text></g>
+</svg>

@@ -47,7 +47,7 @@ Every automated test names the feature and criterion it covers (`F-05 AC-003`).
 - [ ] AC-002 `[auto]`: Every header link points to a page of the current language: on an English page to `/portfolio`, `/services`, `/about`, `/reviews`, `/faq`, `/contact`, `/book` and `/`; on a Spanish page to the same paths with `/es` in front.
 - [ ] AC-003 `[auto]`: On the page a navigation link leads to, that link carries `aria-current="page"`, and no other navigation link does; on the home page, the booking page and policy pages no navigation link carries it.
 - [ ] AC-004 `[auto]`: Every page starts with a "Skip to content" link (Spanish "Saltar al contenido") as the first focusable element, and it moves focus to the page's `main` element.
-- [ ] AC-005 `[device]`: At 1280 px the header matches the approved prototype: it stays at the top while the page scrolls, the logo is on the left, the navigation in the middle, the language switch and the "Book a session" button (rust, pill-shaped) on the right, all on one line in both languages, with no text breaking over two lines.
+- [ ] AC-005 `[device]`: At 1280 px the header matches the approved prototype: it stays at the top while the page scrolls, the logo is on the left, the navigation in the middle, the language switch and the "Book a session" button (rust, pill-shaped; Spanish "Reservar sesión") on the right, all on one line in both languages, with no text breaking over two lines; the navigation is 16 px with the same link padding in both languages.
 
 ### US-002: The shared footer
 
@@ -74,11 +74,11 @@ Every automated test names the feature and criterion it covers (`F-05 AC-003`).
 
 #### Acceptance Criteria
 
-- [ ] AC-010 `[auto]`: At widths of 760 px and below the navigation is hidden behind a "Menu" button (Spanish "Menú") with `aria-expanded="false"` and `aria-controls` naming the navigation; activating it shows the navigation, the "Book a session" link and the language switch, sets `aria-expanded="true"` and changes its label to "Close" (Spanish "Cerrar"); activating it again hides them and restores the label.
-- [ ] AC-011 `[auto]`: With the menu open, pressing Escape closes it and returns focus to the menu button; following a link in the menu closes it.
+- [ ] AC-010 `[auto]`: At widths below 1024 px the header shows the logo, the language switch and a "Menu" button (Spanish "Menú") with `aria-expanded="false"` and `aria-controls` naming the navigation; the navigation and the "Book a session" link are hidden behind the button. Activating it shows them, sets `aria-expanded="true"` and changes its label to "Close" (Spanish "Cerrar"); activating it again hides them and restores the label.
+- [ ] AC-011 `[auto]`: With the menu open, the page under it is dimmed; pressing Escape or tapping the dimmed page closes the menu and returns focus to the menu button; following a link in the menu closes it.
 - [ ] AC-012 `[auto]`: Every link of the header, the menu and the footer is in the server-rendered HTML of the page, not added by script; only opening and closing the menu needs JavaScript.
-- [ ] AC-013 `[device]`: On a phone (390 × 844) and a tablet (768 px wide), in both languages, there is no horizontal scrolling; the header fits on one line with the logo and the menu button; the opened menu lists the links one under another with touch targets at least 44 px high; the footer columns stack in one column; text is readable without zooming.
-- [ ] AC-014 `[device]`: Between 761 px and 1280 px (for example 1024 px) the header and footer stay on their desktop layout without overlapping or clipping, in both languages.
+- [ ] AC-013 `[device]`: On a phone (390 × 844) and a tablet (768 px wide), in both languages, there is no horizontal scrolling; the header fits on one line with the logo, the language switch and the menu button, each control at least 44 px high; the opened menu lists the links one under another with touch targets at least 44 px high; the footer columns stack in one column; text is readable without zooming.
+- [ ] AC-014 `[device]`: From 1024 px to 1279 px the header uses its compact desktop layout (the mark alone, navigation at 15 px) and the footer its four columns, without overlapping or clipping, in both languages.
 - [ ] AC-015 `[device]`: Every control of the frame (logo, navigation links, language switch, "Book a session", menu button, footer links) can be reached and used with the keyboard alone, in a logical order, with a visible focus outline.
 
 ### US-004: English and Spanish, with a language switch that keeps the page
@@ -110,7 +110,7 @@ Every automated test names the feature and criterion it covers (`F-05 AC-003`).
 
 #### Acceptance Criteria
 
-- [ ] AC-024 `[auto]`: Each page of the D1 list — home, Portfolio, Services, About, Reviews, FAQ, Contact, Book a session, and the eight policy pages — renders inside the frame with a level-one heading that is its name in the current language, a document title of the form "<page name> — Wild Canine Studios" (the home page: "Wild Canine Studios"), and a labelled placeholder saying the page is coming soon ("Coming soon", Spanish "Próximamente").
+- [ ] AC-024 `[auto]`: Each page of the D1 list — home, Portfolio, Services, About, Reviews, FAQ, Contact, Book a session, and the eight policy pages — renders inside the frame with a level-one heading that is its name in the current language, a document title of the form "<page name> — Wild Canine Studios" (the home page: "Wild Canine Studios"), and a labelled placeholder saying the page is coming soon ("Coming soon", Spanish "Próximamente"). The booking page alone adds one line, "Until booking opens, write to info@wildcaninestudios.com" (Spanish "Mientras tanto, escríbanos a info@wildcaninestudios.com"), with the address as a `mailto:` link.
 - [ ] AC-025 `[auto]`: Every link in the header and footer of every page, in both languages, leads to a page that answers with status 200; none leads to a not-found page.
 - [ ] AC-026 `[auto]`: The stub pages show no invented content: no photos of past work, prices, reviews, policy wording or studio details beyond the frame's texts (idea decision 35).
 

@@ -6,7 +6,7 @@
 | -------- | ---------- | ---- | ----- |
 | Research | ➖ Optional |      |       |
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 36 criteria (28 auto, 8 device); decisions D1–D3 |
-| UX       | ⏳ Pending  |      | Screens (SVG) approved by the user before Plan and Build; ➖ Not needed when the feature has no user interface |
+| UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 10 screens; usability review (4 + 2 findings fixed) and visual review (9 + 5 findings fixed); stories amended (AC-005, 010, 011, 013, 014, 024) |
 | Plan     | ⏳ Pending  |      | Approved by the user before any code is written |
 | Build    | ⏳ Pending  |      | 0 of N tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
@@ -48,3 +48,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Reason**: [why]
 **Impact**: [tasks or phases that must re-run]
 ```
+
+### Amendment — 2026-12-04
+**Changed**: `stories.md` AC-005, AC-010, AC-011, AC-013, AC-014, AC-024; screens 01–10 in `spec/design/features/F-05-site-frame-and-languages/`
+**Reason**: Approved by the owner at the UX review with Claude's recommendations: the full navigation does not fit below 1024 px and AC-013 already expected the menu on a 768 px tablet, so the menu breakpoint moves from 760 px to below 1024 px with a compact header from 1024 to 1279 px; 16 px navigation in both languages; the language switch in the phone header; a tap on the dimmed page closes the menu; the booking stub gives the studio email.
+**Impact**: UX screens updated before Plan; no task planned yet.

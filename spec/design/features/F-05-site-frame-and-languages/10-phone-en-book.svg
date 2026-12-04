@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="t d">
+<title id="t">F-05 10 Phone, English: Book a session (stub page)</title>
+<desc id="d">/book on a phone. /book until F-13: heading and the "Coming soon" placeholder; nothing else is invented: no form, prices or dates (idea decision 35). One line with the studio email as a mailto: link, only on this stub. Document title "Book a session — Wild Canine Studios"; in Spanish "Reservar sesión" with "Mientras tanto, escríbanos a …".</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect width="390" height="844" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="64" fill="#FBF6EE"/>
+<line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="18" y="12" width="40" height="40"/>
+<text x="70" y="35" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="71" y="51" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="3.3">STUDIOS</text>
+<rect x="212" y="10" width="88" height="44" rx="22" fill="none" stroke="#E2D4C1"/>
+<rect x="212" y="10" width="44" height="44" rx="22" fill="#2B2118"/>
+<text x="234" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">EN</text>
+<text x="278" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">ES</text>
+<rect x="308" y="10" width="64" height="44" rx="22" fill="none" stroke="#2B2118" stroke-width="2"/>
+<text x="340" y="36" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Menu</text>
+<text x="18" y="135" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="36" font-weight="600" fill="#2B2118" text-anchor="start">Book a session</text>
+<rect x="18" y="164" width="354" height="60" rx="8" fill="#FFF3D6" stroke="#E8A33D" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="30" y="190" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#7A4F00" text-anchor="start" letter-spacing="1.04">PLACEHOLDER</text>
+<text x="131" y="190" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#7A4F00" text-anchor="start">Coming soon: this page is</text>
+<text x="131" y="212" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#7A4F00" text-anchor="start">being written.</text>
+<text x="18" y="256" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#2B2118" text-anchor="start">Until booking opens, write to</text>
+<text x="18" y="282" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#2F4A3A" text-anchor="start" text-decoration="underline">info@wildcaninestudios.com</text>
+<rect x="18" y="312" width="354" height="272" rx="10" fill="#EEF3FF" stroke="#1D4ED8" stroke-dasharray="5 4"/>
+<text x="34" y="338" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start" letter-spacing="0.4">Notes for review (not part of the page)</text>
+<circle cx="44" cy="357" r="10" fill="#1D4ED8"/>
+<text x="44" y="362" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="62" y="362" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">/book until F-13: heading and the</text>
+<text x="62" y="382" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">"Coming soon" placeholder. Nothing else</text>
+<text x="62" y="402" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">is invented: no form, prices or dates (idea</text>
+<text x="62" y="422" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">decision 35).</text>
+<circle cx="44" cy="445" r="10" fill="#1D4ED8"/>
+<text x="44" y="450" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="62" y="450" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">One line with the studio email as a</text>
+<text x="62" y="470" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">mailto: link, only on this stub.</text>
+<circle cx="44" cy="493" r="10" fill="#1D4ED8"/>
+<text x="44" y="498" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="62" y="498" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Document title "Book a session — Wild</text>
+<text x="62" y="518" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Canine Studios"; in Spanish "Reservar</text>
+<text x="62" y="538" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">sesión" with "Mientras tanto, escríbanos</text>
+<text x="62" y="558" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">a …".</text>
+<g transform="translate(0 116)">
+<rect x="0" y="508" width="390" height="220" fill="#2B2118"/>
+<g transform="translate(18 548) scale(0.5714)"><use href="#mark" xlink:href="#mark" x="4" y="4" width="112" height="112"/><text x="132" y="66" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="44" font-weight="600" fill="#FBF6EE" text-anchor="start">Wild Canine</text><text x="134" y="96" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="700" fill="#E8A33D" text-anchor="start" letter-spacing="9">STUDIOS</text></g>
+<text x="18" y="641" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Calm handling of dogs and fast delivery.</text>
+<text x="18" y="705" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">WHERE WE SHOOT</text>
+</g>
+<g class="note-marker"><circle cx="372" cy="140" r="11" fill="#1D4ED8"/><text x="372" y="145" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text></g>
+<g class="note-marker"><circle cx="372" cy="270" r="11" fill="#1D4ED8"/><text x="372" y="275" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text></g>
+</svg>

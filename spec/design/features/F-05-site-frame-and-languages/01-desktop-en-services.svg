@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1004" viewBox="0 0 1280 1004" role="img" aria-labelledby="t d">
+<title id="t">F-05 01 Desktop, English: Services (stub page)</title>
+<desc id="d">/services: Services. Logo: the mark and "Wild Canine Studios"; links to the home page of the current language (/). Accessible name "Wild Canine Studios, home". Main navigation in this order. The current page (Services) is rust on sand with aria-current="page"; no other link has it. Language switch: EN is current (dark, not a link). ES links to /es/services, the same page in Spanish; a query string is kept. "Book a session" links to /book on every page. Header stays at the top while the page scrolls. Stub (until F-06): level-one heading with the page name and a labelled "Coming soon" placeholder. Document title "Services — Wild Canine Studios". Service area: the statement from core (SERVICE_AREA), in the page's language. Phone and Instagram: labelled placeholders until the owner adds them (idea decision 25). Eight policy links, in this order, to /policies/booking … /policies/privacy.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect width="1280" height="1004" fill="#FBF6EE"/>
+
+<rect x="0" y="0" width="1280" height="76" fill="#FBF6EE"/>
+<line x1="0" y1="76.5" x2="1280" y2="76.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="74" y="14" width="48" height="48"/>
+<text x="134" y="41" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="135" y="57" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="3.3">STUDIOS</text>
+<rect x="1042" y="14" width="164" height="48" rx="24.0" fill="#A4471F"/>
+<text x="1124" y="43" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Book a session</text>
+<rect x="946" y="23" width="72" height="30" rx="15.0" fill="none" stroke="#E2D4C1"/>
+<rect x="946" y="23" width="36" height="30" rx="15.0" fill="#2B2118"/>
+<text x="964" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">EN</text>
+<text x="1000" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">ES</text>
+<text x="504" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Portfolio</text>
+<rect x="551" y="22" width="82" height="34" rx="8" fill="#EFE3D2"/>
+<text x="592" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#A4471F" text-anchor="middle">Services</text>
+<text x="669" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">About</text>
+<text x="746" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Reviews</text>
+<text x="815" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">FAQ</text>
+<text x="883" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Contact</text>
+<text x="74" y="173" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="48" font-weight="600" fill="#2B2118" text-anchor="start">Services</text>
+<rect x="74" y="204" width="467" height="38" rx="8" fill="#FFF3D6" stroke="#E8A33D" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="86" y="230" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#7A4F00" text-anchor="start" letter-spacing="1.04">PLACEHOLDER</text>
+<text x="187" y="230" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#7A4F00" text-anchor="start">Coming soon: this page is being written.</text>
+<rect x="694" y="116" width="512" height="472" rx="10" fill="#EEF3FF" stroke="#1D4ED8" stroke-dasharray="5 4"/>
+<text x="710" y="142" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start" letter-spacing="0.4">Notes for review (not part of the page)</text>
+<circle cx="720" cy="161" r="10" fill="#1D4ED8"/>
+<text x="720" y="166" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="738" y="166" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Logo: the mark and "Wild Canine Studios"; links to the home</text>
+<text x="738" y="186" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">page of the current language (/). Accessible name "Wild Canine</text>
+<text x="738" y="206" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Studios, home".</text>
+<circle cx="720" cy="229" r="10" fill="#1D4ED8"/>
+<text x="720" y="234" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="738" y="234" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Main navigation in this order. The current page (Services) is</text>
+<text x="738" y="254" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">rust on sand with aria-current="page"; no other link has it.</text>
+<circle cx="720" cy="277" r="10" fill="#1D4ED8"/>
+<text x="720" y="282" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="738" y="282" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Language switch: EN is current (dark, not a link). ES links to</text>
+<text x="738" y="302" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">/es/services, the same page in Spanish; a query string is kept.</text>
+<circle cx="720" cy="325" r="10" fill="#1D4ED8"/>
+<text x="720" y="330" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="738" y="330" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">"Book a session" links to /book on every page. Header stays at</text>
+<text x="738" y="350" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">the top while the page scrolls.</text>
+<circle cx="720" cy="373" r="10" fill="#1D4ED8"/>
+<text x="720" y="378" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="738" y="378" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Stub (until F-06): level-one heading with the page name and a</text>
+<text x="738" y="398" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">labelled "Coming soon" placeholder. Document title "Services —</text>
+<text x="738" y="418" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Wild Canine Studios".</text>
+<circle cx="720" cy="441" r="10" fill="#1D4ED8"/>
+<text x="720" y="446" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="738" y="446" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Service area: the statement from core (SERVICE_AREA), in the</text>
+<text x="738" y="466" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">page's language.</text>
+<circle cx="720" cy="489" r="10" fill="#1D4ED8"/>
+<text x="720" y="494" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="738" y="494" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Phone and Instagram: labelled placeholders until the owner adds</text>
+<text x="738" y="514" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">them (idea decision 25).</text>
+<circle cx="720" cy="537" r="10" fill="#1D4ED8"/>
+<text x="720" y="542" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="738" y="542" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Eight policy links, in this order, to /policies/booking …</text>
+<text x="738" y="562" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">/policies/privacy.</text>
+<rect x="0" y="644" width="1280" height="360" fill="#2B2118"/>
+<g transform="translate(74 700) scale(0.5714)"><use href="#mark" xlink:href="#mark" x="4" y="4" width="112" height="112"/><text x="132" y="66" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="44" font-weight="600" fill="#FBF6EE" text-anchor="start">Wild Canine</text><text x="134" y="96" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="700" fill="#E8A33D" text-anchor="start" letter-spacing="9">STUDIOS</text></g>
+<text x="74" y="793" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Calm handling of dogs and fast</text>
+<text x="74" y="815" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">delivery.</text>
+<text x="395" y="714" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">WHERE WE SHOOT</text>
+<text x="395" y="744" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Sessions take place on</text>
+<text x="395" y="767" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">location in Buffalo Grove,</text>
+<text x="395" y="790" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Illinois and nearby suburbs</text>
+<text x="395" y="813" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">(up to 30 miles), at no travel</text>
+<text x="395" y="836" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">fee.</text>
+<text x="668" y="714" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">SAY HELLO</text>
+<text x="668" y="744" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">info@wildcaninestudios.com</text>
+<text x="668" y="776" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Phone:</text>
+<rect x="754" y="761" width="170" height="21" rx="6" fill="none" stroke="#F2C477" stroke-dasharray="4 3"/>
+<text x="761" y="776" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#F2C477" text-anchor="start">Placeholder: to be added</text>
+<text x="668" y="808" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Instagram:</text>
+<rect x="754" y="793" width="170" height="21" rx="6" fill="none" stroke="#F2C477" stroke-dasharray="4 3"/>
+<text x="761" y="808" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#F2C477" text-anchor="start">Placeholder: to be added</text>
+<text x="965" y="714" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">POLICIES</text>
+<text x="965" y="744" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Booking policies</text>
+<text x="965" y="774" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Session rules and safety</text>
+<text x="965" y="804" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Liability</text>
+<text x="965" y="834" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Photo release</text>
+<text x="965" y="864" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Gallery and download rules</text>
+<text x="965" y="894" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Review policy</text>
+<text x="965" y="924" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Site terms</text>
+<text x="965" y="954" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Privacy policy</text>
+<g class="note-marker"><circle cx="82" cy="12" r="11" fill="#1D4ED8"/><text x="82" y="17" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text></g>
+<g class="note-marker"><circle cx="592" cy="70" r="11" fill="#1D4ED8"/><text x="592" y="75" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text></g>
+<g class="note-marker"><circle cx="982" cy="12" r="11" fill="#1D4ED8"/><text x="982" y="17" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text></g>
+<g class="note-marker"><circle cx="1196" cy="12" r="11" fill="#1D4ED8"/><text x="1196" y="17" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text></g>
+<g class="note-marker"><circle cx="60" cy="150" r="11" fill="#1D4ED8"/><text x="60" y="155" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text></g>
+<g class="note-marker"><circle cx="381" cy="708" r="11" fill="#1D4ED8"/><text x="381" y="713" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">6</text></g>
+<g class="note-marker"><circle cx="654" cy="772" r="11" fill="#1D4ED8"/><text x="654" y="777" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">7</text></g>
+<g class="note-marker"><circle cx="951" cy="708" r="11" fill="#1D4ED8"/><text x="951" y="713" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">8</text></g>
+</svg>
