@@ -314,8 +314,9 @@ describe("repository imports", () => {
   });
 
   it.each([
-    ["packages/server/src/readers.ts", "./repositories/memory"],
-    ["packages/server/src/catalog.ts", "./repositories/types"],
+    [serverFile, "./repositories/memory"],
+    ["packages/server/src/content.ts", "./repositories/types"],
+    ["packages/server/src/seed.ts", "./repositories/memory-policies"],
     ["packages/server/src/email/send.ts", "../repositories/types"],
     ["packages/server/src/content-extra/read.ts", "../repositories/types"],
     [

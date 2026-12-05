@@ -1,8 +1,8 @@
 import { readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FEATURED_PHOTOS } from "@wcs/server";
 import { describe, expect, it } from "vitest";
+import { launchPhotos } from "./content-helpers";
 
 const publicDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 
@@ -36,12 +36,19 @@ function jpegSize(bytes: Buffer): { width: number; height: number } {
 }
 
 describe("F-06 portfolio photos", () => {
-  it("F-06 AC-003 the mock has 6 photos", () => {
-    expect(FEATURED_PHOTOS).toHaveLength(6);
+  it("F-06 AC-003 the launch content has 6 photos with distinct ids", () => {
+    expect(launchPhotos).toHaveLength(6);
+    expect(new Set(launchPhotos.map((photo) => photo.id)).size).toBe(6);
   });
 
-  for (const photo of FEATURED_PHOTOS) {
-    it(`F-06 AC-003 ${photo.imagePath} exists, is a JPEG of at most 1600 px and 400 KB, and matches the mock's size`, () => {
+  for (const photo of launchPhotos) {
+    it(`F-06 AC-003 ${photo.id} has a description in both languages, each its own`, () => {
+      expect(photo.description.en.trim()).not.toBe("");
+      expect(photo.description.es.trim()).not.toBe("");
+      expect(photo.description.en).not.toBe(photo.description.es);
+    });
+
+    it(`F-06 AC-003 ${photo.imagePath} exists, is a JPEG of at most 1600 px and 400 KB, and matches its record's size`, () => {
       const file = join(publicDir, photo.imagePath);
       expect(statSync(file).size).toBeLessThanOrEqual(maxBytes);
       const size = jpegSize(readFileSync(file));

@@ -16,7 +16,7 @@ import {
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { FEATURED_PHOTOS } from "../src/portfolio";
+import { FEATURED_PHOTOS } from "../src/seed/featured-photos";
 import {
   launchDocuments,
   SEED_CONTENT_DIR,

@@ -1,25 +1,13 @@
-import type { Id, LocalizedText } from "@wcs/core";
+import type { PortfolioPhotoDocument } from "@wcs/core";
 
-/** A photo of the portfolio, as the public pages show it. */
-export interface PortfolioPhoto {
-  readonly id: Id;
-  /** The image's path under the web app's public folder. */
-  readonly imagePath: string;
-  /** In pixels. */
-  readonly width: number;
-  /** In pixels. */
-  readonly height: number;
-  readonly description: LocalizedText;
-}
-
-/** Reads the best photos for the home page (F-06 D1). */
-export interface PortfolioReader {
-  /** The best photos, in their order. */
-  featuredPhotos(): Promise<readonly PortfolioPhoto[]>;
-}
+/** A launch photo: the record without its place and state among the photos. */
+type LaunchPhoto = Pick<
+  PortfolioPhotoDocument,
+  "id" | "imagePath" | "width" | "height" | "description"
+>;
 
 /** The photographer's own photos from the F-02 prototype (F-06 D3). */
-export const FEATURED_PHOTOS: readonly PortfolioPhoto[] = [
+export const FEATURED_PHOTOS: readonly LaunchPhoto[] = [
   {
     id: "dog-09",
     imagePath: "/portfolio/dog-09.jpg",
@@ -81,10 +69,3 @@ export const FEATURED_PHOTOS: readonly PortfolioPhoto[] = [
     },
   },
 ];
-
-/** The in-memory portfolio until F-10 stores it in the database. */
-export function createPortfolioMock(
-  photos: readonly PortfolioPhoto[] = FEATURED_PHOTOS,
-): PortfolioReader {
-  return { featuredPhotos: () => Promise.resolve(photos) };
-}
