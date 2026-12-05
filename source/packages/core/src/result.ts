@@ -55,6 +55,11 @@ export const ERROR_CODES = [
   "invalid_rating",
   "invalid_version",
   "invalid_status",
+  "invalid_url",
+  "invalid_handle",
+  "invalid_document_type",
+  "unknown_id",
+  "unknown_field",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

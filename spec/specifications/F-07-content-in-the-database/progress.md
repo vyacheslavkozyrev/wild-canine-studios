@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 1 of 23 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 2 of 23 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -26,12 +26,19 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
 | T001 | F-07 decisions recorded in `architecture.md` §5 and decision 30 | 0 findings | 2479 passed (81 files) |
+| T002 | Studio settings and page text document schemas in `core` | 0 blockers, 0 warnings; 1 suggestion deferred to T008 | 2543 passed (82 files) |
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- T002 `source/packages/core/src/content-documents.ts:91` (`closedObject`): the strict studio settings schema refuses Cosmos DB's system properties (`_rid`, `_self`, `_etag`, `_attachments`, `_ts`) as `unknown_field`, so a document read back from Cosmos DB would fail the check. Not changed in `core` (storage metadata is the adapter's concern); T008 must strip those properties before calling `validateStudioSettingsDocument`, and its fake container should return them.
+
+---
+
+- T013 (from T002): the studio settings schema refuses unknown fields; `SERVICE_AREA.travelFeeCents` is not part of the document and must be left out of the seed document.
 
 ---
 

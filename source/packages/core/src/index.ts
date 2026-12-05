@@ -17,6 +17,7 @@ export * from "./review";
 export * from "./service-area";
 export * from "./studio";
 export * from "./content";
+export * from "./content-documents";
 export * from "./schemas/signature";
 export * from "./schemas/booking-request";
 export * from "./schemas/approval";
