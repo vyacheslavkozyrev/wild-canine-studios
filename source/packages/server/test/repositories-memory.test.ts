@@ -1,0 +1,86 @@
+import { describe, expect, it } from "vitest";
+import {
+  validatePageTextDocument,
+  validatePortfolioPhotoDocument,
+  validatePricingSettingsDocument,
+  validateServiceDocument,
+  validateStudioSettingsDocument,
+} from "@wcs/core";
+import {
+  createMemoryPageTextRepository,
+  createMemoryPortfolioPhotoRepository,
+  createMemoryPricingSettingsRepository,
+  createMemoryServiceRepository,
+  createMemoryStudioSettingsRepository,
+} from "../src/index";
+import {
+  pageTextContract,
+  portfolioPhotoContract,
+  pricingSettingsContract,
+  serviceContract,
+  studioSettingsContract,
+} from "./contracts/document-repositories";
+import * as samples from "./contracts/samples";
+
+describe("F-07 AC-005 in-memory repositories", () => {
+  studioSettingsContract(createMemoryStudioSettingsRepository);
+  pageTextContract(createMemoryPageTextRepository);
+  serviceContract(createMemoryServiceRepository);
+  pricingSettingsContract(createMemoryPricingSettingsRepository);
+  portfolioPhotoContract(createMemoryPortfolioPhotoRepository);
+
+  it("F-07 AC-005 keeps its own copy of a document written or read", async () => {
+    const repository = createMemoryServiceRepository();
+    const [sample] = samples.services;
+    if (sample === undefined) throw new Error("no service samples");
+    const name = { ...sample.name };
+    await repository.put({ ...sample, name });
+    name.en = "Changed";
+    const read = await repository.get(sample.id);
+    if (!read.ok || read.value === null) throw new Error("sample not stored");
+    Object.assign(read.value.name, { en: "Changed again" });
+    expect(await repository.get(sample.id)).toEqual({
+      ok: true,
+      value: sample,
+    });
+  });
+});
+
+describe("F-07 AC-006 contract samples", () => {
+  const cases: readonly [
+    string,
+    readonly unknown[],
+    (input: unknown) => { ok: boolean },
+  ][] = [
+    [
+      "studio settings",
+      [samples.studioSettings],
+      validateStudioSettingsDocument,
+    ],
+    [
+      "pricing settings",
+      [samples.pricingSettings],
+      validatePricingSettingsDocument,
+    ],
+    ["page text", samples.pageTexts, validatePageTextDocument],
+    [
+      "service",
+      [...samples.services, ...samples.tiedServices],
+      validateServiceDocument,
+    ],
+    [
+      "portfolio photo",
+      [...samples.portfolioPhotos, ...samples.tiedPortfolioPhotos],
+      validatePortfolioPhotoDocument,
+    ],
+  ];
+
+  it.each(cases)(
+    "F-07 AC-006 %s samples are valid by their core schema, so the emulator run can use them",
+    (_name, documents, validate) => {
+      for (const document of documents) {
+        expect(validate(document).ok).toBe(true);
+      }
+    },
+  );
+});

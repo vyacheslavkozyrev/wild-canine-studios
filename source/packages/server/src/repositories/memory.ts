@@ -1,0 +1,71 @@
+import {
+  PAGE_TEXT_IDS,
+  type PageTextDocument,
+  type PortfolioPhotoDocument,
+  type ServiceDocument,
+} from "@wcs/core";
+import type {
+  CollectionRepository,
+  PageTextRepository,
+  PortfolioPhotoRepository,
+  PricingSettingsRepository,
+  ServiceRepository,
+  SingletonRepository,
+  StudioSettingsRepository,
+} from "./types";
+
+// The in-memory repositories, for the tests and for local work without the
+// emulator (architecture decision 30). Each keeps its own copies, so a caller
+// changing an object it wrote or read never changes what is stored.
+
+const succeed = <T>(value: T) => Promise.resolve({ ok: true as const, value });
+
+function memorySingleton<Doc>(): SingletonRepository<Doc> {
+  let stored: Doc | null = null;
+  return {
+    get: () => succeed(structuredClone(stored)),
+    put: (document) => {
+      stored = structuredClone(document);
+      return succeed(structuredClone(document));
+    },
+  };
+}
+
+function memoryCollection<Doc extends { readonly id: Id }, Id extends string>(
+  compare: (a: Doc, b: Doc) => number,
+): CollectionRepository<Doc, Id> {
+  const stored = new Map<Id, Doc>();
+  return {
+    get: (id) => succeed(structuredClone(stored.get(id) ?? null)),
+    list: () => succeed(structuredClone([...stored.values()].sort(compare))),
+    put: (document) => {
+      stored.set(document.id, structuredClone(document));
+      return succeed(structuredClone(document));
+    },
+  };
+}
+
+const byId = (a: { id: string }, b: { id: string }) =>
+  a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+
+export const createMemoryStudioSettingsRepository =
+  (): StudioSettingsRepository => memorySingleton();
+
+export const createMemoryPricingSettingsRepository =
+  (): PricingSettingsRepository => memorySingleton();
+
+export const createMemoryPageTextRepository = (): PageTextRepository =>
+  memoryCollection<PageTextDocument, PageTextDocument["id"]>(
+    (a, b) => PAGE_TEXT_IDS.indexOf(a.id) - PAGE_TEXT_IDS.indexOf(b.id),
+  );
+
+export const createMemoryServiceRepository = (): ServiceRepository =>
+  memoryCollection<ServiceDocument, string>(
+    (a, b) => a.sortOrder - b.sortOrder || byId(a, b),
+  );
+
+export const createMemoryPortfolioPhotoRepository =
+  (): PortfolioPhotoRepository =>
+    memoryCollection<PortfolioPhotoDocument, string>(
+      (a, b) => a.order - b.order || byId(a, b),
+    );
