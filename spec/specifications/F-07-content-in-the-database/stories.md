@@ -9,7 +9,7 @@ Decisions from Specify (owner, 2026-12-05):
 - **D2 — Policy versions are published, with a separate legal review flag.** A policy version has a `status` (`draft`: being written, not public; `published`: the one the site shows; `retired`: replaced, still readable) and a `legalReview` (`pending` or `reviewed`). The "under legal review" banner (F-06 AC-024) shows while the published version's `legalReview` is `pending`. The seed stores the eight launch policies as `v0.1`, `published`, `legalReview: pending`. After the attorney's review the owner publishes a new version marked `reviewed`.
 - **D3 — The seed creates missing documents only.** The seed script creates each launch document that does not exist yet, never overwrites one that does (so an edit made by the photographer is kept), and reports what it created and what it kept. It is safe to run again, on the emulator or on the develop database.
 - **D4 — No change routes until F-08.** F-07 adds public read routes only. The change functions in `server` are called by the seed script and the tests; F-08 adds the admin change routes together with the admin role.
-- **D5 — A failed read keeps the cached page, else 503.** A page already cached keeps being served when the database fails. A page not cached yet answers with the site's error page in the request's language and status 503, and that answer is not cached, so the next request tries again. The log line names the document type and an error code only.
+- **D5 — A failed read keeps the cached page, else an error.** A page already cached keeps being served when the database fails. A page not cached yet answers with the site's error page in the request's language and status 500 (503 for the API routes; amended 2026-12-05), and that answer is not cached, so the next request tries again. The log line names the document type and an error code only.
 - **D6 — Images stay files for now.** The featured photos' image files stay in `source/apps/web/public/portfolio/`; the database holds each photo's record (path, size, descriptions, order, published, best photo). F-10 moves portfolio images to Blob Storage.
 - **D7 — Three containers.** The content documents live in one database (`wcs`, F-03) in three containers: `content` (studio settings, page texts, policy versions; partition key `/type`, so a policy's publish and the retiring of its previous version are one transactional batch), `catalog` (services and pricing settings; partition key `/type`) and `portfolio` (photos; partition key `/id`). They share the database's free throughput.
 
@@ -99,7 +99,7 @@ Every automated test names the feature and criterion it covers (`F-07 AC-003`).
 - [ ] AC-017 `[auto]`: A function in `server` returns the version a signature records (F-15): the current published version of a policy, the same for both languages; it replaces F-06's `web` function (F-06 AC-025).
 - [ ] AC-018 `[auto]`: Pages, layouts and components of `web` import neither a repository module, `@azure/cosmos` nor the site's own `/api` routes; they call the read functions. A lint rule enforces it (checked with sample files), next to the existing `"use client"` rule.
 - [ ] AC-019 `[auto]`: The public pages are rendered on their first request and cached with the cache tags of AC-013: `next build` succeeds with no `COSMOS_*` variable set and reads no database, and after a change function runs, the next request of a tagged page renders with the new value (tested with the in-memory repositories and the tag revalidator).
-- [ ] AC-020 `[auto]`: When a read function returns `unavailable` or `invalid_document`, or a required document (studio settings, a page text, a published policy) is `not_found`, a page not yet cached answers with the site's error page in the request's language and status 503, and the answer is not cached; the next request reads again. The log line holds the document type and the error code, and no content, key or endpoint secret.
+- [ ] AC-020 `[auto]`: When a read function returns `unavailable` or `invalid_document`, or a required document (studio settings, a page text, a published policy) is `not_found`, a page not yet cached answers with the site's error page in the request's language and status 500 (Next.js gives a page no way to choose its status; amended at plan approval), and the answer is not cached; the next request reads again. The log line holds the document type and the error code, and no content, key or endpoint secret.
 
 ### US-005: Public read routes
 
@@ -183,6 +183,6 @@ Every automated test names the feature and criterion it covers (`F-07 AC-003`).
 | D2 published versions with a legal review flag | AC-001, AC-004, AC-016, AC-023 |
 | D3 seed creates missing documents only | AC-024 |
 | D4 no change routes until F-08 | AC-022 |
-| D5 a failed read keeps the cached page, else 503 | AC-020, AC-022 |
+| D5 a failed read keeps the cached page, else an error | AC-020, AC-022 |
 | D6 images stay files | AC-001, AC-023 |
 | D7 three containers | AC-005, AC-007, AC-023, AC-028 |
