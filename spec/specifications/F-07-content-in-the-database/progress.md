@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 16 of 23 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 16 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -100,6 +100,11 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: size guard for T015 only; T015 scope
 **Reason**: T015 is 683 changed lines against the 400-line guard; the user accepted it as one task. It also adds `afterFiles` rewrites in `next.config.ts` (unknown language segments, plain `/api`, unknown policy ids → `app/global-not-found.tsx`) so F-05 AC-022's server-rendered 404 still holds once `[locale]` renders on demand, and traces `server/seed/content/` into the standalone output until T021.
 **Impact**: none on later tasks; T021 removes the tracing include.
+
+### Amendment — 2026-12-05 (T017 split)
+**Changed**: `plan.md` — T017 split into T017a (catalog values and text loaders), T017b (home and services texts, best photos), T017c (the two endpoints), T017d (remove F-06's readers); 26 tasks
+**Reason**: T017 as one task was 941 changed lines (removing `readers()` reaches the about, FAQ and contact pages and about 12 test files); the user chose the split.
+**Impact**: Build continues with T017a; the criteria covered are unchanged.
 
 ```
 ### Amendment — YYYY-MM-DD
