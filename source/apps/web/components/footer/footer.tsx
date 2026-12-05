@@ -1,22 +1,23 @@
-import { SERVICE_AREA } from "@wcs/core";
+import { SERVICE_AREA, STUDIO, type StudioSettings } from "@wcs/core";
 import { hasLocale, useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "../../i18n/navigation";
 import { routing } from "../../i18n/routing";
 import { policyPages } from "../../site/pages";
+import { instagramHref, phoneHref } from "../../site/studio-links";
 import styles from "./footer.module.css";
 
 // The shared footer of every page (F-05 US-002, screens 01, 02, 04, 07): the
 // logo on dark and the message, the service area statement from `core`, the
-// email with Phone and Instagram as labelled placeholders (idea decision 25),
-// and the eight policy links of the D1 list. No other studio detail (AC-008).
-export function Footer() {
+// email, Phone and Instagram from the studio settings (F-06 D8: labelled
+// placeholders while empty, idea decision 25; links once set, screen 10), and
+// the eight policy links of the D1 list. No other studio detail (AC-008).
+export function Footer({ studio = STUDIO }: { studio?: StudioSettings }) {
   const t = useTranslations();
   const locale = useLocale();
   const language = hasLocale(routing.locales, locale)
     ? locale
     : routing.defaultLocale;
-  const email = t("Brand.email");
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
@@ -41,17 +42,38 @@ export function Footer() {
             {t("Footer.contactHeading")}
           </h2>
           <p className={styles.text}>
-            <a className={styles.link} href={`mailto:${email}`}>
-              {email}
+            <a className={styles.link} href={`mailto:${studio.email}`}>
+              {studio.email}
             </a>
           </p>
           <p className={styles.contactLine}>
             <span className={styles.label}>{t("Footer.phoneLabel")}</span>{" "}
-            <span className={styles.placeholder}>{t("Footer.toBeAdded")}</span>
+            {studio.phone ? (
+              <a className={styles.link} href={phoneHref(studio.phone)}>
+                {studio.phone}
+              </a>
+            ) : (
+              <span className={styles.placeholder}>
+                {t("Footer.toBeAdded")}
+              </span>
+            )}
           </p>
           <p className={styles.contactLine}>
             <span className={styles.label}>{t("Footer.instagramLabel")}</span>{" "}
-            <span className={styles.placeholder}>{t("Footer.toBeAdded")}</span>
+            {studio.instagramHandle ? (
+              <a
+                className={styles.link}
+                href={instagramHref(studio.instagramHandle)}
+              >
+                {t("Footer.instagramHandle", {
+                  handle: studio.instagramHandle,
+                })}
+              </a>
+            ) : (
+              <span className={styles.placeholder}>
+                {t("Footer.toBeAdded")}
+              </span>
+            )}
           </p>
         </section>
         <nav aria-labelledby="footer-policies">

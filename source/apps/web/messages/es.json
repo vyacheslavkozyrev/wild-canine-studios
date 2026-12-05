@@ -1,7 +1,6 @@
 {
   "Brand": {
     "name": "Wild Canine Studios",
-    "email": "info@wildcaninestudios.com",
     "logoName": "Wild Canine",
     "logoSub": "Studios"
   },
@@ -42,6 +41,7 @@
     "policiesHeading": "Políticas",
     "phoneLabel": "Teléfono:",
     "instagramLabel": "Instagram:",
+    "instagramHandle": "@{handle}",
     "toBeAdded": "Pendiente: se añadirá"
   },
   "Pages": {

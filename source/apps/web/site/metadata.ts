@@ -1,11 +1,13 @@
+import { STUDIO } from "@wcs/core";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getPathname } from "../i18n/navigation";
 import { routing, type Locale } from "../i18n/routing";
 import type { SitePage } from "./pages";
 
-// The apex domain serves the site (architecture.md §6 decision 24).
-export const siteUrl = "https://wildcaninestudios.com";
+// The apex domain serves the site (architecture.md §6 decision 24), from the
+// studio settings (F-06 D8).
+export const siteUrl = STUDIO.siteUrl;
 
 /** The full address of a page in one language (`/services` → `…/es/services`). */
 export function pageAddress(page: SitePage, locale: Locale): string {

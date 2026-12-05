@@ -1,5 +1,5 @@
 import { cleanup, screen, within } from "@testing-library/react";
-import { SERVICE_AREA } from "@wcs/core";
+import { SERVICE_AREA, STUDIO, type StudioSettings } from "@wcs/core";
 import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import LocaleLayout from "../app/[locale]/layout";
@@ -69,9 +69,20 @@ const texts = {
 
 const locales = ["en", "es"] as const;
 
-function renderFooter(locale: (typeof locales)[number]) {
-  return renderInLocale(locale, <Footer />);
+function renderFooter(
+  locale: (typeof locales)[number],
+  studio?: StudioSettings,
+) {
+  return renderInLocale(locale, <Footer studio={studio} />);
 }
+
+// Sample settings with a phone and a handle (screen 10): not the studio's.
+const sampleStudio: StudioSettings = {
+  ...STUDIO,
+  email: "hello@example.com",
+  phone: "(555) 010-0199",
+  instagramHandle: "sample.handle",
+};
 
 /** What the locale layout puts inside the provider: header, main and footer. */
 async function renderLayout(locale: (typeof locales)[number]) {
@@ -173,6 +184,55 @@ describe("F-05 footer", () => {
         screen.getByRole("contentinfo").querySelectorAll("a"),
       ).map((link) => link.getAttribute("href") ?? "");
       expect(hrefs.filter((href) => /^(tel:|https?:)/.test(href))).toEqual([]);
+    });
+  });
+});
+
+describe("F-06 footer from the studio settings", () => {
+  describe.each(locales)("in %s", (locale) => {
+    const text = texts[locale];
+
+    it("F-06 AC-019 takes the email from the studio settings", () => {
+      renderFooter(locale, sampleStudio);
+      const contact = screen.getByRole("region", { name: text.headings[1] });
+      const email = within(contact).getByRole("link", {
+        name: "hello@example.com",
+      });
+      expect(email.getAttribute("href")).toBe("mailto:hello@example.com");
+      expect(contact.textContent).not.toContain(STUDIO.email);
+    });
+
+    it("F-06 AC-019 shows a set phone as a tel: link and a set handle as an Instagram link", () => {
+      renderFooter(locale, sampleStudio);
+      const contact = screen.getByRole("region", { name: text.headings[1] });
+      const phone = within(contact).getByRole("link", {
+        name: "(555) 010-0199",
+      });
+      expect(phone.getAttribute("href")).toBe("tel:5550100199");
+      const handle = within(contact).getByRole("link", {
+        name: "@sample.handle",
+      });
+      expect(handle.getAttribute("href")).toBe(
+        "https://www.instagram.com/sample.handle/",
+      );
+      expect(contact.textContent).not.toContain(text.placeholder);
+      const lines = Array.from(contact.querySelectorAll("p")).map((line) =>
+        line.textContent?.replace(/\s+/g, " ").trim(),
+      );
+      expect(lines).toEqual([
+        "hello@example.com",
+        `${text.phone} (555) 010-0199`,
+        "Instagram: @sample.handle",
+      ]);
+    });
+
+    it("F-06 AC-021 with the launch settings shows placeholders and no phone or handle", () => {
+      renderFooter(locale);
+      const contact = screen.getByRole("region", { name: text.headings[1] });
+      expect(within(contact).getAllByText(text.placeholder)).toHaveLength(2);
+      expect(within(contact).getAllByRole("link")).toHaveLength(1);
+      expect(contact.querySelector('a[href^="tel:"]')).toBeNull();
+      expect(contact.textContent?.replace(STUDIO.email, "")).not.toContain("@");
     });
   });
 });

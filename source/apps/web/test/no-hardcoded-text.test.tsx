@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
-import { SERVICE_AREA } from "@wcs/core";
+import { SERVICE_AREA, STUDIO } from "@wcs/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import GlobalNotFound, {
   generateMetadata as notFoundMetadata,
@@ -61,12 +61,14 @@ function fragmentsOf(value: string): string[] {
     .filter((part) => part !== "");
 }
 
-/** The texts a page in this language may show: the parts of its messages and
- * the service area statement, which the footer takes from `@wcs/core`. */
+/** The texts a page in this language may show: the parts of its messages, the
+ * service area statement and the studio email, which the frame takes from
+ * `@wcs/core` (F-06 AC-019). */
 function allowedTexts(locale: Locale): Set<string> {
   return new Set([
     ...[...messages[locale].values()].flatMap(fragmentsOf),
     SERVICE_AREA.statement[locale],
+    STUDIO.email,
   ]);
 }
 

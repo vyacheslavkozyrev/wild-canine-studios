@@ -6,10 +6,9 @@ import { describe, expect, it } from "vitest";
 type Flat = Map<string, unknown>;
 
 // Texts that are the same in both languages (AC-030): the brand name, the
-// studio email, the language codes and names, and texts made only of those.
+// Instagram handle, the language codes and names, and texts made only of those.
 const sameInBothLanguages = new Set([
   "Brand.name",
-  "Brand.email",
   "Brand.logoName",
   "Brand.logoSub",
   "Metadata.title",
@@ -18,6 +17,7 @@ const sameInBothLanguages = new Set([
   "LanguageSwitch.name.en",
   "LanguageSwitch.name.es",
   "Footer.instagramLabel",
+  "Footer.instagramHandle",
   "Pages.home",
   "NotFound.tag",
 ]);
@@ -116,7 +116,6 @@ describe("F-05 message files", () => {
         "<link>{email}</link>",
       );
     }
-    expect(en.get("Brand.email")).toBe("info@wildcaninestudios.com");
   });
 });
 

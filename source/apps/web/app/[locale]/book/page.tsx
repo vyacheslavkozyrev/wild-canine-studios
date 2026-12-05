@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { STUDIO } from "@wcs/core";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { StubPage } from "../../../components/stub-page";
 import { pageMetadata } from "../../../site/metadata";
@@ -16,12 +17,13 @@ export async function generateMetadata({
 }
 
 // The booking page: a stub until F-13 writes the form, with the one line that
-// tells a visitor how to book meanwhile (F-05 AC-024, screen 10).
+// tells a visitor how to book meanwhile (F-05 AC-024, screen 10); the email
+// comes from the studio settings (F-06 AC-019).
 export default async function BookPage({ params }: BookProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale });
-  const email = t("Brand.email");
+  const email = STUDIO.email;
   return (
     <StubPage page={bookPage}>
       <p>
