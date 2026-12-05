@@ -1,15 +1,23 @@
 import type {
+  DocumentTime,
+  DomainError,
   PageTextDocument,
   PageTextId,
+  PolicyDraftInput,
+  PolicyId,
+  PolicyVersionDocument,
   PortfolioPhotoDocument,
   PricingSettingsDocument,
+  PublishedPolicyVersion,
   ServiceDocument,
   StudioSettingsDocument,
 } from "@wcs/core";
 
 // The repository interfaces of the content documents (architecture decision
 // 30): one per document type, each with an in-memory and a Cosmos DB
-// implementation. A repository applies no rule; it stores and reads.
+// implementation. A repository applies no rule; it stores and reads. The one
+// exception is the policy version repository, which applies the `core` rules
+// to the versions it holds, so a write and its check cannot drift apart.
 
 /** The document types the repositories store, as in each document's `type`. */
 export type DocumentType =
@@ -17,7 +25,8 @@ export type DocumentType =
   | "pageText"
   | "service"
   | "pricingSettings"
-  | "portfolioPhoto";
+  | "portfolioPhoto"
+  | "policyVersion";
 
 /**
  * Why a read or a write failed. It names the document type and a code, never
@@ -67,3 +76,43 @@ export type PricingSettingsRepository =
 /** Lists by order, then by id. */
 export type PortfolioPhotoRepository =
   CollectionRepository<PortfolioPhotoDocument>;
+
+/**
+ * The result of a policy version change: a repository error, or the `core`
+ * rule that refused it (`draft_exists`, `version_not_greater`, `not_a_draft`,
+ * `not_found`, …). A refused change writes nothing.
+ */
+export type PolicyChangeResult<T> =
+  | { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly error: RepositoryError | DomainError };
+
+/** The versions of the policies, applying the rules of `core` to each change. */
+export interface PolicyVersionRepository {
+  /** The versions of one policy, by version (`compareVersions`). */
+  list(
+    policyId: PolicyId,
+  ): Promise<RepositoryResult<readonly PolicyVersionDocument[]>>;
+  get(
+    policyId: PolicyId,
+    version: string,
+  ): Promise<Found<PolicyVersionDocument>>;
+  /** Writes a new draft (`createDraft`). */
+  createDraft(
+    input: PolicyDraftInput,
+    now: DocumentTime,
+  ): Promise<PolicyChangeResult<PolicyVersionDocument>>;
+  /** Replaces a draft's texts and legal review (`editDraft`). */
+  replaceDraft(
+    input: PolicyDraftInput,
+    now: DocumentTime,
+  ): Promise<PolicyChangeResult<PolicyVersionDocument>>;
+  /**
+   * Publishes a draft (`publishDraft`): the published draft and the retired
+   * previous version are written together, or neither is.
+   */
+  publish(
+    policyId: PolicyId,
+    version: string,
+    now: DocumentTime,
+  ): Promise<PolicyChangeResult<PublishedPolicyVersion>>;
+}

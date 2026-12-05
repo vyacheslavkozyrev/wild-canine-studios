@@ -8,6 +8,7 @@ import {
 } from "@wcs/core";
 import {
   createMemoryPageTextRepository,
+  createMemoryPolicyVersionRepository,
   createMemoryPortfolioPhotoRepository,
   createMemoryPricingSettingsRepository,
   createMemoryServiceRepository,
@@ -20,6 +21,7 @@ import {
   serviceContract,
   studioSettingsContract,
 } from "./contracts/document-repositories";
+import { policyVersionContract } from "./contracts/policy-versions";
 import * as samples from "./contracts/samples";
 
 describe("F-07 AC-005 in-memory repositories", () => {
@@ -28,6 +30,7 @@ describe("F-07 AC-005 in-memory repositories", () => {
   serviceContract(createMemoryServiceRepository);
   pricingSettingsContract(createMemoryPricingSettingsRepository);
   portfolioPhotoContract(createMemoryPortfolioPhotoRepository);
+  policyVersionContract(createMemoryPolicyVersionRepository);
 
   it("F-07 AC-005 keeps its own copy of a document written or read", async () => {
     const repository = createMemoryServiceRepository();
@@ -42,6 +45,30 @@ describe("F-07 AC-005 in-memory repositories", () => {
     expect(await repository.get(sample.id)).toEqual({
       ok: true,
       value: sample,
+    });
+  });
+
+  it("F-07 AC-005 keeps its own copy of a policy version written or read", async () => {
+    const repository = createMemoryPolicyVersionRepository();
+    const input = {
+      policyId: "terms" as const,
+      version: "v0.1",
+      legalReview: "pending" as const,
+      title: { en: "Terms", es: "Términos" },
+      body: { en: "Text.", es: "Texto." },
+    };
+    const written = await repository.createDraft(
+      input,
+      "2026-12-05T10:00:00.000Z",
+    );
+    if (!written.ok) throw new Error("draft refused");
+    Object.assign(written.value.title, { en: "Changed" });
+    const read = await repository.get("terms", "v0.1");
+    if (!read.ok || read.value === null) throw new Error("draft not stored");
+    Object.assign(read.value.title, { en: "Changed again" });
+    expect(await repository.get("terms", "v0.1")).toMatchObject({
+      ok: true,
+      value: { title: input.title },
     });
   });
 });

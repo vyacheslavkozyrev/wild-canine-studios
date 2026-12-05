@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 5 of 23 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 6 of 23 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -30,6 +30,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T003 | Policy version schema and draft/publish/retire rules in `core` (692 lines, accepted by the user) | 0 blockers, 2 warnings and 1 suggestion fixed; 1 suggestion deferred to T004 | 2629 passed (83 files) |
 | T004 | Service, pricing settings and portfolio photo documents; shared schema helpers | 0 blockers, 0 warnings, 2 suggestions fixed | 2691 passed (84 files) |
 | T005 | Repository interfaces, in-memory repositories and contract suites for the five simple types (474 lines, accepted by the user) | 1 warning and 3 suggestions fixed | 2717 passed (85 files) |
+| T006 | Policy version repository: interface, in-memory implementation, contract suite | 2 warnings and 1 suggestion fixed | 2732 passed (85 files) |
 
 ---
 

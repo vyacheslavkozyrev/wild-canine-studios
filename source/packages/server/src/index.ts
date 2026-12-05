@@ -3,3 +3,4 @@ export * from "./portfolio";
 export * from "./readers";
 export * from "./repositories/types";
 export * from "./repositories/memory";
+export * from "./repositories/memory-policies";
