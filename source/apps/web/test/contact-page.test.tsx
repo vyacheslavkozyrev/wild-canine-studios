@@ -1,9 +1,6 @@
 import { cleanup, within } from "@testing-library/react";
 import { SERVICE_AREA, STUDIO, type StudioSettingsDocument } from "@wcs/core";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import ContactPage from "../app/[locale]/contact/page";
 import { printsQuoteHref } from "../components/contact/contact";
 import { loadContactText } from "../components/contact/contact-text";
@@ -11,6 +8,7 @@ import {
   launchStudio,
   setCatalogContent,
   setLaunchContent,
+  setPageText,
 } from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
@@ -242,27 +240,14 @@ describe("F-06 no invented studio details", () => {
   );
 });
 
-describe("F-06 contact file", () => {
-  const folders: string[] = [];
-  afterAll(() => {
-    folders.forEach((folder) => {
-      rmSync(folder, { recursive: true, force: true });
-    });
-  });
-
-  function contentFolder(contact: string): string {
-    const root = mkdtempSync(join(tmpdir(), "wcs-contact-"));
-    folders.push(root);
-    mkdirSync(join(root, "en"));
-    writeFileSync(join(root, "en", "contact.md"), contact);
-    return root;
-  }
-
-  it("F-06 AC-020 reads the heading, the intro and the prints card", async () => {
-    const root = contentFolder(
-      "# Hello\n\nWrite to us.\n\n## Prints\n\nAsk for a quote.",
+describe("F-07 contact text from the database", () => {
+  it("F-07 AC-015 F-06 AC-020 reads the heading, the intro and the prints card", async () => {
+    await setPageText(
+      "contact",
+      "en",
+      () => "# Hello\n\nWrite to us.\n\n## Prints\n\nAsk for a quote.",
     );
-    expect(await loadContactText("en", root)).toEqual({
+    expect(await loadContactText("en")).toEqual({
       title: "Hello",
       intro: "Write to us.",
       prints: { title: "Prints", text: "Ask for a quote." },
@@ -276,13 +261,37 @@ describe("F-06 contact file", () => {
       "# Hello\n\nWrite to us.\n\n## Prints\n\nQuote.\n\n## More\n\nMore.",
     ],
   ])(
-    "F-06 AC-020 rejects a contact file with %s, naming the file",
+    "F-07 AC-015 F-06 AC-020 rejects a contact text with %s, naming its file",
     async (_, contact) => {
-      await expect(
-        loadContactText("en", contentFolder(contact)),
-      ).rejects.toThrow(
+      await setPageText("contact", "en", () => contact);
+      await expect(loadContactText("en")).rejects.toThrow(
         'en/contact.md: the file needs exactly one "## " section, the prints card',
       );
     },
   );
+
+  it.each(locales)(
+    "F-07 AC-015 shows in %s the contact text of the repository, not the launch one",
+    async (locale) => {
+      const t = texts[locale];
+      await setPageText("contact", locale, (launch) =>
+        launch
+          .replace(/^# .*$/m, "# Another contact heading")
+          .replace(t.printsText, "Another prints text."),
+      );
+      const { container } = await renderPage(locale);
+      expect(container.querySelector("h1")?.textContent).toBe(
+        "Another contact heading",
+      );
+      const text = container.textContent ?? "";
+      expect(text).toContain("Another prints text.");
+      expect(text).not.toContain(t.printsText);
+    },
+  );
+
+  it("F-07 AC-015 F-05 AC-022 answers not found for a language the site does not have", async () => {
+    await expect(
+      ContactPage({ params: Promise.resolve({ locale: "fr" }) }),
+    ).rejects.toMatchObject({ digest: "NEXT_HTTP_ERROR_FALLBACK;404" });
+  });
 });

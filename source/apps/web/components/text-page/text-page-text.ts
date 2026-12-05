@@ -1,12 +1,15 @@
-import { loadContent, type ValueFields } from "../../content/load";
+import type { PageTextId } from "@wcs/core";
+import { fillValueFields, type ValueFields } from "../../content/load";
+import type { Locale } from "../../i18n/routing";
 import { catalogValues } from "../../site/catalog-values";
+import { pageText } from "../../site/content";
 
-// The written text of the About and FAQ pages (F-06 AC-015 to AC-018):
-// `content/<locale>/about.md`, `faq.md` and `prepare.md`. Each file starts
-// with a level-one heading and its text; the FAQ adds one level-two heading
-// per question, followed by its answer. The amounts and periods in them are
-// value fields, filled from the catalog when the page is built (D5, AC-018).
-// Server code only: it reads the content files.
+// The written text of the About and FAQ pages (F-06 AC-015 to AC-018): the
+// `about`, `faq` and `prepare` page texts (F-07). Each starts with a
+// level-one heading and its text; the FAQ adds one level-two heading per
+// question, followed by its answer. The amounts and periods in them are value
+// fields, filled from the catalog when the page is read (D5, AC-018). Server
+// code only: it reads the database.
 
 export interface TextSection {
   readonly title: string;
@@ -84,14 +87,17 @@ export function parseTextPage(body: string, file = "content"): TextPageText {
   };
 }
 
-function loadTextPage(
-  locale: string,
-  name: string,
+/** The page text `id` of a language, with its value fields filled, split
+ * into its parts. Errors name the seed file the text came from
+ * (`content/<locale>/<id>.md`). */
+export async function loadTextPage(
+  locale: Locale,
+  id: PageTextId,
   values: ValueFields,
-  root: string | undefined,
-): TextPageText {
-  const { body } = loadContent(locale, name, values, root);
-  return parseTextPage(body, `${locale}/${name}.md`);
+): Promise<TextPageText> {
+  const text = await pageText(id);
+  const file = `${locale}/${id}.md`;
+  return parseTextPage(fillValueFields(text.body[locale], values, file), file);
 }
 
 function withoutSections(text: TextPageText, file: string): TextPageText {
@@ -103,13 +109,10 @@ function withoutSections(text: TextPageText, file: string): TextPageText {
 
 /** Reads the About text of a language with its value fields filled from the
  * catalog and the studio settings (AC-015). */
-export async function loadAboutText(
-  locale: string,
-  root?: string,
-): Promise<AboutText> {
+export async function loadAboutText(locale: Locale): Promise<AboutText> {
   const values = await catalogValues(locale);
   const about = withoutSections(
-    loadTextPage(locale, "about", values, root),
+    await loadTextPage(locale, "about", values),
     `${locale}/about.md`,
   );
   return { title: about.title, text: about.intro };
@@ -118,19 +121,16 @@ export async function loadAboutText(
 /** Reads the FAQ of a language and its "What to prepare" section, with their
  * value fields filled from the catalog and the studio settings (AC-016 to
  * AC-018). */
-export async function loadFaqText(
-  locale: string,
-  root?: string,
-): Promise<FaqText> {
+export async function loadFaqText(locale: Locale): Promise<FaqText> {
   const values = await catalogValues(locale);
-  const faq = loadTextPage(locale, "faq", values, root);
+  const [faq, prepareText] = await Promise.all([
+    loadTextPage(locale, "faq", values),
+    loadTextPage(locale, "prepare", values),
+  ]);
   if (faq.sections.length === 0) {
     throw new Error(`${locale}/faq.md: the FAQ needs "## " questions`);
   }
-  const prepare = withoutSections(
-    loadTextPage(locale, "prepare", values, root),
-    `${locale}/prepare.md`,
-  );
+  const prepare = withoutSections(prepareText, `${locale}/prepare.md`);
   return {
     title: faq.title,
     intro: faq.intro,

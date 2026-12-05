@@ -5,16 +5,9 @@ import {
   SERVICE_AREA,
   type PricingSettings,
 } from "@wcs/core";
-import {
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import AboutPage from "../app/[locale]/about/page";
 import FaqPage from "../app/[locale]/faq/page";
 import { Faq, PREPARE_ID } from "../components/text-page/faq";
@@ -23,7 +16,11 @@ import {
   loadFaqText,
   parseTextPage,
 } from "../components/text-page/text-page-text";
-import { setCatalogContent, setLaunchContent } from "./content-helpers";
+import {
+  setCatalogContent,
+  setLaunchContent,
+  setPageText,
+} from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
 vi.mock(
@@ -451,50 +448,99 @@ describe("F-06 text page files", () => {
     },
   );
 
-  const folders: string[] = [];
-  afterAll(() => {
-    folders.forEach((folder) => {
-      rmSync(folder, { recursive: true, force: true });
-    });
-  });
-
-  /** A content folder with the given files, for the checks on whole pages. */
-  function contentFolder(files: Readonly<Record<string, string>>): string {
-    const root = mkdtempSync(join(tmpdir(), "wcs-text-page-"));
-    folders.push(root);
-    mkdirSync(join(root, "en"));
-    for (const [name, text] of Object.entries(files)) {
-      writeFileSync(join(root, "en", `${name}.md`), text);
-    }
-    return root;
-  }
-
-  it("F-06 AC-015 rejects an about file with sections, naming the file", async () => {
-    const root = contentFolder({
-      about: "# About\n\nText.\n\n## More\n\nMore.",
-    });
-    await expect(loadAboutText("en", root)).rejects.toThrow(
+  it("F-07 AC-015 F-06 AC-015 rejects an about text with sections, naming its file", async () => {
+    await setPageText(
+      "about",
+      "en",
+      () => "# About\n\nText.\n\n## More\n\nMore.",
+    );
+    await expect(loadAboutText("en")).rejects.toThrow(
       'en/about.md: the file may have no "## " sections',
     );
   });
 
-  it("F-06 AC-016 rejects a FAQ file with no questions, naming the file", async () => {
-    const root = contentFolder({
-      faq: "# FAQ\n\nIntro.",
-      prepare: "# Prepare\n\n- Treats.",
-    });
-    await expect(loadFaqText("en", root)).rejects.toThrow(
+  it("F-07 AC-015 F-06 AC-016 rejects a FAQ text with no questions, naming its file", async () => {
+    await setPageText("faq", "en", () => "# FAQ\n\nIntro.");
+    await expect(loadFaqText("en")).rejects.toThrow(
       'en/faq.md: the FAQ needs "## " questions',
     );
   });
 
-  it("F-06 AC-017 rejects a prepare file with sections, naming the file", async () => {
-    const root = contentFolder({
-      faq: "# FAQ\n\nIntro.\n\n## One?\n\nYes.",
-      prepare: "# Prepare\n\n- Treats.\n\n## More\n\nMore.",
-    });
-    await expect(loadFaqText("en", root)).rejects.toThrow(
+  it("F-07 AC-015 F-06 AC-017 rejects a prepare text with sections, naming its file", async () => {
+    await setPageText(
+      "prepare",
+      "en",
+      () => "# Prepare\n\n- Treats.\n\n## More\n\nMore.",
+    );
+    await expect(loadFaqText("en")).rejects.toThrow(
       'en/prepare.md: the file may have no "## " sections',
     );
   });
+});
+
+describe("F-07 About and FAQ texts from the database", () => {
+  it.each(locales)(
+    "F-07 AC-015 shows in %s the about text of the repository, not the launch one",
+    async (locale) => {
+      const t = texts[locale];
+      await setPageText("about", locale, (launch) =>
+        launch
+          .replace(/^# .*$/m, "# Another about heading")
+          .replace(t.facts[0], "another fact of the studio"),
+      );
+      const { container } = await renderAbout(locale);
+      expect(container.querySelector("h1")?.textContent).toBe(
+        "Another about heading",
+      );
+      const text = textOf(container);
+      expect(text).toContain("another fact of the studio");
+      expect(text).not.toContain(t.aboutTitle);
+      expect(text).not.toContain(t.facts[0]);
+    },
+  );
+
+  it.each(locales)(
+    "F-07 AC-015 shows in %s the FAQ questions of the repository, not the launch ones",
+    async (locale) => {
+      const t = texts[locale];
+      const [first] = t.questions;
+      await setPageText("faq", locale, (launch) =>
+        launch.replace(`## ${first}`, "## Another question?"),
+      );
+      const { container } = await renderFaq(locale);
+      const questions = questionsOf(container).map(
+        (section) => section.querySelector("h2")?.textContent,
+      );
+      expect(questions[0]).toBe("Another question?");
+      expect(questions).not.toContain(first);
+    },
+  );
+
+  it.each(locales)(
+    "F-07 AC-015 shows in %s the What to prepare text of the repository as the FAQ's last section",
+    async (locale) => {
+      await setPageText("prepare", locale, (launch) =>
+        launch.replace(/^# .*$/m, "# Another prepare heading"),
+      );
+      const { container } = await renderFaq(locale);
+      const sections = container.querySelectorAll("section");
+      const last = sections.item(sections.length - 1);
+      expect(last.getAttribute("aria-labelledby")).toBe(PREPARE_ID);
+      expect(last.querySelector("h2")?.textContent).toBe(
+        "Another prepare heading",
+      );
+    },
+  );
+
+  it.each([
+    ["About", AboutPage],
+    ["FAQ", FaqPage],
+  ] as const)(
+    "F-07 AC-015 F-05 AC-022 the %s page answers not found for a language the site does not have",
+    async (_, Page) => {
+      await expect(
+        Page({ params: Promise.resolve({ locale: "fr" }) }),
+      ).rejects.toMatchObject({ digest: "NEXT_HTTP_ERROR_FALLBACK;404" });
+    },
+  );
 });

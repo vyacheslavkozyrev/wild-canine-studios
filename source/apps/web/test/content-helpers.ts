@@ -1,5 +1,6 @@
 import {
   PRICING_SETTINGS_ID,
+  type PageTextId,
   type PortfolioPhotoDocument,
   type PricingSettings,
   type Service,
@@ -13,6 +14,7 @@ import {
   seedContent,
   type Repositories,
 } from "@wcs/server";
+import type { Locale } from "../i18n/routing";
 import { setContentRepositories } from "../site/content";
 
 // The web tests' content (F-07 AC-015): in-memory launch documents.
@@ -67,6 +69,28 @@ export async function setCatalogContent(content: {
     ...(content.services && { services }),
     ...(content.photos && { portfolioPhotos }),
   });
+}
+
+/** The launch content with the page text `id` in `locale` changed by
+ * `edit`, which gets the launch text. */
+export async function setPageText(
+  id: PageTextId,
+  locale: Locale,
+  edit: (launch: string) => string,
+): Promise<void> {
+  const repositories = await setLaunchContent();
+  const found = await repositories.pageTexts.get(id);
+  if (!found.ok || found.value === null) {
+    throw new Error(`the launch content has no "${id}" page text`);
+  }
+  const { body } = found.value;
+  const put = await repositories.pageTexts.put({
+    ...found.value,
+    body: { ...body, [locale]: edit(body[locale]) },
+  });
+  if (!put.ok) {
+    throw new Error(`the "${id}" page text was refused: ${put.error.code}`);
+  }
 }
 
 /** A repository of the catalog or the portfolio whose every call fails with

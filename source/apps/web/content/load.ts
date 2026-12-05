@@ -2,10 +2,10 @@ import { launchDocuments, type LaunchDocuments } from "@wcs/server";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Value fields of the page texts (F-06 D5), and the about, FAQ, contact and
-// policy texts taken from the launch documents of `server`'s seed data until
-// those pages read the database (F-07 T018, T019); this folder leaves the
-// site in T021. Server code only, never run in a browser.
+// Value fields of the page texts (F-06 D5), and the policy texts taken from
+// the launch documents of `server`'s seed data until the policy pages read the
+// database (F-07 T019); this folder leaves the site in T021. Server code only,
+// never run in a browser.
 
 /** The value fields a page text may name (F-06 D5), filled from the catalog,
  * the service area and the studio settings. */
