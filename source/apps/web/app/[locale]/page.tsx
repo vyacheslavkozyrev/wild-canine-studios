@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Home } from "../../components/home/home";
 import { loadHomeText } from "../../components/home/home-text";
 import { routing } from "../../i18n/routing";
-import { studioSettings } from "../../site/content";
+import { activeServices, studioSettings } from "../../site/content";
 import { pageMetadata } from "../../site/metadata";
 import { homePage } from "../../site/pages";
 import { jsonLdText, localBusiness } from "../../site/structured-data";
@@ -24,7 +24,7 @@ export async function generateMetadata({
 
 // The home page (F-06 US-002): its text from `content/<locale>/home.md` with
 // the amounts and periods of the catalog, the best photos of the portfolio
-// reader and the services of the catalog reader, read when the page is built;
+// reader, and the active services read from the database (F-07 AC-015);
 // the studio as `LocalBusiness` structured data for search (AC-037).
 export default async function HomePage({ params }: HomeProps) {
   const { locale } = await params;
@@ -32,11 +32,10 @@ export default async function HomePage({ params }: HomeProps) {
     notFound();
   }
   setRequestLocale(locale);
-  const { catalog, portfolio } = readers();
   const [text, photos, services, t, studio] = await Promise.all([
-    loadHomeText(locale, catalog),
-    portfolio.featuredPhotos(),
-    catalog.activeServices(),
+    loadHomeText(locale),
+    readers().portfolio.featuredPhotos(),
+    activeServices(),
     getTranslations({ locale }),
     studioSettings(),
   ]);

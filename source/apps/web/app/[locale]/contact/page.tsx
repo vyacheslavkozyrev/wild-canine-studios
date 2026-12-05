@@ -1,4 +1,3 @@
-import { readers } from "@wcs/server";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Contact } from "../../../components/contact/contact";
@@ -26,7 +25,7 @@ export default async function ContactPage({ params }: ContactProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const [text, studio] = await Promise.all([
-    loadContactText(locale, readers().catalog),
+    loadContactText(locale),
     studioSettings(),
   ]);
   return <Contact text={text} studio={studio} />;

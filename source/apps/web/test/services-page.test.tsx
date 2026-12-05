@@ -5,16 +5,14 @@ import {
   type PricingSettings,
   type Service,
 } from "@wcs/core";
-import { createCatalogMock } from "@wcs/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import ServicesPage from "../app/[locale]/services/page";
-import { Services } from "../components/services/services";
 import {
-  loadServicesText,
   parseServicesText,
   SERVICE_NOTES,
 } from "../components/services/services-text";
 import { formatUsd } from "../site/format";
+import { setCatalogContent, setLaunchContent } from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
 vi.mock(
@@ -22,7 +20,10 @@ vi.mock(
   async () => (await import("./intl-helpers")).intlServer,
 );
 
-afterEach(cleanup);
+afterEach(async () => {
+  cleanup();
+  await setLaunchContent();
+});
 
 const locales = ["en", "es"] as const;
 type Locale = (typeof locales)[number];
@@ -103,20 +104,14 @@ async function renderServicesPage(locale: Locale) {
   return renderInLocale(locale, page);
 }
 
-/** The services page with the given catalog, as the route builds it. */
+/** The services page with these services and settings in the repositories. */
 async function renderServices(
   locale: Locale,
   services: readonly Service[] = LAUNCH_SERVICES,
-  settings: PricingSettings = DEFAULT_PRICING_SETTINGS,
+  pricing: PricingSettings = DEFAULT_PRICING_SETTINGS,
 ) {
-  const catalog = createCatalogMock(services, settings);
-  return renderInLocale(
-    locale,
-    <Services
-      text={await loadServicesText(locale, catalog)}
-      services={await catalog.activeServices()}
-    />,
-  );
+  await setCatalogContent({ services, pricing });
+  return renderServicesPage(locale);
 }
 
 function cardsOf(container: HTMLElement): HTMLElement[] {
@@ -198,7 +193,7 @@ describe("F-06 services page, the services", () => {
     },
   );
 
-  it("F-06 AC-011 a service added to the reader appears in its place; an inactive one does not", async () => {
+  it("F-06 AC-011 a service added to the repository appears in its place; an inactive one does not", async () => {
     const [first, second, ...rest] = LAUNCH_SERVICES;
     if (first === undefined || second === undefined) {
       throw new Error("the launch catalog has at least two services");
@@ -341,7 +336,7 @@ describe("F-06 services page, values from the catalog", () => {
   ];
 
   it.each(locales)(
-    "F-06 AC-014 with other catalog values the page in %s shows the mock's values and none of the launch values",
+    "F-07 AC-015 F-06 AC-014 with other catalog values the page in %s shows the repository's values and none of the launch values",
     async (locale) => {
       const { container } = await renderServices(
         locale,

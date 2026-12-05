@@ -1,7 +1,6 @@
 import { cleanup, within } from "@testing-library/react";
 import { LAUNCH_SERVICES, type Service } from "@wcs/core";
 import {
-  createCatalogMock,
   createPortfolioMock,
   FEATURED_PHOTOS,
   type PortfolioPhoto,
@@ -11,7 +10,11 @@ import HomePage from "../app/[locale]/page";
 import { Home } from "../components/home/home";
 import { loadHomeText } from "../components/home/home-text";
 import { formatUsd } from "../site/format";
-import { launchStudio } from "./content-helpers";
+import {
+  launchStudio,
+  setCatalogContent,
+  setLaunchContent,
+} from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
 vi.mock(
@@ -19,7 +22,10 @@ vi.mock(
   async () => (await import("./intl-helpers")).intlServer,
 );
 
-afterEach(cleanup);
+afterEach(async () => {
+  cleanup();
+  await setLaunchContent();
+});
 
 const locales = ["en", "es"] as const;
 type Locale = (typeof locales)[number];
@@ -52,19 +58,23 @@ async function renderHomePage(locale: Locale) {
   return renderInLocale(locale, page);
 }
 
-/** The home page with the given readers' data, as the route builds it. */
-async function renderHome(
+/** The home page with these services in the repositories. */
+async function renderWithServices(
   locale: Locale,
-  photos: readonly PortfolioPhoto[],
   services: readonly Service[],
 ) {
+  await setCatalogContent({ services });
+  return renderHomePage(locale);
+}
+
+/** The home page with the given portfolio reader's photos. */
+async function renderHome(locale: Locale, photos: readonly PortfolioPhoto[]) {
   const portfolio = createPortfolioMock(photos);
-  const catalog = createCatalogMock(services);
   const ui = (
     <Home
-      text={await loadHomeText(locale, catalog)}
+      text={await loadHomeText(locale)}
       photos={await portfolio.featuredPhotos()}
-      services={await catalog.activeServices()}
+      services={LAUNCH_SERVICES}
       areaStatement={launchStudio.serviceArea.statement}
     />
   );
@@ -135,7 +145,7 @@ describe("F-06 home page, Our work", () => {
 
   it("F-06 AC-007 follows the reader's order, whatever it is", async () => {
     const reversed = [...FEATURED_PHOTOS].reverse().slice(0, 3);
-    const { container } = await renderHome("en", reversed, LAUNCH_SERVICES);
+    const { container } = await renderHome("en", reversed);
     const images = within(region(container, texts.en.work)).getAllByRole("img");
     expect(images.map((image) => image.getAttribute("alt"))).toEqual(
       reversed.map((photo) => photo.description.en),
@@ -145,7 +155,7 @@ describe("F-06 home page, Our work", () => {
   it.each(locales)(
     "F-06 AC-007 with no photos shows in %s the labelled placeholder and the link, and no image",
     async (locale) => {
-      const { container } = await renderHome(locale, [], LAUNCH_SERVICES);
+      const { container } = await renderHome(locale, []);
       const section = region(container, texts[locale].work);
       expect(within(section).queryAllByRole("img")).toHaveLength(0);
       expect(section.querySelectorAll("img")).toHaveLength(0);
@@ -162,11 +172,11 @@ describe("F-06 home page, Our work", () => {
 
 describe("F-06 home page, Services", () => {
   it.each(locales)(
-    "F-06 AC-008 lists in %s every service of the catalog reader in its order with name, price, minutes and photos",
+    "F-06 AC-008 lists in %s every active service of the repository in its order with name, price, minutes and photos",
     async (locale) => {
       const { container } = await renderHomePage(locale);
       const section = region(container, texts[locale].services);
-      const active = await createCatalogMock().activeServices();
+      const active = LAUNCH_SERVICES.filter((service) => service.active);
       expect(serviceNames(section)).toEqual(
         active.map((service) => service.name[locale]),
       );
@@ -192,9 +202,9 @@ describe("F-06 home page, Services", () => {
   );
 
   it.each(locales)(
-    "F-06 AC-008 a service added to the reader appears in %s in its place, with no change to the page",
+    "F-07 AC-015 F-06 AC-008 a service added to the repository appears in %s in its place, with no change to the page",
     async (locale) => {
-      const { container } = await renderHome(locale, FEATURED_PHOTOS, [
+      const { container } = await renderWithServices(locale, [
         ...LAUNCH_SERVICES,
         extra,
       ]);
@@ -215,13 +225,13 @@ describe("F-06 home page, Services", () => {
   );
 
   it.each(locales)(
-    "F-06 AC-008 a service removed from the reader or made inactive disappears in %s",
+    "F-07 AC-015 F-06 AC-008 a service removed from the repository or made inactive disappears in %s",
     async (locale) => {
       const [first, second, ...rest] = LAUNCH_SERVICES;
       if (first === undefined || second === undefined) {
         throw new Error("the launch catalog has at least two services");
       }
-      const { container } = await renderHome(locale, FEATURED_PHOTOS, [
+      const { container } = await renderWithServices(locale, [
         { ...second, active: false },
         ...rest,
       ]);

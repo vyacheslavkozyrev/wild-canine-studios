@@ -1,4 +1,3 @@
-import { readers, type CatalogReader } from "@wcs/server";
 import { loadContent } from "../../content/load";
 import { catalogValues } from "../../site/catalog-values";
 
@@ -90,13 +89,12 @@ export function parseServicesText(
 }
 
 /** Reads the services text of a language with its value fields filled from
- * the catalog reader. */
+ * the catalog and the studio settings. */
 export async function loadServicesText(
   locale: string,
-  catalog: CatalogReader = readers().catalog,
   root?: string,
 ): Promise<ServicesText> {
-  const values = await catalogValues(locale, catalog);
+  const values = await catalogValues(locale);
   const { body } = loadContent(locale, "services", values, root);
   return parseServicesText(body, `${locale}/services.md`);
 }

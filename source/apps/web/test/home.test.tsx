@@ -4,7 +4,7 @@ import {
   LAUNCH_SERVICES,
   SERVICE_AREA,
 } from "@wcs/core";
-import { createCatalogMock, FEATURED_PHOTOS } from "@wcs/server";
+import { FEATURED_PHOTOS } from "@wcs/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import HomePage from "../app/[locale]/page";
 import { Home } from "../components/home/home";
@@ -14,6 +14,7 @@ import {
   parseHomeText,
   type HomeText,
 } from "../components/home/home-text";
+import { setCatalogContent, setLaunchContent } from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
 vi.mock(
@@ -21,7 +22,10 @@ vi.mock(
   async () => (await import("./intl-helpers")).intlServer,
 );
 
-afterEach(cleanup);
+afterEach(async () => {
+  cleanup();
+  await setLaunchContent();
+});
 
 const locales = ["en", "es"] as const;
 
@@ -180,29 +184,22 @@ describe("F-06 home page, top and bottom", () => {
   );
 
   it.each(locales)(
-    "F-06 AC-010 fills the deposit and the periods in %s from the catalog reader, not from the page",
+    "F-07 AC-015 F-06 AC-010 fills the deposit and the periods in %s from the pricing settings, not from the page",
     async (locale) => {
-      const catalog = createCatalogMock(LAUNCH_SERVICES, {
-        ...DEFAULT_PRICING_SETTINGS,
-        depositCents: 2500,
-        deliveryDays: 10,
-        galleryWindowDays: 45,
+      await setCatalogContent({
+        pricing: {
+          ...DEFAULT_PRICING_SETTINGS,
+          depositCents: 2500,
+          deliveryDays: 10,
+          galleryWindowDays: 45,
+        },
       });
-      const text = await loadHomeText(locale, catalog);
-      const { container } = renderInLocale(
-        locale,
-        <Home
-          text={text}
-          photos={[]}
-          services={[]}
-          areaStatement={SERVICE_AREA.statement}
-        />,
-      );
+      const { container } = await renderHomePage(locale);
       const page = container.textContent ?? "";
       expect(page).toContain("$25");
       expect(page).toMatch(/10 (days|días)/);
       expect(page).toMatch(/45 (days|días)/);
-      expect(page).not.toContain("$20");
+      expect(page).not.toMatch(/\$20(?!\d)/);
       expect(page).not.toMatch(/\b7 (days|días)/);
       expect(page).not.toMatch(/60 (days|días)/);
     },

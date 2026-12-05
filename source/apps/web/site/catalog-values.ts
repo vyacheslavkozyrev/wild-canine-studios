@@ -1,12 +1,6 @@
-import {
-  SERVICE_AREA,
-  STUDIO,
-  type Service,
-  type ServiceArea,
-  type StudioSettings,
-} from "@wcs/core";
-import { readers, type CatalogReader } from "@wcs/server";
+import type { Service } from "@wcs/core";
 import type { ValueField } from "../content/load";
+import { activeServices, pricingSettings, studioSettings } from "./content";
 import { formatUsd } from "./format";
 
 /**
@@ -29,20 +23,17 @@ export function sessionMinutesList(
 }
 
 /**
- * The value fields of the content files (F-06 D5), read from the catalog when
- * a page is built, so a page text always shows the catalog's amounts and
- * periods (AC-014); the service radius comes from the service area and the
- * email from the studio settings (D8).
+ * The value fields of the page texts (F-06 D5), read with the page, so a page
+ * text always shows the catalog's amounts and periods (AC-014) and the studio
+ * settings' service radius and email (F-07 AC-015).
  */
 export async function catalogValues(
   locale: string,
-  catalog: CatalogReader = readers().catalog,
-  studio: StudioSettings = STUDIO,
-  area: ServiceArea = SERVICE_AREA,
 ): Promise<Readonly<Record<ValueField, string>>> {
-  const [settings, services] = await Promise.all([
-    catalog.pricingSettings(),
-    catalog.activeServices(),
+  const [settings, services, studio] = await Promise.all([
+    pricingSettings(),
+    activeServices(),
+    studioSettings(),
   ]);
   return {
     deposit: formatUsd(settings.depositCents),
@@ -52,7 +43,7 @@ export async function catalogValues(
     restoringFee: formatUsd(settings.restoringFeeCents),
     referralPercent: String(settings.referralDiscountPercent),
     sessionMinutes: sessionMinutesList(services, locale),
-    radiusMiles: String(area.radiusMiles),
+    radiusMiles: String(studio.serviceArea.radiusMiles),
     email: studio.email,
   };
 }

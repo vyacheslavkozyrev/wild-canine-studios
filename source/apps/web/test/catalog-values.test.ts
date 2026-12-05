@@ -1,17 +1,23 @@
 // @vitest-environment node
-import { createCatalogMock } from "@wcs/server";
 import {
   DEFAULT_PRICING_SETTINGS,
   LAUNCH_SERVICES,
-  SERVICE_AREA,
-  STUDIO,
   type PricingSettings,
   type Service,
 } from "@wcs/core";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { VALUE_FIELDS } from "../content/load";
 import { catalogValues, sessionMinutesList } from "../site/catalog-values";
 import { formatUsd } from "../site/format";
+import {
+  launchStudio,
+  setCatalogContent,
+  setLaunchContent,
+} from "./content-helpers";
+
+afterEach(async () => {
+  await setLaunchContent();
+});
 
 describe("formatUsd", () => {
   it.each([
@@ -62,6 +68,7 @@ if (launchService === undefined) throw new Error("No launch service");
 describe("sessionMinutesList", () => {
   const service = (sessionMinutes: number, active = true): Service => ({
     ...launchService,
+    id: `session-${String(sessionMinutes)}`,
     sessionMinutes,
     active,
   });
@@ -86,17 +93,17 @@ describe("sessionMinutesList", () => {
   );
 
   it("F-06 D5 lists only the lengths of the active services the catalog returns", async () => {
-    const values = await catalogValues(
-      "es",
-      createCatalogMock([service(20), service(120, false), service(60)]),
-    );
+    await setCatalogContent({
+      services: [service(20), service(120, false), service(60)],
+    });
+    const values = await catalogValues("es");
     expect(values.sessionMinutes).toBe("20 o 60");
   });
 });
 
 describe("catalogValues", () => {
   it("F-06 AC-014 fills every value field from the launch settings", async () => {
-    const values = await catalogValues("en", createCatalogMock());
+    const values = await catalogValues("en");
     expect(Object.keys(values).sort()).toEqual([...VALUE_FIELDS].sort());
     expect(values).toEqual({
       deposit: "$20",
@@ -107,18 +114,22 @@ describe("catalogValues", () => {
       referralPercent: "10",
       sessionMinutes: "20, 45, or 60",
       radiusMiles: "30",
-      email: STUDIO.email,
+      email: launchStudio.email,
     });
   });
 
-  it("F-06 AC-014 a catalog with other settings gives its own values and no launch value", async () => {
-    const launch = await catalogValues("en", createCatalogMock());
-    const values = await catalogValues(
-      "en",
-      createCatalogMock(OTHER_SERVICES, OTHER_SETTINGS),
-      STUDIO,
-      { ...SERVICE_AREA, radiusMiles: 25 },
-    );
+  it("F-07 AC-015 F-06 AC-014 other catalog values and studio settings give their own values and no launch value", async () => {
+    const launch = await catalogValues("en");
+    await setCatalogContent({
+      services: OTHER_SERVICES,
+      pricing: OTHER_SETTINGS,
+      studio: {
+        ...launchStudio,
+        email: "hello@example.com",
+        serviceArea: { ...launchStudio.serviceArea, radiusMiles: 25 },
+      },
+    });
+    const values = await catalogValues("en");
     expect(values).toEqual({
       deposit: "$35.50",
       extraPhoto: "$12.75",
@@ -128,20 +139,10 @@ describe("catalogValues", () => {
       referralPercent: "15",
       sessionMinutes: "30 or 90",
       radiusMiles: "25",
-      email: STUDIO.email,
-    });
-    for (const field of VALUE_FIELDS) {
-      if (field !== "email") {
-        expect(values[field]).not.toBe(launch[field]);
-      }
-    }
-  });
-
-  it("F-06 AC-014 takes the email from the studio settings", async () => {
-    const values = await catalogValues("en", createCatalogMock(), {
-      ...STUDIO,
       email: "hello@example.com",
     });
-    expect(values.email).toBe("hello@example.com");
+    for (const field of VALUE_FIELDS) {
+      expect(values[field]).not.toBe(launch[field]);
+    }
   });
 });

@@ -5,7 +5,6 @@ import {
   SERVICE_AREA,
   type PricingSettings,
 } from "@wcs/core";
-import { createCatalogMock } from "@wcs/server";
 import {
   mkdirSync,
   mkdtempSync,
@@ -24,6 +23,7 @@ import {
   loadFaqText,
   parseTextPage,
 } from "../components/text-page/text-page-text";
+import { setCatalogContent, setLaunchContent } from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
 vi.mock(
@@ -31,7 +31,10 @@ vi.mock(
   async () => (await import("./intl-helpers")).intlServer,
 );
 
-afterEach(cleanup);
+afterEach(async () => {
+  cleanup();
+  await setLaunchContent();
+});
 
 const locales = ["en", "es"] as const;
 type Locale = (typeof locales)[number];
@@ -330,10 +333,10 @@ describe("F-06 FAQ page", () => {
   ] as const)(
     "F-06 AC-018 the FAQ in %s states the catalog's deposit, delivery, gallery days, restoring fee and extra photo price (%#)",
     async (locale, settings, expected) => {
-      const catalog = createCatalogMock(undefined, settings);
+      await setCatalogContent({ pricing: settings });
       const { container } = renderInLocale(
         locale,
-        <Faq text={await loadFaqText(locale, catalog)} />,
+        <Faq text={await loadFaqText(locale)} />,
       );
       const v = texts[locale].values;
       const [deposit, depositRules, delivery, gallery, restoring, extra] =
@@ -357,7 +360,7 @@ describe("F-06 FAQ page", () => {
       const v = texts[locale].values;
       const launch = renderInLocale(
         locale,
-        <Faq text={await loadFaqText(locale, createCatalogMock())} />,
+        <Faq text={await loadFaqText(locale)} />,
       );
       expect(textOf(launch.container)).toContain(v.minutes(launchList));
       cleanup();
@@ -365,9 +368,10 @@ describe("F-06 FAQ page", () => {
         ...service,
         sessionMinutes: [30, 90, 120][index] ?? 30,
       }));
+      await setCatalogContent({ services: other });
       const { container } = renderInLocale(
         locale,
-        <Faq text={await loadFaqText(locale, createCatalogMock(other))} />,
+        <Faq text={await loadFaqText(locale)} />,
       );
       const prepare = container.querySelector(`#${PREPARE_ID}`)?.parentElement;
       const text = textOf(prepare ?? container);
@@ -465,13 +469,11 @@ describe("F-06 text page files", () => {
     return root;
   }
 
-  const catalog = createCatalogMock();
-
   it("F-06 AC-015 rejects an about file with sections, naming the file", async () => {
     const root = contentFolder({
       about: "# About\n\nText.\n\n## More\n\nMore.",
     });
-    await expect(loadAboutText("en", catalog, root)).rejects.toThrow(
+    await expect(loadAboutText("en", root)).rejects.toThrow(
       'en/about.md: the file may have no "## " sections',
     );
   });
@@ -481,7 +483,7 @@ describe("F-06 text page files", () => {
       faq: "# FAQ\n\nIntro.",
       prepare: "# Prepare\n\n- Treats.",
     });
-    await expect(loadFaqText("en", catalog, root)).rejects.toThrow(
+    await expect(loadFaqText("en", root)).rejects.toThrow(
       'en/faq.md: the FAQ needs "## " questions',
     );
   });
@@ -491,7 +493,7 @@ describe("F-06 text page files", () => {
       faq: "# FAQ\n\nIntro.\n\n## One?\n\nYes.",
       prepare: "# Prepare\n\n- Treats.\n\n## More\n\nMore.",
     });
-    await expect(loadFaqText("en", catalog, root)).rejects.toThrow(
+    await expect(loadFaqText("en", root)).rejects.toThrow(
       'en/prepare.md: the file may have no "## " sections',
     );
   });

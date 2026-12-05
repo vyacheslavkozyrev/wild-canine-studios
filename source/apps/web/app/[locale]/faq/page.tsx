@@ -1,4 +1,3 @@
-import { readers } from "@wcs/server";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Faq } from "../../../components/text-page/faq";
@@ -25,5 +24,5 @@ export async function generateMetadata({
 export default async function FaqPage({ params }: FaqProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <Faq text={await loadFaqText(locale, readers().catalog)} />;
+  return <Faq text={await loadFaqText(locale)} />;
 }

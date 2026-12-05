@@ -1,14 +1,17 @@
 import { cleanup, within } from "@testing-library/react";
 import { SERVICE_AREA, STUDIO, type StudioSettingsDocument } from "@wcs/core";
-import { createCatalogMock } from "@wcs/server";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import ContactPage from "../app/[locale]/contact/page";
-import { Contact, printsQuoteHref } from "../components/contact/contact";
+import { printsQuoteHref } from "../components/contact/contact";
 import { loadContactText } from "../components/contact/contact-text";
-import { launchStudio } from "./content-helpers";
+import {
+  launchStudio,
+  setCatalogContent,
+  setLaunchContent,
+} from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
 vi.mock(
@@ -16,7 +19,10 @@ vi.mock(
   async () => (await import("./intl-helpers")).intlServer,
 );
 
-afterEach(cleanup);
+afterEach(async () => {
+  cleanup();
+  await setLaunchContent();
+});
 
 const locales = ["en", "es"] as const;
 type Locale = (typeof locales)[number];
@@ -64,12 +70,13 @@ async function renderPage(locale: Locale) {
   return renderInLocale(locale, page);
 }
 
+/** The contact page with these studio settings in the repositories. */
 async function renderWithStudio(
   locale: Locale,
   studio: StudioSettingsDocument,
 ) {
-  const text = await loadContactText(locale, createCatalogMock());
-  return renderInLocale(locale, <Contact text={text} studio={studio} />);
+  await setCatalogContent({ studio });
+  return renderPage(locale);
 }
 
 /** The text of an element, its text nodes joined by a space (so the texts of
@@ -251,13 +258,11 @@ describe("F-06 contact file", () => {
     return root;
   }
 
-  const catalog = createCatalogMock();
-
   it("F-06 AC-020 reads the heading, the intro and the prints card", async () => {
     const root = contentFolder(
       "# Hello\n\nWrite to us.\n\n## Prints\n\nAsk for a quote.",
     );
-    expect(await loadContactText("en", catalog, root)).toEqual({
+    expect(await loadContactText("en", root)).toEqual({
       title: "Hello",
       intro: "Write to us.",
       prints: { title: "Prints", text: "Ask for a quote." },
@@ -274,7 +279,7 @@ describe("F-06 contact file", () => {
     "F-06 AC-020 rejects a contact file with %s, naming the file",
     async (_, contact) => {
       await expect(
-        loadContactText("en", catalog, contentFolder(contact)),
+        loadContactText("en", contentFolder(contact)),
       ).rejects.toThrow(
         'en/contact.md: the file needs exactly one "## " section, the prints card',
       );

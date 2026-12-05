@@ -1,4 +1,3 @@
-import { readers, type CatalogReader } from "@wcs/server";
 import { loadContent } from "../../content/load";
 import { catalogValues } from "../../site/catalog-values";
 
@@ -82,13 +81,12 @@ export function parseHomeText(body: string, file = "home.md"): HomeText {
 }
 
 /** Reads the home text of a language with its value fields filled from the
- * catalog reader. */
+ * catalog and the studio settings. */
 export async function loadHomeText(
   locale: string,
-  catalog: CatalogReader = readers().catalog,
   root?: string,
 ): Promise<HomeText> {
-  const values = await catalogValues(locale, catalog);
+  const values = await catalogValues(locale);
   const { body } = loadContent(locale, "home", values, root);
   return parseHomeText(body, `${locale}/home.md`);
 }

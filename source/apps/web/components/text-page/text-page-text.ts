@@ -1,4 +1,3 @@
-import { readers, type CatalogReader } from "@wcs/server";
 import { loadContent, type ValueFields } from "../../content/load";
 import { catalogValues } from "../../site/catalog-values";
 
@@ -103,13 +102,12 @@ function withoutSections(text: TextPageText, file: string): TextPageText {
 }
 
 /** Reads the About text of a language with its value fields filled from the
- * catalog reader (AC-015). */
+ * catalog and the studio settings (AC-015). */
 export async function loadAboutText(
   locale: string,
-  catalog: CatalogReader = readers().catalog,
   root?: string,
 ): Promise<AboutText> {
-  const values = await catalogValues(locale, catalog);
+  const values = await catalogValues(locale);
   const about = withoutSections(
     loadTextPage(locale, "about", values, root),
     `${locale}/about.md`,
@@ -118,13 +116,13 @@ export async function loadAboutText(
 }
 
 /** Reads the FAQ of a language and its "What to prepare" section, with their
- * value fields filled from the catalog reader (AC-016 to AC-018). */
+ * value fields filled from the catalog and the studio settings (AC-016 to
+ * AC-018). */
 export async function loadFaqText(
   locale: string,
-  catalog: CatalogReader = readers().catalog,
   root?: string,
 ): Promise<FaqText> {
-  const values = await catalogValues(locale, catalog);
+  const values = await catalogValues(locale);
   const faq = loadTextPage(locale, "faq", values, root);
   if (faq.sections.length === 0) {
     throw new Error(`${locale}/faq.md: the FAQ needs "## " questions`);
