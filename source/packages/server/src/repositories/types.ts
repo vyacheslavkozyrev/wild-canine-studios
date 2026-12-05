@@ -116,3 +116,13 @@ export interface PolicyVersionRepository {
     now: DocumentTime,
   ): Promise<PolicyChangeResult<PublishedPolicyVersion>>;
 }
+
+/** One repository per document type, as the read and change functions use them. */
+export interface Repositories {
+  readonly studioSettings: StudioSettingsRepository;
+  readonly pageTexts: PageTextRepository;
+  readonly services: ServiceRepository;
+  readonly pricingSettings: PricingSettingsRepository;
+  readonly portfolioPhotos: PortfolioPhotoRepository;
+  readonly policyVersions: PolicyVersionRepository;
+}

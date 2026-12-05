@@ -9,10 +9,12 @@ import type {
   PageTextRepository,
   PortfolioPhotoRepository,
   PricingSettingsRepository,
+  Repositories,
   ServiceRepository,
   SingletonRepository,
   StudioSettingsRepository,
 } from "./types";
+import { createMemoryPolicyVersionRepository } from "./memory-policies";
 
 // The in-memory repositories, for the tests and for local work without the
 // emulator (architecture decision 30). Each keeps its own copies, so a caller
@@ -69,3 +71,13 @@ export const createMemoryPortfolioPhotoRepository =
     memoryCollection<PortfolioPhotoDocument, string>(
       (a, b) => a.order - b.order || byId(a, b),
     );
+
+/** A set of empty in-memory repositories, one per document type. */
+export const createMemoryRepositories = (): Repositories => ({
+  studioSettings: createMemoryStudioSettingsRepository(),
+  pageTexts: createMemoryPageTextRepository(),
+  services: createMemoryServiceRepository(),
+  pricingSettings: createMemoryPricingSettingsRepository(),
+  portfolioPhotos: createMemoryPortfolioPhotoRepository(),
+  policyVersions: createMemoryPolicyVersionRepository(),
+});

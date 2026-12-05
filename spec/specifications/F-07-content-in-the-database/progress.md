@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 9 of 23 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 10 of 23 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -34,6 +34,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T007 | Add @azure/cosmos and @azure/identity to server; lint rules for the SDK and the repositories | 1 warning and 2 suggestions fixed; 1 suggestion deferred to T021 | 2769 passed (85 files) |
 | T008 | Cosmos DB repositories for the five simple types, tested with a fake container | 1 warning and 1 suggestion fixed; 1 suggestion deferred | 2801 passed (86 files) |
 | T009 | Cosmos DB policy version repository; publish as one transactional batch | 1 warning fixed; 2 suggestions deferred (plan test path updated at commit) | 2823 passed (87 files) |
+| T010 | Repository factory from the environment, emulator-only contract run, .env.example | 1 blocker (emulator guard) and 2 suggestions fixed; 2 suggestions deferred | 2840 passed (88 files) |
 
 ---
 
@@ -45,6 +46,8 @@ _Review suggestions intentionally not applied, with the reason._
 - T008 `source/packages/server/src/repositories/cosmos/documents.ts:131` (`byId` and the three list comparators): duplicated from `repositories/memory.ts`; share them in a later task, deferred to keep T008 under the 400-line guard.
 - T009 `source/packages/server/test/repositories-cosmos-policies.test.ts:1`: the plan names `server/test/repositories-cosmos.test.ts` for T009's tests; they sit in their own file, which keeps both files readable. Not moved (the plan's file name is the plan's to change); amend the T009 line when the plan is next touched.
 - T009 `source/packages/server/src/repositories/cosmos/policy-versions.ts:86` (`unavailable`): repeats the failure shape of `fail` in `documents.ts`; expose `fail` from `stored()` in a later task, deferred to keep T009 under the 400-line guard.
+- T010 `source/packages/server/test/cosmos/contracts.cosmos.ts:23` (`fresh`): each contract test creates a database on the emulator and none is deleted; they vanish when the `--rm` container stops, but pile up in a long-running emulator. Delete them in an `afterAll` once the factory exposes the client or a `dispose`; deferred to keep T010 under the 400-line guard.
+- T010 `source/packages/server/src/repositories/cosmos/factory.ts:52` (`cosmosSettingsFromEnv`): an endpoint with a scheme other than `http:` or `https:` (`localhost:8081` parses as a URL with an empty host) is accepted and fails only on the first request; refuse it with `COSMOS_ENDPOINT is not a URL`. Deferred to keep T010 under the 400-line guard.
 
 ---
 

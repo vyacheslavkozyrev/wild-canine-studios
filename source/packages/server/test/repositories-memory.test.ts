@@ -11,6 +11,7 @@ import {
   createMemoryPolicyVersionRepository,
   createMemoryPortfolioPhotoRepository,
   createMemoryPricingSettingsRepository,
+  createMemoryRepositories,
   createMemoryServiceRepository,
   createMemoryStudioSettingsRepository,
 } from "../src/index";
@@ -31,6 +32,20 @@ describe("F-07 AC-005 in-memory repositories", () => {
   pricingSettingsContract(createMemoryPricingSettingsRepository);
   portfolioPhotoContract(createMemoryPortfolioPhotoRepository);
   policyVersionContract(createMemoryPolicyVersionRepository);
+
+  it("F-07 AC-005 gives a set of empty repositories, one per document type", async () => {
+    const repositories = createMemoryRepositories();
+    expect(await repositories.studioSettings.get()).toEqual({
+      ok: true,
+      value: null,
+    });
+    expect(await repositories.services.list()).toEqual({ ok: true, value: [] });
+    expect(await repositories.policyVersions.list("terms")).toEqual({
+      ok: true,
+      value: [],
+    });
+    expect(createMemoryRepositories().services).not.toBe(repositories.services);
+  });
 
   it("F-07 AC-005 keeps its own copy of a document written or read", async () => {
     const repository = createMemoryServiceRepository();

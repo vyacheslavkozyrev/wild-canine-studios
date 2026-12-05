@@ -4,6 +4,7 @@ dist/
 .DS_Store
 .env
 .env.*
+!.env.example
 coverage/
 # Original photos from the photographer (web copies live in the F-02 prototype)
 /photos/
