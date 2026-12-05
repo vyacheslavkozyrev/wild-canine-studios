@@ -1,7 +1,7 @@
 import { cleanup, screen } from "@testing-library/react";
 import { isValidElement, type ReactElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import LocaleLayout, { generateStaticParams } from "../app/[locale]/layout";
+import LocaleLayout from "../app/[locale]/layout";
 import { StubPage } from "../components/stub-page";
 import { homePage, pageById } from "../site/pages";
 import { renderInLocale } from "./intl-helpers";
@@ -65,13 +65,6 @@ describe("F-05 stub page", () => {
 });
 
 describe("F-05 locale layout", () => {
-  it("F-05 AC-016 builds every page in English and Spanish", () => {
-    expect(generateStaticParams()).toEqual([
-      { locale: "en" },
-      { locale: "es" },
-    ]);
-  });
-
   it.each(["en", "es"])(
     "F-05 AC-016 sets lang=%s on the html element",
     async (locale) => {

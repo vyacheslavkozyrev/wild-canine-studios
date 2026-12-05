@@ -8,10 +8,6 @@ import { pageById } from "../../../site/pages";
 
 const page = pageById("about");
 
-// Prerendered when the site is built (F-06 AC-029): the build fails if the
-// page ever reads the request, so its content files are never read per visit.
-export const dynamic = "error";
-
 interface AboutProps {
   params: Promise<{ locale: string }>;
 }

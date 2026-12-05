@@ -1,7 +1,6 @@
 import { cleanup, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import GlobalNotFound, { generateMetadata } from "../app/global-not-found";
-import { dynamicParams, generateStaticParams } from "../app/[locale]/layout";
 import LocaleNotFound from "../app/[locale]/not-found";
 import { renderDocument } from "./frame-helpers";
 import { renderInLocale } from "./intl-helpers";
@@ -51,16 +50,6 @@ async function renderGlobalNotFound(locale: "en" | "es", pathname: string) {
 }
 
 describe("F-05 not-found page", () => {
-  it("F-05 AC-022 only en and es match the locale segment, so other addresses get the global 404 page", () => {
-    // `dynamicParams = false`: `/missing.png` or `/de/x` match no route and
-    // Next.js serves `app/global-not-found.tsx`, server-rendered.
-    expect(dynamicParams).toBe(false);
-    expect(generateStaticParams()).toEqual([
-      { locale: "en" },
-      { locale: "es" },
-    ]);
-  });
-
   describe.each(locales)("in %s", (locale) => {
     const text = texts[locale];
 

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import GlobalNotFound from "../app/global-not-found";
 import LocaleNotFound from "../app/[locale]/not-found";
-import { sitePages } from "../site/pages";
+import { policyIds, sitePages } from "../site/pages";
 import {
   addressOf,
   renderDocument,
@@ -41,19 +41,19 @@ const localeDir = join(
   "[locale]",
 );
 
-interface PageModule {
-  dynamicParams?: boolean;
-  generateStaticParams?: () => Record<string, string>[];
-}
+// The values a dynamic `[param]` folder answers; `next.config.ts` sends any
+// other value to the 404 page (F-05 AC-022, F-07 AC-019).
+const knownParams: Readonly<Record<string, readonly string[]>> = {
+  policy: policyIds,
+};
 
 /**
  * The page file of the app router that answers an address with status 200,
  * or undefined when the address would get the not-found page. It walks
  * `app/[locale]/` as Next.js matches it: a static folder first, then a
- * dynamic `[param]` folder whose page builds that value (`dynamicParams` is
- * false on every dynamic route of the frame).
+ * dynamic `[param]` folder that answers that value.
  */
-async function pageFileFor(address: string): Promise<string | undefined> {
+function pageFileFor(address: string): string | undefined {
   const path = address.split(/[?#]/)[0] ?? "";
   if (!path.startsWith("/") || path.startsWith("//")) return undefined;
   const segments = path.split("/").filter((segment) => segment !== "");
@@ -70,14 +70,7 @@ async function pageFileFor(address: string): Promise<string | undefined> {
     const dynamic = readdirSync(dir).find((name) => /^\[\w+\]$/.test(name));
     if (dynamic === undefined) return undefined;
     dir = join(dir, dynamic);
-    const page = join(dir, "page.tsx");
-    if (!existsSync(page)) return undefined;
-    const pageModule = (await import(/* @vite-ignore */ page)) as PageModule;
-    const param = dynamic.slice(1, -1);
-    const built = (pageModule.generateStaticParams?.() ?? []).map(
-      (params) => params[param],
-    );
-    if (pageModule.dynamicParams !== false || !built.includes(segment)) {
+    if (!knownParams[dynamic.slice(1, -1)]?.includes(segment)) {
       return undefined;
     }
   }
@@ -119,7 +112,7 @@ async function expectFrameLinksResolve(locale: Locale) {
     } else if (href.startsWith("mailto:")) {
       expect(href).toBe(`mailto:${email}`);
     } else {
-      expect({ href, page: await pageFileFor(href) }).toEqual({
+      expect({ href, page: pageFileFor(href) }).toEqual({
         href,
         page: expect.stringMatching(/page\.tsx$/) as unknown,
       });
@@ -159,8 +152,8 @@ describe("F-05 whole-frame links", () => {
     ["https://example.com/", false],
   ] as const)(
     "F-05 AC-025 the route check answers %s with a page: %s",
-    async (address, answers) => {
-      expect((await pageFileFor(address)) !== undefined).toBe(answers);
+    (address, answers) => {
+      expect(pageFileFor(address) !== undefined).toBe(answers);
     },
   );
 
@@ -203,7 +196,7 @@ describe("F-05 whole-frame links", () => {
       const main = screen.getByRole("main");
       for (const link of main.querySelectorAll("a")) {
         const href = link.getAttribute("href") ?? "";
-        expect(await pageFileFor(href)).toBeDefined();
+        expect(pageFileFor(href)).toBeDefined();
         expect(d1PageAt(href)?.id).toBe("home");
       }
     },

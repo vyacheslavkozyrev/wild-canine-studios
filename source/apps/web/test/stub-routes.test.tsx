@@ -15,7 +15,6 @@ import FaqPage, {
   generateMetadata as faqMetadata,
 } from "../app/[locale]/faq/page";
 import PolicyPage, {
-  dynamicParams,
   generateMetadata as policyMetadata,
   generateStaticParams as policyStaticParams,
 } from "../app/[locale]/policies/[policy]/page";
@@ -155,16 +154,23 @@ describe("F-05 stub routes", () => {
     },
   );
 
-  it("F-05 AC-016 builds the eight policy pages and no other", () => {
-    expect(policyStaticParams()).toEqual(
-      policyIds.map((policy) => ({ policy })),
-    );
-    expect(dynamicParams).toBe(false);
+  it("F-07 AC-019 builds no policy page ahead: each renders on its first request", () => {
+    expect(policyStaticParams()).toEqual([]);
   });
 
   it("F-05 AC-016 answers not found for a policy outside the list", async () => {
     const params = Promise.resolve({ locale: "en", policy: "refunds" });
     await expect(PolicyPage({ params })).rejects.toMatchObject({
+      digest: "NEXT_HTTP_ERROR_FALLBACK;404",
+    });
+  });
+
+  it("F-05 AC-022 answers not found for a policy under a language the site does not have", async () => {
+    const params = Promise.resolve({ locale: "api", policy: "release" });
+    await expect(PolicyPage({ params })).rejects.toMatchObject({
+      digest: "NEXT_HTTP_ERROR_FALLBACK;404",
+    });
+    await expect(policyMetadata({ params })).rejects.toMatchObject({
       digest: "NEXT_HTTP_ERROR_FALLBACK;404",
     });
   });

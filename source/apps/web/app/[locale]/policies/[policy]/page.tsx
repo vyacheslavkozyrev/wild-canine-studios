@@ -1,33 +1,32 @@
 import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PolicyView } from "../../../../components/policy/policy";
 import { loadPolicy } from "../../../../content/policies";
+import { routing } from "../../../../i18n/routing";
 import { pageMetadata } from "../../../../site/metadata";
 import { pageById, policyIds, type PolicyId } from "../../../../site/pages";
-
-// Prerendered when the site is built (F-06 AC-029): the build fails if the
-// page ever reads the request, so its content files are never read per visit.
-export const dynamic = "error";
 
 interface PolicyProps {
   params: Promise<{ locale: string; policy: string }>;
 }
 
-// Only the eight policies of the D1 list exist; any other address is a 404.
-export const dynamicParams = false;
-
+// Rendered on its first request like every page (F-07 AC-019); only the eight
+// policies of the D1 list exist, any other address is a 404.
 export function generateStaticParams() {
-  return policyIds.map((policy) => ({ policy }));
+  return [];
 }
 
 function isPolicyId(value: string): value is PolicyId {
   return (policyIds as readonly string[]).includes(value);
 }
 
+// The locale is checked here too: rendered on demand, `/api/policies/<id>`
+// reaches this page with the language `api` until an API route answers it.
 async function policyPage(params: PolicyProps["params"]) {
   const { locale, policy } = await params;
-  if (!isPolicyId(policy)) {
+  if (!hasLocale(routing.locales, locale) || !isPolicyId(policy)) {
     notFound();
   }
   return { locale, policy, page: pageById(`policies/${policy}`) };

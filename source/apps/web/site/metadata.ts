@@ -2,6 +2,7 @@ import { STUDIO } from "@wcs/core";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
 import { getPathname } from "../i18n/navigation";
 import { routing, type Locale } from "../i18n/routing";
 import type { SitePage } from "./pages";
@@ -40,7 +41,9 @@ export async function pageMetadata(
   locale: string,
 ): Promise<Metadata> {
   if (!hasLocale(routing.locales, locale)) {
-    throw new Error(`Unknown locale: ${locale}`);
+    // Rendered on demand (F-07 AC-019), the locale segment takes any value:
+    // an unknown one answers 404 like any other address with no page.
+    notFound();
   }
   const t = await getTranslations({ locale });
   return {

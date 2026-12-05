@@ -144,5 +144,11 @@
     "title": "Page not found",
     "text": "The address you opened does not exist or is no longer available.",
     "homeLink": "Back to the home page"
+  },
+  "ServerError": {
+    "tag": "Error 500",
+    "title": "Something went wrong",
+    "text": "This page could not be loaded right now. Please try again in a few minutes.",
+    "homeLink": "Back to the home page"
   }
 }

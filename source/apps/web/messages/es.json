@@ -144,5 +144,11 @@
     "title": "Página no encontrada",
     "text": "La dirección que abrió no existe o ya no está disponible.",
     "homeLink": "Volver al inicio"
+  },
+  "ServerError": {
+    "tag": "Error 500",
+    "title": "Algo salió mal",
+    "text": "No se pudo cargar esta página en este momento. Vuelva a intentarlo en unos minutos.",
+    "homeLink": "Volver al inicio"
   }
 }

@@ -8,12 +8,11 @@ import { routing } from "../../i18n/routing";
 import "../globals.css";
 import styles from "./layout.module.css";
 
-// Only `en` and `es` exist: any other first segment matches no route and gets
-// the server-rendered `app/global-not-found.tsx` (F-05 AC-022).
-export const dynamicParams = false;
-
+// Every page is rendered on its first request and cached with the tags of its
+// reads (F-07 AC-019): no path is built ahead, so `next build` reads no
+// database. The layout refuses any language but `en` and `es` (F-05 AC-022).
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return [];
 }
 
 // The root layout of every page: the language comes from the address (F-05 D3).

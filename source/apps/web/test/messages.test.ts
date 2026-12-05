@@ -22,6 +22,7 @@ const sameInBothLanguages = new Set([
   "Contact.instagramHandle",
   "Pages.home",
   "NotFound.tag",
+  "ServerError.tag",
 ]);
 
 function load(locale: string): unknown {

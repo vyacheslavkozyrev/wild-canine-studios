@@ -256,9 +256,9 @@ describe("F-06 titles, descriptions and canonical links", () => {
     },
   );
 
-  it("rejects a locale the site does not have", async () => {
-    await expect(pageMetadata(pageById("home"), "fr")).rejects.toThrow(
-      /Unknown locale: fr/,
-    );
+  it("answers not found for a locale the site does not have", async () => {
+    await expect(pageMetadata(pageById("home"), "fr")).rejects.toMatchObject({
+      digest: "NEXT_HTTP_ERROR_FALLBACK;404",
+    });
   });
 });

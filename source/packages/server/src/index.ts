@@ -9,3 +9,4 @@ export * from "./content/read";
 export * from "./content/tags";
 export * from "./content/change";
 export * from "./seed/launch";
+export { seedContent } from "./seed/seed";

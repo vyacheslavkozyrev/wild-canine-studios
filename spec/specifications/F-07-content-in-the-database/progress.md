@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 14 of 23 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 15 of 23 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -39,6 +39,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T012 | Change functions: core validation, updatedAt, tag revalidation | 1 warning and 1 suggestion fixed; 1 suggestion deferred to F-08 | 2896 passed (90 files) |
 | T013 | Launch content moved to server seed data; launchDocuments(); web loader reads through it | 2 suggestions fixed; 2 notes deferred (standalone tracing for T015; plan line amended) | 2927 passed (91 files) |
 | T014 | Seed script: creates missing launch documents only, prints host and counts | 1 warning and 4 suggestions fixed; 2 deferred (half-seeded policy; laptop credential for T022) | 2933 passed (92 files) |
+| T015 | Rendering on demand, cached content access with tags, error page, 404 rewrites (731 lines, accepted by the user) | 1 warning and 3 suggestions fixed; 1 suggestion deferred to T020 | 2957 passed (93 files) |
 
 ---
 
@@ -51,6 +52,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T009 `source/packages/server/test/repositories-cosmos-policies.test.ts:1`: the plan names `server/test/repositories-cosmos.test.ts` for T009's tests; they sit in their own file, which keeps both files readable. Not moved (the plan's file name is the plan's to change); amend the T009 line when the plan is next touched.
 - T014 `source/packages/server/src/seed/seed.ts:96` (policy seed): if the draft is created and the publish then fails, the next run keeps the policy as a draft only, so the site has no published version of it. Not changed: publishing an existing draft would overwrite the photographer's state against D3 and the T014 test; the error names the policy, and F-08's publish (or the emulator's data explorer) recovers it.
 - T022 `source/packages/server/src/repositories/cosmos/factory.ts:96` (`ManagedIdentityCredential`): outside Azure there is no managed identity endpoint, so `npm run seed` against the develop database cannot sign in from a developer machine. T022 must give a credential that works from a laptop (for example the Azure CLI sign-in with a Cosmos DB data role) or run the seed from inside Azure; not changed here (the factory is T010's, and D1 allows only the managed identity in Azure).
+- T015 `source/apps/web/app/[locale]/policies/[policy]/page.tsx:27` (`policyPage`): `/api/policies/<id>` reaches the policy page with the language `api` and answers 404 with the script-filled document, not the server-rendered global 404 page. Not rewritten in `next.config.ts`: T020's dynamic `/api/policies/[id]` route takes these addresses, and an `afterFiles` rewrite would win over it.
 - T012 `source/packages/server/src/content/change.ts:139` (`saveService`): with no pricing settings stored it returns a bare `not_found` with no path, so a caller cannot tell it from another missing document; give it a path such as `["pricingSettings"]` when F-08 shows the error. Deferred to keep T012 under the 400-line guard. T014 must seed the pricing settings before the services.
 - T011 `source/packages/server/test/content-read.test.ts:222` (cache tags test): asserts only `pageTag` and `policyTag`, not `STUDIO_TAG`, `CATALOG_TAG` and `PORTFOLIO_TAG`; deferred because the added assertion took T011 over the 400-line guard. T012's tag table (change → tags) covers them.
 - T009 `source/packages/server/src/repositories/cosmos/policy-versions.ts:86` (`unavailable`): repeats the failure shape of `fail` in `documents.ts`; expose `fail` from `stored()` in a later task, deferred to keep T009 under the 400-line guard.
@@ -91,6 +93,11 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: size guard for T005 only
 **Reason**: review added two tests (samples valid by their schemas, ordering ties), taking T005 from 391 to 474 lines; the user accepted it as one task.
 **Impact**: none.
+
+### Amendment — 2026-12-05 (T015 size and scope)
+**Changed**: size guard for T015 only; T015 scope
+**Reason**: T015 is 683 changed lines against the 400-line guard; the user accepted it as one task. It also adds `afterFiles` rewrites in `next.config.ts` (unknown language segments, plain `/api`, unknown policy ids → `app/global-not-found.tsx`) so F-05 AC-022's server-rendered 404 still holds once `[locale]` renders on demand, and traces `server/seed/content/` into the standalone output until T021.
+**Impact**: none on later tasks; T021 removes the tracing include.
 
 ```
 ### Amendment — YYYY-MM-DD
