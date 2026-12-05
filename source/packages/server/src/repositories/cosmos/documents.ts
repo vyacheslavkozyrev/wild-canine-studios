@@ -1,0 +1,173 @@
+import {
+  PAGE_TEXT_IDS,
+  PRICING_SETTINGS_ID,
+  STUDIO_SETTINGS_ID,
+  validatePageTextDocument,
+  validatePortfolioPhotoDocument,
+  validatePricingSettingsDocument,
+  validateServiceDocument,
+  validateStudioSettingsDocument,
+  type Result,
+} from "@wcs/core";
+import type {
+  CollectionRepository,
+  DocumentType,
+  Found,
+  PageTextRepository,
+  PortfolioPhotoRepository,
+  PricingSettingsRepository,
+  RepositoryResult,
+  ServiceRepository,
+  SingletonRepository,
+  StudioSettingsRepository,
+} from "../types";
+import { COSMOS_CONTAINERS, type CosmosDatabase } from "./sdk";
+
+// The Cosmos DB repositories of the five simple document types (F-07 AC-005,
+// AC-007): the containers and partition keys of D7, point reads where the id
+// is known, parameterised queries, and every document read checked by its
+// `core` schema. A failure names the document type, never the content.
+
+/** Cosmos DB adds system properties (`_rid`, `_etag`, `_ts`, …); `core` refuses them. */
+const withoutSystemProperties = (resource: unknown): unknown =>
+  typeof resource === "object" && resource !== null
+    ? Object.fromEntries(
+        Object.entries(resource).filter(([key]) => !key.startsWith("_")),
+      )
+    : resource;
+
+const isNotFound = (error: unknown) =>
+  typeof error === "object" &&
+  error !== null &&
+  "code" in error &&
+  error.code === 404;
+
+/** The stored documents of one type in its D7 container: get, list, put. */
+function stored<Doc extends object>(
+  database: CosmosDatabase,
+  name: keyof typeof COSMOS_CONTAINERS,
+  documentType: DocumentType,
+  validate: (input: unknown) => Result<Doc>,
+) {
+  const { id: containerId, partitionKey } = COSMOS_CONTAINERS[name];
+  const byType = partitionKey === "/type";
+  const container = database.container(containerId);
+  const fail = (code: "unavailable" | "invalid_document") =>
+    ({ ok: false, error: { code, documentType } }) as const;
+  const check = (resources: readonly unknown[]): RepositoryResult<Doc[]> => {
+    const documents: Doc[] = [];
+    for (const resource of resources) {
+      const checked = validate(withoutSystemProperties(resource));
+      if (!checked.ok) return fail("invalid_document");
+      documents.push(checked.value);
+    }
+    return { ok: true, value: documents };
+  };
+  return {
+    async get(id: string): Promise<Found<Doc>> {
+      let resource: unknown;
+      try {
+        const item = container.item(id, byType ? documentType : id);
+        ({ resource } = await item.read());
+      } catch (error) {
+        return isNotFound(error)
+          ? { ok: true, value: null }
+          : fail("unavailable");
+      }
+      if (resource === undefined) return { ok: true, value: null };
+      const checked = check([resource]);
+      return checked.ok
+        ? { ok: true, value: checked.value[0] ?? null }
+        : checked;
+    },
+    async list(): Promise<RepositoryResult<Doc[]>> {
+      const query = {
+        query: "SELECT * FROM c WHERE c.type = @type",
+        parameters: [{ name: "@type", value: documentType }],
+      };
+      // In a container partitioned by `/type`, the list is one partition.
+      const options = byType ? { partitionKey: documentType } : {};
+      try {
+        const { resources } = await container.items
+          .query(query, options)
+          .fetchAll();
+        return check(resources);
+      } catch {
+        return fail("unavailable");
+      }
+    },
+    async put(document: Doc): Promise<RepositoryResult<Doc>> {
+      try {
+        await container.items.upsert(document);
+        return { ok: true, value: document };
+      } catch {
+        return fail("unavailable");
+      }
+    },
+  };
+}
+
+type Documents<Doc extends object> = ReturnType<typeof stored<Doc>>;
+
+const singleton = <Doc extends object>(
+  documents: Documents<Doc>,
+  id: string,
+): SingletonRepository<Doc> => ({
+  get: () => documents.get(id),
+  put: documents.put,
+});
+
+const collection = <Doc extends object>(
+  documents: Documents<Doc>,
+  compare: (a: Doc, b: Doc) => number,
+): CollectionRepository<Doc> => ({
+  get: documents.get,
+  put: documents.put,
+  list: async () => {
+    const listed = await documents.list();
+    return listed.ok ? { ok: true, value: listed.value.sort(compare) } : listed;
+  },
+});
+
+const byId = (a: { id: string }, b: { id: string }) =>
+  a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+
+export const createCosmosStudioSettingsRepository = (
+  db: CosmosDatabase,
+): StudioSettingsRepository =>
+  singleton(
+    stored(db, "content", "studioSettings", validateStudioSettingsDocument),
+    STUDIO_SETTINGS_ID,
+  );
+
+export const createCosmosPricingSettingsRepository = (
+  db: CosmosDatabase,
+): PricingSettingsRepository =>
+  singleton(
+    stored(db, "catalog", "pricingSettings", validatePricingSettingsDocument),
+    PRICING_SETTINGS_ID,
+  );
+
+export const createCosmosPageTextRepository = (
+  db: CosmosDatabase,
+): PageTextRepository =>
+  collection(
+    stored(db, "content", "pageText", validatePageTextDocument),
+    (a, b) => PAGE_TEXT_IDS.indexOf(a.id) - PAGE_TEXT_IDS.indexOf(b.id),
+  );
+
+export const createCosmosServiceRepository = (
+  db: CosmosDatabase,
+): ServiceRepository =>
+  collection(
+    stored(db, "catalog", "service", validateServiceDocument),
+    (a, b) => a.sortOrder - b.sortOrder || byId(a, b),
+  );
+
+export const createCosmosPortfolioPhotoRepository = (
+  db: CosmosDatabase,
+): PortfolioPhotoRepository =>
+  collection(
+    stored(db, "portfolio", "portfolioPhoto", validatePortfolioPhotoDocument),
+    (a, b) => a.order - b.order || byId(a, b),
+  );

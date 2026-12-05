@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 7 of 23 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 8 of 23 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -32,6 +32,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T005 | Repository interfaces, in-memory repositories and contract suites for the five simple types (474 lines, accepted by the user) | 1 warning and 3 suggestions fixed | 2717 passed (85 files) |
 | T006 | Policy version repository: interface, in-memory implementation, contract suite | 2 warnings and 1 suggestion fixed | 2732 passed (85 files) |
 | T007 | Add @azure/cosmos and @azure/identity to server; lint rules for the SDK and the repositories | 1 warning and 2 suggestions fixed; 1 suggestion deferred to T021 | 2769 passed (85 files) |
+| T008 | Cosmos DB repositories for the five simple types, tested with a fake container | 1 warning and 1 suggestion fixed; 1 suggestion deferred | 2801 passed (86 files) |
 
 ---
 
@@ -39,7 +40,8 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 _Review suggestions intentionally not applied, with the reason._
 
-- T002 `source/packages/core/src/content-documents.ts:91` (`closedObject`): the strict studio settings schema refuses Cosmos DB's system properties (`_rid`, `_self`, `_etag`, `_attachments`, `_ts`) as `unknown_field`, so a document read back from Cosmos DB would fail the check. Not changed in `core` (storage metadata is the adapter's concern); T008 must strip those properties before calling `validateStudioSettingsDocument`, and its fake container should return them.
+- T002 `source/packages/core/src/content-documents.ts:91` (`closedObject`): the strict studio settings schema refuses Cosmos DB's system properties (`_rid`, `_self`, `_etag`, `_attachments`, `_ts`) as `unknown_field`, so a document read back from Cosmos DB would fail the check. Not changed in `core` (storage metadata is the adapter's concern); T008 must strip those properties before calling `validateStudioSettingsDocument`, and its fake container should return them. **Done in T008** (`repositories/cosmos/documents.ts`).
+- T008 `source/packages/server/src/repositories/cosmos/documents.ts:131` (`byId` and the three list comparators): duplicated from `repositories/memory.ts`; share them in a later task, deferred to keep T008 under the 400-line guard.
 
 ---
 

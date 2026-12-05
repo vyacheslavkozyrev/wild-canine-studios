@@ -1,0 +1,175 @@
+import { describe, expect, it } from "vitest";
+import {
+  createCosmosPageTextRepository as pageTexts,
+  createCosmosPortfolioPhotoRepository as photos,
+  createCosmosPricingSettingsRepository as pricingSettings,
+  createCosmosServiceRepository as services,
+  createCosmosStudioSettingsRepository as studioSettings,
+} from "../src/repositories/cosmos/documents";
+import type { CosmosDatabase } from "../src/repositories/cosmos/sdk";
+import * as contracts from "./contracts/document-repositories";
+import * as samples from "./contracts/samples";
+
+// A fake of the SDK's database (no network): it stores documents per container
+// and id, returns them with Cosmos DB's system properties, answers a query by
+// its `@type` parameter, and records every call.
+function fakeDatabase(failWith?: unknown) {
+  const calls: unknown[] = [];
+  const stored = new Map<string, { readonly type?: unknown }>();
+  const returned = (document: object) => ({
+    ...document,
+    _rid: "r",
+    _etag: "e",
+    _ts: 1,
+  });
+  const fail = async () => {
+    if (failWith !== undefined) throw failWith;
+  };
+  const database: CosmosDatabase = {
+    container: (container) => ({
+      item: (id, partitionKey) => ({
+        read: async () => {
+          calls.push({ read: [container, id, partitionKey] });
+          await fail();
+          const document = stored.get(`${container}/${id}`);
+          return { resource: document && returned(document) };
+        },
+      }),
+      items: {
+        query: (query, options) => ({
+          fetchAll: async () => {
+            calls.push({ query: [container, query, options] });
+            await fail();
+            const [type] = query.parameters.map(({ value }) => value);
+            const resources = [...stored]
+              .filter(
+                ([key, doc]) =>
+                  key.startsWith(`${container}/`) && doc.type === type,
+              )
+              .map(([, document]) => returned(document));
+            return { resources };
+          },
+        }),
+        upsert: async (body) => {
+          calls.push({ upsert: container });
+          await fail();
+          const { id } = body as { readonly id?: unknown };
+          stored.set(`${container}/${String(id)}`, structuredClone(body));
+          return {};
+        },
+      },
+    }),
+  };
+  return { database, calls };
+}
+
+const on =
+  <Repository>(make: (database: CosmosDatabase) => Repository) =>
+  () =>
+    make(fakeDatabase().database);
+
+// The fake returns Cosmos DB's system properties, so a document read back
+// equal also shows they are dropped before the strict `core` check.
+describe("F-07 AC-005 Cosmos DB repositories pass the contract suites on a fake container", () => {
+  contracts.studioSettingsContract(on(studioSettings));
+  contracts.pageTextContract(on(pageTexts));
+  contracts.serviceContract(on(services));
+  contracts.pricingSettingsContract(on(pricingSettings));
+  contracts.portfolioPhotoContract(on(photos));
+});
+
+const [service] = samples.services;
+const [photo] = samples.portfolioPhotos;
+if (service === undefined || photo === undefined) throw new Error("no samples");
+
+type Read = (database: CosmosDatabase) => Promise<unknown>;
+
+// A stored document per type, with the id read below and a broken field.
+const broken: Record<string, object> = {
+  studioSettings: samples.studioSettings,
+  pageText: { ...samples.pageTexts[0], id: "faq" },
+  service: { ...service, id: "s" },
+  pricingSettings: samples.pricingSettings,
+  portfolioPhoto: { ...photo, id: "p" },
+};
+async function storeBroken(
+  database: CosmosDatabase,
+  type: string,
+  container: string,
+) {
+  const document = { ...broken[type], updatedAt: "not a time" };
+  await database.container(container).items.upsert(document);
+}
+
+describe("F-07 AC-007 Cosmos DB repositories", () => {
+  // Type; D7 container, id and partition key value of the point read; the read.
+  it.each<[string, string, Read]>([
+    [
+      "studioSettings",
+      "content|studioSettings|studioSettings",
+      (db) => studioSettings(db).get(),
+    ],
+    ["pageText", "content|faq|pageText", (db) => pageTexts(db).get("faq")],
+    ["service", "catalog|s|service", (db) => services(db).get("s")],
+    [
+      "pricingSettings",
+      "catalog|pricingSettings|pricingSettings",
+      (db) => pricingSettings(db).get(),
+    ],
+    ["portfolioPhoto", "portfolio|p|p", (db) => photos(db).get("p")],
+  ])(
+    "F-07 AC-007 reads a %s by a point read in its D7 container and partition, checked by its core schema",
+    async (documentType, layout, get) => {
+      const fake = fakeDatabase();
+      const read = layout.split("|");
+      expect(await get(fake.database)).toEqual({ ok: true, value: null });
+      expect(fake.calls).toEqual([{ read }]);
+      await storeBroken(fake.database, documentType, read[0] ?? "");
+      const invalid = { code: "invalid_document", documentType };
+      expect(await get(fake.database)).toEqual({ ok: false, error: invalid });
+    },
+  );
+
+  // Type, D7 container, the list, and its partition (none: across partitions).
+  it.each<[string, string, Read, string?]>([
+    ["pageText", "content", (db) => pageTexts(db).list(), "pageText"],
+    ["service", "catalog", (db) => services(db).list(), "service"],
+    ["portfolioPhoto", "portfolio", (db) => photos(db).list()],
+  ])(
+    "F-07 AC-007 lists %s documents by a parameterised query, checked by their core schema",
+    async (documentType, container, list, partitionKey) => {
+      const fake = fakeDatabase();
+      expect(await list(fake.database)).toEqual({ ok: true, value: [] });
+      const query = {
+        query: "SELECT * FROM c WHERE c.type = @type",
+        parameters: [{ name: "@type", value: documentType }],
+      };
+      const options = partitionKey === undefined ? {} : { partitionKey };
+      expect(fake.calls).toEqual([{ query: [container, query, options] }]);
+      await storeBroken(fake.database, documentType, container);
+      const invalid = { code: "invalid_document", documentType };
+      expect(await list(fake.database)).toEqual({ ok: false, error: invalid });
+    },
+  );
+
+  it("F-07 AC-007 reads a document the SDK reports as 404 as not found", async () => {
+    const database = fakeDatabase({ code: 404 }).database;
+    const found = await services(database).get("s");
+    expect(found).toEqual({ ok: true, value: null });
+  });
+
+  it.each<[string, string, Read]>([
+    ["a point read", "studioSettings", (db) => studioSettings(db).get()],
+    ["a query", "portfolioPhoto", (db) => photos(db).list()],
+    ["a write", "service", (db) => services(db).put(service)],
+  ])(
+    "F-07 AC-007 maps an SDK error in %s to unavailable",
+    async (_name, documentType, run) => {
+      const error = Object.assign(new Error("detail"), { code: 503 });
+      const result = await run(fakeDatabase(error).database);
+      const unavailable = { code: "unavailable", documentType };
+      expect(result).toEqual({ ok: false, error: unavailable });
+      expect(JSON.stringify(result)).not.toContain("detail");
+    },
+  );
+});
