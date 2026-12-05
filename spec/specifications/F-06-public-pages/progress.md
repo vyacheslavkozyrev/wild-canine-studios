@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 45 criteria (40 auto, 5 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 13 screens; usability review (7 findings fixed) and visual review (15 findings fixed); AC-030 amended (tables) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 18 tasks; library markdown-it approved |
-| Build    | 🔄 In Progress | 2026-12-04 | 9 of 18 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-04 | 10 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -34,6 +34,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T007 | Studio settings in the frame | 0 blockers, 0 warnings, 2 suggestions fixed | 68 files, 1966 passed |
 | T008 | Titles, descriptions and canonical links | 0 blockers, 0 warnings, 2 suggestions fixed | 68 files, 1992 passed |
 | T009 | Home page, part 1 | 0 blockers, 2 warnings, 1 suggestion fixed | 69 files, 2011 passed |
+| T010 | Home page, part 2 (Our work, services) | 0 blockers, 1 warning, 1 suggestion fixed | 70 files, 2024 passed |
 
 ---
 
@@ -69,3 +70,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: none (T009 kept as one task)
 **Reason**: T009's staged diff is 927 changed lines, over the 400-line size guard; the user decided to keep it as one task instead of splitting it.
 **Impact**: T009 is reviewed, tested and committed as one task.
+
+### Amendment — 2026-12-04
+**Changed**: none (T010 and every remaining F-06 task kept whole)
+**Reason**: T010's staged diff is 671 changed lines, over the 400-line size guard; the user decided to keep T010 and every remaining F-06 task as one task each, whatever their size.
+**Impact**: the size guard does not stop T010–T018; each is reviewed, tested and committed as one task.

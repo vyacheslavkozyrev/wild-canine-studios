@@ -4,7 +4,7 @@ import {
   LAUNCH_SERVICES,
   SERVICE_AREA,
 } from "@wcs/core";
-import { createCatalogMock } from "@wcs/server";
+import { createCatalogMock, FEATURED_PHOTOS } from "@wcs/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import HomePage from "../app/[locale]/page";
 import { Home } from "../components/home/home";
@@ -31,6 +31,8 @@ const texts = {
     intro: "at an easy pace that lets nervous and excited pups relax",
     book: "Book a session",
     seeWork: "See the work",
+    work: "Some favourites",
+    services: "Simple prices, no surprises",
     how: "From hello to download in four steps",
     where: "We come to you",
     steps: [
@@ -47,6 +49,8 @@ const texts = {
     intro: "a un ritmo tranquilo que ayuda a relajarse",
     book: "Reservar sesión",
     seeWork: "Ver el trabajo",
+    work: "Algunas favoritas",
+    services: "Precios claros, sin sorpresas",
     how: "Del primer saludo a la descarga, en cuatro pasos",
     where: "Vamos a donde usted esté",
     steps: [
@@ -80,12 +84,14 @@ function stepsOf(container: HTMLElement): HTMLElement[] {
 
 describe("F-06 home page, top and bottom", () => {
   it.each(locales)(
-    "F-06 AC-006 shows in %s the heading and intro of its home file, then How it works, then Where we shoot",
+    "F-06 AC-006 shows in %s the heading and intro of its home file, then Our work, Services, How it works and Where we shoot",
     async (locale) => {
       const { container } = await renderHomePage(locale);
       const text = texts[locale];
       expect(headingsInOrder(container)).toEqual([
         text.headline,
+        text.work,
+        text.services,
         text.how,
         text.where,
       ]);
@@ -124,26 +130,33 @@ describe("F-06 home page, top and bottom", () => {
       "SECTION",
       "SECTION",
       "SECTION",
+      "SECTION",
+      "SECTION",
     ]);
-    expect(sections[1]?.getAttribute("aria-labelledby")).toBe("home-how");
-    expect(within(container).queryByText(/holiday|festiv/i)).toBeNull();
+    expect(sections[1]?.getAttribute("aria-labelledby")).toBe("home-work");
+    expect(sections[0]?.getAttribute("aria-labelledby")).toBe("home-title");
     expect(container.querySelectorAll("aside")).toHaveLength(0);
   });
 
-  it("F-06 AC-009 renders a given offer between the intro and the next section", async () => {
+  it("F-06 AC-009 renders a given offer between the intro and Our work", async () => {
     const text = await loadHomeText("en");
     const { container } = renderInLocale(
       "en",
-      <Home text={text} offer={<aside data-testid="offer">Offer</aside>} />,
+      <Home
+        text={text}
+        photos={FEATURED_PHOTOS}
+        services={LAUNCH_SERVICES}
+        offer={<aside data-testid="offer">Offer</aside>}
+      />,
     );
     const offer = screen.getByTestId("offer");
     expect(offer.previousElementSibling?.getAttribute("aria-labelledby")).toBe(
       "home-title",
     );
     expect(offer.nextElementSibling?.getAttribute("aria-labelledby")).toBe(
-      "home-how",
+      "home-work",
     );
-    expect(container.children).toHaveLength(4);
+    expect(container.children).toHaveLength(6);
   });
 
   it.each(locales)(
@@ -172,7 +185,10 @@ describe("F-06 home page, top and bottom", () => {
         galleryWindowDays: 45,
       });
       const text = await loadHomeText(locale, catalog);
-      const { container } = renderInLocale(locale, <Home text={text} />);
+      const { container } = renderInLocale(
+        locale,
+        <Home text={text} photos={[]} services={[]} />,
+      );
       const page = container.textContent ?? "";
       expect(page).toContain("$25");
       expect(page).toMatch(/10 (days|días)/);

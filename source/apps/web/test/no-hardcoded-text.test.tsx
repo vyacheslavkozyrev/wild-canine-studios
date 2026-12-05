@@ -1,5 +1,7 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { SERVICE_AREA, STUDIO } from "@wcs/core";
+import { readers } from "@wcs/server";
+import { createTranslator } from "next-intl";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -10,6 +12,7 @@ import LocaleNotFound from "../app/[locale]/not-found";
 import { loadContent } from "../content/load";
 import { renderMarkdown } from "../content/render";
 import { catalogValues } from "../site/catalog-values";
+import { formatUsd } from "../site/format";
 import { sitePages } from "../site/pages";
 import {
   addressOf,
@@ -96,13 +99,44 @@ function contentTexts(locale: Locale): string[] {
 
 const content = { en: contentTexts("en"), es: contentTexts("es") };
 
+const services = await readers().catalog.activeServices();
+const photos = await readers().portfolio.featuredPhotos();
+
+/** The texts of the readers' data (F-06 D1) as the home page shows them:
+ * each service's name, description, price and its minutes and photos in the
+ * message of its language (AC-008). */
+function readerTexts(locale: Locale): string[] {
+  // Typed as a plain record, so the translator accepts any key of the file.
+  const t = createTranslator({
+    locale,
+    messages: messagesFor(locale) as Record<string, Record<string, string>>,
+    namespace: "Home",
+  });
+  return services.flatMap((service) => [
+    service.name[locale],
+    service.description[locale],
+    formatUsd(service.priceCents),
+    t("serviceMeta", {
+      minutes: service.sessionMinutes,
+      photos: service.photoCount,
+    }),
+  ]);
+}
+
+/** The accessible names of the readers' data: each photo's description in
+ * the page's language, its `alt` (AC-007). */
+function readerNames(locale: Locale): string[] {
+  return photos.map((photo) => photo.description[locale]);
+}
+
 /** The texts a page in this language may show: the parts of its messages, the
- * texts of its content files, the service area statement and the studio
- * email, which the frame takes from `@wcs/core` (F-06 AC-019). */
+ * texts of its content files, the readers' data, the service area statement
+ * and the studio email, which the frame takes from `@wcs/core` (F-06 AC-019). */
 function allowedTexts(locale: Locale): Set<string> {
   return new Set([
     ...[...messages[locale].values()].flatMap(fragmentsOf),
     ...content[locale],
+    ...readerTexts(locale),
     SERVICE_AREA.statement[locale],
     STUDIO.email,
   ]);
@@ -157,7 +191,10 @@ function shownTexts(): { texts: string[]; names: string[] } {
  * language. */
 function notFromMessageFiles(locale: Locale) {
   const allowed = allowedTexts(locale);
-  const allowedNames = new Set(messages[locale].values());
+  const allowedNames = new Set([
+    ...messages[locale].values(),
+    ...readerNames(locale),
+  ]);
   const { texts, names } = shownTexts();
   return {
     shown: [...texts, ...names],
