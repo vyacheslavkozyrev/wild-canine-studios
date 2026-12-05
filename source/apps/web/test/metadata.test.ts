@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { pageAlternates, pageMetadata, siteUrl } from "../site/metadata";
+import {
+  descriptionKey,
+  pageAddress,
+  pageAlternates,
+  pageMetadata,
+  siteUrl,
+} from "../site/metadata";
 import {
   homePage,
   navigationPages,
@@ -71,8 +77,6 @@ describe("F-05 page list (D1)", () => {
 
 describe("F-05 page metadata", () => {
   it.each<[PageId, string, string]>([
-    ["home", "en", "Wild Canine Studios"],
-    ["home", "es", "Wild Canine Studios"],
     ["services", "en", "Services — Wild Canine Studios"],
     ["services", "es", "Servicios — Wild Canine Studios"],
     ["faq", "es", "Preguntas frecuentes — Wild Canine Studios"],
@@ -136,5 +140,125 @@ describe("F-05 page metadata", () => {
         "x-default": `${siteUrl}${page.path}`,
       });
     }
+  });
+});
+
+describe("F-06 titles, descriptions and canonical links", () => {
+  const locales = ["en", "es"] as const;
+
+  it.each<[string, string]>([
+    ["en", "Wild Canine Studios — Pet photography in Buffalo Grove, IL"],
+    ["es", "Wild Canine Studios — Fotografía de mascotas en Buffalo Grove, IL"],
+  ])(
+    "F-06 AC-035 titles the home page in %s with the studio, pet photography and Buffalo Grove",
+    async (locale, title) => {
+      const metadata = await pageMetadata(pageById("home"), locale);
+      expect(metadata.title).toBe(title);
+      expect(String(metadata.title)).toMatch(/Wild Canine Studios/);
+      expect(String(metadata.title)).toMatch(/Buffalo Grove/);
+    },
+  );
+
+  it.each(locales)(
+    "F-06 AC-035 gives every page in %s a description of 50 to 160 characters from its message file",
+    async (locale) => {
+      for (const page of sitePages) {
+        const metadata = await pageMetadata(page, locale);
+        const description = metadata.description;
+        expect(description, page.id).toBe(
+          messageAt(locale, descriptionKey(page)),
+        );
+        expect(typeof description, page.id).toBe("string");
+        expect(String(description).length, page.id).toBeGreaterThanOrEqual(50);
+        expect(String(description).length, page.id).toBeLessThanOrEqual(160);
+      }
+    },
+  );
+
+  it.each(locales)(
+    "F-06 AC-035 keeps the descriptions in %s unique across the pages",
+    async (locale) => {
+      const descriptions = await Promise.all(
+        sitePages.map(
+          async (page) => (await pageMetadata(page, locale)).description,
+        ),
+      );
+      expect(new Set(descriptions).size).toBe(sitePages.length);
+    },
+  );
+
+  it("F-06 AC-035 writes the Spanish descriptions in Spanish, not as copies of the English ones", async () => {
+    for (const page of sitePages) {
+      const english = (await pageMetadata(page, "en")).description;
+      const spanish = (await pageMetadata(page, "es")).description;
+      expect(spanish, page.id).not.toBe(english);
+    }
+  });
+
+  it.each<[PageId, RegExp]>([
+    ["home", /pet photography/i],
+    ["services", /prices/i],
+    ["about", /About Wild Canine Studios/],
+    ["faq", /questions/i],
+    ["contact", /Contact/],
+    ["policies/booking", /deposit/i],
+    ["policies/rules", /leashes/i],
+    ["policies/liability", /Liability/],
+    ["policies/release", /photo release/i],
+    ["policies/gallery", /gallery/i],
+    ["policies/reviews", /Review policy/],
+    ["policies/terms", /Site terms/],
+    ["policies/privacy", /Privacy policy/],
+  ])("F-06 AC-035 describes the content of %s", async (id, content) => {
+    const metadata = await pageMetadata(pageById(id), "en");
+    expect(String(metadata.description)).toMatch(content);
+  });
+
+  it.each<[PageId, string, string]>([
+    ["home", "en", "https://wildcaninestudios.com/"],
+    ["home", "es", "https://wildcaninestudios.com/es"],
+    ["services", "en", "https://wildcaninestudios.com/services"],
+    ["services", "es", "https://wildcaninestudios.com/es/services"],
+    [
+      "policies/privacy",
+      "es",
+      "https://wildcaninestudios.com/es/policies/privacy",
+    ],
+  ])(
+    "F-06 AC-036 links %s in %s to its own absolute address %s",
+    async (id, locale, canonical) => {
+      const metadata = await pageMetadata(pageById(id), locale);
+      expect(metadata.alternates?.canonical).toBe(canonical);
+    },
+  );
+
+  it.each(locales)(
+    "F-06 AC-036 gives every page in %s a canonical link and absolute hreflang addresses on the site",
+    async (locale) => {
+      for (const page of sitePages) {
+        const metadata = await pageMetadata(page, locale);
+        expect(metadata.alternates?.canonical, page.id).toBe(
+          pageAddress(page, locale),
+        );
+        expect(metadata.alternates?.canonical, page.id).toBe(
+          metadata.alternates?.languages?.[locale],
+        );
+        const addresses = [
+          String(metadata.alternates?.canonical),
+          ...Object.values(metadata.alternates?.languages ?? {}).map(String),
+        ];
+        for (const address of addresses) {
+          expect(address, page.id).toMatch(
+            /^https:\/\/wildcaninestudios\.com\//,
+          );
+        }
+      }
+    },
+  );
+
+  it("rejects a locale the site does not have", async () => {
+    await expect(pageMetadata(pageById("home"), "fr")).rejects.toThrow(
+      /Unknown locale: fr/,
+    );
   });
 });

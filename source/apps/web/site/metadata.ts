@@ -1,5 +1,6 @@
 import { STUDIO } from "@wcs/core";
 import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getPathname } from "../i18n/navigation";
 import { routing, type Locale } from "../i18n/routing";
@@ -24,18 +25,33 @@ export function pageAlternates(page: SitePage): Record<string, string> {
   return languages;
 }
 
+/** Key of a page's meta description in the message files (F-06 AC-035). */
+export function descriptionKey(page: SitePage): string {
+  return `Metadata.descriptions.${page.id.replaceAll("/", ".")}`;
+}
+
 /**
- * Title and alternates of a page (F-05 AC-021, AC-024): "<page name> — Wild
- * Canine Studios", the home page the studio name alone.
+ * Title, description, canonical link and alternates of a page (F-05 AC-021,
+ * AC-024; F-06 AC-035, AC-036): "<page name> — Wild Canine Studios", the home
+ * page a title naming the studio, pet photography and Buffalo Grove.
  */
 export async function pageMetadata(
   page: SitePage,
   locale: string,
 ): Promise<Metadata> {
+  if (!hasLocale(routing.locales, locale)) {
+    throw new Error(`Unknown locale: ${locale}`);
+  }
   const t = await getTranslations({ locale });
-  const name = t(page.messageKey);
   return {
-    title: page.id === "home" ? name : t("Metadata.title", { page: name }),
-    alternates: { languages: pageAlternates(page) },
+    title:
+      page.id === "home"
+        ? t("Metadata.homeTitle")
+        : t("Metadata.title", { page: t(page.messageKey) }),
+    description: t(descriptionKey(page)),
+    alternates: {
+      canonical: pageAddress(page, locale),
+      languages: pageAlternates(page),
+    },
   };
 }

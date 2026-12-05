@@ -5,7 +5,28 @@
     "logoSub": "Studios"
   },
   "Metadata": {
-    "title": "{page} — Wild Canine Studios"
+    "title": "{page} — Wild Canine Studios",
+    "homeTitle": "Wild Canine Studios — Fotografía de mascotas en Buffalo Grove, IL",
+    "descriptions": {
+      "home": "Fotografía de mascotas a domicilio en Buffalo Grove, IL: sesiones tranquilas en su casa o en un parque cercano, una galería privada y las fotos que usted elija.",
+      "portfolio": "El portafolio de Wild Canine Studios: mascotas fotografiadas en casa y en parques de Buffalo Grove, Illinois, y sus alrededores.",
+      "services": "Sesiones de fotos de mascotas y sus precios: qué incluye cada sesión, fotos extra, archivos RAW, el depósito, el descuento por referido e impresiones.",
+      "about": "Acerca de Wild Canine Studios, un estudio de fotografía de mascotas a domicilio y a tiempo parcial en Buffalo Grove, IL, y cómo es una sesión.",
+      "reviews": "Reseñas de clientes de Wild Canine Studios sobre sus sesiones de fotos de mascotas en Buffalo Grove, Illinois, y sus alrededores.",
+      "faq": "Respuestas a preguntas frecuentes sobre las sesiones, la reserva, el depósito, la galería privada y las descargas, y qué preparar para el día.",
+      "contact": "Escriba a Wild Canine Studios con una pregunta o para pedir un presupuesto de impresiones, y vea la zona de Buffalo Grove, IL, donde fotografiamos.",
+      "book": "Solicite una sesión de fotos de su mascota con Wild Canine Studios: elija la sesión, proponga fecha y lugar, y firme la autorización de fotos.",
+      "policies": {
+        "booking": "Políticas de reserva: cómo solicitar una sesión, el depósito, el pago, el descuento por referido, cambios de fecha, clima, cancelaciones y entrega.",
+        "rules": "Reglas de la sesión y seguridad: quedarse con su mascota, informar sobre conducta y salud, correas, vacunas, el lugar, premios y accesorios.",
+        "liability": "Responsabilidad: su responsabilidad por su mascota, los riesgos de las sesiones al aire libre, la responsabilidad del estudio, su límite y las fotos perdidas.",
+        "release": "La autorización de fotos: cómo Wild Canine Studios puede usar las fotos de su sesión, desde uso privado hasta promoción completa, y cómo cambiarla.",
+        "gallery": "Reglas de la galería y descargas: su galería privada, cuánto tiempo está abierta, copias de sus fotos, restaurar una galería cerrada y uso personal.",
+        "reviews": "Política de reseñas: solo clientes reales, todas se publican sin editar, qué eliminamos y cómo se indican descuentos y relaciones con el estudio.",
+        "terms": "Términos del sitio: quién administra este sitio, nuestras fotos y textos, retirar una foto, reservas y pagos, uso del sitio, menores y la ley aplicable.",
+        "privacy": "Política de privacidad: qué datos personales recopila Wild Canine Studios y por qué, quién los recibe, cuánto tiempo los guardamos y sus opciones."
+      }
+    }
   },
   "Header": {
     "skipToContent": "Saltar al contenido",

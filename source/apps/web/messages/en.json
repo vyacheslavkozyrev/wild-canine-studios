@@ -5,7 +5,28 @@
     "logoSub": "Studios"
   },
   "Metadata": {
-    "title": "{page} — Wild Canine Studios"
+    "title": "{page} — Wild Canine Studios",
+    "homeTitle": "Wild Canine Studios — Pet photography in Buffalo Grove, IL",
+    "descriptions": {
+      "home": "On-location pet photography in Buffalo Grove, IL: relaxed sessions at your home or a park nearby, a private online gallery and the photos you choose.",
+      "portfolio": "The Wild Canine Studios portfolio: pets photographed on location, at home and in parks in and around Buffalo Grove, Illinois.",
+      "services": "Pet photo sessions and their prices: what each session includes, extra photos, raw files, the deposit, the referral discount, prints and delivery.",
+      "about": "About Wild Canine Studios, a part-time, on-location pet photography studio in Buffalo Grove, IL, and how a session with your pet goes.",
+      "reviews": "Reviews from Wild Canine Studios clients about their pet photo sessions in and around Buffalo Grove, Illinois.",
+      "faq": "Answers to common questions about pet photo sessions, booking, the deposit, the private gallery and downloads, and what to prepare for the day.",
+      "contact": "Contact Wild Canine Studios by email with a question or a prints quote request, and see the area around Buffalo Grove, IL where we shoot.",
+      "book": "Request an on-location pet photo session with Wild Canine Studios: choose a session, suggest a date and place, and sign the photo release.",
+      "policies": {
+        "booking": "Booking policies: requesting a session, the deposit, payment, referral discounts, rescheduling, weather, cancellations, delivery and prints.",
+        "rules": "Session rules and safety: staying with your pet, telling us about behaviour and health, leashes, vaccinations, the location, treats and props.",
+        "liability": "Liability: your responsibility for your pet, the risks of outdoor sessions, the studio's own responsibility, its limit and what happens to lost photos.",
+        "release": "The photo release: how Wild Canine Studios may use the photos of your session, from private to full promotion, and how to change your choice.",
+        "gallery": "Gallery and download rules: your private gallery, how long it stays open, backing up your photos, restoring a closed gallery and personal use.",
+        "reviews": "Review policy: only real clients review, every review is published unedited, what we remove, and how discounts and connections are disclosed.",
+        "terms": "Site terms: who runs this site, our photos and texts, removing a photo, bookings and payments, use of the site, children and the governing law.",
+        "privacy": "Privacy policy: what personal information Wild Canine Studios collects and why, who receives it, how long we keep it and your choices about it."
+      }
+    }
   },
   "Header": {
     "skipToContent": "Skip to content",

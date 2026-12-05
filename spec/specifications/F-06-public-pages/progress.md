@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 45 criteria (40 auto, 5 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 13 screens; usability review (7 findings fixed) and visual review (15 findings fixed); AC-030 amended (tables) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 18 tasks; library markdown-it approved |
-| Build    | 🔄 In Progress | 2026-12-04 | 7 of 18 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-04 | 8 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -32,6 +32,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T005 | Content loader and Markdown renderer | 0 blockers, 2 warnings, 1 suggestion fixed; 1 suggestion deferred | 66 files, 1930 passed |
 | T006 | Values and prices from the catalog | 0 blockers, 0 warnings, 0 suggestions | 67 files, 1948 passed |
 | T007 | Studio settings in the frame | 0 blockers, 0 warnings, 2 suggestions fixed | 68 files, 1966 passed |
+| T008 | Titles, descriptions and canonical links | 0 blockers, 0 warnings, 2 suggestions fixed | 68 files, 1992 passed |
 
 ---
 
