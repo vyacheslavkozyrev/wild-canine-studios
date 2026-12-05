@@ -60,6 +60,11 @@ export const ERROR_CODES = [
   "invalid_document_type",
   "unknown_id",
   "unknown_field",
+  "draft_exists",
+  "version_not_greater",
+  "not_a_draft",
+  "not_found",
+  "multiple_published",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
