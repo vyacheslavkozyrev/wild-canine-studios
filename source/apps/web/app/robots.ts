@@ -1,0 +1,29 @@
+import type { MetadataRoute } from "next";
+import { routing } from "../i18n/routing";
+import { siteUrl } from "../site/metadata";
+
+// The areas search engines must not visit (F-06 AC-039): the HTTP API, and the
+// admin area and the client gallery in every language's address.
+const privatePaths = ["/admin", "/gallery"];
+
+function disallowed(): string[] {
+  const prefixes = routing.locales
+    .filter((locale) => locale !== routing.defaultLocale)
+    .map((locale) => `/${locale}`);
+  return [
+    "/api/",
+    ...privatePaths,
+    ...prefixes.flatMap((prefix) =>
+      privatePaths.map((path) => `${prefix}${path}`),
+    ),
+  ];
+}
+
+// `/robots.txt` (F-06 AC-039): the public site is open to every crawler, the
+// private areas are not, and the sitemap is named by its absolute address.
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: disallowed() },
+    sitemap: `${siteUrl}/sitemap.xml`,
+  };
+}

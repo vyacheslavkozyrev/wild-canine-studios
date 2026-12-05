@@ -125,7 +125,10 @@ describe("F-06 home page, top and bottom", () => {
 
   it("F-06 AC-009 renders nothing in the holiday offer's place while there is no offer", async () => {
     const { container } = await renderHomePage("en");
-    const sections = [...container.children];
+    // The page's JSON-LD script (AC-037) follows the sections.
+    const sections = [...container.children].filter(
+      (element) => element.tagName !== "SCRIPT",
+    );
     expect(sections.map((section) => section.tagName)).toEqual([
       "SECTION",
       "SECTION",

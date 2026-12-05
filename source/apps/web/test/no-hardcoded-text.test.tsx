@@ -211,11 +211,13 @@ function englishIn(text: string): string[] {
 const namingAttributes = ["aria-label", "alt", "title", "placeholder"];
 
 /** Every visible text (one per text node) and every accessible name written
- * in an attribute, of the whole rendered document. */
+ * in an attribute, of the whole rendered document. A script's text (the home
+ * page's JSON-LD, F-06 AC-037) is data, never shown. */
 function shownTexts(): { texts: string[]; names: string[] } {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const texts: string[] = [];
   for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+    if (node.parentElement?.tagName === "SCRIPT") continue;
     const text = node.textContent?.trim() ?? "";
     if (text !== "") texts.push(text);
   }

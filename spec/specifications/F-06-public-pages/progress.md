@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 45 criteria (40 auto, 5 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 13 screens; usability review (7 findings fixed) and visual review (15 findings fixed); AC-030 amended (tables) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 18 tasks; library markdown-it approved |
-| Build    | 🔄 In Progress | 2026-12-05 | 16 of 18 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 17 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -41,6 +41,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T014 | English policy files | 0 blockers, 2 warnings, 3 suggestions fixed; 2 suggestions deferred | 74 files, 2150 passed |
 | T015 | Spanish policy files | 0 blockers, 0 warnings, 3 suggestions fixed | 74 files, 2200 passed |
 | T016 | Policy pages and policyVersion | 0 blockers, 2 warnings, 3 suggestions fixed; 1 suggestion deferred | 75 files, 2261 passed |
+| T017 | JSON-LD, sitemap and robots | 0 blockers, 0 warnings, 1 suggestion fixed; 1 suggestion deferred | 77 files, 2290 passed |
 
 ---
 
@@ -54,6 +55,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T014 `CLAUDE.md:10` — the documents list still gives `spec/documents/policies.md` as the place of the policy texts; it now holds the index pointing to `source/apps/web/content/{en,es}/policies/`. Not changed: CLAUDE.md is edited only by the user.
 - T014 `spec/design/features/F-02-brand-identity/build-policies.py:1` — the F-02 prototype's builder reads sections 1–8 of `policies.md`, which are gone; re-run now it would build no policies. Not changed: the approved F-02 prototype keeps its built v0.1 texts (`prototype/assets/policies.js`) and is outside F-06's tasks.
 - T016 `source/apps/web/content/policies.ts:61` — `policyVersion` reads the policy files from `process.cwd()/content` each call; F-14 calls it when a release is signed, at request time, so the deployed app must ship `content/*/policies/*.md` (output file tracing) or F-14 must take the version at build time. Not changed: how F-14 calls it is F-14's design.
+- T017 `source/apps/web/site/structured-data.ts:69` — the area served's `GeoCircle` has its `geoMidpoint` (required for a circle) as a `GeoCoordinates` holding only the town's `address`, with no `latitude`/`longitude`; it is valid schema.org (`address` is a property of `GeoCoordinates`, and Google's LocalBusiness rich result does not check `areaServed`), but a consumer that needs the centre in coordinates gets none. Not changed: the town-centre coordinates are not in `SERVICE_AREA`, the specification or the plan, and must come from a verified source, not be invented; AC-041's device check confirms the validator shows no errors.
 
 ---
 
