@@ -1,27 +1,17 @@
 // @vitest-environment node
-import {
-  createCatalogMock,
-  createPortfolioMock,
-  readers,
-  type Readers,
-} from "@wcs/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as route from "../app/api/portfolio/featured/route";
+import { setContentRepositories } from "../site/content";
+import {
+  failingRead,
+  launchPhotos,
+  setCatalogContent,
+  setLaunchContent,
+} from "./content-helpers";
 
-const override = vi.hoisted(() => ({
-  readers: undefined as Readers | undefined,
-}));
-
-vi.mock("@wcs/server", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@wcs/server")>();
-  return {
-    ...actual,
-    readers: () => override.readers ?? actual.readers(),
-  };
-});
-
-afterEach(() => {
-  override.readers = undefined;
+afterEach(async () => {
+  vi.restoreAllMocks();
+  await setLaunchContent();
 });
 
 const PHOTO_FIELDS = ["description", "height", "id", "imagePath", "width"];
@@ -41,10 +31,9 @@ describe("F-06 GET /api/portfolio/featured", () => {
     expect(response.headers.get("content-type")).toMatch(/^application\/json/);
   });
 
-  it("F-06 AC-004 returns the best photos the portfolio reader returns", async () => {
-    const photos = await readers().portfolio.featuredPhotos();
+  it("F-07 AC-021 F-06 AC-004 returns the best photos of the repositories", async () => {
     expect(await body()).toEqual({
-      photos: photos.map((p) => ({
+      photos: launchPhotos.map((p) => ({
         id: p.id,
         imagePath: p.imagePath,
         width: p.width,
@@ -54,7 +43,7 @@ describe("F-06 GET /api/portfolio/featured", () => {
     });
   });
 
-  it("F-06 AC-004 follows the reader: other photos give another answer", async () => {
+  it("F-07 AC-021 F-06 AC-004 follows the repositories: other photos give another answer", async () => {
     const photo = {
       id: "sample",
       imagePath: "/portfolio/sample.jpg",
@@ -62,14 +51,13 @@ describe("F-06 GET /api/portfolio/featured", () => {
       height: 600,
       description: { en: "A sample photo", es: "Una foto de muestra" },
     };
-    override.readers = {
-      catalog: createCatalogMock(),
-      portfolio: createPortfolioMock([photo]),
-    };
+    const [launch] = launchPhotos;
+    if (!launch) throw new Error("the launch content has photos");
+    await setCatalogContent({ photos: [{ ...launch, ...photo }] });
     expect(await body()).toEqual({ photos: [photo] });
   });
 
-  it("F-06 AC-005 contains no field other than those of AC-004, even when the reader returns more", async () => {
+  it("F-06 AC-005 contains no field other than those of AC-004, even when the repository holds more", async () => {
     const withStorageData = {
       id: "sample",
       imagePath: "/portfolio/sample.jpg",
@@ -78,10 +66,9 @@ describe("F-06 GET /api/portfolio/featured", () => {
       description: { en: "A sample photo", es: "Una foto de muestra" },
       storagePath: "originals/sample.jpg",
     };
-    override.readers = {
-      catalog: createCatalogMock(),
-      portfolio: createPortfolioMock([withStorageData]),
-    };
+    const [launch] = launchPhotos;
+    if (!launch) throw new Error("the launch content has photos");
+    await setCatalogContent({ photos: [{ ...launch, ...withStorageData }] });
     const result = await body();
     expect(Object.keys(result)).toEqual(["photos"]);
     for (const photo of result.photos) {
@@ -92,6 +79,23 @@ describe("F-06 GET /api/portfolio/featured", () => {
       ]);
     }
   });
+
+  it.each(["unavailable", "invalid_document"] as const)(
+    "F-07 AC-022 answers 503 with the code and no detail when the photos read is %s",
+    async (code) => {
+      const launch = await setLaunchContent();
+      setContentRepositories({
+        ...launch,
+        ...failingRead("portfolioPhotos", code),
+      });
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      const response = await route.GET();
+      expect(response.status).toBe(503);
+      expect(await response.json()).toEqual({ error: code });
+      expect(response.headers.get("cache-control")).toBe("no-store");
+      expect(log).toHaveBeenCalledWith(expect.stringContaining(code));
+    },
+  );
 
   it("F-06 AC-005 sends a Cache-Control header a browser may cache", async () => {
     const header = (await route.GET()).headers.get("cache-control") ?? "";

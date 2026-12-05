@@ -68,3 +68,22 @@ export async function setCatalogContent(content: {
     ...(content.photos && { portfolioPhotos }),
   });
 }
+
+/** A repository of the catalog or the portfolio whose every call fails with
+ * `code`, to put in place of the launch one (F-07 AC-022). */
+export function failingRead(
+  name: "services" | "pricingSettings" | "portfolioPhotos",
+  code: "unavailable" | "invalid_document",
+): Partial<Repositories> {
+  const documentType = {
+    services: "service",
+    pricingSettings: "pricingSettings",
+    portfolioPhotos: "portfolioPhoto",
+  } as const;
+  const error = { code, documentType: documentType[name] };
+  const failed = () => Promise.resolve({ ok: false as const, error });
+  const repository = { get: failed, list: failed, put: failed };
+  if (name === "services") return { services: repository };
+  if (name === "pricingSettings") return { pricingSettings: repository };
+  return { portfolioPhotos: repository };
+}

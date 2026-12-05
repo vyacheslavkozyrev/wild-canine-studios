@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 18 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 19 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -43,6 +43,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T016 | Studio settings from the database in the frame, contact, metadata, structured data, sitemap and robots; global error page | 1 suggestion fixed | 2962 passed (93 files) |
 | T017a | Catalog values (with studio email and radius) and text loaders from the database | 2 suggestions fixed | 2961 passed (93 files) |
 | T017b | Home and services texts and the best photos from the database | 3 suggestions fixed | 2965 passed (93 files) |
+| T017c | /api/services and /api/portfolio/featured from the database, 503 on a failed read | 1 warning and 1 suggestion fixed | 2970 passed (93 files) |
 
 ---
 

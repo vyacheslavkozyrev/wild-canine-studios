@@ -1,17 +1,21 @@
-import { readers } from "@wcs/server";
-import { methodNotAllowed, publicJson } from "../public-endpoint";
+import { activeServices, pricingSettings } from "../../../site/content";
+import { contentJson, methodNotAllowed } from "../public-endpoint";
 
 /**
  * The active services and the four public pricing settings (F-06 AC-004),
- * each field picked by name so nothing else leaves the server (AC-005).
+ * each field picked by name so nothing else leaves the server (AC-005), read
+ * from the database (F-07 AC-021, AC-022).
  */
-export async function GET(): Promise<Response> {
-  const { catalog } = readers();
+export function GET(): Promise<Response> {
+  return contentJson(catalog);
+}
+
+async function catalog() {
   const [services, settings] = await Promise.all([
-    catalog.activeServices(),
-    catalog.pricingSettings(),
+    activeServices(),
+    pricingSettings(),
   ]);
-  return publicJson({
+  return {
     services: services.map((service) => ({
       id: service.id,
       name: { en: service.name.en, es: service.name.es },
@@ -27,7 +31,7 @@ export async function GET(): Promise<Response> {
       referralDiscountPercent: settings.referralDiscountPercent,
       deliveryDays: settings.deliveryDays,
     },
-  });
+  };
 }
 
 export const POST = methodNotAllowed;
