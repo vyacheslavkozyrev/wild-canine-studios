@@ -85,6 +85,15 @@
       "privacy": "Privacy policy"
     }
   },
+  "Home": {
+    "eyebrow": "Pet photography · Buffalo Grove & nearby suburbs",
+    "book": "Book a session",
+    "seeWork": "See the work",
+    "howEyebrow": "How it works",
+    "howHeading": "From hello to download in four steps",
+    "whereEyebrow": "Where we shoot",
+    "whereHeading": "We come to you"
+  },
   "Prose": {
     "placeholderTag": "Placeholder"
   },

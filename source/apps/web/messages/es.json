@@ -85,6 +85,15 @@
       "privacy": "Política de privacidad"
     }
   },
+  "Home": {
+    "eyebrow": "Fotografía de mascotas · Buffalo Grove y alrededores",
+    "book": "Reservar sesión",
+    "seeWork": "Ver el trabajo",
+    "howEyebrow": "Cómo funciona",
+    "howHeading": "Del primer saludo a la descarga, en cuatro pasos",
+    "whereEyebrow": "Dónde trabajamos",
+    "whereHeading": "Vamos a donde usted esté"
+  },
   "Prose": {
     "placeholderTag": "Pendiente"
   },

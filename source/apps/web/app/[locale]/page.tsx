@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { StubPage } from "../../components/stub-page";
+import { Home } from "../../components/home/home";
+import { loadHomeText } from "../../components/home/home-text";
 import { pageMetadata } from "../../site/metadata";
 import { homePage } from "../../site/pages";
 
@@ -15,8 +16,10 @@ export async function generateMetadata({
   return pageMetadata(homePage, locale);
 }
 
+// The home page (F-06 US-002): its text from `content/<locale>/home.md` with
+// the amounts and periods of the catalog, read when the page is built.
 export default async function HomePage({ params }: HomeProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <StubPage page={homePage} />;
+  return <Home text={await loadHomeText(locale)} />;
 }

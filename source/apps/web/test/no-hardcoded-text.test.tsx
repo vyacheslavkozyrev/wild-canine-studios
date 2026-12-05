@@ -1,10 +1,15 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { SERVICE_AREA, STUDIO } from "@wcs/core";
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import GlobalNotFound, {
   generateMetadata as notFoundMetadata,
 } from "../app/global-not-found";
 import LocaleNotFound from "../app/[locale]/not-found";
+import { loadContent } from "../content/load";
+import { renderMarkdown } from "../content/render";
+import { catalogValues } from "../site/catalog-values";
 import { sitePages } from "../site/pages";
 import {
   addressOf,
@@ -61,12 +66,43 @@ function fragmentsOf(value: string): string[] {
     .filter((part) => part !== "");
 }
 
+const values = await catalogValues();
+
+/** The texts of the content files of a language (F-06 D4), as the pages show
+ * them: each text node of their rendered Markdown, value fields filled. */
+function contentTexts(locale: Locale): string[] {
+  const folder = join(process.cwd(), "content", locale);
+  const names = readdirSync(folder, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => file.slice(0, -".md".length).split("\\").join("/"));
+  return names.flatMap((name) => {
+    const root = document.createElement("div");
+    root.innerHTML = renderMarkdown(loadContent(locale, name, values).body, {
+      placeholderTag: messages[locale].get("Prose.placeholderTag") ?? "",
+    });
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const texts: string[] = [];
+    for (
+      let node = walker.nextNode();
+      node !== null;
+      node = walker.nextNode()
+    ) {
+      const text = node.textContent?.trim() ?? "";
+      if (text !== "") texts.push(text);
+    }
+    return texts;
+  });
+}
+
+const content = { en: contentTexts("en"), es: contentTexts("es") };
+
 /** The texts a page in this language may show: the parts of its messages, the
- * service area statement and the studio email, which the frame takes from
- * `@wcs/core` (F-06 AC-019). */
+ * texts of its content files, the service area statement and the studio
+ * email, which the frame takes from `@wcs/core` (F-06 AC-019). */
 function allowedTexts(locale: Locale): Set<string> {
   return new Set([
     ...[...messages[locale].values()].flatMap(fragmentsOf),
+    ...content[locale],
     SERVICE_AREA.statement[locale],
     STUDIO.email,
   ]);

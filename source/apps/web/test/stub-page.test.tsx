@@ -2,7 +2,6 @@ import { cleanup, screen } from "@testing-library/react";
 import { isValidElement, type ReactElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import LocaleLayout, { generateStaticParams } from "../app/[locale]/layout";
-import HomePage from "../app/[locale]/page";
 import { StubPage } from "../components/stub-page";
 import { homePage, pageById } from "../site/pages";
 import { renderInLocale } from "./intl-helpers";
@@ -63,23 +62,6 @@ describe("F-05 stub page", () => {
     );
     expect(container.querySelectorAll("img, a, form, svg")).toHaveLength(0);
   });
-
-  it.each([
-    ["en", "Placeholder", "Coming soon: this page is being written."],
-    ["es", "Pendiente", "Próximamente: estamos preparando esta página."],
-  ])(
-    "F-05 AC-024 the home page in %s is the stub with the studio name",
-    async (locale, tag, comingSoon) => {
-      const page = await HomePage({ params: Promise.resolve({ locale }) });
-      renderInLocale(locale, page);
-      expect(
-        screen.getByRole("heading", { level: 1, name: "Wild Canine Studios" }),
-      ).toBeTruthy();
-      expect(screen.getByText(tag).closest("p")?.textContent).toBe(
-        `${tag} ${comingSoon}`,
-      );
-    },
-  );
 });
 
 describe("F-05 locale layout", () => {
