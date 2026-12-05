@@ -1,9 +1,11 @@
+import { launchDocuments, type LaunchDocuments } from "@wcs/server";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The written text of the public pages (F-06 D4): `content/<locale>/<name>.md`,
-// read from disk when a page is built. Server code only (it reads files); the
-// pages are static, so this runs at build time and never in a browser.
+// The written text of the public pages (F-06 D4), taken from the launch
+// documents of `server`'s seed data until the pages read the database
+// (F-07 T016–T019). Server code only; the pages are static, so this runs at
+// build time and never in a browser.
 
 /** The value fields a page text may name (F-06 D5), filled from the catalog,
  * the service area and the studio settings. */
@@ -95,23 +97,41 @@ export function fillValueFields(
   return filled;
 }
 
-/** The default folder of the content files: `content/` of the web app, from
- * which `next build` and `next dev` run. */
-function contentRoot(): string {
-  return join(process.cwd(), "content");
-}
-
 const LOCALE = /^[a-z]{2}$/;
 const NAME = /^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/;
 
-/** Reads `content/<locale>/<name>.md` (name may hold a folder, such as
- * `policies/release`) and fills its value fields. The locale and the name are
- * checked first, so a path can never leave the content folder. */
+/** The launch documents, read once per process. */
+let launch: LaunchDocuments | undefined;
+
+/** The text `<locale>/<name>` of the launch documents; a policy's front
+ * matter is that of its F-06 file (`draft` while under legal review). */
+function launchText(locale: string, name: string) {
+  launch ??= launchDocuments(new Date().toISOString());
+  const { pageTexts, policyVersions } = launch;
+  const page = pageTexts.find((text) => text.id === name);
+  const policy = policyVersions.find((p) => `policies/${p.policyId}` === name);
+  if ((locale === "en" || locale === "es") && page !== undefined) {
+    return { frontMatter: {}, body: page.body[locale] };
+  }
+  if ((locale === "en" || locale === "es") && policy !== undefined) {
+    const { title, version, legalReview, updatedAt, body } = policy;
+    const status = legalReview === "reviewed" ? "reviewed" : "draft";
+    const updated = updatedAt.slice(0, 10);
+    const frontMatter = { title: title[locale], version, status, updated };
+    return { frontMatter, body: body[locale] };
+  }
+  throw new Error(`content: "${locale}/${name}" is not a launch text`);
+}
+
+/** The text `<locale>/<name>` (name may hold a folder, such as
+ * `policies/release`) with its value fields filled: from the launch
+ * documents, or from `<root>/<locale>/<name>.md` when a folder is given. The
+ * locale and the name are checked first, so a path can never leave `root`. */
 export function loadContent(
   locale: string,
   name: string,
   values: ValueFields = {},
-  root: string = contentRoot(),
+  root?: string,
 ): ContentFile {
   if (!LOCALE.test(locale) || !NAME.test(name)) {
     throw new Error(
@@ -119,7 +139,12 @@ export function loadContent(
     );
   }
   const file = `${locale}/${name}.md`;
-  const source = readFileSync(join(root, locale, `${name}.md`), "utf8");
-  const { frontMatter, body } = splitFrontMatter(source, file);
+  const { frontMatter, body } =
+    root === undefined
+      ? launchText(locale, name)
+      : splitFrontMatter(
+          readFileSync(join(root, locale, `${name}.md`), "utf8"),
+          file,
+        );
   return { frontMatter, body: fillValueFields(body, values, file) };
 }

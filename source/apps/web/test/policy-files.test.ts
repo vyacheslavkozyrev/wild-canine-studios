@@ -1,4 +1,5 @@
 import { STUDIO, validatePolicyFrontMatter } from "@wcs/core";
+import { SEED_CONTENT_DIR } from "@wcs/server";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +11,7 @@ import es from "../messages/es.json";
 import { policyIds, type PolicyId } from "../site/pages";
 
 const webDir = join(dirname(fileURLToPath(import.meta.url)), "..");
-const contentDir = join(webDir, "content");
+const contentDir = SEED_CONTENT_DIR;
 const documentsDir = join(webDir, "..", "..", "..", "spec", "documents");
 
 const placeholderTags = {

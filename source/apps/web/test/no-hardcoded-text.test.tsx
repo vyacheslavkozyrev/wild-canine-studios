@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { SERVICE_AREA, STUDIO } from "@wcs/core";
-import { readers } from "@wcs/server";
+import { readers, SEED_CONTENT_DIR } from "@wcs/server";
 import { createTranslator } from "next-intl";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -131,7 +131,7 @@ const values = {
 /** The text nodes of a content file of a language (F-06 D4), as the pages
  * render its Markdown, value fields filled. */
 function contentTexts(locale: Locale): string[] {
-  const folder = join(process.cwd(), "content", locale);
+  const folder = join(SEED_CONTENT_DIR, locale);
   const names = readdirSync(folder, { recursive: true, encoding: "utf8" })
     .filter((file) => file.endsWith(".md"))
     .map((file) => file.slice(0, -".md".length).split("\\").join("/"));

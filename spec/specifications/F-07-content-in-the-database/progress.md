@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 12 of 23 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 13 of 23 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -37,6 +37,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T010 | Repository factory from the environment, emulator-only contract run, .env.example | 1 blocker (emulator guard) and 2 suggestions fixed; 2 suggestions deferred | 2840 passed (88 files) |
 | T011 | Read functions with typed errors, cache tags, policyVersionForSignature | 0 findings fixed; 1 suggestion deferred to T012 | 2877 passed (89 files) |
 | T012 | Change functions: core validation, updatedAt, tag revalidation | 1 warning and 1 suggestion fixed; 1 suggestion deferred to F-08 | 2896 passed (90 files) |
+| T013 | Launch content moved to server seed data; launchDocuments(); web loader reads through it | 2 suggestions fixed; 2 notes deferred (standalone tracing for T015; plan line amended) | 2927 passed (91 files) |
 
 ---
 
@@ -52,6 +53,8 @@ _Review suggestions intentionally not applied, with the reason._
 - T009 `source/packages/server/src/repositories/cosmos/policy-versions.ts:86` (`unavailable`): repeats the failure shape of `fail` in `documents.ts`; expose `fail` from `stored()` in a later task, deferred to keep T009 under the 400-line guard.
 - T010 `source/packages/server/test/cosmos/contracts.cosmos.ts:23` (`fresh`): each contract test creates a database on the emulator and none is deleted; they vanish when the `--rm` container stops, but pile up in a long-running emulator. Delete them in an `afterAll` once the factory exposes the client or a `dispose`; deferred to keep T010 under the 400-line guard.
 - T010 `source/packages/server/src/repositories/cosmos/factory.ts:52` (`cosmosSettingsFromEnv`): an endpoint with a scheme other than `http:` or `https:` (`localhost:8081` parses as a URL with an empty host) is accepted and fails only on the first request; refuse it with `COSMOS_ENDPOINT is not a URL`. Deferred to keep T010 under the 400-line guard.
+- T013 `source/packages/server/src/seed/launch.ts:33` (`SEED_CONTENT_DIR`): Turbopack resolves `import.meta.url` to the source path, so the build's prerender reads the seed files, but the standalone output does not contain `server/seed/content/` (checked: pages are prerendered and `/api/*` answer 200 with no seed files). Once T015 renders `[locale]` on demand, any page still calling `loadContent()` without a root would fail at runtime until T016–T019 switch it; T015 must not ship a page on the loader (or trace the folder with `outputFileTracingIncludes`).
+- T013 `source/packages/core/src/*`: `STUDIO`, `SERVICE_AREA`, `LAUNCH_SERVICES`, `DEFAULT_PRICING_SETTINGS` stay in `core` and `launch.ts` imports them (the orchestrator's allowed fallback, keeping T013 under the 400-line guard); the plan line says they move. AC-025's import check is T021's.
 
 ---
 

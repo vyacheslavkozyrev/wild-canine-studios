@@ -1,3 +1,4 @@
+import { SEED_CONTENT_DIR } from "@wcs/server";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -22,7 +23,7 @@ vi.mock("../content/load", async (importOriginal) => {
 const locales = ["en", "es"] as const;
 type Locale = (typeof locales)[number];
 
-const contentDir = join(process.cwd(), "content");
+const contentDir = SEED_CONTENT_DIR;
 
 /** The content files of a language, as `<name>` without `.md` (`faq`,
  * `policies/release`). */

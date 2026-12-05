@@ -6,9 +6,9 @@ import {
 import type { PolicyId } from "../site/pages";
 import { loadContent, type ValueFields } from "./load";
 
-// The policy texts (F-06 D4, D6): `content/<locale>/policies/<id>.md`, with
-// `title`, `version`, `status` and `updated` in the front matter, read when a
-// policy page is built. Server code only: it reads the content files.
+// The policy texts (F-06 D4, D6), with `title`, `version`, `status` and
+// `updated` as their front matter: the launch policy versions of `server`'s
+// seed data (F-07 T013) until the policy pages read the database (T019).
 
 export interface Policy {
   readonly id: PolicyId;

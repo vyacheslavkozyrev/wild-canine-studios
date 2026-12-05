@@ -1,5 +1,6 @@
 import { cleanup } from "@testing-library/react";
 import { STUDIO } from "@wcs/core";
+import { SEED_CONTENT_DIR } from "@wcs/server";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -88,7 +89,7 @@ async function linkProblem(
     : `${href} names no anchor on the page`;
 }
 
-const contentDir = join(process.cwd(), "content");
+const contentDir = SEED_CONTENT_DIR;
 
 function filesOf(locale: Locale): string[] {
   return readdirSync(join(contentDir, locale), {
