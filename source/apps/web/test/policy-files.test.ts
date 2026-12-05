@@ -6,13 +6,19 @@ import { describe, expect, it } from "vitest";
 import { loadContent, splitFrontMatter } from "../content/load";
 import { renderMarkdown } from "../content/render";
 import en from "../messages/en.json";
+import es from "../messages/es.json";
 import { policyIds, type PolicyId } from "../site/pages";
 
 const webDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(webDir, "content");
 const documentsDir = join(webDir, "..", "..", "..", "spec", "documents");
 
-const options = { placeholderTag: en.Prose.placeholderTag };
+const placeholderTags = {
+  en: en.Prose.placeholderTag,
+  es: es.Prose.placeholderTag,
+} as const;
+
+type Locale = keyof typeof placeholderTags;
 
 function policyFile(locale: string, id: string): string {
   return join(contentDir, locale, "policies", `${id}.md`);
@@ -39,13 +45,15 @@ function frontMatterOf(locale: string, id: string) {
   ).frontMatter;
 }
 
-/** The rendered English text of a policy as a page shows it. */
-function renderedText(id: PolicyId): HTMLElement {
-  const { body } = loadContent("en", `policies/${id}`, {
+/** The rendered text of a policy as a page in the language shows it. */
+function renderedText(id: PolicyId, locale: Locale = "en"): HTMLElement {
+  const { body } = loadContent(locale, `policies/${id}`, {
     email: STUDIO.email,
   });
   const root = document.createElement("div");
-  root.innerHTML = renderMarkdown(body, options);
+  root.innerHTML = renderMarkdown(body, {
+    placeholderTag: placeholderTags[locale],
+  });
   return root;
 }
 
@@ -53,6 +61,11 @@ function marks(root: HTMLElement, kind: "placeholder" | "blank"): string[] {
   return [...root.querySelectorAll(`[data-mark="${kind}"]`)].map(
     (element) => element.textContent ?? "",
   );
+}
+
+/** The numbers a policy text states, sorted, so translations can be compared. */
+function numbersIn(root: HTMLElement): string[] {
+  return (root.textContent?.match(/\d+(?:\.\d+)?/g) ?? []).sort();
 }
 
 describe("F-06 AC-023 front matter of the English policy files", () => {
@@ -221,6 +234,89 @@ describe("F-06 AC-022 AC-027 the English policy texts", () => {
     const rows = renderedText("privacy").querySelectorAll("table tbody tr");
     expect(rows).toHaveLength(8);
   });
+});
+
+describe("F-06 AC-023 AC-034 the Spanish policy files", () => {
+  it.each(policyIds)(
+    "F-06 AC-023 es/policies/%s.md exists and its front matter passes the core schema",
+    (id) => {
+      expect(existsSync(policyFile("es", id))).toBe(true);
+      const file = `es/policies/${id}.md`;
+      expect(frontMatterProblem(file, frontMatterOf("es", id))).toBeUndefined();
+    },
+  );
+
+  it.each(policyIds)(
+    "F-06 AC-023 es/policies/%s.md has the English file's version, status and updated, titled as the Spanish link",
+    (id) => {
+      const english = frontMatterOf("en", id);
+      expect(frontMatterOf("es", id)).toEqual({
+        title: es.Pages.policies[id],
+        version: english.version,
+        status: english.status,
+        updated: english.updated,
+      });
+    },
+  );
+
+  it.each(policyIds)(
+    "F-06 AC-034 es/policies/%s.md is a Spanish text, not the English one",
+    (id) => {
+      const spanish = renderedText(id, "es").textContent ?? "";
+      expect(spanish.trim()).not.toBe("");
+      expect(spanish).not.toBe(renderedText(id).textContent ?? "");
+    },
+  );
+
+  it.each(policyIds)(
+    "F-06 AC-027 es/policies/%s.md renders with no raw bracket and no unfilled field",
+    (id) => {
+      expect(renderedText(id, "es").textContent ?? "").not.toMatch(/[[\]{}]/);
+    },
+  );
+
+  it.each(policyIds)(
+    "F-06 AC-027 es/policies/%s.md has as many placeholders and blanks as the English",
+    (id) => {
+      for (const kind of ["placeholder", "blank"] as const) {
+        expect(marks(renderedText(id, "es"), kind), kind).toHaveLength(
+          marks(renderedText(id), kind).length,
+        );
+      }
+    },
+  );
+
+  it("F-06 AC-022 the Spanish texts link the studio settings' email", () => {
+    for (const id of ["release", "gallery", "terms", "privacy"] as const) {
+      const link = renderedText(id, "es").querySelector(
+        `a[href="mailto:${STUDIO.email}"]`,
+      );
+      expect(link?.textContent, id).toBe(STUDIO.email);
+    }
+  });
+
+  it("F-06 AC-022 the Spanish photo release states the version of its front matter", () => {
+    const text = (renderedText("release", "es").textContent ?? "").replace(
+      /\s+/g,
+      " ",
+    );
+    expect(text).toContain(
+      `Versión del texto: ${frontMatterOf("es", "release").version}`,
+    );
+  });
+
+  it.each(policyIds)(
+    "F-06 AC-022 AC-034 es/policies/%s.md keeps every item, label, link, table row and number of the English",
+    (id) => {
+      const [english, spanish] = [renderedText(id), renderedText(id, "es")];
+      for (const selector of ["li", "strong", "a", "table tbody tr"]) {
+        expect(spanish.querySelectorAll(selector), selector).toHaveLength(
+          english.querySelectorAll(selector).length,
+        );
+      }
+      expect(numbersIn(spanish)).toEqual(numbersIn(english));
+    },
+  );
 });
 
 describe("F-06 AC-033 the documents point to the policy files", () => {
