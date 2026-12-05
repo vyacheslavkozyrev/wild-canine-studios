@@ -63,12 +63,64 @@ const messages = {
   es: flatten(messagesFor("es")),
 };
 
-/** The literal parts of a message, without its `{arguments}` and `<tags>`. */
-function fragmentsOf(value: string): string[] {
-  return value
-    .split(/<\/?\w+>|\{[^}]*\}/)
-    .map((part) => part.trim())
-    .filter((part) => part !== "");
+/**
+ * The literal parts of a message: its text without the `{arguments}`, the
+ * `<tags>` and the `#` of a plural, with the text of each plural or select
+ * branch as parts of their own ("{photos, plural, one {# edited photo} …}"
+ * gives "edited photo").
+ */
+function fragmentsOf(message: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  const cut = () => {
+    if (current.trim() !== "") parts.push(current.trim());
+    current = "";
+  };
+  // Skips to the next "{" or "}" of the same level.
+  const header = (at: number) => {
+    let index = at;
+    while (index < message.length && !"{}".includes(message[index] ?? "")) {
+      index++;
+    }
+    return index;
+  };
+  // An argument after its "{": a plain `{name}` or a plural or select with
+  // its branches; returns the index after its "}".
+  const argument = (at: number): number => {
+    let index = header(at);
+    while (message[index] === "{") {
+      index = text(index + 1, true);
+      cut();
+      index = header(index);
+    }
+    return index + 1;
+  };
+  // Text up to the end, or up to the "}" closing a branch.
+  const text = (at: number, branch: boolean): number => {
+    let index = at;
+    while (index < message.length) {
+      const char = message[index] ?? "";
+      if (char === "}" && branch) return index + 1;
+      const tag = /^<\/?\w+>/.exec(message.slice(index))?.[0];
+      if (char === "{") {
+        cut();
+        index = argument(index + 1);
+      } else if (tag !== undefined) {
+        cut();
+        index += tag.length;
+      } else if (char === "#" && branch) {
+        cut();
+        index++;
+      } else {
+        current += char;
+        index++;
+      }
+    }
+    return index;
+  };
+  text(0, false);
+  cut();
+  return parts;
 }
 
 const values = {
@@ -76,8 +128,8 @@ const values = {
   es: await catalogValues("es"),
 };
 
-/** The texts of the content files of a language (F-06 D4), as the pages show
- * them: each text node of their rendered Markdown, value fields filled. */
+/** The text nodes of a content file of a language (F-06 D4), as the pages
+ * render its Markdown, value fields filled. */
 function contentTexts(locale: Locale): string[] {
   const folder = join(process.cwd(), "content", locale);
   const names = readdirSync(folder, { recursive: true, encoding: "utf8" })
@@ -105,82 +157,49 @@ function contentTexts(locale: Locale): string[] {
   });
 }
 
-const content = { en: contentTexts("en"), es: contentTexts("es") };
-
 const services = await readers().catalog.activeServices();
 const photos = await readers().portfolio.featuredPhotos();
 
-/** The texts of the readers' data (F-06 D1) as the home page shows them:
- * each service's name, description, price and its minutes and photos in the
- * message of its language (AC-008). */
-function readerTexts(locale: Locale): string[] {
-  // Typed as a plain record, so the translator accepts any key of the file.
-  const t = createTranslator({
-    locale,
-    messages: messagesFor(locale) as Record<string, Record<string, string>>,
-    namespace: "Home",
-  });
-  return services.flatMap((service) => [
-    service.name[locale],
-    service.description[locale],
-    formatUsd(service.priceCents),
-    t("serviceMeta", {
-      minutes: service.sessionMinutes,
-      photos: service.photoCount,
-    }),
-  ]);
-}
-
-/** The accessible names of the readers' data: each photo's description in
- * the page's language, its `alt` (AC-007), and each service's "Book this
- * session" link, which names the service (AC-011). */
-function readerNames(locale: Locale): string[] {
-  const t = createTranslator({
-    locale,
-    messages: messagesFor(locale) as Record<string, Record<string, string>>,
-    namespace: "Services",
-  });
+/**
+ * The data a page of a language shows, as the page formats it: the content
+ * files (F-06 D4), the readers' services and photos (D1), the policies' front
+ * matter (AC-022) and the studio settings and service area in `core` (D8).
+ * The labels around the data come from the message files (F-06 AC-032).
+ */
+function dataTexts(locale: Locale): string[] {
   return [
+    ...contentTexts(locale),
+    ...services.flatMap((service) => [
+      service.name[locale],
+      service.description[locale],
+      formatUsd(service.priceCents),
+    ]),
     ...photos.map((photo) => photo.description[locale]),
-    ...services.map((service) =>
-      t("bookServiceLabel", { service: service.name[locale] }),
-    ),
+    ...policyIds.flatMap((id) => {
+      const policy = loadPolicy(locale, id);
+      return [
+        policy.title,
+        policy.version,
+        formatPolicyDate(policy.updated, locale),
+      ];
+    }),
+    SERVICE_AREA.statement[locale],
+    STUDIO.email,
   ];
 }
 
-/** The texts of the policy files' front matter as the policy pages show them:
- * each title and version line (F-06 AC-022). */
-function policyTexts(locale: Locale): string[] {
-  const t = createTranslator({
-    locale,
-    messages: messagesFor(locale) as Record<string, Record<string, string>>,
-    namespace: "Policy",
-  });
-  return policyIds.flatMap((id) => {
-    const policy = loadPolicy(locale, id);
-    return [
-      policy.title,
-      t("versionLine", {
-        version: policy.version,
-        updated: formatPolicyDate(policy.updated, locale),
-      }),
-    ];
-  });
+/** The texts a page of a language is made of: the literal parts of its
+ * messages and its data. */
+function sourcesOf(locale: Locale): string[] {
+  return [
+    ...new Set([
+      ...[...messages[locale].values()].flatMap(fragmentsOf),
+      ...dataTexts(locale),
+    ]),
+  ];
 }
 
-/** The texts a page in this language may show: the parts of its messages, the
- * texts of its content files, the policies' titles and version lines, the
- * readers' data, the service area statement and the studio email, which the frame takes from `@wcs/core` (F-06 AC-019). */
-function allowedTexts(locale: Locale): Set<string> {
-  return new Set([
-    ...[...messages[locale].values()].flatMap(fragmentsOf),
-    ...content[locale],
-    ...readerTexts(locale),
-    ...policyTexts(locale),
-    SERVICE_AREA.statement[locale],
-    STUDIO.email,
-  ]);
-}
+const sources = { en: sourcesOf("en"), es: sourcesOf("es") };
 
 /** The English texts a Spanish page must not show: every part of an English
  * message, except the texts that are the same in both languages (the brand
@@ -191,22 +210,72 @@ const englishOnly = [
       .filter(([key, value]) => messages.es.get(key) !== value)
       .flatMap(([, value]) => fragmentsOf(value)),
   ),
-].filter((text) => !allowedTexts("es").has(text));
+].filter((text) => !sources.es.includes(text));
 
 function escape(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/** The English texts found in a text, as whole words ("Contact" is not in
+const wordCache = new Map<string, RegExp>();
+
+/** A text as a whole word: not part of a longer word ("Contact" is not in
  * "Contacto"). */
-function englishIn(text: string): string[] {
-  return englishOnly.filter((english) =>
-    new RegExp(
-      `(?<![\\p{L}\\p{N}])${escape(english)}(?![\\p{L}\\p{N}])`,
-      "u",
-    ).test(text),
-  );
+function asWord(text: string): RegExp {
+  let pattern = wordCache.get(text);
+  if (pattern === undefined) {
+    pattern = new RegExp(
+      `(?<![\\p{L}\\p{N}])${escape(text)}(?![\\p{L}\\p{N}])`,
+      "gu",
+    );
+    wordCache.set(text, pattern);
+  }
+  pattern.lastIndex = 0;
+  return pattern;
 }
+
+/** The English texts found in a text, as whole words. */
+function englishIn(text: string): string[] {
+  return englishOnly.filter((english) => asWord(english).test(text));
+}
+
+/** Whether what is left of a shown text holds nothing written in a
+ * component: no letter, and only spaces and the digits and signs the sources
+ * themselves hold (a "×" or "→" no message writes is not left over). */
+function onlyGlue(rest: string, glue: ReadonlySet<string>): boolean {
+  return [...rest].every((char) => /\s/u.test(char) || glue.has(char));
+}
+
+/** Whether a shown text is made only of the given sources: once each source
+ * found in it as a whole word is taken out (longest first), only spaces,
+ * numbers and the punctuation of the sources are left ("25 edited photos ·
+ * $95"). */
+function madeOf(
+  text: string,
+  from: readonly string[],
+  glue: ReadonlySet<string>,
+): boolean {
+  let rest = text;
+  for (const source of from) {
+    if (onlyGlue(rest, glue)) break;
+    if (rest.includes(source)) rest = rest.replace(asWord(source), " ");
+  }
+  return onlyGlue(rest, glue);
+}
+
+/** The characters other than letters and spaces in the sources of a
+ * language: the digits and signs that may join them. */
+function glueOf(from: readonly string[]): Set<string> {
+  return new Set([...from.join("")].filter((char) => /[^\p{L}\s]/u.test(char)));
+}
+
+/** The sources of a language, longest first, so a whole message is taken out
+ * before a shorter text inside it. */
+const ordered = {
+  en: [...sources.en].sort((a, b) => b.length - a.length),
+  es: [...sources.es].sort((a, b) => b.length - a.length),
+};
+
+const glue = { en: glueOf(sources.en), es: glueOf(sources.es) };
 
 const namingAttributes = ["aria-label", "alt", "title", "placeholder"];
 
@@ -229,24 +298,23 @@ function shownTexts(): { texts: string[]; names: string[] } {
   return { texts, names };
 }
 
-/** The shown texts and names that are not in the message file of a
- * language. */
-function notFromMessageFiles(locale: Locale) {
-  const allowed = allowedTexts(locale);
-  const allowedNames = new Set([
-    ...messages[locale].values(),
-    ...readerNames(locale),
-  ]);
+/** The shown texts and names of a language that are not made of its
+ * messages and its data: a text written in a component. Visible texts and
+ * accessible names follow the same rule. */
+function writtenInCode(locale: Locale) {
   const { texts, names } = shownTexts();
+  const known = new Set(sources[locale]);
+  const unexplained = (text: string) =>
+    !known.has(text) && !madeOf(text, ordered[locale], glue[locale]);
   return {
     shown: [...texts, ...names],
-    texts: texts.filter((text) => !allowed.has(text)),
-    names: names.filter((name) => !allowedNames.has(name)),
+    texts: texts.filter(unexplained),
+    names: names.filter(unexplained),
   };
 }
 
 function expectFromMessageFiles(locale: Locale) {
-  const { shown, texts, names } = notFromMessageFiles(locale);
+  const { shown, texts, names } = writtenInCode(locale);
   expect({ texts, names }).toEqual({ texts: [], names: [] });
   return shown;
 }
@@ -265,7 +333,7 @@ const cases = locales.flatMap((locale) =>
   sitePages.map((page) => [addressOf(page, locale), locale, page] as const),
 );
 
-describe("F-05 no text written in the code", () => {
+describe("F-05 F-06 no text written in the code", () => {
   it("F-05 AC-029 the check knows the English texts and finds them as whole words", () => {
     expect(englishOnly).toEqual(
       expect.arrayContaining([
@@ -298,15 +366,74 @@ describe("F-05 no text written in the code", () => {
         </button>
       </p>,
     );
-    expect(notFromMessageFiles("es")).toEqual({
+    expect(writtenInCode("es")).toEqual({
       shown: ["Hecho a mano", "Menú", "Abrir ahora"],
       texts: ["Hecho a mano"],
       names: ["Abrir ahora"],
     });
   });
 
+  it("F-06 AC-032 the check reads the literal parts of a message, its plural branches included", () => {
+    expect(
+      fragmentsOf(
+        "{minutes} minutes · {photos, plural, one {# edited photo} other {# edited photos}}",
+      ),
+    ).toEqual(["minutes ·", "edited photo", "edited photos"]);
+    expect(fragmentsOf("Version {version} · Updated {updated}")).toEqual([
+      "Version",
+      "· Updated",
+    ]);
+    expect(
+      fragmentsOf("Until booking opens, write to <link>{email}</link>."),
+    ).toEqual(["Until booking opens, write to", "."]);
+  });
+
+  it.each(locales)(
+    "F-06 AC-032 in %s, a label of the message file around the page's data passes; a word or sign written beside them does not",
+    (locale) => {
+      const [service] = services;
+      if (service === undefined) throw new Error("no service");
+      // Typed as a plain record, so the translator accepts any key of the file.
+      const t = createTranslator({
+        locale,
+        messages: messagesFor(locale) as Record<string, Record<string, string>>,
+        namespace: "Services",
+      });
+      const meta = t("serviceMeta", {
+        minutes: service.sessionMinutes,
+        photos: service.photoCount,
+      });
+      const label = t("bookServiceLabel", { service: service.name[locale] });
+      renderInLocale(
+        locale,
+        <p>
+          {meta}
+          <button type="button" aria-label={label}>
+            {formatUsd(service.priceCents)}
+          </button>
+          <span>{`${meta} extra`}</span>
+          <span>{`${formatUsd(service.priceCents)} ×`}</span>
+          <span aria-label={`${label} ahora`}>{service.name[locale]}</span>
+        </p>,
+      );
+      expect(writtenInCode(locale)).toEqual({
+        shown: [
+          meta,
+          formatUsd(service.priceCents),
+          `${meta} extra`,
+          `${formatUsd(service.priceCents)} ×`,
+          service.name[locale],
+          label,
+          `${label} ahora`,
+        ],
+        texts: [`${meta} extra`, `${formatUsd(service.priceCents)} ×`],
+        names: [`${label} ahora`],
+      });
+    },
+  );
+
   it.each(cases)(
-    "F-05 AC-027 AC-029 %s (%s), its frame and its open menu take every text from the message file of its language",
+    "F-05 AC-027 AC-029 F-06 AC-032 %s (%s), its frame and its open menu take every text from the message file of its language or from the page's data",
     async (address, locale, page) => {
       navigation.pathname = address;
       const route = routeOf(page, locale);

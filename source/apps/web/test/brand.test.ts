@@ -232,42 +232,40 @@ describe("F-05 AC-033 logo files", () => {
   });
 });
 
-describe("F-05 AC-032 CSS Modules use tokens, not literal colours", () => {
-  // CSS named colours (CSS Color 4); `transparent`, `currentColor` and
-  // `inherit` are allowed by `.claude/rules/ui-styling.md`.
-  const named =
-    "aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen".split(
-      " ",
-    );
-  const namedPattern = new RegExp(
-    `(^|[\\s,(])(${named.join("|")})($|[\\s,);])`,
+// CSS named colours (CSS Color 4); `transparent`, `currentColor` and
+// `inherit` are allowed by `.claude/rules/ui-styling.md`.
+const named =
+  "aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen".split(
+    " ",
   );
-  const functionPattern = /\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/;
-  const hexPattern = /#[0-9a-f]{3,8}\b/i;
+const namedPattern = new RegExp(`(^|[\\s,(])(${named.join("|")})($|[\\s,);])`);
+const functionPattern = /\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/;
+const hexPattern = /#[0-9a-f]{3,8}\b/i;
 
-  function literalColours(css: string): string[] {
-    const found: string[] = [];
-    // Only the innermost `{ … }` blocks hold declarations; selectors and
-    // media queries outside them are never read as colours.
-    const blocks = [...stripComments(css).matchAll(/\{([^{}]*)\}/g)];
-    const declarations = blocks.flatMap(([, body]) => (body ?? "").split(";"));
-    for (const declaration of declarations) {
-      const match = /^\s*([\w-]+)\s*:\s*(.+)$/s.exec(declaration);
-      const [, property, value] = match ?? [];
-      if (property === undefined || value === undefined) continue;
-      if (property.startsWith("--")) continue;
-      const lower = value.toLowerCase();
-      if (
-        hexPattern.test(lower) ||
-        functionPattern.test(lower) ||
-        namedPattern.test(lower)
-      ) {
-        found.push(declaration.trim());
-      }
+function literalColours(css: string): string[] {
+  const found: string[] = [];
+  // Only the innermost `{ … }` blocks hold declarations; selectors and
+  // media queries outside them are never read as colours.
+  const blocks = [...stripComments(css).matchAll(/\{([^{}]*)\}/g)];
+  const declarations = blocks.flatMap(([, body]) => (body ?? "").split(";"));
+  for (const declaration of declarations) {
+    const match = /^\s*([\w-]+)\s*:\s*(.+)$/s.exec(declaration);
+    const [, property, value] = match ?? [];
+    if (property === undefined || value === undefined) continue;
+    if (property.startsWith("--")) continue;
+    const lower = value.toLowerCase();
+    if (
+      hexPattern.test(lower) ||
+      functionPattern.test(lower) ||
+      namedPattern.test(lower)
+    ) {
+      found.push(declaration.trim());
     }
-    return found;
   }
+  return found;
+}
 
+describe("F-05 AC-032 CSS Modules use tokens, not literal colours", () => {
   it.each([
     ["color: #fff", ["color: #fff"]],
     ["background: rgb(0 0 0)", ["background: rgb(0 0 0)"]],
@@ -298,4 +296,122 @@ describe("F-05 AC-032 CSS Modules use tokens, not literal colours", () => {
     );
     expect(offenders).toEqual([]);
   });
+});
+
+describe("F-06 AC-042 colours of the public pages", () => {
+  // The CSS Modules the public pages add (F-06).
+  const pageModules = [
+    "components/home/home.module.css",
+    "components/services/services.module.css",
+    "components/text-page/text-page.module.css",
+    "components/contact/contact.module.css",
+    "components/prose/prose.module.css",
+    "components/policy/policy.module.css",
+  ];
+
+  // Text and background pairs the pages use (F-06 screens legend): text
+  // inherits bark from the page and forest for links (`globals.css`), on the
+  // cream page, the white cards and the sand panels.
+  const pairs: [string, string, string][] = [
+    ["--bark", "--cream", "body text on the page"],
+    ["--bark", "--paper", "text on a card, the contact details"],
+    ["--bark", "--sand", "text on a panel, a table's header row"],
+    ["--bark-soft", "--cream", "intro, answers, version line, signing blanks"],
+    ["--bark-soft", "--paper", "card meta, contact labels"],
+    ["--rust", "--cream", "eyebrows, a link on hover"],
+    ["--rust", "--paper", "prices, a link on a card on hover"],
+    ["--rust", "--sand", "step numbers, current policy, policy list label"],
+    ["--forest", "--cream", "links on the page"],
+    ["--forest", "--paper", "policy links, contact links"],
+    ["--forest", "--sand", "links on a panel"],
+    ["--paper", "--rust", "primary button"],
+    ["--paper", "--rust-dark", "primary button on hover"],
+    ["--cream", "--bark", "secondary button on hover, current policy chip"],
+    ["--cream", "--forest", "the Where we shoot band"],
+    ["--amber-light", "--forest", "the band's eyebrow"],
+    ["--bark", "--amber", "the band's button"],
+    ["--bark", "--amber-light", "the band's button on hover"],
+    ["--warning", "--warning-tint", "placeholders and the draft banner"],
+  ];
+
+  it.each(pairs)("F-06 AC-042 %s on %s (%s) is at least 4.5:1", (fg, bg) => {
+    expect(contrast(token(fg), token(bg))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  /** The colour tokens a module sets for text and for backgrounds. */
+  function colourTokens(css: string): { text: string[]; background: string[] } {
+    const used = (property: RegExp) => [
+      ...new Set(
+        [...stripComments(css).matchAll(/([\w-]+)\s*:\s*([^;{}]+);/g)]
+          .filter(([, name]) => property.test(name ?? ""))
+          .flatMap(([, , value]) =>
+            [...(value ?? "").matchAll(/var\((--[\w-]+)\)/g)].flatMap(
+              (match) => match[1] ?? [],
+            ),
+          ),
+      ),
+    ];
+    return {
+      text: used(/^color$/),
+      background: used(/^background(-color)?$/),
+    };
+  }
+
+  it("F-06 AC-042 the token check reads text and background colours", () => {
+    expect(
+      colourTokens(
+        ".a { color: var(--rust); background: var(--sand); border: 1px solid var(--line); }",
+      ),
+    ).toEqual({ text: ["--rust"], background: ["--sand"] });
+  });
+
+  /** The text and background pairs a module sets together in one rule, as
+   * `fg on bg`. */
+  function declaredPairs(css: string): string[] {
+    return [...stripComments(css).matchAll(/\{([^{}]*)\}/g)].flatMap(
+      ([, body]) => {
+        const { text, background } = colourTokens(`{${body ?? ""}}`);
+        return text.flatMap((fg) => background.map((bg) => `${fg} on ${bg}`));
+      },
+    );
+  }
+
+  const checkedPairs = new Set(pairs.map(([fg, bg]) => `${fg} on ${bg}`));
+
+  it("F-06 AC-042 the pair check reads the colours a rule sets together", () => {
+    expect(
+      declaredPairs(
+        ".a { color: var(--rust); background: var(--sand); } .b { color: var(--bark); }",
+      ),
+    ).toEqual(["--rust on --sand"]);
+  });
+
+  it.each(pageModules)(
+    "F-06 AC-042 every text and background pair %s sets in one rule is a checked pair",
+    (module) => {
+      const declared = declaredPairs(read(join(webDir, module)));
+      expect(declared.filter((pair) => !checkedPairs.has(pair))).toEqual([]);
+    },
+  );
+
+  it.each(pageModules)(
+    "F-06 AC-042 every text and background colour of %s is in a checked pair",
+    (module) => {
+      const { text, background } = colourTokens(read(join(webDir, module)));
+      expect(text.length + background.length).toBeGreaterThan(0);
+      const checkedText = new Set(pairs.map(([fg]) => fg));
+      const checkedBackground = new Set(pairs.map(([, bg]) => bg));
+      expect(text.filter((name) => !checkedText.has(name))).toEqual([]);
+      expect(background.filter((name) => !checkedBackground.has(name))).toEqual(
+        [],
+      );
+    },
+  );
+
+  it.each(pageModules)(
+    "F-06 AC-042 %s uses the design tokens, not literal colours",
+    (module) => {
+      expect(literalColours(read(join(webDir, module)))).toEqual([]);
+    },
+  );
 });
