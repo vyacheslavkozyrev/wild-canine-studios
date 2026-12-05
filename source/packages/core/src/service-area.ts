@@ -12,7 +12,8 @@ export interface ServiceArea {
 
 /**
  * The studio's service area (idea decision 20), stated the same way
- * everywhere; the statement follows policies.md §1 "Requesting a session".
+ * everywhere; the statement follows the booking policies
+ * (`content/en/policies/booking.md` of the web app), "Requesting a session".
  */
 export const SERVICE_AREA: ServiceArea = {
   baseCity: "Buffalo Grove",

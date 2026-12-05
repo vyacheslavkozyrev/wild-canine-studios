@@ -168,6 +168,6 @@ Decided by the owner on 2026-12-02. Decisions 2, 4, 5, 14, 15, 17 and 22 were up
 
 None open. Pending outside the project:
 
-- An attorney reviews the texts in `policies.md` before launch (decision 38).
+- An attorney reviews the policy texts (indexed in `policies.md`, with the notes for the attorney) before launch (decision 38).
 - The owner adds the studio's public phone number and Instagram handle (decision 25).
 - The owner confirms decision 19 (sales tax) with a tax adviser before launch.
