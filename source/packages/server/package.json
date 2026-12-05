@@ -7,7 +7,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
-    "test:cosmos": "vitest run --config vitest.cosmos.config.ts"
+    "test:cosmos": "vitest run --config vitest.cosmos.config.ts",
+    "seed": "node --env-file-if-exists=../../apps/web/.env.local src/seed/run.ts"
   },
   "dependencies": {
     "@azure/cosmos": "^4.10.3",
