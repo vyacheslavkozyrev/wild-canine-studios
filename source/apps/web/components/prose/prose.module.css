@@ -1,7 +1,7 @@
 /* The written text of the public pages (F-06 screens 06, 07, 11, 12). The
    elements inside are made by the Markdown renderer (content/render.ts), not
-   by a component, so they are styled by element and by their `data-mark`
-   attribute under the one module class. */
+   by a component, so they are styled by element and by their `data-mark` and
+   `data-scroll` attributes under the one module class. */
 
 .prose {
   max-width: 72ch;
@@ -43,9 +43,16 @@
   font-weight: 800;
 }
 
+/* A table wider than the screen scrolls sideways inside its own box (the
+   renderer's `data-scroll` wrapper); the page itself never does (screen 12,
+   note 3). */
+.prose [data-scroll="table"] {
+  margin: 0 0 calc(var(--space) * 3);
+  overflow-x: auto;
+}
+
 .prose table {
   width: 100%;
-  margin: 0 0 calc(var(--space) * 3);
   border-collapse: collapse;
   font-size: var(--text-sm);
 }

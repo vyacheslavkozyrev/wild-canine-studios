@@ -89,6 +89,7 @@ const written: readonly PageId[] = [
   "about",
   "faq",
   "contact",
+  ...policyIds.map((id) => `policies/${id}` as const),
 ];
 
 const stubPages = sitePages.filter((page) => !written.includes(page.id));
@@ -103,7 +104,6 @@ describe("F-05 stub routes", () => {
       "portfolio",
       "reviews",
       "book",
-      ...policyIds.map((id) => `policies/${id}`),
     ]);
   });
 

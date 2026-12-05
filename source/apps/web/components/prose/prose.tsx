@@ -5,10 +5,12 @@ import styles from "./prose.module.css";
 // The written text of a page, from a content file's Markdown (F-06 AC-030,
 // AC-027). Rendered on the server at build time; raw HTML in the Markdown is
 // off, so the only markup is the renderer's own.
-export function Prose({ markdown }: { markdown: string }) {
+// `file` names the content file in a render error.
+export function Prose({ markdown, file }: { markdown: string; file?: string }) {
   const t = useTranslations("Prose");
   const html = renderMarkdown(markdown, {
     placeholderTag: t("placeholderTag"),
+    file,
   });
   return (
     <div

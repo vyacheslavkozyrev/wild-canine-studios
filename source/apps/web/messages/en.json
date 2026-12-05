@@ -128,6 +128,12 @@
   "Prose": {
     "placeholderTag": "Placeholder"
   },
+  "Policy": {
+    "listLabel": "Policies",
+    "versionLine": "Version {version} · Updated {updated}",
+    "draftTitle": "Draft — under legal review.",
+    "draftText": "This text has not been reviewed by an attorney yet."
+  },
   "Stub": {
     "placeholderTag": "Placeholder",
     "comingSoon": "Coming soon: this page is being written.",

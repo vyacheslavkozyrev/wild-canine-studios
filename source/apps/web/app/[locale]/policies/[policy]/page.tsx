@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { StubPage } from "../../../../components/stub-page";
+import { PolicyView } from "../../../../components/policy/policy";
+import { loadPolicy } from "../../../../content/policies";
 import { pageMetadata } from "../../../../site/metadata";
 import { pageById, policyIds, type PolicyId } from "../../../../site/pages";
 
@@ -25,7 +26,7 @@ async function policyPage(params: PolicyProps["params"]) {
   if (!isPolicyId(policy)) {
     notFound();
   }
-  return { locale, page: pageById(`policies/${policy}`) };
+  return { locale, policy, page: pageById(`policies/${policy}`) };
 }
 
 export async function generateMetadata({
@@ -35,9 +36,10 @@ export async function generateMetadata({
   return pageMetadata(page, locale);
 }
 
-// A policy page: a stub until F-06 publishes the policy texts (F-05 D1).
+// A policy page (F-06 US-006): the text of `content/<locale>/policies/<id>.md`,
+// read when the page is built.
 export default async function PolicyPage({ params }: PolicyProps) {
-  const { locale, page } = await policyPage(params);
+  const { locale, policy } = await policyPage(params);
   setRequestLocale(locale);
-  return <StubPage page={page} />;
+  return <PolicyView policy={loadPolicy(locale, policy)} />;
 }

@@ -11,6 +11,9 @@ import markdownIt, { type StateInline } from "markdown-it";
 export interface RenderOptions {
   /** The tag of a labelled placeholder in the page's language ("Placeholder"). */
   readonly placeholderTag: string;
+  /** The content file the Markdown comes from (`en/policies/release.md`),
+   * named in a render error; "content" when not given. */
+  readonly file?: string;
 }
 
 const MARKS = ["placeholder", "blank"] as const;
@@ -33,7 +36,9 @@ function mark(state: StateInline, silent: boolean): boolean {
   if (found === null || !isMark(kind) || label === "") {
     const end = src.indexOf("]]", pos);
     const text = end === -1 ? src.slice(pos) : src.slice(pos, end + 2);
-    throw new Error(`content: "${text}" is not a placeholder or a blank`);
+    throw new Error(
+      `${fileOf(state.env)}: "${text}" is not a placeholder or a blank`,
+    );
   }
   if (!silent) {
     const token = state.push(kind, "span", 0);
@@ -49,6 +54,11 @@ function placeholderTagOf(env: unknown): string {
   return typeof tag === "string" ? tag : "";
 }
 
+function fileOf(env: unknown): string {
+  const file: unknown = (env as Partial<RenderOptions> | undefined)?.file;
+  return typeof file === "string" ? file : "content";
+}
+
 // One renderer for every text; the page's language reaches the placeholder
 // rule through markdown-it's `env`, the options of one render.
 const md = markdownIt({
@@ -62,6 +72,13 @@ md.renderer.rules["placeholder"] = (tokens, index, _options, env) =>
   `<span data-mark="placeholder">${escape(placeholderTagOf(env))}: ${escape(tokens[index]?.content ?? "")}</span>`;
 md.renderer.rules["blank"] = (tokens, index) =>
   `<span data-mark="blank">${escape(tokens[index]?.content ?? "")}</span>`;
+// A table sits in its own box, which scrolls sideways when the table is wider
+// than the screen, so the page never does (screen 12, note 3); the table keeps
+// its table layout and semantics.
+md.renderer.rules["table_open"] = (tokens, index, options, _env, self) =>
+  `<div data-scroll="table">\n${self.renderToken(tokens, index, options)}`;
+md.renderer.rules["table_close"] = (tokens, index, options, _env, self) =>
+  `${self.renderToken(tokens, index, options)}</div>\n`;
 
 const BRACKET = /[[\]]/;
 
@@ -77,7 +94,7 @@ export function renderMarkdown(body: string, options: RenderOptions): string {
   if (found !== null) {
     const excerpt = html.slice(Math.max(0, found.index - 20), found.index + 20);
     throw new Error(
-      `content: a raw bracket is left near "${excerpt}"; write an owner item as [[placeholder:…]] and a signing blank as [[blank:…]]`,
+      `${fileOf(options)}: a raw bracket is left near "${excerpt}"; write an owner item as [[placeholder:…]] and a signing blank as [[blank:…]]`,
     );
   }
   return html;

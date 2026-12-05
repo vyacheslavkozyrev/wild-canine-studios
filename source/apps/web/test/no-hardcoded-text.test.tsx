@@ -9,11 +9,13 @@ import GlobalNotFound, {
   generateMetadata as notFoundMetadata,
 } from "../app/global-not-found";
 import LocaleNotFound from "../app/[locale]/not-found";
+import { formatPolicyDate } from "../components/policy/policy-date";
 import { loadContent } from "../content/load";
+import { loadPolicy } from "../content/policies";
 import { renderMarkdown } from "../content/render";
 import { catalogValues } from "../site/catalog-values";
 import { formatUsd } from "../site/format";
-import { sitePages } from "../site/pages";
+import { policyIds, sitePages } from "../site/pages";
 import {
   addressOf,
   renderDocument,
@@ -146,14 +148,35 @@ function readerNames(locale: Locale): string[] {
   ];
 }
 
+/** The texts of the policy files' front matter as the policy pages show them:
+ * each title and version line (F-06 AC-022). */
+function policyTexts(locale: Locale): string[] {
+  const t = createTranslator({
+    locale,
+    messages: messagesFor(locale) as Record<string, Record<string, string>>,
+    namespace: "Policy",
+  });
+  return policyIds.flatMap((id) => {
+    const policy = loadPolicy(locale, id);
+    return [
+      policy.title,
+      t("versionLine", {
+        version: policy.version,
+        updated: formatPolicyDate(policy.updated, locale),
+      }),
+    ];
+  });
+}
+
 /** The texts a page in this language may show: the parts of its messages, the
- * texts of its content files, the readers' data, the service area statement
- * and the studio email, which the frame takes from `@wcs/core` (F-06 AC-019). */
+ * texts of its content files, the policies' titles and version lines, the
+ * readers' data, the service area statement and the studio email, which the frame takes from `@wcs/core` (F-06 AC-019). */
 function allowedTexts(locale: Locale): Set<string> {
   return new Set([
     ...[...messages[locale].values()].flatMap(fragmentsOf),
     ...content[locale],
     ...readerTexts(locale),
+    ...policyTexts(locale),
     SERVICE_AREA.statement[locale],
     STUDIO.email,
   ]);

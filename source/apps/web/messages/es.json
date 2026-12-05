@@ -128,6 +128,12 @@
   "Prose": {
     "placeholderTag": "Pendiente"
   },
+  "Policy": {
+    "listLabel": "Políticas",
+    "versionLine": "Versión {version} · Actualizada el {updated}",
+    "draftTitle": "Borrador — en revisión legal.",
+    "draftText": "Este texto aún no ha sido revisado por un abogado."
+  },
   "Stub": {
     "placeholderTag": "Pendiente",
     "comingSoon": "Próximamente: estamos preparando esta página.",

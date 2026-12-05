@@ -71,6 +71,25 @@ describe("F-06 AC-030 the Markdown renderer", () => {
     ).toBe("Placeholder: period, to be added");
   });
 
+  it("F-06 AC-030 puts a table in its own box that scrolls sideways (screen 12, note 3)", () => {
+    const root = htmlOf(
+      [
+        "Before.",
+        "",
+        "| Data | Kept for |",
+        "| --- | --- |",
+        "| Photos | one year |",
+      ].join("\n"),
+    );
+    const table = root.querySelector("table");
+    expect(table?.parentElement?.getAttribute("data-scroll")).toBe("table");
+    expect(table?.parentElement?.children).toHaveLength(1);
+    expect(root.querySelectorAll('[data-scroll="table"]')).toHaveLength(1);
+    expect(
+      root.querySelector("p")?.closest('[data-scroll="table"]'),
+    ).toBeNull();
+  });
+
   it.each([
     ["a script block", "<script>alert(1)</script>"],
     ["an inline script", "Hello <script>alert(1)</script> there"],
