@@ -64,6 +64,9 @@
       "privacy": "Política de privacidad"
     }
   },
+  "Prose": {
+    "placeholderTag": "Pendiente"
+  },
   "Stub": {
     "placeholderTag": "Pendiente",
     "comingSoon": "Próximamente: estamos preparando esta página.",

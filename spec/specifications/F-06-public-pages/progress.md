@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 45 criteria (40 auto, 5 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 13 screens; usability review (7 findings fixed) and visual review (15 findings fixed); AC-030 amended (tables) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 18 tasks; library markdown-it approved |
-| Build    | 🔄 In Progress | 2026-12-04 | 4 of 18 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-04 | 5 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -29,12 +29,15 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T002 | Studio settings and the policy front matter schema | 1 warning, 2 suggestions fixed | 61 files, 1840 passed |
 | T003 | Read interfaces, mocks and the featured photos | 2 suggestions fixed | 63 files, 1858 passed |
 | T004 | Public endpoints for services and featured photos | 1 warning fixed | 65 files, 1880 passed |
+| T005 | Content loader and Markdown renderer | 0 blockers, 2 warnings, 1 suggestion fixed; 1 suggestion deferred | 66 files, 1930 passed |
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- T005 `source/apps/web/content/render.ts:69` — a render error says "content:" but not which file; `Prose` receives only the body, so naming the file waits for the page tasks that call it (T009–T016) to pass a source name.
 
 ---
 
@@ -52,3 +55,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Reason**: [why]
 **Impact**: [tasks or phases that must re-run]
 ```
+
+### Amendment — 2026-12-04
+**Changed**: none (T005 kept as one task)
+**Reason**: T005's staged diff is 615 changed lines (lock file excluded), over the 400-line size guard; the user decided to keep it as one task instead of splitting it.
+**Impact**: T005 is reviewed, tested and committed as one task.

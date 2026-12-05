@@ -1,0 +1,87 @@
+/* The written text of the public pages (F-06 screens 06, 07, 11, 12). The
+   elements inside are made by the Markdown renderer (content/render.ts), not
+   by a component, so they are styled by element and by their `data-mark`
+   attribute under the one module class. */
+
+.prose {
+  max-width: 72ch;
+  color: var(--bark);
+  font-size: var(--text-md);
+}
+
+.prose h2 {
+  margin-top: calc(var(--space) * 4);
+  /* The 22 px section headings of the policy texts (screens 11, 12). */
+  font-size: var(--text-lg);
+}
+
+.prose h3 {
+  margin-top: calc(var(--space) * 3);
+  font-size: var(--text-md);
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 calc(var(--space) * 2);
+  padding-left: calc(var(--space) * 2.5);
+}
+
+.prose li {
+  margin-bottom: var(--space);
+}
+
+/* The rust bullets of screens 11 and 12. */
+.prose ul li::marker {
+  color: var(--rust);
+}
+
+.prose a {
+  font-weight: 700;
+}
+
+.prose strong {
+  font-weight: 800;
+}
+
+.prose table {
+  width: 100%;
+  margin: 0 0 calc(var(--space) * 3);
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.prose th,
+.prose td {
+  padding: var(--space) calc(var(--space) * 1.5);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--sand);
+  font-weight: 800;
+}
+
+/* A labelled placeholder: the dashed amber chip of screens 09 and 12, 13 px
+   text in the warning colours. */
+.prose [data-mark="placeholder"] {
+  display: inline-block;
+  padding: 0 calc(var(--space));
+  border: 1.5px dashed var(--amber);
+  border-radius: 6px;
+  background: var(--warning-tint);
+  color: var(--warning);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+/* A blank filled in at signing: the blank's name in italics over a dashed
+   underline (screen 11). */
+.prose [data-mark="blank"] {
+  padding-inline: calc(var(--space) / 2);
+  color: var(--bark-soft);
+  font-style: italic;
+  text-decoration: underline dashed var(--bark-soft);
+  text-underline-offset: 5px;
+}

@@ -64,6 +64,9 @@
       "privacy": "Privacy policy"
     }
   },
+  "Prose": {
+    "placeholderTag": "Placeholder"
+  },
   "Stub": {
     "placeholderTag": "Placeholder",
     "comingSoon": "Coming soon: this page is being written.",
