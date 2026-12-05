@@ -3,12 +3,14 @@ import { createCatalogMock } from "@wcs/server";
 import {
   DEFAULT_PRICING_SETTINGS,
   LAUNCH_SERVICES,
+  SERVICE_AREA,
   STUDIO,
   type PricingSettings,
+  type Service,
 } from "@wcs/core";
 import { describe, expect, it } from "vitest";
 import { VALUE_FIELDS } from "../content/load";
-import { catalogValues } from "../site/catalog-values";
+import { catalogValues, sessionMinutesList } from "../site/catalog-values";
 import { formatUsd } from "../site/format";
 
 describe("formatUsd", () => {
@@ -46,9 +48,55 @@ const OTHER_SETTINGS: PricingSettings = {
   galleryWindowDays: 45,
 };
 
+/** The launch services with other session lengths: 30, 90 and 30 minutes. */
+const OTHER_SERVICES: readonly Service[] = LAUNCH_SERVICES.map(
+  (service, index) => ({
+    ...service,
+    sessionMinutes: [30, 90, 30][index] ?? 30,
+  }),
+);
+
+const launchService = LAUNCH_SERVICES[0];
+if (launchService === undefined) throw new Error("No launch service");
+
+describe("sessionMinutesList", () => {
+  const service = (sessionMinutes: number, active = true): Service => ({
+    ...launchService,
+    sessionMinutes,
+    active,
+  });
+
+  it.each([
+    ["en", [60, 20, 45], "20, 45, or 60"],
+    ["es", [60, 20, 45], "20, 45 o 60"],
+    ["en", [45, 20, 45], "20 or 45"],
+    ["es", [45, 20, 45], "20 o 45"],
+    ["en", [60], "60"],
+    ["en", [], ""],
+  ])(
+    "F-06 D5 lists in %s the session lengths %j once each, shortest first",
+    (locale, minutes, shown) => {
+      expect(
+        sessionMinutesList(
+          minutes.map((length) => service(length)),
+          locale,
+        ),
+      ).toBe(shown);
+    },
+  );
+
+  it("F-06 D5 lists only the lengths of the active services the catalog returns", async () => {
+    const values = await catalogValues(
+      "es",
+      createCatalogMock([service(20), service(120, false), service(60)]),
+    );
+    expect(values.sessionMinutes).toBe("20 o 60");
+  });
+});
+
 describe("catalogValues", () => {
   it("F-06 AC-014 fills every value field from the launch settings", async () => {
-    const values = await catalogValues(createCatalogMock());
+    const values = await catalogValues("en", createCatalogMock());
     expect(Object.keys(values).sort()).toEqual([...VALUE_FIELDS].sort());
     expect(values).toEqual({
       deposit: "$20",
@@ -57,14 +105,19 @@ describe("catalogValues", () => {
       galleryDays: "60",
       restoringFee: "$20",
       referralPercent: "10",
+      sessionMinutes: "20, 45, or 60",
+      radiusMiles: "30",
       email: STUDIO.email,
     });
   });
 
   it("F-06 AC-014 a catalog with other settings gives its own values and no launch value", async () => {
-    const launch = await catalogValues(createCatalogMock());
+    const launch = await catalogValues("en", createCatalogMock());
     const values = await catalogValues(
-      createCatalogMock(LAUNCH_SERVICES, OTHER_SETTINGS),
+      "en",
+      createCatalogMock(OTHER_SERVICES, OTHER_SETTINGS),
+      STUDIO,
+      { ...SERVICE_AREA, radiusMiles: 25 },
     );
     expect(values).toEqual({
       deposit: "$35.50",
@@ -73,6 +126,8 @@ describe("catalogValues", () => {
       galleryDays: "45",
       restoringFee: "$40",
       referralPercent: "15",
+      sessionMinutes: "30 or 90",
+      radiusMiles: "25",
       email: STUDIO.email,
     });
     for (const field of VALUE_FIELDS) {
@@ -83,7 +138,7 @@ describe("catalogValues", () => {
   });
 
   it("F-06 AC-014 takes the email from the studio settings", async () => {
-    const values = await catalogValues(createCatalogMock(), {
+    const values = await catalogValues("en", createCatalogMock(), {
       ...STUDIO,
       email: "hello@example.com",
     });

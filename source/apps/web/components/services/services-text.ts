@@ -96,7 +96,7 @@ export async function loadServicesText(
   catalog: CatalogReader = readers().catalog,
   root?: string,
 ): Promise<ServicesText> {
-  const values = await catalogValues(catalog);
+  const values = await catalogValues(locale, catalog);
   const { body } = loadContent(locale, "services", values, root);
   return parseServicesText(body, `${locale}/services.md`);
 }

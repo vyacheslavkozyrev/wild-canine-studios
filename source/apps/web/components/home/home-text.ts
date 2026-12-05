@@ -88,7 +88,7 @@ export async function loadHomeText(
   catalog: CatalogReader = readers().catalog,
   root?: string,
 ): Promise<HomeText> {
-  const values = await catalogValues(catalog);
+  const values = await catalogValues(locale, catalog);
   const { body } = loadContent(locale, "home", values, root);
   return parseHomeText(body, `${locale}/home.md`);
 }

@@ -5,7 +5,8 @@ import { join } from "node:path";
 // read from disk when a page is built. Server code only (it reads files); the
 // pages are static, so this runs at build time and never in a browser.
 
-/** The value fields a page text may name (F-06 D5), filled from the catalog. */
+/** The value fields a page text may name (F-06 D5), filled from the catalog,
+ * the service area and the studio settings. */
 export const VALUE_FIELDS = [
   "deposit",
   "extraPhoto",
@@ -13,6 +14,8 @@ export const VALUE_FIELDS = [
   "galleryDays",
   "restoringFee",
   "referralPercent",
+  "sessionMinutes",
+  "radiusMiles",
   "email",
 ] as const;
 

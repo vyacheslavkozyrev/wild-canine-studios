@@ -1,10 +1,11 @@
+import { readers } from "@wcs/server";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { StubPage } from "../../../components/stub-page";
+import { About } from "../../../components/text-page/about";
+import { loadAboutText } from "../../../components/text-page/text-page-text";
 import { pageMetadata } from "../../../site/metadata";
 import { pageById } from "../../../site/pages";
 
-// The About page: a stub until F-06 writes it (F-05 D1).
 const page = pageById("about");
 
 interface AboutProps {
@@ -18,8 +19,10 @@ export async function generateMetadata({
   return pageMetadata(page, locale);
 }
 
+// The About page (F-06 US-004): its text from `content/<locale>/about.md` with
+// the periods of the catalog, read when the page is built.
 export default async function AboutPage({ params }: AboutProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <StubPage page={page} />;
+  return <About text={await loadAboutText(locale, readers().catalog)} />;
 }

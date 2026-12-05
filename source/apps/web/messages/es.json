@@ -110,6 +110,10 @@
     "policiesLink": "Lea las políticas de reserva completas",
     "book": "Reservar sesión"
   },
+  "TextPage": {
+    "book": "Reservar sesión",
+    "prepareLink": "Qué preparar para la sesión ↓"
+  },
   "Prose": {
     "placeholderTag": "Pendiente"
   },

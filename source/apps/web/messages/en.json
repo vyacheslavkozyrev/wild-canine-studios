@@ -110,6 +110,10 @@
     "policiesLink": "Read the full booking policies",
     "book": "Book a session"
   },
+  "TextPage": {
+    "book": "Book a session",
+    "prepareLink": "What to prepare for the session ↓"
+  },
   "Prose": {
     "placeholderTag": "Placeholder"
   },

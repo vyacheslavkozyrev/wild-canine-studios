@@ -69,7 +69,10 @@ function fragmentsOf(value: string): string[] {
     .filter((part) => part !== "");
 }
 
-const values = await catalogValues();
+const values = {
+  en: await catalogValues("en"),
+  es: await catalogValues("es"),
+};
 
 /** The texts of the content files of a language (F-06 D4), as the pages show
  * them: each text node of their rendered Markdown, value fields filled. */
@@ -80,9 +83,12 @@ function contentTexts(locale: Locale): string[] {
     .map((file) => file.slice(0, -".md".length).split("\\").join("/"));
   return names.flatMap((name) => {
     const root = document.createElement("div");
-    root.innerHTML = renderMarkdown(loadContent(locale, name, values).body, {
-      placeholderTag: messages[locale].get("Prose.placeholderTag") ?? "",
-    });
+    root.innerHTML = renderMarkdown(
+      loadContent(locale, name, values[locale]).body,
+      {
+        placeholderTag: messages[locale].get("Prose.placeholderTag") ?? "",
+      },
+    );
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const texts: string[] = [];
     for (

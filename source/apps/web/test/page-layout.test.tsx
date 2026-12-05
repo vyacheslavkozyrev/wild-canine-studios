@@ -65,8 +65,8 @@ function mainOf(container: HTMLElement): HTMLElement {
   return main;
 }
 
-const stub = sitePages.find((page) => page.id === "about");
-if (stub === undefined) throw new Error("No About page in the D1 list");
+const stub = sitePages.find((page) => page.id === "reviews");
+if (stub === undefined) throw new Error("No Reviews page in the D1 list");
 
 describe("F-05 page layout", () => {
   it("F-05 AC-037 the page column is a flex column at least the window's height", () => {

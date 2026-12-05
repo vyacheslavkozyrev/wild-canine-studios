@@ -185,6 +185,8 @@ describe("F-06 AC-030 value fields", () => {
       "galleryDays",
       "restoringFee",
       "referralPercent",
+      "sessionMinutes",
+      "radiusMiles",
       "email",
     ]);
   });

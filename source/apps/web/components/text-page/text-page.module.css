@@ -1,0 +1,179 @@
+/* The About and FAQ pages (F-06 screens 06, 07, 08): one reading column under
+   the eyebrow and the heading. Mobile first: the phone layout (screen 08),
+   the desktop layout from 1024 px (screens 06, 07). */
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  /* The side margins of the frame: 18 px on a phone, 24 px from the tablet. */
+  padding: calc(var(--space) * 5) clamp(18px, 4.6vw, calc(var(--space) * 3))
+    calc(var(--space) * 7);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space);
+  color: var(--rust);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  /* The 1.6 px tracking of the screens' eyebrows. */
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-bottom: calc(var(--space) * 2.5);
+  /* The 34 px page title on a phone (legend "Type"). */
+  font-size: 2.125rem;
+}
+
+.body p {
+  margin: 0 0 calc(var(--space) * 2);
+}
+
+/* The FAQ answers in the secondary text colour (screen 07). */
+.question .body p {
+  color: var(--bark-soft);
+}
+
+.intro p {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-md);
+}
+
+.prepareLink {
+  display: inline-flex;
+  align-items: center;
+  /* A 44 px touch target below 1024 px. */
+  min-height: 44px;
+  margin-top: var(--space);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.questions {
+  margin-top: calc(var(--space) * 3);
+}
+
+.question + .question {
+  margin-top: calc(var(--space) * 3.5);
+}
+
+.heading {
+  margin-bottom: var(--space);
+  font-size: var(--text-lg);
+}
+
+/* "What to prepare for the session" on sand, so it stands out (screen 07,
+   note 5). The heading keeps a top margin of the sticky header's height, so
+   `/faq#prepare` does not hide it under the header (screen 08): 64 px on a
+   phone, growing to 72 px on a tablet as the header does. */
+.prepare {
+  margin-top: calc(var(--space) * 5);
+  padding: calc(var(--space) * 3) calc(var(--space) * 2.5);
+  border-radius: var(--radius);
+  background: var(--sand);
+}
+
+.prepareTitle {
+  margin-bottom: calc(var(--space) * 2);
+  /* The 28 px section headings on a phone (legend "Type"). */
+  font-size: 1.75rem;
+  scroll-margin-top: clamp(64px, calc(55.75px + 2.116vw), 72px);
+}
+
+.prepare ul {
+  margin-bottom: 0;
+}
+
+/* "Book a session", full width on a phone (legend "Controls"). */
+.actions {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--space) * 4);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 calc(var(--space) * 3);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* The focus outline 4 px off the control (legend "Controls"). */
+.button:focus-visible {
+  outline-offset: 4px;
+}
+
+.primary {
+  background: var(--rust);
+  color: var(--paper);
+}
+
+.primary:hover {
+  background: var(--rust-dark);
+  color: var(--paper);
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-top: calc(var(--space) * 7);
+    padding-bottom: calc(var(--space) * 9);
+  }
+
+  /* The reading columns: 720 px on About (screen 06), 800 px on the FAQ
+     (screen 07). */
+  .about {
+    max-width: calc(720px + var(--space) * 6);
+    margin-left: max(0px, calc((100% - var(--page)) / 2));
+  }
+
+  .faq {
+    max-width: calc(800px + var(--space) * 6);
+    margin-left: max(0px, calc((100% - var(--page)) / 2));
+  }
+
+  .title {
+    margin-bottom: calc(var(--space) * 3);
+    font-size: var(--text-2xl);
+  }
+
+  /* The 19 px text of the About page (screen 06) and intro of the FAQ
+     (screen 07). */
+  .about .body p,
+  .intro p {
+    font-size: 1.1875rem;
+  }
+
+  .prepareLink {
+    min-height: 0;
+  }
+
+  .questions {
+    margin-top: calc(var(--space) * 4);
+  }
+
+  .prepare {
+    margin-top: calc(var(--space) * 6);
+    padding: calc(var(--space) * 4);
+  }
+
+  .prepareTitle {
+    font-size: var(--text-xl);
+    /* The 76 px desktop header. */
+    scroll-margin-top: 76px;
+  }
+
+  .actions {
+    flex-direction: row;
+    margin-top: calc(var(--space) * 5);
+  }
+}
