@@ -1,10 +1,7 @@
 import {
   isWholeCents,
-  SERVICE_AREA,
-  STUDIO,
   type Service,
-  type ServiceArea,
-  type StudioSettings,
+  type StudioSettingsDocument,
 } from "@wcs/core";
 import type { Locale } from "../i18n/routing";
 import { instagramHref } from "./studio-links";
@@ -28,8 +25,8 @@ export interface LocalBusinessInput {
   /** The studio's description in the page's language. */
   readonly description: string;
   readonly services: readonly Service[];
-  readonly studio?: StudioSettings;
-  readonly area?: ServiceArea;
+  /** The studio settings of the database (F-07 AC-015). */
+  readonly studio: StudioSettingsDocument;
 }
 
 /**
@@ -42,9 +39,9 @@ export function localBusiness({
   locale,
   description,
   services,
-  studio = STUDIO,
-  area = SERVICE_AREA,
+  studio,
 }: LocalBusinessInput): Record<string, unknown> {
+  const area = studio.serviceArea;
   const address = {
     "@type": "PostalAddress",
     addressLocality: area.baseCity,

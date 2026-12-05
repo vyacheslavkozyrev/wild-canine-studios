@@ -1,9 +1,10 @@
 import { cleanup, screen, within } from "@testing-library/react";
-import { SERVICE_AREA, STUDIO, type StudioSettings } from "@wcs/core";
+import { SERVICE_AREA, STUDIO, type StudioSettingsDocument } from "@wcs/core";
 import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import LocaleLayout from "../app/[locale]/layout";
 import { Footer } from "../components/footer/footer";
+import { launchStudio } from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
 vi.mock("next/navigation", async (importOriginal) => ({
@@ -71,14 +72,14 @@ const locales = ["en", "es"] as const;
 
 function renderFooter(
   locale: (typeof locales)[number],
-  studio?: StudioSettings,
+  studio: StudioSettingsDocument = launchStudio,
 ) {
   return renderInLocale(locale, <Footer studio={studio} />);
 }
 
 // Sample settings with a phone and a handle (screen 10): not the studio's.
-const sampleStudio: StudioSettings = {
-  ...STUDIO,
+const sampleStudio: StudioSettingsDocument = {
+  ...launchStudio,
   email: "hello@example.com",
   phone: "(555) 010-0199",
   instagramHandle: "sample.handle",

@@ -11,6 +11,7 @@ import HomePage from "../app/[locale]/page";
 import { Home } from "../components/home/home";
 import { loadHomeText } from "../components/home/home-text";
 import { formatUsd } from "../site/format";
+import { launchStudio } from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
 vi.mock(
@@ -64,6 +65,7 @@ async function renderHome(
       text={await loadHomeText(locale, catalog)}
       photos={await portfolio.featuredPhotos()}
       services={await catalog.activeServices()}
+      areaStatement={launchStudio.serviceArea.statement}
     />
   );
   return renderInLocale(locale, ui);

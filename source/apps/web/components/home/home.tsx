@@ -1,4 +1,4 @@
-import type { Service } from "@wcs/core";
+import type { LocalizedText, Service } from "@wcs/core";
 import type { PortfolioPhoto } from "@wcs/server";
 import type { ReactNode } from "react";
 import { HowItWorks } from "./how-it-works";
@@ -16,11 +16,14 @@ export function Home({
   text,
   photos,
   services,
+  areaStatement,
   offer,
 }: {
   text: HomeText;
   photos: readonly PortfolioPhoto[];
   services: readonly Service[];
+  /** The service area statement of the studio settings. */
+  areaStatement: LocalizedText;
   offer?: ReactNode;
 }) {
   return (
@@ -30,7 +33,7 @@ export function Home({
       <OurWork photos={photos} />
       <ServicesSummary services={services} />
       <HowItWorks steps={text.steps} />
-      <WhereWeShoot />
+      <WhereWeShoot statement={areaStatement} />
     </>
   );
 }

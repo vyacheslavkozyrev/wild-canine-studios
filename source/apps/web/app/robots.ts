@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routing } from "../i18n/routing";
-import { siteUrl } from "../site/metadata";
+import { studioSettings } from "../site/content";
 
 // The areas search engines must not visit (F-06 AC-039): the HTTP API, and the
 // admin area and the client gallery in every language's address.
@@ -21,7 +21,10 @@ function disallowed(): string[] {
 
 // `/robots.txt` (F-06 AC-039): the public site is open to every crawler, the
 // private areas are not, and the sitemap is named by its absolute address.
-export default function robots(): MetadataRoute.Robots {
+export const dynamic = "force-dynamic"; // reads the database (F-07 AC-019)
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const { siteUrl } = await studioSettings();
   return {
     rules: { userAgent: "*", allow: "/", disallow: disallowed() },
     sitemap: `${siteUrl}/sitemap.xml`,

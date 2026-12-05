@@ -1,5 +1,5 @@
 import { cleanup, within } from "@testing-library/react";
-import { SERVICE_AREA, STUDIO, type StudioSettings } from "@wcs/core";
+import { SERVICE_AREA, STUDIO, type StudioSettingsDocument } from "@wcs/core";
 import { createCatalogMock } from "@wcs/server";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -8,6 +8,7 @@ import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import ContactPage from "../app/[locale]/contact/page";
 import { Contact, printsQuoteHref } from "../components/contact/contact";
 import { loadContactText } from "../components/contact/contact-text";
+import { launchStudio } from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
 vi.mock(
@@ -52,8 +53,8 @@ const texts = {
 } as const;
 
 // Sample settings with a phone and a handle (screen 10): not the studio's.
-const sampleStudio: StudioSettings = {
-  ...STUDIO,
+const sampleStudio: StudioSettingsDocument = {
+  ...launchStudio,
   phone: "(555) 010-0199",
   instagramHandle: "sample.handle",
 };
@@ -63,7 +64,10 @@ async function renderPage(locale: Locale) {
   return renderInLocale(locale, page);
 }
 
-async function renderWithStudio(locale: Locale, studio: StudioSettings) {
+async function renderWithStudio(
+  locale: Locale,
+  studio: StudioSettingsDocument,
+) {
   const text = await loadContactText(locale, createCatalogMock());
   return renderInLocale(locale, <Contact text={text} studio={studio} />);
 }

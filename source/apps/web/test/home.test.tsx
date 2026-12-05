@@ -149,6 +149,7 @@ describe("F-06 home page, top and bottom", () => {
         text={text}
         photos={FEATURED_PHOTOS}
         services={LAUNCH_SERVICES}
+        areaStatement={SERVICE_AREA.statement}
         offer={<aside data-testid="offer">Offer</aside>}
       />,
     );
@@ -190,7 +191,12 @@ describe("F-06 home page, top and bottom", () => {
       const text = await loadHomeText(locale, catalog);
       const { container } = renderInLocale(
         locale,
-        <Home text={text} photos={[]} services={[]} />,
+        <Home
+          text={text}
+          photos={[]}
+          services={[]}
+          areaStatement={SERVICE_AREA.statement}
+        />,
       );
       const page = container.textContent ?? "";
       expect(page).toContain("$25");

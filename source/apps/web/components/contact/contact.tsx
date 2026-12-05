@@ -1,4 +1,4 @@
-import { SERVICE_AREA, STUDIO, type StudioSettings } from "@wcs/core";
+import type { StudioSettingsDocument } from "@wcs/core";
 import { hasLocale, useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link } from "../../i18n/navigation";
@@ -27,15 +27,15 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
 // The contact page (F-06 AC-020, AC-021, screens 09, 10): the eyebrow, the
 // heading and intro of the contact file; the email, phone and Instagram from
 // the studio settings (labelled placeholders while empty, links once set) and
-// the service area statement from `core`; "Book a session"; and the prints
+// their service area statement; "Book a session"; and the prints
 // card with "Ask for a prints quote". No other studio detail: no street
 // address or ZIP code (idea decision 29).
 export function Contact({
   text,
-  studio = STUDIO,
+  studio,
 }: {
   text: ContactText;
-  studio?: StudioSettings;
+  studio: StudioSettingsDocument;
 }) {
   const t = useTranslations("Contact");
   const pages = useTranslations("Pages");
@@ -82,7 +82,7 @@ export function Contact({
             )}
           </Detail>
           <Detail label={t("areaLabel")}>
-            {SERVICE_AREA.statement[language]}
+            {studio.serviceArea.statement[language]}
           </Detail>
         </dl>
         <div className={styles.actions}>

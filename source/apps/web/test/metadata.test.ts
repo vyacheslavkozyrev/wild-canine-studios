@@ -4,7 +4,6 @@ import {
   pageAddress,
   pageAlternates,
   pageMetadata,
-  siteUrl,
 } from "../site/metadata";
 import {
   homePage,
@@ -13,7 +12,10 @@ import {
   sitePages,
   type PageId,
 } from "../site/pages";
+import { launchStudio } from "./content-helpers";
 import { messageAt } from "./intl-helpers";
+
+const { siteUrl } = launchStudio;
 
 vi.mock(
   "next-intl/server",
@@ -134,7 +136,7 @@ describe("F-05 page metadata", () => {
   it("F-05 AC-021 gives every page of the D1 list its /es address as the Spanish version", () => {
     for (const page of sitePages) {
       const spanishPath = page === homePage ? "/es" : `/es${page.path}`;
-      expect(pageAlternates(page)).toEqual({
+      expect(pageAlternates(siteUrl, page)).toEqual({
         en: `${siteUrl}${page.path}`,
         es: `${siteUrl}${spanishPath}`,
         "x-default": `${siteUrl}${page.path}`,
@@ -238,7 +240,7 @@ describe("F-06 titles, descriptions and canonical links", () => {
       for (const page of sitePages) {
         const metadata = await pageMetadata(page, locale);
         expect(metadata.alternates?.canonical, page.id).toBe(
-          pageAddress(page, locale),
+          pageAddress(siteUrl, page, locale),
         );
         expect(metadata.alternates?.canonical, page.id).toBe(
           metadata.alternates?.languages?.[locale],

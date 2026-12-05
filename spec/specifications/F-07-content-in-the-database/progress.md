@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 15 of 23 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 16 of 23 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -40,6 +40,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T013 | Launch content moved to server seed data; launchDocuments(); web loader reads through it | 2 suggestions fixed; 2 notes deferred (standalone tracing for T015; plan line amended) | 2927 passed (91 files) |
 | T014 | Seed script: creates missing launch documents only, prints host and counts | 1 warning and 4 suggestions fixed; 2 deferred (half-seeded policy; laptop credential for T022) | 2933 passed (92 files) |
 | T015 | Rendering on demand, cached content access with tags, error page, 404 rewrites (731 lines, accepted by the user) | 1 warning and 3 suggestions fixed; 1 suggestion deferred to T020 | 2957 passed (93 files) |
+| T016 | Studio settings from the database in the frame, contact, metadata, structured data, sitemap and robots; global error page | 1 suggestion fixed | 2962 passed (93 files) |
 
 ---
 
@@ -65,6 +66,7 @@ _Review suggestions intentionally not applied, with the reason._
 
 - T012 (from T004): `validateServiceDocument` checks the shape only; the change function that saves a service must also call `validateService(input, settings)` (the price covers the deposit).
 - T013 (from T002): the studio settings schema refuses unknown fields; `SERVICE_AREA.travelFeeCents` is not part of the document and must be left out of the seed document.
+- T017 (from T016): `web/site/catalog-values.ts:40` still fills the `email` and `radiusMiles` value fields from `STUDIO` and `SERVICE_AREA`, so a page text with them shows the launch values after the settings change; the plan gives the file to T017, which must read them from `studioSettings()` with the pricing settings (AC-015).
 
 - T003 `source/packages/core/src/policy-versions.ts:75-92` (`missingOr`, `text`, `markdown`, `time`): the same schema helpers are written again in `content-documents.ts`. Not moved now: sharing them means a new internal module outside T003's planned files (exporting them from `content-documents.ts` would add them to `core`'s public API); T004 needs them too, so extract them there into one module not exported from `index.ts`. **Done in T004** (`core/src/document-schema.ts`).
 - T007 `source/packages/server/src/index.ts:4-6`: the package entry re-exports the repository interfaces and the in-memory implementations (T005), so `web` and `jobs` can still reach a repository through `@wcs/server`, which the T007 lint rules (deep paths and relative paths only) do not catch. Not changed: the re-export is T005's planned design and narrowing it touches files outside T007; the task that wires the read functions into `web` (T014 or later) should move the in-memory repositories to a test-only entry or restrict those names with `no-restricted-imports` `importNames`.

@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Footer } from "../../components/footer/footer";
 import { Header } from "../../components/header/header";
 import { routing } from "../../i18n/routing";
+import { studioSettings } from "../../site/content";
 import "../globals.css";
 import styles from "./layout.module.css";
 
@@ -15,7 +16,8 @@ export function generateStaticParams() {
   return [];
 }
 
-// The root layout of every page: the language comes from the address (F-05 D3).
+// The root layout of every page: the language comes from the address (F-05 D3);
+// a failed read of the footer's studio settings reaches `global-error.tsx`.
 export default async function LocaleLayout({
   children,
   params,
@@ -28,6 +30,7 @@ export default async function LocaleLayout({
     notFound();
   }
   setRequestLocale(locale);
+  const studio = await studioSettings();
   return (
     <html lang={locale}>
       <body className={styles.page}>
@@ -37,7 +40,7 @@ export default async function LocaleLayout({
           <main id="main" className={styles.main} tabIndex={-1}>
             {children}
           </main>
-          <Footer />
+          <Footer studio={studio} />
         </NextIntlClientProvider>
       </body>
     </html>

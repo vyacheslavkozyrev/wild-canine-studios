@@ -6,17 +6,16 @@ import {
   type Repositories,
 } from "@wcs/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import * as content from "../site/content";
-import { revalidateContent } from "../site/revalidate";
 
 // Next's data cache, faked: an entry per key, dropped when one of its tags is
 // revalidated; a thrown read leaves no entry, as in `unstable_cache`.
-const cache = vi.hoisted(() => ({
+const cache = {
   entries: new Map<string, { value: unknown; tags: readonly string[] }>(),
   revalidated: [] as unknown[][],
-}));
+};
 
-vi.mock("next/cache", () => ({
+vi.resetModules();
+vi.doMock("next/cache", () => ({
   unstable_cache:
     (
       read: () => Promise<unknown>,
@@ -38,6 +37,8 @@ vi.mock("next/cache", () => ({
     }
   },
 }));
+const content = await import("../site/content");
+const { revalidateContent } = await import("../site/revalidate");
 
 const now = "2026-12-05T10:00:00.000Z";
 let repositories: Repositories;

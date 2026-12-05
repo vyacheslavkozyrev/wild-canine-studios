@@ -1,4 +1,4 @@
-import { SERVICE_AREA, STUDIO, type StudioSettings } from "@wcs/core";
+import type { StudioSettingsDocument } from "@wcs/core";
 import { hasLocale, useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "../../i18n/navigation";
@@ -8,11 +8,11 @@ import { instagramHref, phoneHref } from "../../site/studio-links";
 import styles from "./footer.module.css";
 
 // The shared footer of every page (F-05 US-002, screens 01, 02, 04, 07): the
-// logo on dark and the message, the service area statement from `core`, the
+// logo on dark and the message, the service area statement, the
 // email, Phone and Instagram from the studio settings (F-06 D8: labelled
 // placeholders while empty, idea decision 25; links once set, screen 10), and
 // the eight policy links of the D1 list. No other studio detail (AC-008).
-export function Footer({ studio = STUDIO }: { studio?: StudioSettings }) {
+export function Footer({ studio }: { studio: StudioSettingsDocument }) {
   const t = useTranslations();
   const locale = useLocale();
   const language = hasLocale(routing.locales, locale)
@@ -35,7 +35,9 @@ export function Footer({ studio = STUDIO }: { studio?: StudioSettings }) {
           <h2 id="footer-area" className={styles.heading}>
             {t("Footer.serviceAreaHeading")}
           </h2>
-          <p className={styles.text}>{SERVICE_AREA.statement[language]}</p>
+          <p className={styles.text}>
+            {studio.serviceArea.statement[language]}
+          </p>
         </section>
         <section aria-labelledby="footer-contact">
           <h2 id="footer-contact" className={styles.heading}>

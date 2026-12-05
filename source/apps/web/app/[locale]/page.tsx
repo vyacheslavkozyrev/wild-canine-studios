@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Home } from "../../components/home/home";
 import { loadHomeText } from "../../components/home/home-text";
 import { routing } from "../../i18n/routing";
+import { studioSettings } from "../../site/content";
 import { pageMetadata } from "../../site/metadata";
 import { homePage } from "../../site/pages";
 import { jsonLdText, localBusiness } from "../../site/structured-data";
@@ -32,20 +33,27 @@ export default async function HomePage({ params }: HomeProps) {
   }
   setRequestLocale(locale);
   const { catalog, portfolio } = readers();
-  const [text, photos, services, t] = await Promise.all([
+  const [text, photos, services, t, studio] = await Promise.all([
     loadHomeText(locale, catalog),
     portfolio.featuredPhotos(),
     catalog.activeServices(),
     getTranslations({ locale }),
+    studioSettings(),
   ]);
   const business = localBusiness({
     locale,
     description: t("Metadata.descriptions.home"),
     services,
+    studio,
   });
   return (
     <>
-      <Home text={text} photos={photos} services={services} />
+      <Home
+        text={text}
+        photos={photos}
+        services={services}
+        areaStatement={studio.serviceArea.statement}
+      />
       <script
         type="application/ld+json"
         // JSON-LD must be the script's raw text; `jsonLdText` escapes `<`.

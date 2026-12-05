@@ -2,10 +2,12 @@
 import { describe, expect, it } from "vitest";
 import robots from "../app/robots";
 import sitemap from "../app/sitemap";
-import { siteUrl } from "../site/metadata";
 import { sitePages } from "../site/pages";
+import { launchStudio } from "./content-helpers";
 
-const entries = sitemap();
+const { siteUrl } = launchStudio;
+const entries = await sitemap();
+const file = await robots();
 const urls = entries.map((entry) => entry.url);
 
 function englishAddress(path: string): string {
@@ -52,7 +54,6 @@ describe("F-06 sitemap (AC-038)", () => {
 });
 
 describe("F-06 robots file (AC-039)", () => {
-  const file = robots();
   const rules = Array.isArray(file.rules) ? file.rules : [file.rules];
 
   it("F-06 AC-039 allows the public site to every crawler", () => {

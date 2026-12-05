@@ -3,11 +3,12 @@ import {
   LAUNCH_SERVICES,
   SERVICE_AREA,
   STUDIO,
-  type StudioSettings,
+  type StudioSettingsDocument,
 } from "@wcs/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import HomePage from "../app/[locale]/page";
 import { jsonLdText, localBusiness, offerPrice } from "../site/structured-data";
+import { launchStudio } from "./content-helpers";
 import { messageAt, renderInLocale } from "./intl-helpers";
 
 vi.mock(
@@ -134,8 +135,8 @@ describe("F-06 home page structured data (AC-037)", () => {
   );
 
   it("F-06 AC-037 includes the telephone and the Instagram link once they are set", () => {
-    const studio: StudioSettings = {
-      ...STUDIO,
+    const studio: StudioSettingsDocument = {
+      ...launchStudio,
       phone: "(847) 555-0100",
       instagramHandle: "wildcaninestudios",
     };
@@ -156,6 +157,7 @@ describe("F-06 home page structured data (AC-037)", () => {
       locale: "es",
       description: "Un estudio",
       services: [],
+      studio: launchStudio,
     });
     expect(business.makesOffer).toEqual([]);
   });
