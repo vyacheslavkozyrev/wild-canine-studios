@@ -6,8 +6,8 @@ import { formatUsd } from "../../site/format";
 import { pageById } from "../../site/pages";
 import styles from "./home.module.css";
 
-// "Services" (F-06 AC-008, screens 01, 02): every service of the catalog
-// reader in its order, with its name, price, session length and photo count
+// "Services" (F-06 AC-008, screens 01, 02): every active service read from
+// the database (F-07) in its order, with its name, price, session length and photo count
 // in the page's language, and the link to the services page. The description
 // shows on desktop only (screens decision: phone cards stay compact).
 export function ServicesSummary({

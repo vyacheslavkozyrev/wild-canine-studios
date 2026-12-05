@@ -1,12 +1,14 @@
-import { loadContent } from "../../content/load";
+import { fillValueFields } from "../../content/load";
+import type { Locale } from "../../i18n/routing";
 import { catalogValues } from "../../site/catalog-values";
+import { pageText } from "../../site/content";
 
-// The written text of the services page (F-06 AC-013): `content/<locale>/
-// services.md` holds the level-one heading, the intro and the five
+// The written text of the services page (F-06 AC-013): the `services` page
+// text (F-07) holds the level-one heading, the intro and the five
 // explanation boxes, each a level-two heading and its text, in the order of
 // `SERVICE_NOTES`. The amounts and periods in it are value fields, filled from
-// the catalog when the page is built (D5, AC-014). Server code only: it reads
-// the content file.
+// the catalog when the page is read (D5, AC-014). Server code only: it reads
+// the database.
 
 /** The explanation boxes of screens 04 and 05, in the order of the file. */
 export const SERVICE_NOTES = [
@@ -90,11 +92,16 @@ export function parseServicesText(
 
 /** Reads the services text of a language with its value fields filled from
  * the catalog and the studio settings. */
-export async function loadServicesText(
-  locale: string,
-  root?: string,
-): Promise<ServicesText> {
-  const values = await catalogValues(locale);
-  const { body } = loadContent(locale, "services", values, root);
-  return parseServicesText(body, `${locale}/services.md`);
+export async function loadServicesText(locale: Locale): Promise<ServicesText> {
+  const [values, text] = await Promise.all([
+    catalogValues(locale),
+    pageText("services"),
+  ]);
+  // Errors name the seed file the text came from
+  // (`content/<locale>/services.md`).
+  const file = `${locale}/services.md`;
+  return parseServicesText(
+    fillValueFields(text.body[locale], values, file),
+    file,
+  );
 }

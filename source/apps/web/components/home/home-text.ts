@@ -1,11 +1,13 @@
-import { loadContent } from "../../content/load";
+import { fillValueFields } from "../../content/load";
+import type { Locale } from "../../i18n/routing";
 import { catalogValues } from "../../site/catalog-values";
+import { pageText } from "../../site/content";
 
-// The written text of the home page (F-06 AC-006, AC-010): `content/<locale>/
-// home.md` holds the level-one heading, the intro and the four steps of "How
+// The written text of the home page (F-06 AC-006, AC-010): the `home` page
+// text (F-07) holds the level-one heading, the intro and the four steps of "How
 // it works", each step a level-three heading and its text. The amounts and
 // periods in it are value fields, filled from the catalog when the page is
-// built (D5). Server code only: it reads the content file.
+// read (D5). Server code only: it reads the database.
 
 export interface HomeStep {
   readonly title: string;
@@ -82,11 +84,12 @@ export function parseHomeText(body: string, file = "home.md"): HomeText {
 
 /** Reads the home text of a language with its value fields filled from the
  * catalog and the studio settings. */
-export async function loadHomeText(
-  locale: string,
-  root?: string,
-): Promise<HomeText> {
-  const values = await catalogValues(locale);
-  const { body } = loadContent(locale, "home", values, root);
-  return parseHomeText(body, `${locale}/home.md`);
+export async function loadHomeText(locale: Locale): Promise<HomeText> {
+  const [values, text] = await Promise.all([
+    catalogValues(locale),
+    pageText("home"),
+  ]);
+  // Errors name the seed file the text came from (`content/<locale>/home.md`).
+  const file = `${locale}/home.md`;
+  return parseHomeText(fillValueFields(text.body[locale], values, file), file);
 }

@@ -1,5 +1,4 @@
-import type { LocalizedText, Service } from "@wcs/core";
-import type { PortfolioPhoto } from "@wcs/server";
+import type { LocalizedText, PortfolioPhotoDocument, Service } from "@wcs/core";
 import type { ReactNode } from "react";
 import { HowItWorks } from "./how-it-works";
 import type { HomeText } from "./home-text";
@@ -20,7 +19,7 @@ export function Home({
   offer,
 }: {
   text: HomeText;
-  photos: readonly PortfolioPhoto[];
+  photos: readonly PortfolioPhotoDocument[];
   services: readonly Service[];
   /** The service area statement of the studio settings. */
   areaStatement: LocalizedText;

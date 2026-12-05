@@ -1,17 +1,14 @@
 import { cleanup, within } from "@testing-library/react";
-import { LAUNCH_SERVICES, type Service } from "@wcs/core";
 import {
-  createPortfolioMock,
-  FEATURED_PHOTOS,
-  type PortfolioPhoto,
-} from "@wcs/server";
+  LAUNCH_SERVICES,
+  type PortfolioPhotoDocument,
+  type Service,
+} from "@wcs/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import HomePage from "../app/[locale]/page";
-import { Home } from "../components/home/home";
-import { loadHomeText } from "../components/home/home-text";
 import { formatUsd } from "../site/format";
 import {
-  launchStudio,
+  launchPhotos,
   setCatalogContent,
   setLaunchContent,
 } from "./content-helpers";
@@ -67,18 +64,13 @@ async function renderWithServices(
   return renderHomePage(locale);
 }
 
-/** The home page with the given portfolio reader's photos. */
-async function renderHome(locale: Locale, photos: readonly PortfolioPhoto[]) {
-  const portfolio = createPortfolioMock(photos);
-  const ui = (
-    <Home
-      text={await loadHomeText(locale)}
-      photos={await portfolio.featuredPhotos()}
-      services={LAUNCH_SERVICES}
-      areaStatement={launchStudio.serviceArea.statement}
-    />
-  );
-  return renderInLocale(locale, ui);
+/** The home page with these photos in the repositories. */
+async function renderWithPhotos(
+  locale: Locale,
+  photos: readonly PortfolioPhotoDocument[],
+) {
+  await setCatalogContent({ photos });
+  return renderHomePage(locale);
 }
 
 function region(container: HTMLElement, name: string): HTMLElement {
@@ -109,18 +101,18 @@ const extra: Service = {
 
 describe("F-06 home page, Our work", () => {
   it.each(locales)(
-    "F-06 AC-007 shows in %s the 6 photos of the portfolio reader in its order, with alt, width and height",
+    "F-06 AC-007 shows in %s the 6 photos of the portfolio repository in its order, with alt, width and height",
     async (locale) => {
       const { container } = await renderHomePage(locale);
       const images = within(region(container, texts[locale].work)).getAllByRole(
         "img",
       );
-      expect(images).toHaveLength(FEATURED_PHOTOS.length);
+      expect(images).toHaveLength(launchPhotos.length);
       expect(images.map((image) => image.getAttribute("alt"))).toEqual(
-        FEATURED_PHOTOS.map((photo) => photo.description[locale]),
+        launchPhotos.map((photo) => photo.description[locale]),
       );
       images.forEach((image, index) => {
-        const photo = FEATURED_PHOTOS[index];
+        const photo = launchPhotos[index];
         expect(image.getAttribute("width")).toBe(String(photo?.width));
         expect(image.getAttribute("height")).toBe(String(photo?.height));
         expect(decodeURIComponent(image.getAttribute("src") ?? "")).toContain(
@@ -143,19 +135,24 @@ describe("F-06 home page, Our work", () => {
     },
   );
 
-  it("F-06 AC-007 follows the reader's order, whatever it is", async () => {
-    const reversed = [...FEATURED_PHOTOS].reverse().slice(0, 3);
-    const { container } = await renderHome("en", reversed);
+  it("F-07 AC-015 F-06 AC-007 follows the repository's photos and order, whatever they are", async () => {
+    const [first, ...rest] = [...launchPhotos].reverse().slice(0, 3);
+    if (first === undefined) {
+      throw new Error("the launch content has photos");
+    }
+    const other = { ...first, description: { en: "Another dog", es: "Otro" } };
+    const { container } = await renderWithPhotos("en", [other, ...rest]);
     const images = within(region(container, texts.en.work)).getAllByRole("img");
-    expect(images.map((image) => image.getAttribute("alt"))).toEqual(
-      reversed.map((photo) => photo.description.en),
-    );
+    expect(images.map((image) => image.getAttribute("alt"))).toEqual([
+      "Another dog",
+      ...rest.map((photo) => photo.description.en),
+    ]);
   });
 
   it.each(locales)(
     "F-06 AC-007 with no photos shows in %s the labelled placeholder and the link, and no image",
     async (locale) => {
-      const { container } = await renderHome(locale, []);
+      const { container } = await renderWithPhotos(locale, []);
       const section = region(container, texts[locale].work);
       expect(within(section).queryAllByRole("img")).toHaveLength(0);
       expect(section.querySelectorAll("img")).toHaveLength(0);

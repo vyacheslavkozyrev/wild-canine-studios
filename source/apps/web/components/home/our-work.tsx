@@ -1,4 +1,4 @@
-import type { PortfolioPhoto } from "@wcs/server";
+import type { PortfolioPhotoDocument } from "@wcs/core";
 import Image from "next/image";
 import { hasLocale, useLocale, useTranslations } from "next-intl";
 import { Link } from "../../i18n/navigation";
@@ -9,20 +9,24 @@ import styles from "./home.module.css";
 /** The photos in pairs: a row of two on a phone; on desktop the pairs give
  * way and every photo shares one row (screens 01, 02). */
 function pairsOf(
-  photos: readonly PortfolioPhoto[],
-): (readonly PortfolioPhoto[])[] {
-  const pairs: (readonly PortfolioPhoto[])[] = [];
+  photos: readonly PortfolioPhotoDocument[],
+): (readonly PortfolioPhotoDocument[])[] {
+  const pairs: (readonly PortfolioPhotoDocument[])[] = [];
   for (let start = 0; start < photos.length; start += 2) {
     pairs.push(photos.slice(start, start + 2));
   }
   return pairs;
 }
 
-// "Our work" (F-06 AC-007, screens 01–03): the best photos of the portfolio
-// reader in its order, each at its own proportions with its description in
+// "Our work" (F-06 AC-007, screens 01–03): the best photos read from the
+// database (F-07) in their order, each at its own proportions with its description in
 // the page's language as `alt`; a labelled placeholder when there are none;
 // the link to the portfolio page either way.
-export function OurWork({ photos }: { photos: readonly PortfolioPhoto[] }) {
+export function OurWork({
+  photos,
+}: {
+  photos: readonly PortfolioPhotoDocument[];
+}) {
   const t = useTranslations();
   const locale = useLocale();
   const language = hasLocale(routing.locales, locale)

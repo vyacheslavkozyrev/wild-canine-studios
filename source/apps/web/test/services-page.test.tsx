@@ -193,6 +193,28 @@ describe("F-06 services page, the services", () => {
     },
   );
 
+  it.each(locales)(
+    "F-07 AC-015 shows in %s the services page text of the repository, not the launch one",
+    async (locale) => {
+      const repositories = await setLaunchContent();
+      const found = await repositories.pageTexts.get("services");
+      if (!found.ok || found.value === null) {
+        throw new Error("the launch content has a services page text");
+      }
+      const body = found.value.body[locale].replace(
+        /^# .*$/m,
+        "# Another title",
+      );
+      await repositories.pageTexts.put({
+        ...found.value,
+        body: { ...found.value.body, [locale]: body },
+      });
+      const { container } = await renderServicesPage(locale);
+      const heading = within(container).getByRole("heading", { level: 1 });
+      expect(heading.textContent).toBe("Another title");
+    },
+  );
+
   it("F-06 AC-011 a service added to the repository appears in its place; an inactive one does not", async () => {
     const [first, second, ...rest] = LAUNCH_SERVICES;
     if (first === undefined || second === undefined) {

@@ -2,7 +2,11 @@ import { SEED_CONTENT_DIR } from "@wcs/server";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { loadContent, splitFrontMatter } from "../content/load";
+import {
+  fillValueFields,
+  loadContent,
+  splitFrontMatter,
+} from "../content/load";
 import { sitePages } from "../site/pages";
 import { routeOf } from "./frame-helpers";
 
@@ -14,10 +18,15 @@ vi.mock("next-intl/server", async () => ({
   ...(await import("./intl-helpers")).intlServer,
 }));
 
-// The loader, wrapped so the test sees which files the pages read.
+// The loader and the filler of the page texts read from the repositories
+// (F-07), wrapped so the test sees which files the pages read.
 vi.mock("../content/load", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../content/load")>();
-  return { ...actual, loadContent: vi.fn(actual.loadContent) };
+  return {
+    ...actual,
+    loadContent: vi.fn(actual.loadContent),
+    fillValueFields: vi.fn(actual.fillValueFields),
+  };
 });
 
 const locales = ["en", "es"] as const;
@@ -121,6 +130,7 @@ describe("F-06 AC-028 every content file is read by a page", () => {
   beforeAll(async () => {
     const loader = vi.mocked(loadContent);
     loader.mockClear();
+    vi.mocked(fillValueFields).mockClear();
     for (const locale of locales) {
       for (const page of sitePages) {
         await routeOf(page, locale).render();
@@ -128,6 +138,9 @@ describe("F-06 AC-028 every content file is read by a page", () => {
     }
     for (const [locale, name] of loader.mock.calls) {
       read.add(`${locale}/${name}.md`);
+    }
+    for (const [, , file] of vi.mocked(fillValueFields).mock.calls) {
+      if (file !== undefined) read.add(file);
     }
   });
 

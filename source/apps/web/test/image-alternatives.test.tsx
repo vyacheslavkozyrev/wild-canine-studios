@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
-import { readers } from "@wcs/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { featuredPhotos } from "../site/content";
 import { homePage, sitePages } from "../site/pages";
 import { addressOf, renderInFrame, routeOf } from "./frame-helpers";
 import { messageAt, messagesFor } from "./intl-helpers";
@@ -35,7 +35,7 @@ function valuesOf(value: unknown): string[] {
   return [];
 }
 
-const photos = await readers().portfolio.featuredPhotos();
+const photos = await featuredPhotos();
 
 /** The descriptions an image may have on a page of a language: the texts of
  * its message file and the photos' descriptions in that language. */

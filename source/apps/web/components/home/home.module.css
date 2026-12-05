@@ -205,7 +205,7 @@
   text-decoration: underline;
 }
 
-/* The labelled placeholder while the portfolio reader returns no photos
+/* The labelled placeholder while the database holds no best photos
    (screen 03): the dashed amber box of the legend, 60 px high. */
 .placeholder {
   display: flex;

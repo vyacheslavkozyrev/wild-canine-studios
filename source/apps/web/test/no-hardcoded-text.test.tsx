@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { SERVICE_AREA, STUDIO } from "@wcs/core";
-import { readers, SEED_CONTENT_DIR } from "@wcs/server";
+import { SEED_CONTENT_DIR } from "@wcs/server";
 import { createTranslator } from "next-intl";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -14,6 +14,7 @@ import { loadContent } from "../content/load";
 import { loadPolicy } from "../content/policies";
 import { renderMarkdown } from "../content/render";
 import { catalogValues } from "../site/catalog-values";
+import { activeServices, featuredPhotos } from "../site/content";
 import { formatUsd } from "../site/format";
 import { policyIds, sitePages } from "../site/pages";
 import {
@@ -157,13 +158,14 @@ function contentTexts(locale: Locale): string[] {
   });
 }
 
-const services = await readers().catalog.activeServices();
-const photos = await readers().portfolio.featuredPhotos();
+const services = await activeServices();
+const photos = await featuredPhotos();
 
 /**
  * The data a page of a language shows, as the page formats it: the content
- * files (F-06 D4), the readers' services and photos (D1), the policies' front
- * matter (AC-022) and the studio settings and service area in `core` (D8).
+ * files (F-06 D4), the services and photos of the repositories (F-07), the
+ * policies' front matter (AC-022) and the studio settings and service area in
+ * `core` (D8).
  * The labels around the data come from the message files (F-06 AC-032).
  */
 function dataTexts(locale: Locale): string[] {

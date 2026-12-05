@@ -4,7 +4,6 @@ import {
   LAUNCH_SERVICES,
   SERVICE_AREA,
 } from "@wcs/core";
-import { FEATURED_PHOTOS } from "@wcs/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import HomePage from "../app/[locale]/page";
 import { Home } from "../components/home/home";
@@ -14,7 +13,11 @@ import {
   parseHomeText,
   type HomeText,
 } from "../components/home/home-text";
-import { setCatalogContent, setLaunchContent } from "./content-helpers";
+import {
+  launchPhotos,
+  setCatalogContent,
+  setLaunchContent,
+} from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
 vi.mock(
@@ -151,7 +154,7 @@ describe("F-06 home page, top and bottom", () => {
       "en",
       <Home
         text={text}
-        photos={FEATURED_PHOTOS}
+        photos={launchPhotos}
         services={LAUNCH_SERVICES}
         areaStatement={SERVICE_AREA.statement}
         offer={<aside data-testid="offer">Offer</aside>}
@@ -202,6 +205,29 @@ describe("F-06 home page, top and bottom", () => {
       expect(page).not.toMatch(/\$20(?!\d)/);
       expect(page).not.toMatch(/\b7 (days|días)/);
       expect(page).not.toMatch(/60 (days|días)/);
+    },
+  );
+
+  it.each(locales)(
+    "F-07 AC-015 shows in %s the home page text of the repository, not the launch one",
+    async (locale) => {
+      const repositories = await setLaunchContent();
+      const found = await repositories.pageTexts.get("home");
+      if (!found.ok || found.value === null) {
+        throw new Error("the launch content has a home page text");
+      }
+      const body = found.value.body[locale].replace(
+        /^# .*$/m,
+        "# Another headline",
+      );
+      await repositories.pageTexts.put({
+        ...found.value,
+        body: { ...found.value.body, [locale]: body },
+      });
+      const { container } = await renderHomePage(locale);
+      expect(container.querySelector("h1")?.textContent).toBe(
+        "Another headline",
+      );
     },
   );
 
