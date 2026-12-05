@@ -9,7 +9,7 @@
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 13 screens; usability review (7 findings fixed) and visual review (15 findings fixed); AC-030 amended (tables) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 18 tasks; library markdown-it approved |
 | Build    | ✅ Complete | 2026-12-05 | 18 of 18 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | ✅ Complete | 2026-12-05 | 40 of 40 auto criteria pass (2479 tests); manual C1, C3, C4, C5 pass; C2 (AC-041) deferred by the user until the first deployment |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -64,6 +64,62 @@ _Review suggestions intentionally not applied, with the reason._
 ## Test Results
 
 _Criteria coverage matrix and manual checklist outcome._
+
+### Verify — 2026-12-05
+
+`source/scripts/task-check.sh` on `main` at `a9a8157`: `PASS — tests: 81 files, 2479 passed` (0 failed, 0 skipped). Paths below are under `source/`.
+
+| Criterion | Tag | Covering tests (all passed) |
+|---|---|---|
+| AC-001 | auto | 3 in `packages/server/test/readers.test.ts` |
+| AC-002 | auto | 5 in `packages/server/test/readers.test.ts` |
+| AC-003 | auto | 10 in `packages/server/test/readers.test.ts`, `apps/web/test/portfolio-photos.test.ts` |
+| AC-004 | auto | 6 in `apps/web/test/api-services.test.ts`, `api-portfolio.test.ts` |
+| AC-005 | auto | 16 in `apps/web/test/api-services.test.ts`, `api-portfolio.test.ts` |
+| AC-006 | auto | 14 in `apps/web/test/home.test.tsx` |
+| AC-007 | auto | 7 in `apps/web/test/home-sections.test.tsx` |
+| AC-008 | auto | 6 in `apps/web/test/home-sections.test.tsx` |
+| AC-009 | auto | 2 in `apps/web/test/home.test.tsx` |
+| AC-010 | auto | 6 in `apps/web/test/home.test.tsx` |
+| AC-011 | auto | 7 in `apps/web/test/services-page.test.tsx` |
+| AC-012 | auto | 15 in `apps/web/test/catalog-values.test.ts` |
+| AC-013 | auto | 14 in `apps/web/test/services-page.test.tsx` |
+| AC-014 | auto | 7 in `apps/web/test/catalog-values.test.ts`, `services-page.test.tsx` |
+| AC-015 | auto | 8 in `apps/web/test/about-faq.test.tsx` |
+| AC-016 | auto | 13 in `apps/web/test/about-faq.test.tsx` |
+| AC-017 | auto | 4 in `apps/web/test/about-faq.test.tsx` |
+| AC-018 | auto | 10 in `apps/web/test/about-faq.test.tsx` |
+| AC-019 | auto | 19 in `packages/core/test/studio.test.ts`, `apps/web/test/footer.test.tsx`, `studio-settings.test.tsx` |
+| AC-020 | auto | 18 in `apps/web/test/contact-page.test.tsx` |
+| AC-021 | auto | 7 in `apps/web/test/contact-page.test.tsx`, `footer.test.tsx`, `studio-settings.test.tsx` |
+| AC-022 | auto | 60 in `apps/web/test/policy-files.test.ts`, `policy-page.test.tsx` |
+| AC-023 | auto | 100 in `packages/core/test/content.test.ts`, `apps/web/test/policy-files.test.ts` |
+| AC-024 | auto | 18 in `apps/web/test/policy-page.test.tsx` |
+| AC-025 | auto | 12 in `apps/web/test/policy-page.test.tsx` |
+| AC-026 | auto | 17 in `apps/web/test/policy-page.test.tsx` |
+| AC-027 | auto | 63 in `apps/web/test/content-render.test.ts`, `policy-files.test.ts`, `policy-page.test.tsx` |
+| AC-028 | auto | 50 in `apps/web/test/content-files.test.ts` |
+| AC-029 | auto | 11 in `apps/web/test/static-pages.test.ts` |
+| AC-030 | auto | 38 in `apps/web/test/content-render.test.ts` |
+| AC-031 | auto | 42 in `apps/web/test/content-links.test.ts` |
+| AC-032 | auto | 35 in `apps/web/test/no-hardcoded-text.test.tsx` |
+| AC-033 | auto | 3 in `apps/web/test/policy-files.test.ts`; `markdown-it` row present in `architecture.md` §5 |
+| AC-034 | device | checklist C1: PASS (8 supporting tests in `apps/web/test/policy-files.test.ts`) |
+| AC-035 | auto | 20 in `apps/web/test/metadata.test.ts` |
+| AC-036 | auto | 7 in `apps/web/test/metadata.test.ts` |
+| AC-037 | auto | 21 in `apps/web/test/structured-data.test.ts` |
+| AC-038 | auto | 4 in `apps/web/test/sitemap-robots.test.ts` |
+| AC-039 | auto | 4 in `apps/web/test/sitemap-robots.test.ts` |
+| AC-040 | auto | 44 in `apps/web/test/image-alternatives.test.tsx` |
+| AC-041 | device | checklist C2: NOT RUN, deferred by the user until the first deployment (deployment not working yet) |
+| AC-042 | auto | 39 in `apps/web/test/brand.test.ts` |
+| AC-043 | device | checklist C3: PASS |
+| AC-044 | device | checklist C4: PASS |
+| AC-045 | device | checklist C5: PASS |
+
+Automated: 40 of 40 covered and passing; no gaps. Scope: every item of the F-06 entry in `features.md` (home, services and prices, about, FAQ, contact, policy pages, local search setup) maps to at least one criterion (Requirement Coverage in `stories.md`).
+
+Manual checklist (`checklist.md`), results from the user on 2026-12-05: C1, C3, C4, C5 PASS. C2 (AC-041) NOT RUN: the live site is not deployed yet; the user closed the feature with C2 deferred, to be run after the first production deployment.
 
 ---
 
