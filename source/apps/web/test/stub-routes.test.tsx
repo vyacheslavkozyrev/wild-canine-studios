@@ -83,7 +83,13 @@ const bookingLine = {
 } as const;
 
 /** The pages F-06 has written so far are no longer stubs. */
-const written: readonly PageId[] = ["home", "services", "about", "faq"];
+const written: readonly PageId[] = [
+  "home",
+  "services",
+  "about",
+  "faq",
+  "contact",
+];
 
 const stubPages = sitePages.filter((page) => !written.includes(page.id));
 
@@ -96,7 +102,6 @@ describe("F-05 stub routes", () => {
     expect(stubPages.map((page) => page.id)).toEqual([
       "portfolio",
       "reviews",
-      "contact",
       "book",
       ...policyIds.map((id) => `policies/${id}`),
     ]);

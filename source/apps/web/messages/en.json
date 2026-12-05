@@ -114,6 +114,17 @@
     "book": "Book a session",
     "prepareLink": "What to prepare for the session ↓"
   },
+  "Contact": {
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "instagramLabel": "Instagram",
+    "instagramHandle": "@{handle}",
+    "areaLabel": "Where we shoot",
+    "toBeAdded": "Placeholder: to be added",
+    "book": "Book a session",
+    "printsQuote": "Ask for a prints quote",
+    "printsSubject": "Prints quote"
+  },
   "Prose": {
     "placeholderTag": "Placeholder"
   },

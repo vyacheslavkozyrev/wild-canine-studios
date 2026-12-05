@@ -18,6 +18,8 @@ const sameInBothLanguages = new Set([
   "LanguageSwitch.name.es",
   "Footer.instagramLabel",
   "Footer.instagramHandle",
+  "Contact.instagramLabel",
+  "Contact.instagramHandle",
   "Pages.home",
   "NotFound.tag",
 ]);

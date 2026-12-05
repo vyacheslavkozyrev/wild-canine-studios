@@ -114,6 +114,17 @@
     "book": "Reservar sesión",
     "prepareLink": "Qué preparar para la sesión ↓"
   },
+  "Contact": {
+    "emailLabel": "Correo",
+    "phoneLabel": "Teléfono",
+    "instagramLabel": "Instagram",
+    "instagramHandle": "@{handle}",
+    "areaLabel": "Dónde trabajamos",
+    "toBeAdded": "Pendiente: se añadirá",
+    "book": "Reservar sesión",
+    "printsQuote": "Pedir cotización de impresiones",
+    "printsSubject": "Cotización de impresiones"
+  },
   "Prose": {
     "placeholderTag": "Pendiente"
   },

@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 45 criteria (40 auto, 5 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 13 screens; usability review (7 findings fixed) and visual review (15 findings fixed); AC-030 amended (tables) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 18 tasks; library markdown-it approved |
-| Build    | 🔄 In Progress | 2026-12-04 | 12 of 18 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-04 | 13 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -37,6 +37,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T010 | Home page, part 2 (Our work, services) | 0 blockers, 1 warning, 1 suggestion fixed | 70 files, 2024 passed |
 | T011 | Services and prices page | 0 blockers, 1 warning fixed; 1 finding deferred | 71 files, 2045 passed |
 | T012 | About, FAQ and What to prepare | 0 blockers, 3 warnings, 2 suggestions fixed; 1 finding deferred | 72 files, 2079 passed |
+| T013 | Contact page | 0 blockers, 0 warnings, 1 suggestion fixed | 73 files, 2097 passed |
 
 ---
 
