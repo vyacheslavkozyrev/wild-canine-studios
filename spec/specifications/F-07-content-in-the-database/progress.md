@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 6 of 23 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 7 of 23 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -31,6 +31,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T004 | Service, pricing settings and portfolio photo documents; shared schema helpers | 0 blockers, 0 warnings, 2 suggestions fixed | 2691 passed (84 files) |
 | T005 | Repository interfaces, in-memory repositories and contract suites for the five simple types (474 lines, accepted by the user) | 1 warning and 3 suggestions fixed | 2717 passed (85 files) |
 | T006 | Policy version repository: interface, in-memory implementation, contract suite | 2 warnings and 1 suggestion fixed | 2732 passed (85 files) |
+| T007 | Add @azure/cosmos and @azure/identity to server; lint rules for the SDK and the repositories | 1 warning and 2 suggestions fixed; 1 suggestion deferred to T021 | 2769 passed (85 files) |
 
 ---
 
@@ -46,6 +47,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T013 (from T002): the studio settings schema refuses unknown fields; `SERVICE_AREA.travelFeeCents` is not part of the document and must be left out of the seed document.
 
 - T003 `source/packages/core/src/policy-versions.ts:75-92` (`missingOr`, `text`, `markdown`, `time`): the same schema helpers are written again in `content-documents.ts`. Not moved now: sharing them means a new internal module outside T003's planned files (exporting them from `content-documents.ts` would add them to `core`'s public API); T004 needs them too, so extract them there into one module not exported from `index.ts`. **Done in T004** (`core/src/document-schema.ts`).
+- T007 `source/packages/server/src/index.ts:4-6`: the package entry re-exports the repository interfaces and the in-memory implementations (T005), so `web` and `jobs` can still reach a repository through `@wcs/server`, which the T007 lint rules (deep paths and relative paths only) do not catch. Not changed: the re-export is T005's planned design and narrowing it touches files outside T007; the task that wires the read functions into `web` (T014 or later) should move the in-memory repositories to a test-only entry or restrict those names with `no-restricted-imports` `importNames`.
 
 ---
 

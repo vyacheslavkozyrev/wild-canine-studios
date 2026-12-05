@@ -238,3 +238,119 @@ describe("clock and outside state in core", () => {
     expect(await lint(serverFile, code)).toEqual([]);
   });
 });
+
+describe("database SDK", () => {
+  const cosmosFile = "packages/server/src/repositories/cosmos/sample.ts";
+
+  it.each([
+    [
+      "@azure/cosmos",
+      'import { CosmosClient } from "@azure/cosmos";\nexport { CosmosClient };\n',
+    ],
+    [
+      "@azure/identity",
+      'import { ManagedIdentityCredential } from "@azure/identity";\nexport { ManagedIdentityCredential };\n',
+    ],
+    ["a subpath", 'export * from "@azure/cosmos/dist/index";\n'],
+    [
+      "a type",
+      'import type { Container } from "@azure/cosmos";\nexport type { Container };\n',
+    ],
+    ["a re-export", 'export { CosmosClient } from "@azure/cosmos";\n'],
+  ])(
+    "F-07 AC-008 passes when a Cosmos DB repository imports %s",
+    async (_name, code) => {
+      expect(await lint(cosmosFile, code)).toEqual([]);
+    },
+  );
+
+  it.each([
+    "packages/server/src/repositories/memory.ts",
+    "packages/server/src/content/read.ts",
+    "packages/server/src/seed/seed.ts",
+    "packages/server/src/index.ts",
+    "packages/server/test/repositories-cosmos.test.ts",
+    coreFile,
+    webFile,
+    jobsFile,
+    "scripts/sample.ts",
+  ])("F-07 AC-008 fails when %s imports the database SDK", async (file) => {
+    for (const name of ["@azure/cosmos", "@azure/identity"]) {
+      const code = `import * as a from "${name}";\nexport { a };\n`;
+      expect(await lint(file, code)).toContain("no-restricted-imports");
+    }
+  });
+
+  it.each([serverFile, webFile, "scripts/sample.ts"])(
+    "F-07 AC-008 fails when %s imports the database SDK dynamically",
+    async (file) => {
+      const code = 'export const a = import("@azure/cosmos");\n';
+      expect(await lint(file, code)).toContain("no-restricted-syntax");
+    },
+  );
+
+  it("F-07 AC-008 keeps the server boundary inside the Cosmos DB repositories", async () => {
+    const code = 'import { a } from "@wcs/web";\nexport { a };\n';
+    expect(await lint(cosmosFile, code)).toContain("no-restricted-imports");
+  });
+});
+
+describe("repository imports", () => {
+  // Relative paths name existing files: the rule skips a path it cannot resolve.
+  it.each([
+    ["packages/server/src/content/read.ts", "../repositories/types"],
+    ["packages/server/src/content/change.ts", "../repositories/memory"],
+    ["packages/server/src/seed/seed.ts", "../repositories/memory-policies"],
+    ["packages/server/src/repositories/memory.ts", "./types"],
+    ["packages/server/src/repositories/cosmos/factory.ts", "../types"],
+    ["packages/server/src/index.ts", "./repositories/types"],
+    [
+      "packages/server/test/contracts/sample.ts",
+      "../../src/repositories/types",
+    ],
+  ])("F-07 AC-014 passes when %s imports %s", async (file, path) => {
+    const code = `export * from "${path}";\n`;
+    expect(await lint(file, code)).toEqual([]);
+  });
+
+  it.each([
+    ["packages/server/src/readers.ts", "./repositories/memory"],
+    ["packages/server/src/catalog.ts", "./repositories/types"],
+    ["packages/server/src/email/send.ts", "../repositories/types"],
+    ["packages/server/src/content-extra/read.ts", "../repositories/types"],
+    [
+      "packages/server/src/payments/stripe.ts",
+      "../repositories/memory-policies",
+    ],
+    [webFile, "../../../packages/server/src/repositories/memory"],
+    [jobsFile, "../../../packages/server/src/repositories/types"],
+  ])("F-07 AC-014 fails when %s imports %s", async (file, path) => {
+    const code = `import * as a from "${path}";\nexport { a };\n`;
+    expect(await lint(file, code)).toContain("import-x/no-restricted-paths");
+  });
+
+  it.each([
+    [webFile, "@wcs/server/src/repositories/memory"],
+    [webFile, "@wcs/server/src/repositories/cosmos/factory"],
+    [jobsFile, "@wcs/server/src/repositories"],
+  ])(
+    "F-07 AC-014 fails when %s imports %s by a deep package path",
+    async (file, name) => {
+      const code = `import * as a from "${name}";\nexport { a };\n`;
+      expect(await lint(file, code)).toContain("no-restricted-imports");
+    },
+  );
+
+  it("F-07 AC-014 fails when a server module imports a repository dynamically by a relative path", async () => {
+    const code = 'export const a = import("./repositories/memory");\n';
+    expect(await lint(serverFile, code)).toContain(
+      "import-x/no-restricted-paths",
+    );
+  });
+
+  it("F-07 AC-014 fails when web imports a repository dynamically", async () => {
+    const code =
+      'export const a = import("@wcs/server/src/repositories/memory");\n';
+    expect(await lint(webFile, code)).toContain("no-restricted-syntax");
+  });
+});

@@ -11,34 +11,85 @@ const jobsFiles = [`apps/jobs/${sourceFiles}`];
 const coreFiles = [`packages/core/${sourceFiles}`];
 const serverFiles = [`packages/server/${sourceFiles}`];
 
-// Keeps a workspace (`target` folder) away from other workspaces: by package
-// name or subpath, by a dynamic import() and by a relative path into their folders.
-function boundary({ target, packages, folders, reason }) {
-  const names = packages.map((name) => name.replaceAll("/", "\\x2F")).join("|");
+// The database SDK is used only by the Cosmos DB repositories (F-07 AC-008).
+const databaseSdk = {
+  packages: ["@azure/cosmos", "@azure/identity"],
+  reason:
+    "Only the Cosmos DB repositories (server/src/repositories/cosmos/) use the database SDK (architecture.md decision 30).",
+};
+
+// The repositories are called only by the read and change functions
+// (server/src/content/) and the seed script (server/src/seed/) (F-07 AC-014).
+// The package entry (server/src/index.ts) re-exports them for the tests of web.
+const repositoriesReason =
+  "Only the read and change functions and the seed script import the repositories (architecture.md decision 30).";
+const repositoriesByName = {
+  packages: ["@wcs/server/src/repositories"],
+  reason: repositoriesReason,
+};
+const repositoryZones = [
+  {
+    target: [
+      "./packages/server/src/!(repositories|content|seed|index.ts)",
+      "./packages/server/src/!(repositories|content|seed)/**",
+    ],
+    from: "./packages/server/src/repositories",
+    message: repositoriesReason,
+  },
+  {
+    target: "./apps",
+    from: "./packages/server/src/repositories",
+    message: repositoriesReason,
+  },
+];
+
+// Forbids importing packages (by name or subpath, statically or by a dynamic
+// import()), each group with its own reason.
+function restrictedImports(groups) {
   return {
     "no-restricted-imports": [
       "error",
       {
-        patterns: [
-          {
-            group: packages.flatMap((name) => [name, `${name}/*`]),
-            message: reason,
-          },
-        ],
+        patterns: groups.map(({ packages, reason }) => ({
+          group: packages.flatMap((name) => [name, `${name}/*`]),
+          message: reason,
+        })),
       },
     ],
     "no-restricted-syntax": [
       "error",
-      {
-        selector: `ImportExpression[source.value=/^(${names})($|\\x2F)/]`,
-        message: reason,
-      },
+      ...groups.map(({ packages, reason }) => {
+        const names = packages
+          .map((name) => name.replaceAll("/", "\\x2F"))
+          .join("|");
+        return {
+          selector: `ImportExpression[source.value=/^(${names})($|\\x2F)/]`,
+          message: reason,
+        };
+      }),
     ],
+  };
+}
+
+// Keeps a workspace (`target` folder) away from other workspaces: by package
+// name or subpath, by a dynamic import() and by a relative path into their
+// folders. Every workspace also keeps the database SDK and the repositories
+// rules; `sdk: false` is only for the Cosmos DB repositories.
+function boundary({ target, packages, folders, reason, sdk = true }) {
+  return {
+    ...restrictedImports([
+      { packages, reason },
+      ...(sdk ? [databaseSdk] : []),
+      repositoriesByName,
+    ]),
     "import-x/no-restricted-paths": [
       "error",
       {
         basePath: root,
-        zones: folders.map((from) => ({ target, from, message: reason })),
+        zones: [
+          ...folders.map((from) => ({ target, from, message: reason })),
+          ...repositoryZones,
+        ],
       },
     ],
   };
@@ -50,6 +101,13 @@ const coreBoundary = boundary({
   folders: ["./packages/server", "./apps"],
   reason: "core imports no other workspace (architecture.md §1).",
 });
+
+const serverBoundary = {
+  target: "./packages/server",
+  packages: ["@wcs/web", "@wcs/jobs"],
+  folders: ["./apps"],
+  reason: "server never imports web or jobs (architecture.md §1).",
+};
 
 const coreIsPure =
   "core is pure: no clock, no randomness and no outside state (architecture.md §1).";
@@ -91,6 +149,10 @@ export default tseslint.config(
         }),
       ],
     },
+  },
+  {
+    files: [sourceFiles],
+    rules: restrictedImports([databaseSdk, repositoriesByName]),
   },
   {
     files: coreFiles,
@@ -136,12 +198,11 @@ export default tseslint.config(
   },
   {
     files: serverFiles,
-    rules: boundary({
-      target: "./packages/server",
-      packages: ["@wcs/web", "@wcs/jobs"],
-      folders: ["./apps"],
-      reason: "server never imports web or jobs (architecture.md §1).",
-    }),
+    rules: boundary(serverBoundary),
+  },
+  {
+    files: ["packages/server/src/repositories/cosmos/**"],
+    rules: boundary({ ...serverBoundary, sdk: false }),
   },
   {
     files: webFiles,
