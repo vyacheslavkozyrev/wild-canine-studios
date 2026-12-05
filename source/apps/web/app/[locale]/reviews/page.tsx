@@ -4,7 +4,7 @@ import { StubPage } from "../../../components/stub-page";
 import { pageMetadata } from "../../../site/metadata";
 import { pageById } from "../../../site/pages";
 
-// The Reviews page: a stub until F-21 builds it (F-05 D1).
+// The Reviews page: a stub until F-22 builds it (F-05 D1).
 const page = pageById("reviews");
 
 interface ReviewsProps {

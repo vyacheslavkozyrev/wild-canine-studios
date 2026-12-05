@@ -40,7 +40,7 @@
 <text x="337.0" y="465.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">See the work</text>
 <g class="note-marker"><circle cx="60" cy="140" r="11" fill="#1D4ED8"/><text x="60" y="145" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text></g>
 <line x1="74" y1="512" x2="1206" y2="512" stroke="#1D4ED8" stroke-dasharray="5 4"/>
-<text x="640" y="506" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="middle">Holiday offer place (F-11): nothing is rendered while there is no offer</text>
+<text x="640" y="506" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="middle">Holiday offer place (F-12): nothing is rendered while there is no offer</text>
 <g class="note-marker"><circle cx="60" cy="512" r="11" fill="#1D4ED8"/><text x="60" y="517" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text></g>
 <text x="74" y="572" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="1.6">OUR WORK</text>
 <text x="74" y="612" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="36" font-weight="600" fill="#2B2118" text-anchor="start">Some favourites</text>
@@ -177,7 +177,7 @@
 <text x="118" y="2402" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">delivery days in the intro come from the catalog reader (D5).</text>
 <circle cx="100" cy="2427" r="10" fill="#1D4ED8"/>
 <text x="100" y="2432" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
-<text x="118" y="2432" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">The holiday offer's place, between the intro and "Our work": nothing is rendered (no heading, box or landmark) until F-11 gives it an offer.</text>
+<text x="118" y="2432" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">The holiday offer's place, between the intro and "Our work": nothing is rendered (no heading, box or landmark) until F-12 gives it an offer.</text>
 <circle cx="100" cy="2457" r="10" fill="#1D4ED8"/>
 <text x="100" y="2462" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
 <text x="118" y="2462" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Best photos from the portfolio reader (mock: 6 of the photographer's photos), in its order, at their own proportions (width and height set) in one row</text>

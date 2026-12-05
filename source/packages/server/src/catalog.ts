@@ -13,7 +13,7 @@ export interface CatalogReader {
 }
 
 /**
- * The in-memory catalog until F-10 stores it in the database; by default the
+ * The in-memory catalog until F-11 stores it in the database; by default the
  * launch services and settings of `core` (F-06 D3).
  */
 export function createCatalogMock(

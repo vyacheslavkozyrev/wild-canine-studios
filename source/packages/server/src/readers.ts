@@ -14,7 +14,7 @@ const current: Readers = {
 
 /**
  * The one place the pages and the endpoints get their readers from, so
- * swapping an implementation (F-09, F-10) changes both.
+ * swapping an implementation (F-10, F-11) changes both.
  */
 export function readers(): Readers {
   return current;

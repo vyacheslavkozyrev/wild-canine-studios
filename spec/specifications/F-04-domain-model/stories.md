@@ -15,12 +15,12 @@ Decisions from Specify (owner, 2026-12-03):
 ## Out of Scope
 
 - Storing records, repositories and the database (F-03 research, then the features that store each record).
-- Stripe Checkout, webhook verification and refunds as calls (F-15, F-18, F-20); `core` only says what is owed or refunded.
-- Generating and hashing link tokens and gallery passwords (server code, F-14, F-17, F-21): `core` sees only hashes as opaque strings.
+- Stripe Checkout, webhook verification and refunds as calls (F-16, F-19, F-21); `core` only says what is owed or refunded.
+- Generating and hashing link tokens and gallery passwords (server code, F-15, F-18, F-22): `core` sees only hashes as opaque strings.
 - Emails, PDFs of signed releases, screens and texts of the site (F-05 onwards); the legal texts stay in `policies.md`.
-- Portfolio rules beyond the entity type (F-09); service and price editing screens (F-10).
-- Spam protection (honeypot, rate limits) on forms: `web` (F-13).
-- Client self-service cancellation and rescheduling (F-24); studio sessions (F-23); prints and sales tax (F-25); gift cards and other codes (F-26).
+- Portfolio rules beyond the entity type (F-10); service and price editing screens (F-11).
+- Spam protection (honeypot, rate limits) on forms: `web` (F-14).
+- Client self-service cancellation and rescheduling (F-25); studio sessions (F-24); prints and sales tax (F-26); gift cards and other codes (F-27).
 
 ---
 

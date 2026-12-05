@@ -14,9 +14,9 @@ Decisions from Specify (owner, 2026-12-03):
 
 - CI/CD, the Docker image of `web`, Azure resources and deployment (F-03).
 - Languages (`next-intl`), brand tokens and styling, the real site layout (F-05).
-- Any real Azure Function, trigger or binding (F-16 adds the first).
+- Any real Azure Function, trigger or binding (F-17 adds the first).
 - Domain types and rules in `core` (F-04); adapters in `server` (F-04 onwards).
-- Environment variables, Key Vault and secrets handling (F-03, F-08).
+- Environment variables, Key Vault and secrets handling (F-03, F-09).
 - Database tooling and migrations (chosen by the first feature that stores data).
 - Git hooks (pre-commit): `task-check.sh` is the single gate.
 - Browser end-to-end tests (not in the MVP unless a feature asks).
@@ -105,7 +105,7 @@ Every automated test names the feature and criterion it covers (`F-01 AC-003`).
 
 **As a** developer
 **I want** a Next.js app and an Azure Functions project that already build
-**So that** F-03 can deploy them and F-05 and F-16 only add their own work
+**So that** F-03 can deploy them and F-05 and F-17 only add their own work
 
 **Requirements:** S1, D2
 

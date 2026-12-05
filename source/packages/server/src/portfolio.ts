@@ -82,7 +82,7 @@ export const FEATURED_PHOTOS: readonly PortfolioPhoto[] = [
   },
 ];
 
-/** The in-memory portfolio until F-09 stores it in the database. */
+/** The in-memory portfolio until F-10 stores it in the database. */
 export function createPortfolioMock(
   photos: readonly PortfolioPhoto[] = FEATURED_PHOTOS,
 ): PortfolioReader {

@@ -15,9 +15,9 @@ Decisions from Specify (owner, 2026-12-03):
 
 ## Out of Scope
 
-- Tables, containers and documents inside the database, and the repositories that use them (`server`, from F-07 on); F-03 creates the account and the database only.
-- Code that sends email, signs in the photographer, issues SAS URLs or handles Stripe (F-07, F-08, F-15 onwards); F-03 provides the resources and the secret slots they use.
-- Background functions (previews, zips, retention, the release PDF) (F-14, F-16, F-19, F-20); F-03 deploys the empty `jobs` app.
+- Tables, containers and documents inside the database, and the repositories that use them (`server`, from F-08 on); F-03 creates the account and the database only.
+- Code that sends email, signs in the photographer, issues SAS URLs or handles Stripe (F-08, F-09, F-16 onwards); F-03 provides the resources and the secret slots they use.
+- Background functions (previews, zips, retention, the release PDF) (F-15, F-17, F-20, F-21); F-03 deploys the empty `jobs` app.
 - Secret values (Stripe keys, the webhook secret, sign-in secrets): the owner enters them in Key Vault; nothing in the repository holds a value.
 - The DNS zone itself: the domain stays with its current registrar or DNS host; the owner adds the records the runbook lists.
 - A separate staging environment, other regions, autoscaling beyond one replica, a CDN, a web application firewall.

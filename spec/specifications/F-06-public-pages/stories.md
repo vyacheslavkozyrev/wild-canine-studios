@@ -5,12 +5,12 @@ Requirements owned by this feature: the F-06 scope items listed in **Requirement
 
 Decisions from Specify (owner, 2026-12-04):
 
-- **D1 — Data behind read interfaces, with mocks for now.** The data the pages show comes from two read interfaces in `server`: a **catalog reader** (the active services and the pricing settings) and a **portfolio reader** (the best photos for the home page). F-06 delivers an in-memory mock of each; F-10 (services and prices) and F-09 (portfolio) add the database implementations behind the same interfaces and revalidate the pages when the data changes. Pages call the readers directly at build time and stay static.
+- **D1 — Data behind read interfaces, with mocks for now.** The data the pages show comes from two read interfaces in `server`: a **catalog reader** (the active services and the pricing settings) and a **portfolio reader** (the best photos for the home page). F-06 delivers an in-memory mock of each; F-11 (services and prices) and F-10 (portfolio) add the database implementations behind the same interfaces and revalidate the pages when the data changes. Pages call the readers directly at build time and stay static.
 - **D2 — Public HTTP endpoints for the same data.** `GET /api/services` and `GET /api/portfolio/featured` return what the readers return, as JSON. The pages do not call them (a static build cannot call its own API); they exist for later features and outside clients, and carry no personal data.
 - **D3 — The mocks return real launch data.** The catalog mock returns the launch services and settings already in `core` (`LAUNCH_SERVICES`, `DEFAULT_PRICING_SETTINGS`; idea decision 17). The portfolio mock returns 6 of the photographer's own photos from the approved F-02 prototype (`prototype/photos/`), copied into `web` as web-size images, each with a description in both languages. Both are true, so the site can go live with them (idea decision 35).
 - **D4 — Written text in Markdown files.** The home headline and intro, "How it works", About, FAQ, What to prepare, the contact text, the services page's explanations and the eight policy texts live in `source/apps/web/content/{en,es}/…` (policies under `content/{en,es}/policies/<id>.md`), one file per page part and language, read at build time (features.md, content management). The Spanish files are written by Claude (idea decision 16). About keeps the prototype's factual lines and a labelled placeholder for the owner's own story (idea decision 25).
-- **D5 — Numbers in page texts come from the data; policy texts are literal.** A page text that states a price or a period (the deposit, the extra photo, the delivery days, the gallery days, the restoring fee, the referral discount) names a value field in the Markdown that is filled from the catalog reader at build time, so a price changed in F-10 is never contradicted by the FAQ. Policy texts are versioned (architecture decision 11): they state their numbers literally, and a change of a number is a new version.
-- **D6 — Policy versions in front matter, the same in both languages.** Each policy file carries `version`, `status` (`draft` or `reviewed`) and `updated` (a date). The English and Spanish files of a policy carry the same three values, so a signature (F-14) records one version whichever language was signed. The policy texts move out of `spec/documents/policies.md`, which keeps the index and the notes for the attorney.
+- **D5 — Numbers in page texts come from the data; policy texts are literal.** A page text that states a price or a period (the deposit, the extra photo, the delivery days, the gallery days, the restoring fee, the referral discount) names a value field in the Markdown that is filled from the catalog reader at build time, so a price changed in F-11 is never contradicted by the FAQ. Policy texts are versioned (architecture decision 11): they state their numbers literally, and a change of a number is a new version.
+- **D6 — Policy versions in front matter, the same in both languages.** Each policy file carries `version`, `status` (`draft` or `reviewed`) and `updated` (a date). The English and Spanish files of a policy carry the same three values, so a signature (F-15) records one version whichever language was signed. The policy texts move out of `spec/documents/policies.md`, which keeps the index and the notes for the attorney.
 - **D7 — What to prepare is a section of the FAQ page.** It is the FAQ page's last section, with its own anchor (`/faq#prepare`, `/es/faq#prepare`), so the frame's navigation (F-05) stays as it is.
 - **D8 — Studio details in one module, no street address.** The studio's name, email, owner's first name, site address (`https://wildcaninestudios.com`, architecture decision 24), phone and Instagram handle live in one studio settings module in `core`, next to `SERVICE_AREA`. Phone and Instagram are empty until the owner supplies them and are shown as labelled placeholders (idea decision 25). No street address exists anywhere on the site or in its structured data (idea decision 29).
 
@@ -18,13 +18,13 @@ The pages follow the approved F-02 prototype (`spec/design/features/F-02-brand-i
 
 ## Out of Scope
 
-- The holiday offer's content: dates, slots, the delivery date and its band on the home and services pages (F-11). F-06 leaves its place on the home page, empty when there is no offer.
-- The database implementations of the readers, the admin screens that edit services, prices and photos, and revalidating pages when data changes (F-09, F-10).
-- The portfolio page and its filters (F-09); the reviews page (F-21); the booking form (F-13). Their routes stay F-05 stubs.
-- Signing the session rules and the release, and recording the version signed (F-14). F-06 provides the version of each policy for it to read.
+- The holiday offer's content: dates, slots, the delivery date and its band on the home and services pages (F-12). F-06 leaves its place on the home page, empty when there is no offer.
+- The database implementations of the readers, the admin screens that edit services, prices and photos, and revalidating pages when data changes (F-10, F-11).
+- The portfolio page and its filters (F-10); the reviews page (F-22); the booking form (F-14). Their routes stay F-05 stubs.
+- Signing the session rules and the release, and recording the version signed (F-15). F-06 provides the version of each policy for it to read.
 - Editing written text in the admin area (not in the MVP; a text change is a commit and a deploy).
 - A contact form: the contact page gives the email address (idea decision 36 needs spam protection on every public form; none is added here).
-- The owner's Google Business Profile (set up outside the site, idea decision 36), and search engine pages beyond the basic setup (F-29).
+- The owner's Google Business Profile (set up outside the site, idea decision 36), and search engine pages beyond the basic setup (F-30).
 - The attorney's review of the policy texts, and the owner's phone number, Instagram handle, About story and retention periods: placeholders until supplied.
 - A professional review of the Spanish texts (Claude writes them, idea decision 16).
 
@@ -43,7 +43,7 @@ Every automated test names the feature and criterion it covers (`F-06 AC-003`).
 
 **As a** developer
 **I want to** read services, prices and the best photos through one interface each, with a mock until the database comes
-**So that** the pages are built now and F-09 and F-10 only swap the source
+**So that** the pages are built now and F-10 and F-11 only swap the source
 
 **Requirements:** F-06 content management (pages that show data read it from the database); D1, D2, D3
 
@@ -68,7 +68,7 @@ Every automated test names the feature and criterion it covers (`F-06 AC-003`).
 - [ ] AC-006 `[auto]`: The home page (`/`, `/es`) shows, in this order: a level-one heading and intro text from the home Markdown file of its language; a "Book a session" link to the booking page and a "See the work" link to the portfolio page; the place for the holiday offer; "Our work" with the best photos; "Services"; "How it works"; and "Where we shoot". All links point to pages of the current language.
 - [ ] AC-007 `[auto]`: "Our work" shows each photo the portfolio reader returns, in its order, with its description in the current language as the image's text alternative and its width and height set, and a link to the portfolio page. With a reader that returns no photos, the section shows a labelled placeholder ("Photos coming soon", Spanish "Fotos próximamente") and the link, and no image.
 - [ ] AC-008 `[auto]`: "Services" lists every service the catalog reader returns, in its order, with its name, price, session length and photo count in the current language, and a link to the services page; a service added to or removed from the reader appears in or disappears from the list with no change to the page's code.
-- [ ] AC-009 `[auto]`: The place for the holiday offer renders nothing while no offer is given to it (no heading, no empty box, no landmark); given an offer component, it renders it between the intro and "Our work". F-11 fills it.
+- [ ] AC-009 `[auto]`: The place for the holiday offer renders nothing while no offer is given to it (no heading, no empty box, no landmark); given an offer component, it renders it between the intro and "Our work". F-12 fills it.
 - [ ] AC-010 `[auto]`: "How it works" shows four steps from the home Markdown file; the amounts and periods it states (deposit, delivery days, gallery days) are filled from the catalog reader (D5): with a mock whose deposit is $25, the page says $25. "Where we shoot" shows the service area statement from `core` (`SERVICE_AREA.statement`) in the current language.
 
 ### US-003: The services and prices page
@@ -128,7 +128,7 @@ Every automated test names the feature and criterion it covers (`F-06 AC-003`).
 - [ ] AC-022 `[auto]`: Each of the eight policy pages (`/policies/<id>`, `/es/policies/<id>`) shows the text of `content/<locale>/policies/<id>.md`: its title as the level-one heading, then its version and its updated date in the current language, then the body. The English bodies say the same as the texts of `spec/documents/policies.md` §1–§8 at v0.1, and `policies.md` no longer holds the texts (it keeps the index, the status line and §9, the notes for the attorney, and points to the files).
 - [ ] AC-023 `[auto]`: Every policy file has front matter with `title`, `version` (`v` followed by numbers, such as `v0.1`), `status` (`draft` or `reviewed`) and `updated` (a calendar date), checked by a schema in `core`; a file with a missing or invalid field fails the test naming the file and the field. The English and Spanish files of each policy have the same `version`, `status` and `updated`.
 - [ ] AC-024 `[auto]`: A policy whose status is `draft` shows a banner above its text: "Draft — under legal review. This text has not been reviewed by an attorney yet." (Spanish "Borrador — en revisión legal. Este texto aún no ha sido revisado por un abogado."); a policy whose status is `reviewed` shows no banner (checked with a sample file). At launch all eight are `draft`.
-- [ ] AC-025 `[auto]`: `web` exports a function that returns the current version of a policy (for F-14 to record with a signature); it returns the version in the policy's files, and is the same for both languages.
+- [ ] AC-025 `[auto]`: `web` exports a function that returns the current version of a policy (for F-15 to record with a signature); it returns the version in the policy's files, and is the same for both languages.
 - [ ] AC-026 `[auto]`: Each policy page has a list of links to the eight policies in the F-05 order, with the current one marked (`aria-current="page"`) and not a link to itself.
 - [ ] AC-027 `[auto]`: Items the owner still supplies (the phone, the Instagram handle, the retention periods) appear in the policy files as named placeholders and are shown as labelled placeholders, never as raw brackets; blanks filled in at signing (full name, date, partner or shelter name, the child's first names) are shown as blanks in the photo release text. No page shows a `[` … `]` bracket from a policy file.
 

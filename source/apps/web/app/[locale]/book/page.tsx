@@ -16,7 +16,7 @@ export async function generateMetadata({
   return pageMetadata(bookPage, locale);
 }
 
-// The booking page: a stub until F-13 writes the form, with the one line that
+// The booking page: a stub until F-14 writes the form, with the one line that
 // tells a visitor how to book meanwhile (F-05 AC-024, screen 10); the email
 // comes from the studio settings (F-06 AC-019).
 export default async function BookPage({ params }: BookProps) {

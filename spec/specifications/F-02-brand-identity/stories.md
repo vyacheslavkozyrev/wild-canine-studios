@@ -14,7 +14,7 @@ Revision 2 (2026-12-02), after the photographer's brainstorm: services and price
 
 ## Out of Scope
 
-- Admin screens (F-07 onwards).
+- Admin screens (F-08 onwards).
 - Spanish pages (F-05).
 - A real back end, real payments, real email or a real signature: the prototype uses sample data, and the payment step is a placeholder page.
 - Application code under `source/` (F-05 and later build the site from the approved prototype).

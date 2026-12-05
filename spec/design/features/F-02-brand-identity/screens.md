@@ -52,7 +52,7 @@ Sample content: the photographer's 28 photos (web copies in `prototype/photos/`,
 ## Open points for layout review
 
 1. **Reply time:** "Timofey replies within 2 days" on the request-sent page is a proposal.
-2. **Holiday slot times** (six 20-minute slots from 10:00 AM on each date) are samples; the photographer sets the real ones (F-11).
+2. **Holiday slot times** (six 20-minute slots from 10:00 AM on each date) are samples; the photographer sets the real ones (F-12).
 3. **Concerns field is required** (write "None" if there are none), so the safety disclosure is never skipped; it could be optional instead.
 4. **Signature check:** the prototype asks for at least two words (first and last name); it does not compare the signature with the name given above.
 5. **Child in the photos, signer not the guardian:** the form cannot be sent unless the signer confirms being the child's parent or legal guardian, so a client bringing someone else's child is stuck (AC-020; policies "A parent or guardian signs for a child"). Options: (a) keep it, and add a line under the checkbox: "If you're not the parent or guardian, ask them to send the request"; (b) let the client name the guardian under "Other adults", and the guardian confirms guardianship on their own signing page (changes AC-020 and AC-023).

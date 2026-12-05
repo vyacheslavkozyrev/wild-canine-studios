@@ -7,7 +7,7 @@ Documents are **not** auto-loaded. Read only the part you need, with `grep -n '^
 - Idea, decisions and open questions: `spec/documents/idea.md`
 - Components, data flow, technology, decisions: `spec/documents/architecture.md`
 - Feature list and dependencies: `spec/documents/features.md`
-- Policy texts (booking, rules, release, liability, gallery, reviews, terms, privacy; drafts with versions): `spec/documents/policies.md`
+- Policies (booking, rules, release, liability, gallery, reviews, terms, privacy): the index and the notes for the attorney in `spec/documents/policies.md`; the texts are policy versions in Cosmos DB from F-07 (decision 30), and until then in `source/apps/web/content/{en,es}/policies/`
 - Working process: `spec/documents/process.md`
 - Screen wireframes per feature: `spec/design/features/F-XX-<slug>/` (one folder per feature, with its `screens.md`)
 
@@ -17,7 +17,7 @@ Documents are **not** auto-loaded. Read only the part you need, with `grep -n '^
 source/apps/web/        Next.js: public site, client gallery, admin area, HTTP API
 source/apps/jobs/       background jobs (Azure Functions): previews, zips, retention
 source/packages/core/   domain model and rules (pure TypeScript)
-source/packages/server/ adapters: database, Blob Storage, Stripe, email
+source/packages/server/ adapters: Cosmos DB repositories, read and change functions, Blob Storage, Stripe, email
 source/scripts/         task-check.sh: the check every task must pass
 infra/                  Azure resources (Bicep) and deployment; runbook in infra/README.md
 spec/documents/         project documentation
@@ -29,6 +29,8 @@ spec/design/features/   UX screens (SVG) per feature, approved before Plan and B
 ## Working rules
 
 - Respect the dependency direction and module boundaries in `spec/documents/architecture.md` §1: `web → server → core`, `jobs → server → core`; `core` is pure (no I/O, no clock); browser code never imports `server`.
+- Keep the three layers of `architecture.md` decision 30. Data: Zod schemas in `core`, and repositories in `server`, which are the only code that uses the Cosmos DB SDK. API: read and change functions in `server`, the only callers of the repositories; route handlers in `web/app/api/*` only wrap them. Presentation: pages and components call the read functions directly, never a repository, the SDK or the site's own HTTP API.
+- Content (studio settings, page texts, policies, services and prices, portfolio) lives in the database, not in code, so a change needs no deploy. Short interface labels stay in `source/apps/web/messages/*.json`.
 - Money is integer cents, computed only in `core`. A payment changes state only on a verified Stripe webhook.
 - Originals are never public: only server code issues short-lived SAS URLs, previews before payment and originals after.
 - Client personal data (names, emails, addresses, pet details, signatures, release choices) and secrets of access (gallery passwords, gallery, signing and review link tokens) are never logged.

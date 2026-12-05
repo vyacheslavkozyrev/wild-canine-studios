@@ -5,7 +5,7 @@ Requirements owned by this feature: the F-05 scope items listed in **Requirement
 
 Decisions from Specify (owner, 2026-12-04):
 
-- **D1 — Stub pages.** F-05 creates every page the frame links to, in both languages: home, Portfolio, Services, About, Reviews, FAQ, Contact, Book a session and the eight policy pages. Each stub shows its page title and a labelled "Coming soon" placeholder; their own features replace the bodies: F-06 (home, services, about, FAQ, contact, policy pages), F-09 (portfolio), F-21 (reviews) and F-13 (booking request). Every link in the frame works from the first release.
+- **D1 — Stub pages.** F-05 creates every page the frame links to, in both languages: home, Portfolio, Services, About, Reviews, FAQ, Contact, Book a session and the eight policy pages. Each stub shows its page title and a labelled "Coming soon" placeholder; their own features replace the bodies: F-06 (home, services, about, FAQ, contact, policy pages), F-10 (portfolio), F-22 (reviews) and F-14 (booking request). Every link in the frame works from the first release.
 - **D2 — Same slugs in both languages.** A Spanish page has the English page's path with `/es` in front (`/services` ↔ `/es/services`, `/` ↔ `/es`); only the texts are translated.
 - **D3 — The address decides the language.** `/` and its pages are always English, `/es` and its pages always Spanish. No detection from the browser's language, no language cookie and no redirect between languages (`next-intl` locale detection off).
 
@@ -13,10 +13,10 @@ The frame follows the approved F-02 prototype (`spec/design/features/F-02-brand-
 
 ## Out of Scope
 
-- Page content: home, services and prices, about, FAQ, contact and the policy texts (F-06); the portfolio (F-09); the reviews page (F-21); the booking form (F-13). F-05 delivers their routes as stubs (D1).
+- Page content: home, services and prices, about, FAQ, contact and the policy texts (F-06); the portfolio (F-10); the reviews page (F-22); the booking form (F-14). F-05 delivers their routes as stubs (D1).
 - Page titles and descriptions for search engines beyond each stub's title, structured data, the sitemap and the robots file (F-06).
-- The admin frame and admin sign-in (F-07); the client gallery's pages (F-17).
-- Email templates in both languages (F-08).
+- The admin frame and admin sign-in (F-08); the client gallery's pages (F-18).
+- Email templates in both languages (F-09).
 - Languages other than English and Spanish; automatic language detection or a remembered language choice (D3).
 - Translated paths (D2).
 - The studio's real phone number and Instagram handle: labelled placeholders until the owner supplies them (idea decision 25); adding them later is a text change.

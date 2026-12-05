@@ -50,11 +50,11 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 _Review suggestions intentionally not applied, with the reason._
 
-- T001 SUGGESTION `spec/documents/policies.md:111` — the gallery policy says a restore is requested by email and does not say the $20 is paid online or that the gallery reopens for 14 days. Not changed here: policy texts are versioned, need the owner's approval, and belong to F-20, which builds the restore flow.
+- T001 SUGGESTION `spec/documents/policies.md:111` — the gallery policy says a restore is requested by email and does not say the $20 is paid online or that the gallery reopens for 14 days. Not changed here: policy texts are versioned, need the owner's approval, and belong to F-21, which builds the restore flow.
 - T004 SUGGESTION `source/packages/core/src/validate.ts:18` — `parseWith` copies the Zod issue path; a future `z.record` schema would put user-supplied keys in the path (D6). Not changed now: no T004 schema uses records; check it when a task adds one.
 - T007 SUGGESTION `source/packages/core/src/holiday.ts:23` — `addDays(date, 0)` is used only to validate a calendar date; a named `parseCalendarDate` in `calendar.ts` would read better. Not changed now: T007 is near the 400-line size guard; pick it up when another task needs date validation.
 - T011 SUGGESTION `source/packages/core/src/reschedule.ts:69` — every `holdSlot` error of a new slot gets the path `newSlot.startTime`, also `holiday_date_not_published` (better `newSlot.holidayDate`). Not changed now: the code is right and T011 is at the 400-line size guard.
-- T014 SUGGESTION `source/packages/core/src/schemas/booking-request.ts:73` — optional `concerns` and `notes` reject an empty string with `required`; a form that sends `""` must omit the field. Not changed now: the spec does not say how blanks map, and the request form (F-13) can drop empty optional fields.
+- T014 SUGGESTION `source/packages/core/src/schemas/booking-request.ts:73` — optional `concerns` and `notes` reject an empty string with `required`; a form that sends `""` must omit the field. Not changed now: the spec does not say how blanks map, and the request form (F-14) can drop empty optional fields.
 
 ---
 

@@ -57,7 +57,7 @@ _Criteria coverage matrix and manual checklist outcome._
 **Impact**: Specify needs the user's approval again; the prototype (UX) is reworked for revision 2 before its approval.
 
 ### Amendment — 2026-12-02 (owner's answers)
-**Changed**: `idea.md` (decisions 2, 15, 17, 25, 29, 31, 33 updated; 37 referral codes, 38 draft legal texts; no open questions), `features.md` (F-12 Referral program added; F-12 onwards renumbered), `architecture.md` (referral data), new `policies.md` (draft texts v0.1), F-02 `stories.md`.
+**Changed**: `idea.md` (decisions 2, 15, 17, 25, 29, 31, 33 updated; 37 referral codes, 38 draft legal texts; no open questions), `features.md` (F-13 Referral program added; F-13 onwards renumbered), `architecture.md` (referral data), new `policies.md` (draft texts v0.1), F-02 `stories.md`.
 **Reason**: the owner's answers to the eight open questions.
 **Impact**: the stories of revision 2 include them; approval still pending.
 

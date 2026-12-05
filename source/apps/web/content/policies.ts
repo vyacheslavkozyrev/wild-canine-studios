@@ -53,7 +53,7 @@ export function loadPolicy(
 }
 
 /**
- * The current version of a policy (F-06 AC-025), for F-14 to record with a
+ * The current version of a policy (F-06 AC-025), for F-15 to record with a
  * signature: the version in the policy's files. The English and Spanish files
  * must carry the same version (D6), so a signature records one version
  * whichever language was signed; fails naming both files when they differ.

@@ -4,7 +4,7 @@ import { StubPage } from "../../../components/stub-page";
 import { pageMetadata } from "../../../site/metadata";
 import { pageById } from "../../../site/pages";
 
-// The Portfolio page: a stub until F-09 builds it (F-05 D1).
+// The Portfolio page: a stub until F-10 builds it (F-05 D1).
 const page = pageById("portfolio");
 
 interface PortfolioProps {

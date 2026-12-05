@@ -77,10 +77,10 @@ The templates hold only the **names** of the secrets. The apps reference each on
 
 | Key Vault secret | Used by | Filled in by |
 | --- | --- | --- |
-| `stripe-secret-key` | `web` | F-15 (Stripe deposit) |
-| `stripe-webhook-secret` | `web` | F-15 (verified Stripe webhook) |
-| `email-connection` | `web`, `jobs` (`EMAIL_CONNECTION`) | F-08 (email service) |
-| `auth-secret` | `web` | F-07 (admin sign-in) |
+| `stripe-secret-key` | `web` | F-16 (Stripe deposit) |
+| `stripe-webhook-secret` | `web` | F-16 (verified Stripe webhook) |
+| `email-connection` | `web`, `jobs` (`EMAIL_CONNECTION`) | F-09 (email service) |
+| `auth-secret` | `web` | F-08 (admin sign-in) |
 
 To set a secret, read the value from a hidden prompt. `-o none` stops the CLI from printing the stored value back:
 

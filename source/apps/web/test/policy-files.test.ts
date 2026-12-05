@@ -344,7 +344,7 @@ describe("F-06 AC-033 the documents point to the policy files", () => {
   it("F-06 AC-033 features.md F-06 points to the policy files", () => {
     const entry = features.slice(
       features.indexOf("### F-06"),
-      features.indexOf("### F-07"),
+      features.indexOf("### F-08"),
     );
     expect(entry).toContain("`source/apps/web/content/en/policies/<id>.md`");
     expect(entry).toContain("`content/es/policies/<id>.md`");

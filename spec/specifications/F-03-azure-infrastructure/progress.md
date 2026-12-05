@@ -11,7 +11,7 @@
 | Build    | ✅ Complete | 2026-12-03 | 14 of 14 tasks committed |
 | Verify   | ⛔ Blocked | 2026-12-04 | 35/35 auto pass (1317 tests); the 13 device checks in `checklist.md` are not run: no Azure resources exist yet (the owner is freeing a subscription, earliest 2026-12-07). Resume with `/pipeline F-03` |
 
-**Paused 2026-12-04:** code is complete and pushed; still needed are all Azure resources (resource group, base deployment, secrets, GitHub identity and variables, DNS). F-07 and F-08 stay blocked until Verify is ✅ Complete.
+**Paused 2026-12-04:** code is complete and pushed; still needed are all Azure resources (resource group, base deployment, secrets, GitHub identity and variables, DNS). F-08 and F-09 stay blocked until Verify is ✅ Complete.
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
