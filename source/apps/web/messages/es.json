@@ -102,6 +102,14 @@
     "whereEyebrow": "Dónde trabajamos",
     "whereHeading": "Vamos a donde usted esté"
   },
+  "Services": {
+    "eyebrow": "Servicios",
+    "serviceMeta": "{minutes} minutos · {photos, plural, one {# foto editada} other {# fotos editadas}}",
+    "bookService": "Reservar esta sesión",
+    "bookServiceLabel": "Reservar esta sesión: {service}",
+    "policiesLink": "Lea las políticas de reserva completas",
+    "book": "Reservar sesión"
+  },
   "Prose": {
     "placeholderTag": "Pendiente"
   },

@@ -25,9 +25,6 @@ import PortfolioPage, {
 import ReviewsPage, {
   generateMetadata as reviewsMetadata,
 } from "../app/[locale]/reviews/page";
-import ServicesPage, {
-  generateMetadata as servicesMetadata,
-} from "../app/[locale]/services/page";
 import { policyIds, sitePages, type PageId } from "../site/pages";
 import { messageAt, renderInLocale } from "./intl-helpers";
 
@@ -49,7 +46,6 @@ type SimpleMetadata = (props: { params: Params }) => Promise<Metadata>;
 
 const simpleRoutes: Record<string, [SimpleRoute, SimpleMetadata]> = {
   portfolio: [PortfolioPage, portfolioMetadata],
-  services: [ServicesPage, servicesMetadata],
   about: [AboutPage, aboutMetadata],
   reviews: [ReviewsPage, reviewsMetadata],
   faq: [FaqPage, faqMetadata],
@@ -86,17 +82,19 @@ const bookingLine = {
   es: "Mientras tanto, escríbanos a info@wildcaninestudios.com",
 } as const;
 
-const stubPages = sitePages.filter((page) => page.id !== "home");
+/** The pages F-06 has written so far are no longer stubs. */
+const written: readonly PageId[] = ["home", "services"];
+
+const stubPages = sitePages.filter((page) => !written.includes(page.id));
 
 const cases = (["en", "es"] as const).flatMap((locale) =>
   stubPages.map((page) => [page.id, locale, page.messageKey] as const),
 );
 
 describe("F-05 stub routes", () => {
-  it("F-05 AC-016 covers every page of the D1 list but home", () => {
+  it("F-05 AC-016 covers every page of the D1 list not yet written", () => {
     expect(stubPages.map((page) => page.id)).toEqual([
       "portfolio",
-      "services",
       "about",
       "reviews",
       "faq",

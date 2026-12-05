@@ -124,9 +124,20 @@ function readerTexts(locale: Locale): string[] {
 }
 
 /** The accessible names of the readers' data: each photo's description in
- * the page's language, its `alt` (AC-007). */
+ * the page's language, its `alt` (AC-007), and each service's "Book this
+ * session" link, which names the service (AC-011). */
 function readerNames(locale: Locale): string[] {
-  return photos.map((photo) => photo.description[locale]);
+  const t = createTranslator({
+    locale,
+    messages: messagesFor(locale) as Record<string, Record<string, string>>,
+    namespace: "Services",
+  });
+  return [
+    ...photos.map((photo) => photo.description[locale]),
+    ...services.map((service) =>
+      t("bookServiceLabel", { service: service.name[locale] }),
+    ),
+  ];
 }
 
 /** The texts a page in this language may show: the parts of its messages, the

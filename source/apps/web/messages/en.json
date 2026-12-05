@@ -102,6 +102,14 @@
     "whereEyebrow": "Where we shoot",
     "whereHeading": "We come to you"
   },
+  "Services": {
+    "eyebrow": "Services",
+    "serviceMeta": "{minutes} minutes · {photos, plural, one {# edited photo} other {# edited photos}}",
+    "bookService": "Book this session",
+    "bookServiceLabel": "Book this session: {service}",
+    "policiesLink": "Read the full booking policies",
+    "book": "Book a session"
+  },
   "Prose": {
     "placeholderTag": "Placeholder"
   },

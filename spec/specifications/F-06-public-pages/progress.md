@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-04 | Approved by the user: 45 criteria (40 auto, 5 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-04 | Approved by the user with Claude's recommendations: 13 screens; usability review (7 findings fixed) and visual review (15 findings fixed); AC-030 amended (tables) |
 | Plan     | ✅ Complete | 2026-12-04 | Approved by the user; 18 tasks; library markdown-it approved |
-| Build    | 🔄 In Progress | 2026-12-04 | 10 of 18 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-04 | 11 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -35,6 +35,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T008 | Titles, descriptions and canonical links | 0 blockers, 0 warnings, 2 suggestions fixed | 68 files, 1992 passed |
 | T009 | Home page, part 1 | 0 blockers, 2 warnings, 1 suggestion fixed | 69 files, 2011 passed |
 | T010 | Home page, part 2 (Our work, services) | 0 blockers, 1 warning, 1 suggestion fixed | 70 files, 2024 passed |
+| T011 | Services and prices page | 0 blockers, 1 warning fixed; 1 finding deferred | 71 files, 2045 passed |
 
 ---
 
@@ -43,6 +44,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 _Review suggestions intentionally not applied, with the reason._
 
 - T005 `source/apps/web/content/render.ts:69` — a render error says "content:" but not which file; `Prose` receives only the body, so naming the file waits for the page tasks that call it (T009–T016) to pass a source name.
+- T011 `spec/design/features/F-06-public-pages/04-desktop-en-services.svg` (note under the page) — the annotation still gives the accessible name "Book a Gotcha Day session"; the review changed it to "Book this session: Gotcha Day" (WCAG 2.5.3, label in name). The approved screen is left for the user to update.
 
 ---
 
