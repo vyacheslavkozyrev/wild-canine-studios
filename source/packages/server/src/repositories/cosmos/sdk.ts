@@ -23,7 +23,25 @@ export interface CosmosContainer {
       options?: { readonly partitionKey?: string },
     ): { fetchAll(): Promise<{ readonly resources: readonly unknown[] }> };
     upsert(body: object): Promise<unknown>;
+    /** A transactional batch in one partition: every operation or none. */
+    batch(
+      operations: CosmosReplaceOperation[],
+      partitionKeyValue: string,
+    ): Promise<CosmosBatchResponse>;
   };
+}
+
+/** Replaces the document `id` with `resourceBody`; fails if it is missing. */
+export interface CosmosReplaceOperation {
+  readonly operationType: "Replace";
+  readonly id: string;
+  readonly resourceBody: object;
+}
+
+/** A failed batch may be returned, not thrown: its codes say so. */
+export interface CosmosBatchResponse {
+  readonly code?: number;
+  readonly result?: readonly { readonly statusCode: number }[];
 }
 
 export interface CosmosDatabase {
@@ -37,7 +55,30 @@ export const COSMOS_CONTAINERS = {
   portfolio: { id: "portfolio", partitionKey: "/id" },
 } as const;
 
-/** The SDK's database, seen through the structural types above. */
+/**
+ * The SDK's database, seen through the structural types above. A batch body
+ * is copied into a plain object, the SDK's JSON object type.
+ */
 export const cosmosDatabase = (database: Database): CosmosDatabase => ({
-  container: (id): CosmosContainer => database.container(id),
+  container: (id): CosmosContainer => {
+    const container = database.container(id);
+    const { items } = container;
+    return {
+      item: (itemId, partitionKeyValue) =>
+        container.item(itemId, partitionKeyValue),
+      items: {
+        query: (query, options) => items.query(query, options),
+        upsert: (body) => items.upsert(body),
+        batch: (operations, partitionKeyValue) =>
+          items.batch(
+            operations.map(({ operationType, id, resourceBody }) => ({
+              operationType,
+              id,
+              resourceBody: { ...resourceBody },
+            })),
+            partitionKeyValue,
+          ),
+      },
+    };
+  },
 });

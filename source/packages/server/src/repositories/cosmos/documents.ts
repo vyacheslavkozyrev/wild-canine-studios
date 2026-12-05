@@ -21,7 +21,11 @@ import type {
   SingletonRepository,
   StudioSettingsRepository,
 } from "../types";
-import { COSMOS_CONTAINERS, type CosmosDatabase } from "./sdk";
+import {
+  COSMOS_CONTAINERS,
+  type CosmosDatabase,
+  type CosmosQuery,
+} from "./sdk";
 
 // The Cosmos DB repositories of the five simple document types (F-07 AC-005,
 // AC-007): the containers and partition keys of D7, point reads where the id
@@ -42,8 +46,8 @@ const isNotFound = (error: unknown) =>
   "code" in error &&
   error.code === 404;
 
-/** The stored documents of one type in its D7 container: get, list, put. */
-function stored<Doc extends object>(
+/** The stored documents of one type in its D7 container: get, query, list, put. */
+export function stored<Doc extends object>(
   database: CosmosDatabase,
   name: keyof typeof COSMOS_CONTAINERS,
   documentType: DocumentType,
@@ -63,6 +67,20 @@ function stored<Doc extends object>(
     }
     return { ok: true, value: documents };
   };
+  const query = async (
+    parameterised: CosmosQuery,
+  ): Promise<RepositoryResult<Doc[]>> => {
+    // In a container partitioned by `/type`, the query is one partition.
+    const options = byType ? { partitionKey: documentType } : {};
+    try {
+      const { resources } = await container.items
+        .query(parameterised, options)
+        .fetchAll();
+      return check(resources);
+    } catch {
+      return fail("unavailable");
+    }
+  };
   return {
     async get(id: string): Promise<Found<Doc>> {
       let resource: unknown;
@@ -80,22 +98,12 @@ function stored<Doc extends object>(
         ? { ok: true, value: checked.value[0] ?? null }
         : checked;
     },
-    async list(): Promise<RepositoryResult<Doc[]>> {
-      const query = {
+    query,
+    list: () =>
+      query({
         query: "SELECT * FROM c WHERE c.type = @type",
         parameters: [{ name: "@type", value: documentType }],
-      };
-      // In a container partitioned by `/type`, the list is one partition.
-      const options = byType ? { partitionKey: documentType } : {};
-      try {
-        const { resources } = await container.items
-          .query(query, options)
-          .fetchAll();
-        return check(resources);
-      } catch {
-        return fail("unavailable");
-      }
-    },
+      }),
     async put(document: Doc): Promise<RepositoryResult<Doc>> {
       try {
         await container.items.upsert(document);

@@ -57,6 +57,9 @@ function fakeDatabase(failWith?: unknown) {
           stored.set(`${container}/${String(id)}`, structuredClone(body));
           return {};
         },
+        batch: async () => {
+          throw new Error("the simple types write no batch");
+        },
       },
     }),
   };
