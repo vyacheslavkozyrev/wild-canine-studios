@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 3 of 23 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 4 of 23 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -28,6 +28,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T001 | F-07 decisions recorded in `architecture.md` §5 and decision 30 | 0 findings | 2479 passed (81 files) |
 | T002 | Studio settings and page text document schemas in `core` | 0 blockers, 0 warnings; 1 suggestion deferred to T008 | 2543 passed (82 files) |
 | T003 | Policy version schema and draft/publish/retire rules in `core` (692 lines, accepted by the user) | 0 blockers, 2 warnings and 1 suggestion fixed; 1 suggestion deferred to T004 | 2629 passed (83 files) |
+| T004 | Service, pricing settings and portfolio photo documents; shared schema helpers | 0 blockers, 0 warnings, 2 suggestions fixed | 2691 passed (84 files) |
 
 ---
 
@@ -39,9 +40,10 @@ _Review suggestions intentionally not applied, with the reason._
 
 ---
 
+- T012 (from T004): `validateServiceDocument` checks the shape only; the change function that saves a service must also call `validateService(input, settings)` (the price covers the deposit).
 - T013 (from T002): the studio settings schema refuses unknown fields; `SERVICE_AREA.travelFeeCents` is not part of the document and must be left out of the seed document.
 
-- T003 `source/packages/core/src/policy-versions.ts:75-92` (`missingOr`, `text`, `markdown`, `time`): the same schema helpers are written again in `content-documents.ts`. Not moved now: sharing them means a new internal module outside T003's planned files (exporting them from `content-documents.ts` would add them to `core`'s public API); T004 needs them too, so extract them there into one module not exported from `index.ts`.
+- T003 `source/packages/core/src/policy-versions.ts:75-92` (`missingOr`, `text`, `markdown`, `time`): the same schema helpers are written again in `content-documents.ts`. Not moved now: sharing them means a new internal module outside T003's planned files (exporting them from `content-documents.ts` would add them to `core`'s public API); T004 needs them too, so extract them there into one module not exported from `index.ts`. **Done in T004** (`core/src/document-schema.ts`).
 
 ---
 

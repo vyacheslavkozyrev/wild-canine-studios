@@ -1,5 +1,12 @@
 import { z } from "zod";
 import type { DocumentTime } from "./content-documents";
+import {
+  documentTime,
+  documentType,
+  markdown,
+  missingOr,
+  text,
+} from "./document-schema";
 import type { LocalizedText } from "./entities";
 import { err, ok, type Result } from "./result";
 import { parseWith } from "./validate";
@@ -71,33 +78,11 @@ export function policyVersionId(policyId: PolicyId, version: string): string {
   return `${policyId}-${version}`;
 }
 
-/** `required` when the field is absent, otherwise `code`. */
-function missingOr(
-  code: "unknown_id" | "invalid_document_type" | "invalid_status",
-) {
-  return (issue: { readonly input?: unknown }) =>
-    issue.input === undefined ? "required" : code;
-}
-
-const text = z.string("required").trim().min(1, "required");
-
-/** Markdown keeps its spacing; it only has to hold some text. */
-const markdown = z
-  .string("required")
-  .refine((value) => value.trim() !== "", "required");
-
-const time = z.iso.datetime({
-  offset: true,
-  error: (issue) => (issue.input === undefined ? "required" : "invalid_time"),
-});
-
 export const policyVersionSchema = z
   .object(
     {
       id: z.string("required"),
-      type: z.literal("policyVersion", {
-        error: missingOr("invalid_document_type"),
-      }),
+      type: documentType("policyVersion"),
       policyId: z.enum(POLICY_IDS, { error: missingOr("unknown_id") }),
       version: z.string("required").regex(VERSION, "invalid_version"),
       status: z.enum(POLICY_VERSION_STATUSES, {
@@ -108,8 +93,8 @@ export const policyVersionSchema = z
       }),
       title: z.object({ en: text, es: text }, "required"),
       body: z.object({ en: markdown, es: markdown }, "required"),
-      updatedAt: time,
-      publishedAt: time.optional(),
+      updatedAt: documentTime,
+      publishedAt: documentTime.optional(),
     },
     "required",
   )
