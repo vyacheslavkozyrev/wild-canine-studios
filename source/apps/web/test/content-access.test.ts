@@ -60,8 +60,8 @@ describe("F-07 AC-019 cached reads and their tags", () => {
     ["studioSettings", () => content.studioSettings(), ["studio"]],
     ["pageText", () => content.pageText("faq"), ["page:faq"]],
     [
-      "currentPolicyVersion",
-      () => content.currentPolicyVersion("release"),
+      "publishedPolicyVersion",
+      () => content.publishedPolicyVersion("release"),
       ["policy:release"],
     ],
     ["activeServices", () => content.activeServices(), ["catalog"]],
@@ -124,6 +124,34 @@ describe("F-07 AC-020 a failed read reaches the error page and is not cached", (
       expect(cache.entries.size).toBe(0);
       expect((await content.studioSettings()).id).toBe("studioSettings");
       expect(get).toHaveBeenCalledTimes(2);
+    },
+  );
+});
+
+describe("F-07 AC-016 a policy with no published version", () => {
+  it("F-07 AC-016 reads as null, cached under the policy's tag", async () => {
+    vi.spyOn(repositories.policyVersions, "list").mockResolvedValue({
+      ok: true,
+      value: [],
+    });
+    expect(await content.publishedPolicyVersion("terms")).toBeNull();
+    expect([...cache.entries.values()].map((entry) => entry.tags)).toEqual([
+      ["policy:terms"],
+    ]);
+  });
+
+  it.each(["unavailable", "invalid_document"] as const)(
+    "F-07 AC-020 a %s policy read is still thrown and not cached",
+    async (code) => {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      vi.spyOn(repositories.policyVersions, "list").mockResolvedValue({
+        ok: false,
+        error: { code, documentType: "policyVersion" },
+      });
+      await expect(
+        content.publishedPolicyVersion("terms"),
+      ).rejects.toMatchObject({ error: { code } });
+      expect(cache.entries.size).toBe(0);
     },
   );
 });

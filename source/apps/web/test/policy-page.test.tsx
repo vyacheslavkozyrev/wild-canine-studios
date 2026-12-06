@@ -1,15 +1,23 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
+import type { PolicyDraftInput } from "@wcs/core";
+import {
+  createContentChanges,
+  createMemoryPolicyVersionRepository,
+  type Repositories,
+} from "@wcs/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import PolicyPage from "../app/[locale]/policies/[policy]/page";
 import { PolicyView } from "../components/policy/policy";
 import { formatPolicyDate } from "../components/policy/policy-date";
 import { PolicyRow } from "../components/policy/policy-row";
-import { loadPolicy, policyVersion } from "../content/policies";
+import { loadPolicyText } from "../components/policy/policy-text";
 import { renderMarkdown } from "../content/render";
+import {
+  publishedPolicyVersion,
+  setContentRepositories,
+} from "../site/content";
 import { policyIds, type PolicyId } from "../site/pages";
+import { launchStudio, setLaunchContent } from "./content-helpers";
 import { messageAt, renderInLocale } from "./intl-helpers";
 
 vi.mock(
@@ -17,7 +25,10 @@ vi.mock(
   async () => (await import("./intl-helpers")).intlServer,
 );
 
-afterEach(cleanup);
+afterEach(async () => {
+  cleanup();
+  await setLaunchContent();
+});
 
 const locales = ["en", "es"] as const;
 type Locale = (typeof locales)[number];
@@ -28,6 +39,7 @@ const texts = {
     versionLine: (version: string, date: string) =>
       `Version ${version} · Updated ${date}`,
     date: "December 2, 2026",
+    reviewedDate: "March 1, 2027",
     banner: [
       "Draft — under legal review.",
       "This text has not been reviewed by an attorney yet.",
@@ -40,6 +52,7 @@ const texts = {
     versionLine: (version: string, date: string) =>
       `Versión ${version} · Actualizada el ${date}`,
     date: "2 de diciembre de 2026",
+    reviewedDate: "1 de marzo de 2027",
     banner: [
       "Borrador — en revisión legal.",
       "Este texto aún no ha sido revisado por un abogado.",
@@ -68,82 +81,56 @@ function bannerOf(container: HTMLElement): Element | undefined {
   );
 }
 
-// A sample policy with `status: reviewed` in both languages (screen 13),
-// written to its own folder, so the launch files stay drafts.
-const sampleRoot = mkdtempSync(join(tmpdir(), "wcs-policy-"));
-
-function writeSample(
-  locale: Locale,
-  id: PolicyId,
-  frontMatter: Record<string, string>,
-  body: string,
-): void {
-  mkdirSync(join(sampleRoot, locale, "policies"), { recursive: true });
-  const lines = Object.entries(frontMatter).map(([k, v]) => `${k}: ${v}`);
-  writeFileSync(
-    join(sampleRoot, locale, "policies", `${id}.md`),
-    `---\n${lines.join("\n")}\n---\n\n${body}\n`,
-  );
-}
-
-// Titles unlike the names in the list, so the heading is seen to come from
-// the file's front matter.
+// A reviewed version of the booking policy (screen 13), with titles unlike
+// the names in the list, so the heading is seen to come from the version.
 const sampleTitles = {
   en: "Booking policies (reviewed sample)",
   es: "Políticas de reserva (muestra revisada)",
 } as const;
-const reviewed = { version: "v1.0", status: "reviewed", updated: "2027-03-01" };
-writeSample(
-  "en",
-  "booking",
-  { title: sampleTitles.en, ...reviewed },
-  "**Deposit.** You pay a $20 deposit online.",
-);
-writeSample(
-  "es",
-  "booking",
-  { title: sampleTitles.es, ...reviewed },
-  "**Depósito.** Usted paga un depósito de $20 en línea.",
-);
-writeSample(
-  "en",
-  "rules",
-  { title: "Session rules and safety", ...reviewed, version: "v1.1" },
-  "Stay with your pet.",
-);
-writeSample(
-  "es",
-  "rules",
-  { title: "Reglas de la sesión y seguridad", ...reviewed },
-  "Quédese con su mascota.",
-);
-writeSample(
-  "en",
-  "liability",
-  {
-    title: "Liability",
-    version: "v0.1",
-    status: "final",
-    updated: "2026-12-02",
+const reviewed: PolicyDraftInput = {
+  policyId: "booking",
+  version: "v1.0",
+  legalReview: "reviewed",
+  title: sampleTitles,
+  body: {
+    en: "**Deposit.** You pay a $20 deposit online. Write to {{email}}.",
+    es: "**Depósito.** Usted paga un depósito de $20 en línea. Escriba a {{email}}.",
   },
-  "Text.",
-);
-writeSample(
-  "en",
-  "terms",
-  { title: "Site terms", ...reviewed },
-  "Write to {{deposit}}.",
-);
-writeSample(
-  "en",
-  "privacy",
-  { title: "Privacy policy", ...reviewed },
-  "Phone: [phone]",
-);
+};
+const newerDraft: PolicyDraftInput = {
+  ...reviewed,
+  version: "v1.1",
+  legalReview: "pending",
+  title: { en: "Unpublished draft title", es: "Título de borrador" },
+  body: { en: "Unpublished draft text.", es: "Texto de borrador." },
+};
+// Published late on 1 March (UTC): the page shows that day everywhere.
+const publishedAt = "2027-03-01T23:30:00.000Z";
+const otherEmail = "hello@example.test";
 
-afterAll(() => {
-  rmSync(sampleRoot, { recursive: true, force: true });
-});
+/** The launch content with the reviewed booking version published (the
+ * launch one retired), a newer draft and another studio email. */
+async function setReviewedBooking(): Promise<Repositories> {
+  const repositories = await setLaunchContent();
+  await repositories.studioSettings.put({ ...launchStudio, email: otherEmail });
+  const changes = createContentChanges(repositories, () => undefined);
+  const steps = [
+    await changes.createPolicyDraft(reviewed, publishedAt),
+    await changes.publishPolicy("booking", "v1.0", publishedAt),
+    await changes.createPolicyDraft(newerDraft, publishedAt),
+  ];
+  expect(steps.map((step) => step.ok)).toEqual([true, true, true]);
+  return repositories;
+}
+
+async function launchPolicy(locale: Locale, id: PolicyId) {
+  const version = await publishedPolicyVersion(id);
+  const policy = await loadPolicyText(locale, id);
+  if (version === null || policy === null) {
+    throw new Error(`the launch content has no published "${id}"`);
+  }
+  return { version, policy };
+}
 
 const cases = locales.flatMap((locale) =>
   policyIds.map((id) => [id, locale] as const),
@@ -151,17 +138,17 @@ const cases = locales.flatMap((locale) =>
 
 describe("F-06 AC-022 the policy pages", () => {
   it.each(cases)(
-    "F-06 AC-022 %s in %s shows the file's title, then its version and date, then its text",
+    "F-06 AC-022 F-07 AC-016 %s in %s shows the published version's title, then its version and updatedAt date, then its text",
     async (id, locale) => {
-      const policy = loadPolicy(locale, id);
+      const { version: published, policy } = await launchPolicy(locale, id);
       const { container } = await renderPolicy(locale, id);
       const heading = screen.getByRole("heading", { level: 1 });
-      expect(heading.textContent).toBe(policy.title);
+      expect(heading.textContent).toBe(published.title[locale]);
       const version = heading.nextElementSibling;
       expect(version?.textContent).toBe(
         texts[locale].versionLine(
-          policy.version,
-          formatPolicyDate(policy.updated, locale),
+          published.version,
+          formatPolicyDate(published.updatedAt, locale),
         ),
       );
       const article = container.querySelector("article");
@@ -188,7 +175,7 @@ describe("F-06 AC-022 the policy pages", () => {
     ["2026-12-02", "es", "2 de diciembre de 2026"],
     ["2027-01-01", "en", "January 1, 2027"],
     ["2027-01-01", "es", "1 de enero de 2027"],
-    ["2026-12-31", "en", "December 31, 2026"],
+    ["2026-12-31T23:59:59.999Z", "en", "December 31, 2026"],
   ])(
     "F-06 AC-022 formats %s in %s as %s, the same day in every time zone",
     (updated, locale, shown) => {
@@ -199,7 +186,7 @@ describe("F-06 AC-022 the policy pages", () => {
 
 describe("F-06 AC-024 the draft banner", () => {
   it.each(cases)(
-    "F-06 AC-024 %s in %s is a draft at launch and shows the banner above its text",
+    "F-06 AC-024 F-07 AC-016 %s in %s is pending legal review at launch and shows the banner above its text",
     async (id, locale) => {
       const { container } = await renderPolicy(locale, id);
       const banner = bannerOf(container);
@@ -214,58 +201,61 @@ describe("F-06 AC-024 the draft banner", () => {
   );
 
   it.each(locales)(
-    "F-06 AC-024 a reviewed policy in %s shows no banner (sample file)",
-    (locale) => {
-      const policy = loadPolicy(locale, "booking", sampleRoot);
-      expect(policy.status).toBe("reviewed");
-      const { container } = renderInLocale(
-        locale,
-        <PolicyView policy={policy} />,
-      );
+    "F-07 AC-016 a reviewed version in %s shows no banner, and a newer draft is never shown",
+    async (locale) => {
+      await setReviewedBooking();
+      const { container } = await renderPolicy(locale, "booking");
       expect(bannerOf(container)).toBeUndefined();
       expect(container.textContent).not.toContain(texts[locale].banner[0]);
       const heading = screen.getByRole("heading", { level: 1 });
       expect(heading.textContent).toBe(sampleTitles[locale]);
       const version = heading.nextElementSibling;
       expect(version?.textContent).toBe(
-        texts[locale].versionLine(
-          "v1.0",
-          formatPolicyDate("2027-03-01", locale),
-        ),
+        texts[locale].versionLine("v1.0", texts[locale].reviewedDate),
       );
-      expect(version?.nextElementSibling?.querySelector("strong")).toBeTruthy();
+      const body = version?.nextElementSibling;
+      expect(body?.querySelector("strong")).toBeTruthy();
+      expect(body?.textContent).toContain(otherEmail);
+      expect(body?.textContent).not.toContain(launchStudio.email);
+      expect(container.textContent).not.toContain(newerDraft.title[locale]);
+      expect(container.textContent).not.toContain(newerDraft.body[locale]);
     },
   );
 });
 
-describe("F-06 AC-025 the policy version for signatures", () => {
-  it.each(policyIds)(
-    "F-06 AC-025 policyVersion(%s) is the version of its files in both languages",
-    (id) => {
-      const version = policyVersion(id);
-      expect(version).toBe(loadPolicy("en", id).version);
-      expect(version).toBe(loadPolicy("es", id).version);
-    },
-  );
-
-  it("F-06 AC-025 returns the version of a reviewed sample file", () => {
-    expect(policyVersion("booking", sampleRoot)).toBe("v1.0");
-  });
-
-  it("F-06 AC-025 fails naming both files when the languages differ", () => {
-    expect(() => policyVersion("rules", sampleRoot)).toThrow(
-      "en/policies/rules.md is version v1.1 but es/policies/rules.md is v1.0",
+describe("F-07 AC-016 a policy with no published version", () => {
+  it.each(locales)("F-07 AC-016 answers 404 in %s", async (locale) => {
+    const repositories = await setLaunchContent();
+    const policyVersions = createMemoryPolicyVersionRepository();
+    const draft = await policyVersions.createDraft(
+      { ...newerDraft, policyId: "terms" },
+      publishedAt,
     );
+    expect(draft.ok).toBe(true);
+    setContentRepositories({ ...repositories, policyVersions });
+    await expect(renderPolicy(locale, "terms")).rejects.toMatchObject({
+      digest: "NEXT_HTTP_ERROR_FALLBACK;404",
+    });
   });
+});
 
-  it("F-06 AC-025 fails naming the file and the field of a bad front matter", () => {
-    expect(() => loadPolicy("en", "liability", sampleRoot)).toThrow(
-      'en/policies/liability.md: front matter field "status" is invalid_status',
-    );
-  });
-
-  it("F-06 AC-025 fails on a value field other than the studio email (policy numbers are literal)", () => {
-    expect(() => loadPolicy("en", "terms", sampleRoot)).toThrow(
+describe("F-06 AC-025 a policy text's value fields", () => {
+  it("F-06 AC-025 fails on a value field other than the studio email (policy numbers are literal)", async () => {
+    const repositories = await setLaunchContent();
+    const changes = createContentChanges(repositories, () => undefined);
+    const steps = [
+      await changes.createPolicyDraft(
+        {
+          ...reviewed,
+          policyId: "terms",
+          body: { en: "Write to {{deposit}}.", es: "Escriba a {{deposit}}." },
+        },
+        publishedAt,
+      ),
+      await changes.publishPolicy("terms", "v1.0", publishedAt),
+    ];
+    expect(steps.map((step) => step.ok)).toEqual([true, true]);
+    await expect(loadPolicyText("en", "terms")).rejects.toThrow(
       'en/policies/terms.md: value field "deposit" has no value',
     );
   });
@@ -378,9 +368,10 @@ describe("F-06 AC-027 placeholders and blanks on the policy pages", () => {
     },
   );
 
-  it("F-06 AC-027 a raw bracket fails the build naming the policy file", () => {
-    const policy = loadPolicy("en", "privacy", sampleRoot);
-    expect(() => renderInLocale("en", <PolicyView policy={policy} />)).toThrow(
+  it("F-06 AC-027 a raw bracket fails the page naming the policy's seed file", async () => {
+    const { policy } = await launchPolicy("en", "privacy");
+    const broken = { ...policy, body: "Phone: [phone]" };
+    expect(() => renderInLocale("en", <PolicyView policy={broken} />)).toThrow(
       /^en\/policies\/privacy\.md: a raw bracket is left near/,
     );
   });

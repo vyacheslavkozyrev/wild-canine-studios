@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 21 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 22 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -46,6 +46,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T017c | /api/services and /api/portfolio/featured from the database, 503 on a failed read | 1 warning and 1 suggestion fixed | 2970 passed (93 files) |
 | T017d | Remove F-06's readers; FEATURED_PHOTOS into the seed data | 1 warning and 2 suggestions fixed | 2966 passed (92 files) |
 | T018 | About, FAQ (with What to prepare) and contact texts from the database | 1 warning and 1 suggestion fixed | 2977 passed (92 files) |
+| T019 | Policy pages from published versions; legal review banner; 404 with no published version; F-06 policy loader removed (473 lines, accepted by the user) | 2 suggestions fixed | 2971 passed (92 files) |
 
 ---
 
@@ -110,6 +111,11 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: `plan.md` — T017 split into T017a (catalog values and text loaders), T017b (home and services texts, best photos), T017c (the two endpoints), T017d (remove F-06's readers); 26 tasks
 **Reason**: T017 as one task was 941 changed lines (removing `readers()` reaches the about, FAQ and contact pages and about 12 test files); the user chose the split.
 **Impact**: Build continues with T017a; the criteria covered are unchanged.
+
+### Amendment — 2026-12-05 (T019 size)
+**Changed**: size guard for T019 only
+**Reason**: T019 is 464 changed lines (about 190 of them deleting F-06's policy loader and its sample files); the user accepted it as one task.
+**Impact**: none.
 
 ```
 ### Amendment — YYYY-MM-DD

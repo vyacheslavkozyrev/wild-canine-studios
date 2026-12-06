@@ -79,10 +79,20 @@ export const pageText = cached(
   (r, id) => r.pageText(id),
 );
 
-export const currentPolicyVersion = cached(
-  "currentPolicyVersion",
+/** A `not_found` read as `null`: a document a page may lack. */
+function orNull<T>(result: ReadResult<T>): ReadResult<T | null> {
+  if (!result.ok && result.error.code === "not_found") {
+    return { ok: true, value: null };
+  }
+  return result;
+}
+
+/** The current published version of a policy, or `null` when none is
+ * published (the page answers 404, AC-016); any other failure is thrown. */
+export const publishedPolicyVersion = cached(
+  "publishedPolicyVersion",
   (id: PolicyId) => [policyTag(id)],
-  (r, id) => r.currentPolicyVersion(id),
+  async (r, id) => orNull(await r.currentPolicyVersion(id)),
 );
 
 export const activeServices = cached(
