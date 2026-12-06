@@ -11,6 +11,7 @@ Decisions from Specify (owner, 2026-12-05):
 - **D4 — No change routes until F-08.** F-07 adds public read routes only. The change functions in `server` are called by the seed script and the tests; F-08 adds the admin change routes together with the admin role.
 - **D5 — A failed read keeps the cached page, else an error.** A page already cached keeps being served when the database fails. A page not cached yet answers with the site's error page in the request's language and status 500 (503 for the API routes; amended 2026-12-05), and that answer is not cached, so the next request tries again. The log line names the document type and an error code only.
 - **D6 — Images stay files for now.** The featured photos' image files stay in `source/apps/web/public/portfolio/`; the database holds each photo's record (path, size, descriptions, order, published, best photo). F-10 moves portfolio images to Blob Storage.
+- **D8 — Fresh reads in development, a one-hour expiry in production (amended 2026-12-05 at Verify).** With `next dev`, the read functions are not cached, so a document edited directly in the emulator shows on the next reload. In production, the cached reads keep their tags and on-demand revalidation, and also expire after one hour, so a document edited directly in the database (not through a change function) shows within an hour.
 - **D7 — Three containers.** The content documents live in one database (`wcs`, F-03) in three containers: `content` (studio settings, page texts, policy versions; partition key `/type`, so a policy's publish and the retiring of its previous version are one transactional batch), `catalog` (services and pricing settings; partition key `/type`) and `portfolio` (photos; partition key `/id`). They share the database's free throughput.
 
 The F-06 pages keep their look, their URLs and their behaviour; only where they read from changes. No screens are added: the screens that edit content are part of F-08's admin area.
@@ -100,6 +101,7 @@ Every automated test names the feature and criterion it covers (`F-07 AC-003`).
 - [ ] AC-018 `[auto]`: Pages, layouts and components of `web` import neither a repository module, `@azure/cosmos` nor the site's own `/api` routes; they call the read functions. A lint rule enforces it (checked with sample files), next to the existing `"use client"` rule.
 - [ ] AC-019 `[auto]`: The public pages are rendered on their first request and cached with the cache tags of AC-013: `next build` succeeds with no `COSMOS_*` variable set and reads no database, and after a change function runs, the next request of a tagged page renders with the new value (tested with the in-memory repositories and the tag revalidator).
 - [ ] AC-020 `[auto]`: When a read function returns `unavailable` or `invalid_document`, or a required document (studio settings, a page text, a published policy) is `not_found`, a page not yet cached answers with the site's error page in the request's language and status 500 (Next.js gives a page no way to choose its status; amended at plan approval), and the answer is not cached; the next request reads again. The log line holds the document type and the error code, and no content, key or endpoint secret.
+- [ ] AC-033 `[auto]`: In development (`NODE_ENV` is `development`), every read of `site/content.ts` reads the database on each call, so a document changed directly in the database shows on the next request with no restart. In production, every cached read is stored with its AC-013 tags and an expiry of 3600 seconds. (Amended 2026-12-05 at Verify, D8.)
 
 ### US-005: Public read routes
 
@@ -185,4 +187,5 @@ Every automated test names the feature and criterion it covers (`F-07 AC-003`).
 | D4 no change routes until F-08 | AC-022 |
 | D5 a failed read keeps the cached page, else an error | AC-020, AC-022 |
 | D6 images stay files | AC-001, AC-023 |
+| D8 fresh reads in development, one-hour expiry in production | AC-033 |
 | D7 three containers | AC-005, AC-007, AC-023, AC-028 |

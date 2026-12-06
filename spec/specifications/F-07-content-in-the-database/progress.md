@@ -8,8 +8,8 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | ✅ Complete | 2026-12-05 | 26 of 26 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Build    | 🔄 In Progress | 2026-12-05 | 26 of 27 tasks committed |
+| Verify   | 🔄 In Progress | 2026-12-05 | 29 of 29 auto criteria pass; 3 device criteria awaiting the user (`checklist.md`) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -90,6 +90,48 @@ _Review suggestions intentionally not applied, with the reason._
 
 _Criteria coverage matrix and manual checklist outcome._
 
+Verify run 2026-12-05 on `main` at `27ed481`: `source/scripts/task-check.sh` exit 0 (type check, lint, format check, tests, build); `PASS — tests: 96 files, 3083 passed`, 0 failed, 0 skipped. Covering tests found by the name `F-07 AC-###` in the per-test results of `vitest run --reporter=json` (counts in brackets; a test naming several criteria, such as `F-07 AC-011 AC-017`, counts for each).
+
+| Criterion | Tag | Covering tests | Result |
+| --------- | --- | -------------- | ------ |
+files 329 pending 0 todo 0 96
+| AC-001 | auto | `source/packages/core/test/catalog-documents.test.ts` (9); `source/packages/core/test/content-documents.test.ts` (13); `source/packages/core/test/policy-versions.test.ts` (14) | Pass |
+| AC-002 | auto | `source/packages/core/test/catalog-documents.test.ts` (53); `source/packages/core/test/content-documents.test.ts` (51); `source/packages/core/test/policy-versions.test.ts` (29) | Pass |
+| AC-003 | auto | `source/packages/core/test/policy-versions.test.ts` (35) | Pass |
+| AC-004 | auto | `source/packages/core/test/policy-versions.test.ts` (8) | Pass |
+| AC-005 | auto | `source/packages/server/test/repositories-cosmos-policies.test.ts` (15); `source/packages/server/test/repositories-cosmos.test.ts` (20); `source/packages/server/test/repositories-memory.test.ts` (37) | Pass |
+| AC-006 | auto | `source/packages/server/test/repositories-cosmos-policies.test.ts` (13); `source/packages/server/test/repositories-cosmos.test.ts` (20); `source/packages/server/test/repositories-memory.test.ts` (38) | Pass |
+| AC-007 | auto | `source/packages/server/test/repositories-cosmos-policies.test.ts` (8); `source/packages/server/test/repositories-cosmos.test.ts` (12) | Pass |
+| AC-008 | auto | `source/scripts/test/lint-boundaries.test.ts` (18) | Pass |
+| AC-009 | auto | `source/packages/server/test/repository-factory.test.ts` (18) | Pass |
+| AC-010 | device | Supporting: `source/packages/server/test/repository-factory.test.ts` (2); manual: `checklist.md` | Awaiting confirmation |
+| AC-011 | auto | `source/packages/server/test/content-read.test.ts` (36) | Pass |
+| AC-012 | auto | `source/packages/server/test/content-change.test.ts` (11) | Pass |
+| AC-013 | auto | `source/packages/server/test/content-change.test.ts` (8); `source/packages/server/test/content-read.test.ts` (1) | Pass |
+| AC-014 | auto | `source/scripts/test/lint-boundaries.test.ts` (20) | Pass |
+| AC-015 | auto | `source/apps/web/test/about-faq.test.tsx` (11); `source/apps/web/test/catalog-values.test.ts` (1); `source/apps/web/test/contact-page.test.tsx` (6); `source/apps/web/test/home-sections.test.tsx` (5); `source/apps/web/test/home.test.tsx` (4); `source/apps/web/test/services-page.test.tsx` (4); `source/apps/web/test/studio-settings.test.tsx` (3) | Pass |
+| AC-016 | auto | `source/apps/web/test/content-access.test.ts` (3); `source/apps/web/test/policy-page.test.tsx` (36) | Pass |
+| AC-017 | auto | `source/packages/server/test/content-read.test.ts` (1) | Pass |
+| AC-018 | auto | `source/scripts/test/lint-boundaries.test.ts` (58) | Pass |
+| AC-019 | auto | `source/apps/web/test/content-access.test.ts` (7); `source/apps/web/test/render-mode.test.ts` (8); `source/apps/web/test/stub-routes.test.tsx` (1) | Pass |
+| AC-020 | auto | `source/apps/web/test/content-access.test.ts` (5); `source/apps/web/test/studio-settings.test.tsx` (3) | Pass |
+| AC-021 | auto | `source/apps/web/test/api-content.test.ts` (11); `source/apps/web/test/api-portfolio.test.ts` (2); `source/apps/web/test/api-services.test.ts` (2); `source/packages/core/test/policy-versions.test.ts` (1) | Pass |
+| AC-022 | auto | `source/apps/web/test/api-content.test.ts` (12); `source/apps/web/test/api-portfolio.test.ts` (2); `source/apps/web/test/api-services.test.ts` (3) | Pass |
+| AC-023 | auto | `source/packages/server/test/seed-launch.test.ts` (30); `source/packages/server/test/seed.test.ts` (2) | Pass |
+| AC-024 | auto | `source/packages/server/test/seed.test.ts` (2) | Pass |
+| AC-025 | auto | `source/apps/web/test/launch-content.test.ts` (14); `source/packages/server/test/seed-content.test.ts` (47); `source/packages/server/test/seed-launch.test.ts` (2) | Pass |
+| AC-026 | auto | `source/packages/server/test/seed.test.ts` (2) | Pass |
+| AC-027 | device | manual: `checklist.md` | Awaiting confirmation |
+| AC-028 | auto | `source/scripts/test/infra/cosmos.test.ts` (2) | Pass |
+| AC-029 | auto | `source/scripts/test/infra/cosmos.test.ts` (1); `source/scripts/test/infra/web.test.ts` (1) | Pass |
+| AC-030 | device | Supporting: `source/scripts/test/infra/runbook.test.ts` (1); manual: `checklist.md` | Awaiting confirmation |
+| AC-031 | auto | `source/scripts/test/documents.test.ts` (18) | Pass |
+| AC-032 | auto | `source/apps/web/test/messages.test.ts` (3) | Pass |
+
+Automated: 29 of 29 `[auto]` criteria covered by passing tests, no gaps. Scope: every item of the F-07 entry in `spec/documents/features.md` maps to at least one criterion (Requirement Coverage in `stories.md`).
+
+Manual: 3 `[device]` criteria (AC-010, AC-027, AC-030) in `checklist.md`, awaiting the user's results.
+
 ---
 
 ## Amendments
@@ -128,6 +170,11 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: size guard for T021 only
 **Reason**: T021 is 896 changed lines (about 200 of them the old loader, which git does not detect as a move, plus the deleted fixtures); the user accepted it as one task.
 **Impact**: none.
+
+### Amendment — 2026-12-05 (Verify: caching of direct edits)
+**Changed**: `stories.md` D8 and AC-033; `plan.md` T024; 27 tasks
+**Reason**: during AC-027 the owner edited the About text in the emulator's data explorer and the site kept showing the cached text across restarts (the Next.js data cache persists in `.next/dev/cache/fetch-cache`); only a change function's revalidation refreshes it. The user chose: no cache in development, and a one-hour expiry in production besides on-demand revalidation.
+**Impact**: Build reopens for T024; Verify re-runs afterwards. AC-010 already passed on the emulator (seed 25 created, re-run 0 created; `test:cosmos` 34 of 34).
 
 ```
 ### Amendment — YYYY-MM-DD
