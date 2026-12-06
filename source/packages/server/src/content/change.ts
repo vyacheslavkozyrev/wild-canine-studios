@@ -120,15 +120,27 @@ export function createContentChanges(
       change("policyVersion", [], () =>
         policyVersions.replaceDraft(input, now),
       ),
-    publishPolicy: (policyId: PolicyId, version: string, now: DocumentTime) =>
-      change("policyVersion", [policyTag(policyId)], async () => {
-        // Keeps the draft's own legal review until the change function takes
-        // the owner's choice (F-08 T005).
-        const draft = await policyVersions.get(policyId, version);
-        if (!draft.ok) return draft;
-        const legalReview = draft.value?.legalReview;
-        return policyVersions.publish(policyId, version, legalReview, now);
-      }),
+    /**
+     * Publishes a draft with the owner's choice of legal review (F-08 AC-037,
+     * AC-041); `core` refuses a value outside `pending` and `reviewed`.
+     */
+    publishPolicy: (
+      policyId: PolicyId,
+      version: string,
+      legalReview: unknown,
+      now: DocumentTime,
+    ) =>
+      change("policyVersion", [policyTag(policyId)], () =>
+        policyVersions.publish(policyId, version, legalReview, now),
+      ),
+    /**
+     * Deletes a draft (F-08 AC-036, AC-041); anything but a draft is refused
+     * with `not_a_draft`. A draft is not public, so it revalidates nothing.
+     */
+    discardPolicyDraft: (policyId: PolicyId, version: string) =>
+      change("policyVersion", [], () =>
+        policyVersions.deleteDraft(policyId, version),
+      ),
     /** Also checks the price against the current pricing settings (F-04). */
     saveService: (input: ChangeInput<ServiceDocument>, now: DocumentTime) =>
       change<ServiceDocument>("service", [CATALOG_TAG], async () => {

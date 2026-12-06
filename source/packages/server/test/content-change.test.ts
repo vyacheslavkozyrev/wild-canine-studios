@@ -81,9 +81,10 @@ const successes: readonly [string, Change, (readonly string[])[]][] = [
   ["draft edit", (c) => c.editPolicyDraft(draft("v0.2"), now), []],
   [
     "policy publish",
-    (c) => c.publishPolicy("release", "v0.2", now),
+    (c) => c.publishPolicy("release", "v0.2", "reviewed", now),
     [["policy:release"]],
   ],
+  ["draft discard", (c) => c.discardPolicyDraft("release", "v0.2"), []],
   ["service", (c) => c.saveService(strip(service), now), [["catalog"]]],
   [
     "pricing settings",
@@ -99,7 +100,7 @@ const successes: readonly [string, Change, (readonly string[])[]][] = [
 
 describe("F-07 AC-013 revalidation", () => {
   it.each(successes)(
-    "F-07 AC-013 a saved %s revalidates exactly its tags",
+    "F-07 AC-013 F-08 AC-036 AC-037 a saved %s revalidates exactly its tags",
     async (_name, run, tags) => {
       const { changes, calls } = await setup();
       expect(await run(changes)).toMatchObject({ ok: true });
@@ -146,8 +147,23 @@ describe("F-07 AC-012 change functions", () => {
     ],
     [
       "a second publish of a version",
-      (c) => c.publishPolicy("release", "v0.1", now),
+      (c) => c.publishPolicy("release", "v0.1", "reviewed", now),
       { code: "not_a_draft" },
+    ],
+    [
+      "a publish with an unknown legal review",
+      (c) => c.publishPolicy("release", "v0.2", "approved", now),
+      { code: "invalid_legal_review", path: ["legalReview"] },
+    ],
+    [
+      "a discard of a published version",
+      (c) => c.discardPolicyDraft("release", "v0.1"),
+      { code: "not_a_draft" },
+    ],
+    [
+      "a discard of a missing version",
+      (c) => c.discardPolicyDraft("release", "v0.9"),
+      { code: "not_found" },
     ],
     [
       "a service priced below the deposit",
@@ -169,7 +185,7 @@ describe("F-07 AC-012 change functions", () => {
   ];
 
   it.each(refusals)(
-    "F-07 AC-012 refuses %s, writes nothing and revalidates nothing",
+    "F-07 AC-012 F-08 AC-036 AC-041 refuses %s, writes nothing and revalidates nothing",
     async (_name, run, error) => {
       const { changes, repositories, calls } = await setup();
       const before = await snapshot(repositories);
@@ -215,5 +231,70 @@ describe("F-07 AC-012 change functions", () => {
       error: { code: "unavailable", documentType: "service" },
     });
     expect(calls).toEqual([]);
+  });
+});
+
+describe("F-08 AC-037 AC-041 publish with the chosen legal review", () => {
+  it.each(["pending", "reviewed"] as const)(
+    "F-08 AC-041 stores %s on the published version and retires the previous one",
+    async (legalReview) => {
+      const { changes, repositories } = await setup();
+      const result = await changes.publishPolicy(
+        "release",
+        "v0.2",
+        legalReview,
+        now,
+      );
+      expect(result).toMatchObject({
+        ok: true,
+        value: {
+          published: { version: "v0.2", status: "published", legalReview },
+          retired: { version: "v0.1", status: "retired" },
+        },
+      });
+      const stored = await repositories.policyVersions.get("release", "v0.2");
+      expect(stored).toMatchObject({
+        ok: true,
+        value: { status: "published", legalReview, publishedAt: now },
+      });
+    },
+  );
+});
+
+describe("F-08 AC-036 AC-041 discard a draft", () => {
+  it("F-08 AC-036 deletes the draft, keeps the other versions and revalidates nothing", async () => {
+    const { changes, repositories, calls } = await setup();
+    const result = await changes.discardPolicyDraft("release", "v0.2");
+    expect(result).toMatchObject({
+      ok: true,
+      value: { version: "v0.2", status: "draft" },
+    });
+    expect(await repositories.policyVersions.get("release", "v0.2")).toEqual({
+      ok: true,
+      value: null,
+    });
+    const versions = await repositories.policyVersions.list("release");
+    expect(versions.ok && versions.value.map((v) => v.version)).toEqual([
+      "v0.1",
+    ]);
+    expect(calls).toEqual([]);
+  });
+
+  it("F-08 AC-041 a repository that throws on delete is unavailable", async () => {
+    const repositories = createMemoryRepositories();
+    const failing: Repositories = {
+      ...repositories,
+      policyVersions: {
+        ...repositories.policyVersions,
+        deleteDraft: () => Promise.reject(new Error("down")),
+      },
+    };
+    const changes = createContentChanges(failing, () => {
+      throw new Error("no revalidation expected");
+    });
+    expect(await changes.discardPolicyDraft("release", "v0.2")).toEqual({
+      ok: false,
+      error: { code: "unavailable", documentType: "policyVersion" },
+    });
   });
 });

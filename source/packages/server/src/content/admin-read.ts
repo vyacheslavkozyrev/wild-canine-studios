@@ -1,0 +1,108 @@
+import {
+  PAGE_TEXT_IDS,
+  POLICY_IDS,
+  currentPolicyVersion,
+  type DocumentTime,
+  type PageTextId,
+  type PolicyId,
+  type PolicyVersionDocument,
+} from "@wcs/core";
+import type { Repositories } from "../repositories/types";
+import { fail, guarded, type ReadResult } from "./read-result";
+
+// The read functions of the admin area (F-08 AC-040; architecture decision
+// 30). Unlike the public read functions, they return drafts: the owner edits
+// them. Each returns the data or a typed error (`not_found`, `unavailable`,
+// `invalid_document`), like F-07 AC-011, and never throws.
+
+/** A policy as the admin policy list shows it (F-08 AC-033). */
+export interface PolicyOverview {
+  readonly policyId: PolicyId;
+  /** Absent while no version of the policy is published. */
+  readonly published?: PolicyVersionDocument;
+  /** Absent while the policy has no draft. */
+  readonly draft?: PolicyVersionDocument;
+}
+
+/** A page text as the admin page list shows it (F-08 AC-030). */
+export interface PageTextOverview {
+  readonly id: PageTextId;
+  readonly updatedAt: DocumentTime;
+}
+
+export interface AdminContentReader {
+  /** Every version of one policy, drafts included, newest first. */
+  policyVersions(
+    id: PolicyId,
+  ): Promise<ReadResult<readonly PolicyVersionDocument[]>>;
+  /** The eight policies, in the order of `POLICY_IDS`. */
+  policies(): Promise<ReadResult<readonly PolicyOverview[]>>;
+  /** The six page texts, in the order of `PAGE_TEXT_IDS`. */
+  pageTexts(): Promise<ReadResult<readonly PageTextOverview[]>>;
+}
+
+/** The published and the draft version of one policy's versions. */
+function overview(
+  policyId: PolicyId,
+  versions: readonly PolicyVersionDocument[],
+): ReadResult<PolicyOverview> {
+  const published = currentPolicyVersion(versions);
+  const drafts = versions.filter((version) => version.status === "draft");
+  // Two published versions or two drafts of one policy is a broken store.
+  if (!published.ok || drafts.length > 1) {
+    return fail("invalid_document", "policyVersion");
+  }
+  const [draft] = drafts;
+  return {
+    ok: true,
+    value: {
+      policyId,
+      ...(published.value === undefined ? {} : { published: published.value }),
+      ...(draft === undefined ? {} : { draft }),
+    },
+  };
+}
+
+export function createAdminContentReader(
+  repositories: Repositories,
+): AdminContentReader {
+  const { policyVersions, pageTexts } = repositories;
+
+  return {
+    policyVersions: async (id) => {
+      const versions = await guarded("policyVersion", () =>
+        policyVersions.list(id),
+      );
+      if (!versions.ok) return versions;
+      if (versions.value.length === 0) {
+        return fail("not_found", "policyVersion");
+      }
+      // The repository lists by version, oldest first (`compareVersions`).
+      return { ok: true, value: [...versions.value].reverse() };
+    },
+    policies: async () => {
+      const policies: PolicyOverview[] = [];
+      for (const policyId of POLICY_IDS) {
+        const versions = await guarded("policyVersion", () =>
+          policyVersions.list(policyId),
+        );
+        if (!versions.ok) return versions;
+        const policy = overview(policyId, versions.value);
+        if (!policy.ok) return policy;
+        policies.push(policy.value);
+      }
+      return { ok: true, value: policies };
+    },
+    pageTexts: async () => {
+      const stored = await guarded("pageText", () => pageTexts.list());
+      if (!stored.ok) return stored;
+      const pages: PageTextOverview[] = [];
+      for (const id of PAGE_TEXT_IDS) {
+        const page = stored.value.find((candidate) => candidate.id === id);
+        if (page === undefined) return fail("not_found", "pageText");
+        pages.push({ id, updatedAt: page.updatedAt });
+      }
+      return { ok: true, value: pages };
+    },
+  };
+}

@@ -116,7 +116,7 @@ async function setReviewedBooking(): Promise<Repositories> {
   const changes = createContentChanges(repositories, () => undefined);
   const steps = [
     await changes.createPolicyDraft(reviewed, publishedAt),
-    await changes.publishPolicy("booking", "v1.0", publishedAt),
+    await changes.publishPolicy("booking", "v1.0", "reviewed", publishedAt),
     await changes.createPolicyDraft(newerDraft, publishedAt),
   ];
   expect(steps.map((step) => step.ok)).toEqual([true, true, true]);
@@ -252,7 +252,7 @@ describe("F-06 AC-025 a policy text's value fields", () => {
         },
         publishedAt,
       ),
-      await changes.publishPolicy("terms", "v1.0", publishedAt),
+      await changes.publishPolicy("terms", "v1.0", "reviewed", publishedAt),
     ];
     expect(steps.map((step) => step.ok)).toEqual([true, true]);
     await expect(loadPolicyText("en", "terms")).rejects.toThrow(

@@ -104,6 +104,7 @@ export async function seedContent(
       return changes.publishPolicy(
         policyId,
         version,
+        legalReview,
         policy.publishedAt ?? now,
       );
     });

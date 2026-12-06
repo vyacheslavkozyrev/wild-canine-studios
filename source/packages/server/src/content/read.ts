@@ -9,27 +9,22 @@ import {
   type ServiceDocument,
   type StudioSettingsDocument,
 } from "@wcs/core";
-import type {
-  DocumentType,
-  Found,
-  Repositories,
-  RepositoryError,
-  RepositoryResult,
-} from "../repositories/types";
+import type { Repositories } from "../repositories/types";
+import {
+  fail,
+  guarded,
+  required,
+  type ReadError,
+  type ReadResult,
+} from "./read-result";
 
 // The read functions of the public content (F-07 AC-011, AC-017; architecture
-// decision 30): the only readers of the repositories besides the change
-// functions and the seed script. Each returns the data or a typed error, and
-// never throws: a repository that throws is reported as `unavailable`.
+// decision 30): the only readers of the repositories besides the admin read
+// functions, the change functions and the seed script. Each returns the data
+// or a typed error, and never throws: a repository that throws is reported as
+// `unavailable`.
 
-/** Why a read failed: a repository error, or a document that is not there. */
-export type ReadError =
-  | RepositoryError
-  | { readonly code: "not_found"; readonly documentType: DocumentType };
-
-export type ReadResult<T> =
-  | { readonly ok: true; readonly value: T }
-  | { readonly ok: false; readonly error: ReadError };
+export type { ReadError, ReadResult };
 
 export interface ContentReader {
   studioSettings(): Promise<ReadResult<StudioSettingsDocument>>;
@@ -53,34 +48,6 @@ export interface ContentReader {
    * the policy, one for both languages.
    */
   policyVersionForSignature(id: PolicyId): Promise<ReadResult<string>>;
-}
-
-const fail = (
-  code: ReadError["code"],
-  documentType: DocumentType,
-): ReadResult<never> => ({ ok: false, error: { code, documentType } });
-
-/** Runs a repository call, reporting a throw as `unavailable`. */
-async function guarded<T>(
-  documentType: DocumentType,
-  read: () => Promise<RepositoryResult<T>>,
-): Promise<ReadResult<T>> {
-  try {
-    return await read();
-  } catch {
-    return fail("unavailable", documentType);
-  }
-}
-
-/** A missing document becomes `not_found`. */
-async function required<T>(
-  documentType: DocumentType,
-  read: () => Promise<Found<T>>,
-): Promise<ReadResult<T>> {
-  const result = await guarded(documentType, read);
-  if (!result.ok) return result;
-  if (result.value === null) return fail("not_found", documentType);
-  return { ok: true, value: result.value };
 }
 
 export function createContentReader(repositories: Repositories): ContentReader {
