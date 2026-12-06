@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { SEED_CONTENT_DIR } from "@wcs/server";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -119,6 +120,56 @@ describe("F-05 message files", () => {
         "<link>{email}</link>",
       );
     }
+  });
+});
+
+// The labels the pages add around the content (F-07 AC-032): section
+// headings, buttons, the legal review banner, placeholders, the version line
+// and the error page's texts.
+const labelsAroundContent = [
+  "Home.workHeading",
+  "Home.servicesHeading",
+  "Home.howHeading",
+  "Home.whereHeading",
+  "NotFound.homeLink",
+  "Prose.placeholderTag",
+  "Policy.listLabel",
+  "Policy.versionLine",
+  "Policy.draftTitle",
+  "Policy.draftText",
+  "ServerError.tag",
+  "ServerError.title",
+  "ServerError.text",
+  "ServerError.homeLink",
+];
+
+// Every line of the seed files, without Markdown marks around it.
+function seedLines(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? seedLines(join(dir, entry.name))
+      : readFileSync(join(dir, entry.name), "utf8")
+          .split("\n")
+          .map((line) => line.replace(/^[#>*_\s-]+|[*_\s]+$/g, "")),
+  );
+}
+
+describe("F-07 labels around the content stay in the message files", () => {
+  it.each([
+    ["en", en],
+    ["es", es],
+  ])("F-07 AC-032 every label is in %s.json", (_locale, messages) => {
+    expect(labelsAroundContent.filter((key) => !messages.has(key))).toEqual([]);
+  });
+
+  it("F-07 AC-032 no label moves into the seeded content", () => {
+    const lines = new Set(seedLines(SEED_CONTENT_DIR));
+    expect(lines.size).toBeGreaterThan(1);
+    const moved = labelsAroundContent
+      .flatMap((key) => [en.get(key), es.get(key)])
+      .filter((value): value is string => typeof value === "string")
+      .filter((value) => lines.has(value));
+    expect(moved).toEqual([]);
   });
 });
 

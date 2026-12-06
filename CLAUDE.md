@@ -7,7 +7,7 @@ Documents are **not** auto-loaded. Read only the part you need, with `grep -n '^
 - Idea, decisions and open questions: `spec/documents/idea.md`
 - Components, data flow, technology, decisions: `spec/documents/architecture.md`
 - Feature list and dependencies: `spec/documents/features.md`
-- Policies (booking, rules, release, liability, gallery, reviews, terms, privacy): the index and the notes for the attorney in `spec/documents/policies.md`; the texts are policy versions in Cosmos DB from F-07 (decision 30), and until then in `source/apps/web/content/{en,es}/policies/`
+- Policies (booking, rules, release, liability, gallery, reviews, terms, privacy): the index and the notes for the attorney in `spec/documents/policies.md`; the texts are policy versions in Cosmos DB (decision 30), seeded from `source/packages/server/seed/content/{en,es}/policies/`
 - Working process: `spec/documents/process.md`
 - Screen wireframes per feature: `spec/design/features/F-XX-<slug>/` (one folder per feature, with its `screens.md`)
 
@@ -30,7 +30,7 @@ spec/design/features/   UX screens (SVG) per feature, approved before Plan and B
 
 - Respect the dependency direction and module boundaries in `spec/documents/architecture.md` §1: `web → server → core`, `jobs → server → core`; `core` is pure (no I/O, no clock); browser code never imports `server`.
 - Keep the three layers of `architecture.md` decision 30. Data: Zod schemas in `core`, and repositories in `server`, which are the only code that uses the Cosmos DB SDK. API: read and change functions in `server`, the only callers of the repositories; route handlers in `web/app/api/*` only wrap them. Presentation: pages and components call the read functions directly, never a repository, the SDK or the site's own HTTP API.
-- Content (studio settings, page texts, policies, services and prices, portfolio) lives in the database, not in code, so a change needs no deploy. Short interface labels stay in `source/apps/web/messages/*.json`.
+- Content (studio settings, page texts, policies, services and prices, portfolio) lives in the database, not in code, so a change needs no deploy; the launch content is seeded once from `source/packages/server/seed/content/`. Short interface labels stay in `source/apps/web/messages/*.json`.
 - Money is integer cents, computed only in `core`. A payment changes state only on a verified Stripe webhook.
 - Originals are never public: only server code issues short-lived SAS URLs, previews before payment and originals after.
 - Client personal data (names, emails, addresses, pet details, signatures, release choices) and secrets of access (gallery passwords, gallery, signing and review link tokens) are never logged.
@@ -40,12 +40,18 @@ spec/design/features/   UX screens (SVG) per feature, approved before Plan and B
 
 ## Setup
 
-Node.js 22 LTS or later (`source/.nvmrc`; `engine-strict` refuses older versions). The npm workspace root is `source/`. The infra tests compile the Bicep templates with the Azure CLI: install it and run `az bicep install` once (after that the tests run offline).
+Node.js 22 LTS or later (`source/.nvmrc`; `engine-strict` refuses older versions; the seed script needs 22.18 or later, which runs TypeScript directly). The npm workspace root is `source/`. The infra tests compile the Bicep templates with the Azure CLI: install it and run `az bicep install` once (after that the tests run offline).
+
+Local runs read the content from the Cosmos DB emulator in Docker (Linux vNext image, runs on ARM64). Copy `source/apps/web/.env.example` to `source/apps/web/.env.local` (git-ignored) and fill in the values there: `COSMOS_ENDPOINT=http://localhost:8081`, `COSMOS_DATABASE=wcs` and `COSMOS_KEY`, the emulator's well-known key from Microsoft's emulator documentation. The key goes only in `.env.local`, never in a committed file. `task-check.sh` does not need the emulator: its tests use the in-memory repositories.
 
 ```
 az bicep install                       # Bicep for the infra tests (once, with the Azure CLI installed)
 (cd source && npm ci)                  # install dependencies (once, and after the lock file changes)
 source/scripts/task-check.sh           # type check, lint, format check, tests and build; last line `PASS — tests: …`
+docker run --rm --detach --name cosmos-emulator --publish 8081:8081 --publish 1234:1234 mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-preview
+cp source/apps/web/.env.example source/apps/web/.env.local  # then fill in the values (above)
+(cd source && npm run seed -w @wcs/server)       # load the launch content into the emulator (reads apps/web/.env.local; safe to rerun)
+(cd source && npm run test:cosmos -w @wcs/server) # repository contract tests against the emulator only
 (cd source && npm run dev -w @wcs/web) # run the web app locally (http://localhost:3000)
 ```
 

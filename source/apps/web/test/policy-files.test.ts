@@ -329,8 +329,11 @@ describe("F-06 AC-033 the documents point to the policy files", () => {
   });
 
   it("F-06 AC-033 policies.md points to every policy file", () => {
-    expect(policies).toContain("`source/apps/web/content/en/policies/");
-    expect(policies).toContain("`content/es/policies/<id>.md`");
+    expect(policies).toContain("policy versions in the database");
+    expect(policies).toContain(
+      "`source/packages/server/seed/content/en/policies/<id>.md`",
+    );
+    expect(policies).toContain("`seed/content/es/policies/<id>.md`");
     for (const id of policyIds) {
       expect(policies, id).toMatch(
         new RegExp(`\\| \`${id}\\.md\` +\\| \`/policies/${id}\` +\\|`),
@@ -343,7 +346,9 @@ describe("F-06 AC-033 the documents point to the policy files", () => {
       features.indexOf("### F-06"),
       features.indexOf("### F-08"),
     );
-    expect(entry).toContain("`source/apps/web/content/en/policies/<id>.md`");
-    expect(entry).toContain("`content/es/policies/<id>.md`");
+    expect(entry).toContain(
+      "`source/packages/server/seed/content/en/policies/<id>.md`",
+    );
+    expect(entry).toContain("`seed/content/es/policies/<id>.md`");
   });
 });

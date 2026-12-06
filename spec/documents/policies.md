@@ -2,21 +2,21 @@
 
 Status: **draft v0.1 (2026-12-02), written by Claude from `idea.md` decisions 1–38. Not legal advice and not reviewed by an attorney.** An attorney reviews every text before launch (idea decision 38). The site shows these texts (English, then Spanish), and each signature records the version signed (`architecture.md` decision 11).
 
-The texts live in the web app's content files, one per policy and language (F-06 D4, D6): `source/apps/web/content/en/policies/<id>.md` and `content/es/policies/<id>.md`. Each file's front matter carries its `title`, `version`, `status` (`draft` until the attorney's review, then `reviewed`) and `updated` date; the English and Spanish files of a policy carry the same three values. A change of wording or of a number is a new version, and git keeps the history. In the files, an item the owner still supplies is written `[[placeholder:…]]` (the phone, the Instagram handle, the retention periods) and a blank filled in at signing `[[blank:…]]`; the studio email is the value field `{{email}}`, filled from the studio settings. Apart from these marks the texts are word for word those of v0.1, with two changes of form: an owner item's note joins its placeholder (`@[instagram handle]` is `[[placeholder:Instagram handle]]`; `[up to 3 years after the session] _(proposal)_` is `[[placeholder:retention period, proposed up to 3 years after the session]]`, and likewise for 7 years), and the photo release drops the draft's choice marks (`( )` before each of the four uses, `[ ]` before partner sharing and the child line), because the page shows the text and the signing form (F-15) draws the choices: one of the four uses, and the two optional boxes.
+The texts are policy versions in the database (Cosmos DB, `architecture.md` decision 30, F-07): each version holds both languages, a `status` (`draft`, `published` or `retired`) and a separate `legalReview` (`pending` until the attorney's review, then `reviewed`); a published version is never edited, a change of wording or of a number is a new version, and a signed release keeps pointing at the version it was signed under. The launch texts are seeded as `v0.1`, `published`, `pending` from the seed files, one per policy and language: `source/packages/server/seed/content/en/policies/<id>.md` and `seed/content/es/policies/<id>.md`. In the texts, an item the owner still supplies is written `[[placeholder:…]]` (the phone, the Instagram handle, the retention periods) and a blank filled in at signing `[[blank:…]]`; the studio email is the value field `{{email}}`, filled from the studio settings. Apart from these marks the texts are word for word those of v0.1, with two changes of form: an owner item's note joins its placeholder (`@[instagram handle]` is `[[placeholder:Instagram handle]]`; `[up to 3 years after the session] _(proposal)_` is `[[placeholder:retention period, proposed up to 3 years after the session]]`, and likewise for 7 years), and the photo release drops the draft's choice marks (`( )` before each of the four uses, `[ ]` before partner sharing and the child line), because the page shows the text and the signing form (F-15) draws the choices: one of the four uses, and the two optional boxes.
 
 Contents:
 
-| §   | Policy                     | File (`source/apps/web/content/en/policies/`) | Page                  |
-| --- | -------------------------- | --------------------------------------------- | --------------------- |
-| 1   | Booking policies           | `booking.md`                                  | `/policies/booking`   |
-| 2   | Session rules and safety   | `rules.md`                                    | `/policies/rules`     |
-| 3   | Liability                  | `liability.md`                                | `/policies/liability` |
-| 4   | Photo release              | `release.md`                                  | `/policies/release`   |
-| 5   | Gallery and download rules | `gallery.md`                                  | `/policies/gallery`   |
-| 6   | Review policy              | `reviews.md`                                  | `/policies/reviews`   |
-| 7   | Site terms                 | `terms.md`                                    | `/policies/terms`     |
-| 8   | Privacy policy             | `privacy.md`                                  | `/policies/privacy`   |
-| 9   | Notes for the attorney     | below                                         | —                     |
+| §   | Policy                     | Seed file (`source/packages/server/seed/content/en/policies/`) | Page                  |
+| --- | -------------------------- | -------------------------------------------------------------- | --------------------- |
+| 1   | Booking policies           | `booking.md`                                                   | `/policies/booking`   |
+| 2   | Session rules and safety   | `rules.md`                                                     | `/policies/rules`     |
+| 3   | Liability                  | `liability.md`                                                 | `/policies/liability` |
+| 4   | Photo release              | `release.md`                                                   | `/policies/release`   |
+| 5   | Gallery and download rules | `gallery.md`                                                   | `/policies/gallery`   |
+| 6   | Review policy              | `reviews.md`                                                   | `/policies/reviews`   |
+| 7   | Site terms                 | `terms.md`                                                     | `/policies/terms`     |
+| 8   | Privacy policy             | `privacy.md`                                                   | `/policies/privacy`   |
+| 9   | Notes for the attorney     | below                                                          | —                     |
 
 ---
 

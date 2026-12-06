@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 25 of 26 tasks committed |
+| Build    | ✅ Complete | 2026-12-05 | 26 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -50,6 +50,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T020 | Public read routes: /api/studio, /api/pages/[id], /api/policies/[id], /api/policies/[id]/[version] | 2 warnings and 1 suggestion fixed; 1 suggestion deferred | 2995 passed (93 files) |
 | T021 | web/content removed, seed tracing removed, presentation lint rule, launch-content check (896 lines, accepted by the user) | 1 warning and 2 suggestions fixed; 2 suggestions deferred | 3055 passed (95 files) |
 | T022 | Cosmos DB containers, web database settings, seed step in the runbook; COSMOS_AUTH=azure-cli opt-in for the seed | 1 warning and 2 suggestions fixed | 3062 passed (95 files) |
+| T023 | Documents follow the content: CLAUDE.md Setup (emulator, .env.local, seed), policies.md, features.md, architecture decision 10 | 1 warning fixed | 3083 passed (96 files) |
 
 ---
 
