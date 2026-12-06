@@ -134,6 +134,61 @@
   cursor: default;
 }
 
+/* The outlined pill beside a primary button. */
+.secondary {
+  min-width: 120px;
+  min-height: 48px;
+  padding: 0 calc(var(--space) * 3);
+  border: 1.5px solid var(--bark);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* The confirmation over the dimmed page (screen 17): bark at 60 %, above the
+   top bar and the phone menu. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  background: var(--bark);
+  opacity: 0.6;
+}
+
+/* The 560 px card of screen 17, 32 px inside, within the phone's margins. */
+.dialog {
+  position: fixed;
+  top: 160px;
+  left: 50%;
+  z-index: 4;
+  width: min(560px, calc(100% - 36px));
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--bark);
+  transform: translateX(-50%);
+}
+
+.dialogTitle {
+  margin: 0 0 calc(var(--space) * 1.5);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(var(--space) * 1.5);
+  margin-top: calc(var(--space) * 4);
+}
+
 .footer {
   display: flex;
   flex-wrap: wrap;
@@ -160,7 +215,8 @@
 }
 
 @media (min-width: 1024px) {
-  .primary {
+  .primary,
+  .secondary {
     min-height: 44px;
   }
 }

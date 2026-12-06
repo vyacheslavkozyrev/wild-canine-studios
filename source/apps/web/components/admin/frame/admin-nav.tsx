@@ -1,13 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   adminSections,
   currentSection,
   sectionMessageKey,
 } from "../../../admin/sections";
+import { LeaveLink } from "../form/unsaved-changes";
 import styles from "./admin-frame.module.css";
 
 /** The id of the admin navigation, for the phone menu's `aria-controls`. */
@@ -28,13 +28,13 @@ export function AdminNav() {
       <ul className={styles.navList}>
         {adminSections.map((section) => (
           <li key={section.id}>
-            <Link
+            <LeaveLink
               href={section.path}
               className={styles.navLink}
               aria-current={section.id === current ? "page" : undefined}
             >
               {t(sectionMessageKey(section.id))}
-            </Link>
+            </LeaveLink>
           </li>
         ))}
       </ul>

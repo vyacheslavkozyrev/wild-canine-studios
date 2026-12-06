@@ -71,6 +71,12 @@
       "saved": "Saved. The site shows the change now.",
       "failed": "Couldn't save. Please try again."
     },
+    "Unsaved": {
+      "title": "Leave without saving?",
+      "text": "Your changes will be lost.",
+      "leave": "Leave",
+      "stay": "Stay"
+    },
     "Errors": {
       "required": "Fill in this field.",
       "too_long": "This is too long. Please shorten it.",
