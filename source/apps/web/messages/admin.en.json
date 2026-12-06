@@ -63,6 +63,25 @@
       "text": "The admin area can't be opened right now.",
       "publicSite": "The public site keeps working.",
       "viewSite": "View site"
+    },
+    "Form": {
+      "optional": "(optional)",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved. The site shows the change now.",
+      "failed": "Couldn't save. Please try again."
+    },
+    "Errors": {
+      "required": "Fill in this field.",
+      "too_long": "This is too long. Please shorten it.",
+      "too_large": "This is too long to save. Please shorten it.",
+      "invalid_input": "This value can't be saved. Please check it.",
+      "invalid_email": "Enter an email address, like name@example.com.",
+      "invalid_url": "Start with https:// and leave out the / at the end.",
+      "invalid_phone": "Enter a phone number with at least 7 digits.",
+      "invalid_handle": "Leave out the @ and spaces.",
+      "invalid_count": "Enter a whole number above 0.",
+      "not_found": "This item no longer exists."
     }
   }
 }

@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 49 criteria (45 auto, 4 device; 50 with AC-050 added at UX); decisions D1–D8; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
-| Build    | 🔄 In Progress | 2026-12-06 | 15 of 24 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 16 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -40,6 +40,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T013 | Dashboard, sections not built yet, and the frame's return-to path | 0 blockers, 1 warning and 3 suggestions fixed | 3499 passed (106 files) |
 | T014 | Admin routes for studio settings and page texts | 0 blockers, 0 warnings, 2 suggestions fixed, 1 deferred | 3524 passed (108 files) |
 | T015 | Admin routes for policy versions | 0 blockers, 1 warning and 3 suggestions fixed | 3556 passed (109 files) |
+| T016 | Shared admin form pieces and the save hook | 0 blockers, 0 warnings, 1 suggestion fixed, 1 deferred | 3586 passed (110 files) |
 
 ---
 
@@ -57,6 +58,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T011 WARNING, unresolved `source/apps/web/app/admin/(frame)/layout.tsx:17`: the layout calls `requireAdminPage("/admin")` because a layout is not told the path; it renders in parallel with its page, so a visitor with no session may land on sign-in with `returnTo=/admin` instead of the page asked for (AC-004, AC-008). Fix chosen by the orchestrator: `proxy.ts` also matches `/admin` and, for those paths only, forwards the request with a header holding pathname + search (no language handling, no redirect); the layout reads it with `headers()` through `safeReturnTo`. Not applied: about 45 more lines take T011 past the 650-line guard (647 now), and T008's AC-013 tests assert the proxy matcher skips `/admin`, so they would have to be rewritten as behaviour tests. Proposal: amend T013 (the first pages under `(frame)`, and AC-008's guard test) to carry it.
 - T011 `source/apps/web/admin/sections.ts:13` (`ADMIN_ROOT_PATH`) and `source/apps/web/auth/guard.ts:34` (`ADMIN_ROOT`): the same `/admin` constant twice; the guard could import it, but `guard.ts` is outside T011's file list and the task is at its size limit.
 - T014 `source/apps/web/app/api/admin/content/pages/[id]/route.ts:16` (`isPageTextId`): the same guard as F-07's `source/apps/web/app/api/pages/[id]/route.ts:9`; `core` could export one, but that touches `core` and the F-07 route, outside T014's file list.
+- T016 `source/apps/web/components/admin/form/message-band.tsx:16`: the band is a live region (`role="status"`) mounted together with its text, which some screen readers do not announce; a region kept mounted in the form with only its text changing would be, but that moves into each form (T018 onward) and T016 is at its size limit (no code lines may be added).
 
 ---
 
@@ -79,3 +81,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: `plan.md` T013 (the size guard was amended in the plan's preamble at T007)
 **Reason**: T011 review left a WARNING: the `(frame)` layout cannot know the asked-for path, so it guards with `returnTo=/admin` and a visitor with no session could return to the dashboard instead of the page asked for (AC-004, AC-008). The fix (proxy forwards the path in a request header for `/admin` paths; the layout reads it through `safeReturnTo`; T008's routing tests rewritten as behaviour tests) did not fit T011's size guard. No page exists under `(frame)` before T013, so the bug cannot occur earlier. The user chose to fold the fix into T013.
 **Impact**: T013 gains `web/proxy.ts`, `web/app/admin/(frame)/layout.tsx` and `web/test/routing.test.ts` and covers AC-004 and AC-013 as well.
+
+### Amendment — 2026-12-06 (T016)
+**Changed**: `plan.md` T018, T020, T021, T022
+**Reason**: T016 (shared admin form pieces) reached the size guard (641 lines, 399 code) after leaving out four pieces: the error summary of screen 09, the policy error messages, a one-line text input, and the phone footer of screen 20.
+**Impact**: each piece moves to the task that first uses it: error summary and text input → T018; `invalid_version`, `version_not_greater`, `draft_exists`, `unknown_field` → T020; phone footer → T021; `not_a_draft`, `invalid_legal_review` → T022.
