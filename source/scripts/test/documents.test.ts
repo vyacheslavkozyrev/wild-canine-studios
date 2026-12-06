@@ -165,3 +165,134 @@ describe("F-07 AC-031 the document checks catch faults", () => {
     expect(dockerRunLine("COSMOS_KEY=\n")).toBe("");
   });
 });
+
+const stylingRules = read(".claude", "rules", "ui-styling.md");
+
+/** The table row of a document that starts with `| <name> |`. */
+function row(text: string, name: string): string {
+  return text.split("\n").find((line) => line.startsWith(`| ${name} |`)) ?? "";
+}
+
+/** A numbered decision of `architecture.md` §6, by its number. */
+function decision(text: string, number: number): string {
+  return (
+    text.split("\n").find((line) => line.startsWith(`${number}. **`)) ?? ""
+  );
+}
+
+const signInVariables = [
+  "ADMIN_EMAIL",
+  "AUTH_SECRET",
+  "AUTH_GOOGLE_ID",
+  "AUTH_GOOGLE_SECRET",
+  "AUTH_URL",
+];
+
+describe("F-08 AC-049 the documents record the admin sign-in decisions", () => {
+  it("F-08 AC-049 architecture.md §5 decides Auth.js with Google and the ADMIN_EMAIL allow-list", () => {
+    const technology = section(architecture, "5. Technology");
+    const signIn = row(technology, "Admin sign-in");
+    expect(signIn).not.toBe("");
+    expect(
+      missingStatements(signIn, [
+        "Auth.js",
+        "`next-auth` v4",
+        "Google provider",
+        "`ADMIN_EMAIL`",
+        "30 days",
+        "Container Apps built-in authentication is not used",
+        "`source/apps/web/messages/admin.en.json`",
+      ]),
+    ).toEqual([]);
+    expect(signIn).not.toContain("proposal");
+  });
+
+  it("F-08 AC-049 architecture.md §4 names the OAuth client and the verified-email check", () => {
+    const google = row(
+      section(architecture, "4. External services"),
+      "**Google sign-in**",
+    );
+    expect(
+      missingStatements(google, [
+        "OAuth client",
+        "Google Cloud Console",
+        '"External" in "Testing"',
+        "test user",
+        "verified",
+        "`ADMIN_EMAIL`",
+      ]),
+    ).toEqual([]);
+  });
+
+  it("F-08 AC-049 architecture.md §6 has decision 31 for F-08 D1–D3 and D8", () => {
+    const entry = decision(section(architecture, "6. Decisions"), 31);
+    expect(
+      missingStatements(entry, [
+        "D1:",
+        "D2:",
+        "D3:",
+        "D8:",
+        "`ADMIN_EMAIL`",
+        "nine sections",
+        "`/admin`",
+        "English only",
+        "`source/apps/web/messages/admin.en.json`",
+        "30 days",
+        "F-08",
+      ]),
+    ).toEqual([]);
+  });
+
+  it("F-08 AC-049 ui-styling.md Texts puts the admin labels in admin.en.json, English only", () => {
+    const texts = section(stylingRules, "Texts");
+    expect(
+      missingStatements(texts, [
+        "`source/apps/web/messages/admin.en.json`",
+        "English only",
+        "`en.json` and `es.json` (the public site's message files) have the same keys",
+      ]),
+    ).toEqual([]);
+  });
+
+  it("F-08 AC-049 CLAUDE.md Setup names the sign-in variables of .env.local and the runbook step", () => {
+    const setup = section(claude, "Setup");
+    expect(
+      missingStatements(setup, [
+        ...signInVariables.map((name) => `\`${name}\``),
+        "`.env.local`",
+        '"Admin sign-in"',
+        "`infra/README.md`",
+      ]),
+    ).toEqual([]);
+  });
+
+  it.each([
+    ["CLAUDE.md", claude],
+    ["architecture.md", architecture],
+    ["ui-styling.md", stylingRules],
+  ])("F-08 AC-049 %s fills no sign-in variable", (_name, text) => {
+    const filled = signInVariables.filter((name) =>
+      new RegExp(`${name}=[^\\s\`]`).test(text),
+    );
+    expect(filled).toEqual([]);
+  });
+});
+
+describe("F-08 AC-049 the decision checks catch faults", () => {
+  it("F-08 AC-049 finds no row or decision that is missing", () => {
+    expect(row("| A | b |\n", "Admin sign-in")).toBe("");
+    expect(decision("30. **x**\n", 31)).toBe("");
+    expect(decision("31. **x** D1:\n", 31)).toBe("31. **x** D1:");
+  });
+
+  it("F-08 AC-049 still reads a proposal row as undecided", () => {
+    const signIn = row(
+      "| Admin sign-in | Auth.js _(proposal)_ |\n",
+      "Admin sign-in",
+    );
+    expect(signIn).toContain("proposal");
+    expect(missingStatements(signIn, ["`ADMIN_EMAIL`"])).toEqual([
+      "`ADMIN_EMAIL`",
+    ]);
+  });
+});

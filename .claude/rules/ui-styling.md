@@ -30,5 +30,6 @@ Read for every task that adds or changes a page, a component or a stylesheet in 
 - Touch targets are at least 44 × 44 px below 1024 px. Keep a visible focus outline as the screens draw it (`var(--amber)`); never remove `outline` without a replacement.
 
 ## Texts
-- Every text a user sees or hears (labels, headings, links, `aria-label`, `alt`, the document title) comes from the message files `source/apps/web/messages/en.json` and `es.json` through `next-intl`; no text is written in a component. The brand name and the studio email may appear in the message values of both languages.
-- Both message files have the same keys; Spanish texts use "usted".
+- Every text a user sees or hears (labels, headings, links, `aria-label`, `alt`, the document title) comes from the message files through `next-intl` (`source/apps/web/messages/en.json` and `es.json` for the public site, `admin.en.json` for the admin area); no text is written in a component. The brand name and the studio email may appear in the message values of both languages.
+- `en.json` and `es.json` (the public site's message files) have the same keys; Spanish texts use "usted".
+- The admin area (`/admin`) is in English only (`architecture.md` §6 decision 31): its labels come from `source/apps/web/messages/admin.en.json` through `next-intl`, never from `en.json` or `es.json`, and it has no Spanish file. The same-keys rule does not apply to it.
