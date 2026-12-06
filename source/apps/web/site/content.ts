@@ -96,6 +96,14 @@ export const storedStudioSettings = () =>
 export const storedPageTexts = () =>
   valueOf(createAdminContentReader(contentRepositories()).pageTexts());
 
+/** The eight policies, read fresh for the admin (F-08 AC-033). */
+export const storedPolicies = () =>
+  valueOf(createAdminContentReader(contentRepositories()).policies());
+
+/** Every version of a policy, drafts included, newest first (AC-033). */
+export const storedPolicyVersions = (id: PolicyId) =>
+  valueOf(createAdminContentReader(contentRepositories()).policyVersions(id));
+
 /** A page text, read fresh for the admin's editor (AC-031). */
 export const storedPageText = (id: PageTextId) =>
   valueOf(contentReader().pageText(id));

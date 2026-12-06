@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 49 criteria (45 auto, 4 device; 50 with AC-050 added at UX); decisions D1–D8; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
-| Build    | 🔄 In Progress | 2026-12-06 | 19 of 24 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 20 of 25 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -44,6 +44,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T017 | Leave without saving prompt and the browser's leave prompt | 0 blockers, 0 warnings, 1 suggestion fixed | 3605 passed (111 files) |
 | T018 | Content index and studio settings form | 0 blockers, 0 warnings, 3 suggestions fixed, 2 deferred | 3632 passed (113 files) |
 | T019 | Page texts list and the Markdown editor with preview | 0 blockers, 0 warnings, 1 suggestion fixed, 1 deferred | 3658 passed (114 files) |
+| T020 | Policies list, versions page and new draft | 0 blockers, 2 warnings and 3 suggestions fixed | 3697 passed (115 files) |
 
 ---
 
@@ -97,3 +98,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: `plan.md` T020
 **Reason**: T018 reached the size guard (648 lines, 378 code) without screen 07's right-hand notes on the three Content cards.
 **Impact**: T020, which reads the policy list, adds them.
+
+### Amendment — 2026-12-06 (T020)
+**Changed**: `plan.md` T020, T021, new T025
+**Reason**: T020 reached the size guard (620 lines, 398 code) with the screen 07 card notes (carried from T018) unbuilt. Its dynamic folder is `[policyId]` (not `[id]`), and the version numbers in its table are not yet links because their pages come in T021.
+**Impact**: new task T025 (Content card notes, about 45 lines) runs after T022, before the `infra` tasks; T021's path uses `[policyId]` and it adds the version links. Build now counts 25 tasks.

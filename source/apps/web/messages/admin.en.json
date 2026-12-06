@@ -127,6 +127,27 @@
         "es": "Spanish"
       }
     },
+    "Policies": {
+      "back": "← Policies",
+      "backTo": "← {policy}",
+      "policy": "Policy",
+      "version": "Version",
+      "status": "Status",
+      "legalReview": "Legal review",
+      "published": "Published",
+      "draft": "Draft",
+      "retired": "Retired",
+      "pending": "Under legal review",
+      "reviewed": "Reviewed",
+      "lastChanged": "Last changed",
+      "none": "—",
+      "chosenAtPublish": "Chosen at publish",
+      "hasDraft": "This policy has a draft ({version}). Publish or discard it to start another.",
+      "newDraft": "New draft",
+      "newDraftTitle": "New draft of {policy}",
+      "newDraftIntro": "The draft starts as a copy of the published version {version}, in English and Spanish.",
+      "create": "Create draft"
+    },
     "Markdown": {
       "write": "Write",
       "preview": "Preview",
@@ -160,6 +181,10 @@
       "invalid_phone": "Enter a phone number with at least 7 digits.",
       "invalid_handle": "Leave out the @ and spaces.",
       "invalid_count": "Enter a whole number above 0.",
+      "invalid_version": "Use v followed by numbers separated by dots, like v0.2.",
+      "version_not_greater": "Use a version greater than {published}, like {suggested}.",
+      "draft_exists": "This policy already has a draft. Publish or discard it first.",
+      "unknown_field": "This form sent a value that can't be saved. Please reload the page.",
       "not_found": "This item no longer exists."
     }
   }

@@ -1,4 +1,4 @@
-import { PAGE_TEXT_IDS } from "@wcs/core";
+import { PAGE_TEXT_IDS, POLICY_IDS } from "@wcs/core";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -37,6 +37,7 @@ const segmentValues: Readonly<Record<string, readonly string[]>> = {
     .filter((section) => !section.built)
     .map((section) => section.path.slice("/admin/".length)),
   "[pageId]": PAGE_TEXT_IDS,
+  "[policyId]": POLICY_IDS,
 };
 
 /** Each address of a page file with its `params`; a route group `(name)`

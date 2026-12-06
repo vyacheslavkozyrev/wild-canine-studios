@@ -103,6 +103,33 @@
   text-align: right;
 }
 
+/* The status and legal review tags of screens 13 and 14; "Retired" sand. */
+.tag {
+  display: inline-block;
+  padding: 2px calc(var(--space) * 1.25);
+  border-radius: var(--radius-lg);
+  background: var(--sand);
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.draft {
+  background: var(--forest-tint);
+  color: var(--forest);
+}
+
+.published,
+.reviewed {
+  background: var(--success-tint);
+  color: var(--success);
+}
+
+.pending {
+  background: var(--warning-tint);
+  color: var(--warning);
+}
+
 /* "Write" / "Preview" (screen 12): the shown one rust, the other a link. */
 .tabs {
   display: flex;

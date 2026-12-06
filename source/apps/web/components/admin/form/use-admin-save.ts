@@ -31,6 +31,8 @@ export function useAdminSave<Doc>(options: {
   /** The form's field keys, paths joined with ".". */
   readonly fields: readonly string[];
   readonly onSaved?: (document: Doc) => void;
+  /** The values of the messages that take some (`version_not_greater`). */
+  readonly messageValues?: Readonly<Record<string, string>>;
 }) {
   const t = useTranslations("Admin");
   const [state, setState] = useState<
@@ -69,7 +71,9 @@ export function useAdminSave<Doc>(options: {
       return null;
     }
     const code = `Errors.${String(answer.error)}`;
-    const message = t.has(code) ? t(code) : t("Errors.invalid_input");
+    const message = t.has(code)
+      ? t(code, options.messageValues)
+      : t("Errors.invalid_input");
     const field = fieldOfPath(answer.path, options.fields);
     setState("refused");
     if (field === undefined) setFormError(message);

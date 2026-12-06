@@ -203,7 +203,7 @@ describe("F-08 useAdminSave", () => {
   });
 
   it.each([
-    [400, { error: "unknown_field", path: ["street"] }, errors.invalid_input],
+    [400, { error: "unknown_field", path: ["street"] }, errors.unknown_field],
     [413, { error: "too_large" }, errors.too_large],
     [404, { error: "not_found" }, errors.not_found],
     [400, null, errors.invalid_input],
