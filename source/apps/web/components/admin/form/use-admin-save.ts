@@ -27,7 +27,7 @@ export function fieldOfPath(
 
 export function useAdminSave<Doc>(options: {
   readonly url: string;
-  readonly method?: "PUT" | "POST";
+  readonly method?: "PUT" | "POST" | "DELETE";
   /** The form's field keys, paths joined with ".". */
   readonly fields: readonly string[];
   readonly onSaved?: (document: Doc) => void;

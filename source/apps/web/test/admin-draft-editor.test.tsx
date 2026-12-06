@@ -21,6 +21,11 @@ import { setLaunchContent } from "./content-helpers";
 // The policy draft editor and the read-only versions (F-08 screens 16, 19, 20).
 
 vi.mock("next-auth/next", () => ({ getServerSession: vi.fn() }));
+// The editor's discard and publish steps navigate (tested in admin-publish).
+vi.mock("next/navigation", async (original) => ({
+  ...(await original<typeof import("next/navigation")>()),
+  useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
+}));
 
 const texts = adminMessages.Admin;
 const fetchMock = vi.fn<typeof fetch>();

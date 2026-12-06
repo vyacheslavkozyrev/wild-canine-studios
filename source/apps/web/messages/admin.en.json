@@ -164,7 +164,20 @@
       },
       "discard": "Discard draft",
       "publish": "Publish…",
-      "readOnly": "A published version can't be changed. Changes go in a new draft."
+      "readOnly": "A published version can't be changed. Changes go in a new draft.",
+      "discardTitle": "Discard draft {version}?",
+      "discardText": "This can't be undone.",
+      "discardConfirm": "Discard",
+      "keepEditing": "Keep editing",
+      "publishTitle": "Publish {version} of {policy}?",
+      "publishText": "The site will show it now, and {published} will be retired.",
+      "publishTextFirst": "The site will show it now.",
+      "choice": {
+        "pending": "Still under legal review",
+        "reviewed": "Reviewed by the attorney"
+      },
+      "publishConfirm": "Publish",
+      "cancel": "Cancel"
     },
     "Markdown": {
       "write": "Write",
@@ -203,7 +216,9 @@
       "version_not_greater": "Use a version greater than {published}, like {suggested}.",
       "draft_exists": "This policy already has a draft. Publish or discard it first.",
       "unknown_field": "This form sent a value that can't be saved. Please reload the page.",
-      "not_found": "This item no longer exists."
+      "not_found": "This item no longer exists.",
+      "not_a_draft": "This version is no longer a draft. Reload the page to see it.",
+      "invalid_legal_review": "Choose whether the attorney has reviewed this version."
     }
   }
 }

@@ -166,6 +166,47 @@
   cursor: pointer;
 }
 
+/* The solid danger pill, only inside the confirmation ("Discard", screen 17),
+   added to `.danger`. */
+.dangerSolid {
+  min-width: 120px; /* the 120 px "Discard" of screen 17 */
+  background: var(--error);
+  color: var(--paper);
+}
+
+/* The legal review choice of the publish confirmation (screen 18). */
+.choices {
+  margin: calc(var(--space) * 3) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.choicesLegend {
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  min-height: 44px;
+  font-size: 1rem; /* 16 px, the options of screen 18 */
+}
+
+/* The chosen option's label is semibold (screen 18). */
+.choice:has(input:checked) {
+  font-weight: 600;
+}
+
+.choice input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--rust);
+}
+
 /* The confirmation over the dimmed page (screen 17): bark at 60 %, above the
    top bar and the phone menu. */
 .scrim {

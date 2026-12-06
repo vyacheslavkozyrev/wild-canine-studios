@@ -46,7 +46,13 @@ export default async function PolicyVersionPage({ params }: VersionProps) {
       const shown = label && versions.find((v) => v.version === version);
       if (!shown) notFound();
       return shown.status === "draft" ? (
-        <DraftEditor draft={shown} policyName={name} />
+        <DraftEditor
+          draft={shown}
+          policyName={name}
+          published={
+            versions.find((v) => v.status === "published")?.version ?? null
+          }
+        />
       ) : (
         <PolicyReadOnly version={shown} policyName={name} />
       );
