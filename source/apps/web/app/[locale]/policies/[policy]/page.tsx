@@ -22,8 +22,6 @@ function isPolicyId(value: string): value is PolicyId {
   return (policyIds as readonly string[]).includes(value);
 }
 
-// The locale is checked here too: rendered on demand, `/api/policies/<id>`
-// reaches this page with the language `api` until an API route answers it.
 async function policyPage(params: PolicyProps["params"]) {
   const { locale, policy } = await params;
   if (!hasLocale(routing.locales, locale) || !isPolicyId(policy)) {

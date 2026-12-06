@@ -74,6 +74,11 @@ export interface PublishedPolicyVersion {
 
 const VERSION = /^v\d+(\.\d+)*$/;
 
+/** A version label such as `v0.1`; anything else names no version. */
+export function isPolicyVersionLabel(value: string): boolean {
+  return VERSION.test(value);
+}
+
 export function policyVersionId(policyId: PolicyId, version: string): string {
   return `${policyId}-${version}`;
 }

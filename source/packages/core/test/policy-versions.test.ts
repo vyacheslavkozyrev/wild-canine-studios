@@ -5,6 +5,7 @@ import {
   createDraft,
   currentPolicyVersion,
   editDraft,
+  isPolicyVersionLabel,
   isUnderLegalReview,
   publishDraft,
   validatePolicyVersion,
@@ -167,6 +168,11 @@ describe("F-07 compareVersions", () => {
   ] as const)("F-07 AC-003 compares %s with %s as %i", (a, b, sign) => {
     expect(Math.sign(compareVersions(a, b))).toBe(sign);
   });
+});
+
+it("F-07 AC-021 isPolicyVersionLabel accepts only labels such as v0.1", () => {
+  const labels = ["v0.1", "v2", "0.1", "v0.", "va", "a/b", ""];
+  expect(labels.filter(isPolicyVersionLabel)).toEqual(["v0.1", "v2"]);
 });
 
 describe("F-07 createDraft", () => {

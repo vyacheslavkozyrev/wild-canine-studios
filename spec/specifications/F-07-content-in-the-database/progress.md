@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 22 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 23 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -47,6 +47,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T017d | Remove F-06's readers; FEATURED_PHOTOS into the seed data | 1 warning and 2 suggestions fixed | 2966 passed (92 files) |
 | T018 | About, FAQ (with What to prepare) and contact texts from the database | 1 warning and 1 suggestion fixed | 2977 passed (92 files) |
 | T019 | Policy pages from published versions; legal review banner; 404 with no published version; F-06 policy loader removed (473 lines, accepted by the user) | 2 suggestions fixed | 2971 passed (92 files) |
+| T020 | Public read routes: /api/studio, /api/pages/[id], /api/policies/[id], /api/policies/[id]/[version] | 2 warnings and 1 suggestion fixed; 1 suggestion deferred | 2995 passed (93 files) |
 
 ---
 
@@ -59,13 +60,14 @@ _Review suggestions intentionally not applied, with the reason._
 - T009 `source/packages/server/test/repositories-cosmos-policies.test.ts:1`: the plan names `server/test/repositories-cosmos.test.ts` for T009's tests; they sit in their own file, which keeps both files readable. Not moved (the plan's file name is the plan's to change); amend the T009 line when the plan is next touched.
 - T014 `source/packages/server/src/seed/seed.ts:96` (policy seed): if the draft is created and the publish then fails, the next run keeps the policy as a draft only, so the site has no published version of it. Not changed: publishing an existing draft would overwrite the photographer's state against D3 and the T014 test; the error names the policy, and F-08's publish (or the emulator's data explorer) recovers it.
 - T022 `source/packages/server/src/repositories/cosmos/factory.ts:96` (`ManagedIdentityCredential`): outside Azure there is no managed identity endpoint, so `npm run seed` against the develop database cannot sign in from a developer machine. T022 must give a credential that works from a laptop (for example the Azure CLI sign-in with a Cosmos DB data role) or run the seed from inside Azure; not changed here (the factory is T010's, and D1 allows only the managed identity in Azure).
-- T015 `source/apps/web/app/[locale]/policies/[policy]/page.tsx:27` (`policyPage`): `/api/policies/<id>` reaches the policy page with the language `api` and answers 404 with the script-filled document, not the server-rendered global 404 page. Not rewritten in `next.config.ts`: T020's dynamic `/api/policies/[id]` route takes these addresses, and an `afterFiles` rewrite would win over it.
+- T015 `source/apps/web/app/[locale]/policies/[policy]/page.tsx:27` (`policyPage`): `/api/policies/<id>` reaches the policy page with the language `api` and answers 404 with the script-filled document, not the server-rendered global 404 page. Not rewritten in `next.config.ts`: T020's dynamic `/api/policies/[id]` route takes these addresses, and an `afterFiles` rewrite would win over it. **Done in T020**: `app/api/policies/[id]/route.ts` answers these addresses (a static `api` segment wins over `[locale]`), and the page's comment is removed.
 - T012 `source/packages/server/src/content/change.ts:139` (`saveService`): with no pricing settings stored it returns a bare `not_found` with no path, so a caller cannot tell it from another missing document; give it a path such as `["pricingSettings"]` when F-08 shows the error. Deferred to keep T012 under the 400-line guard. T014 must seed the pricing settings before the services.
 - T011 `source/packages/server/test/content-read.test.ts:222` (cache tags test): asserts only `pageTag` and `policyTag`, not `STUDIO_TAG`, `CATALOG_TAG` and `PORTFOLIO_TAG`; deferred because the added assertion took T011 over the 400-line guard. T012's tag table (change → tags) covers them.
 - T009 `source/packages/server/src/repositories/cosmos/policy-versions.ts:86` (`unavailable`): repeats the failure shape of `fail` in `documents.ts`; expose `fail` from `stored()` in a later task, deferred to keep T009 under the 400-line guard.
 - T010 `source/packages/server/test/cosmos/contracts.cosmos.ts:23` (`fresh`): each contract test creates a database on the emulator and none is deleted; they vanish when the `--rm` container stops, but pile up in a long-running emulator. Delete them in an `afterAll` once the factory exposes the client or a `dispose`; deferred to keep T010 under the 400-line guard.
 - T010 `source/packages/server/src/repositories/cosmos/factory.ts:52` (`cosmosSettingsFromEnv`): an endpoint with a scheme other than `http:` or `https:` (`localhost:8081` parses as a URL with an empty host) is accepted and fails only on the first request; refuse it with `COSMOS_ENDPOINT is not a URL`. Deferred to keep T010 under the 400-line guard.
 - T013 `source/packages/server/src/seed/launch.ts:33` (`SEED_CONTENT_DIR`): Turbopack resolves `import.meta.url` to the source path, so the build's prerender reads the seed files, but the standalone output does not contain `server/seed/content/` (checked: pages are prerendered and `/api/*` answer 200 with no seed files). Once T015 renders `[locale]` on demand, any page still calling `loadContent()` without a root would fail at runtime until T016–T019 switch it; T015 must not ship a page on the loader (or trace the folder with `outputFileTracingIncludes`).
+- T020 `source/apps/web/app/api/public-endpoint.ts:50` (`isPolicyId`): the same guard is written again in `app/[locale]/policies/[policy]/page.tsx:21`; export one guard from `core` beside `POLICY_IDS`. Deferred to keep T020 under the 400-line guard.
 - T013 `source/packages/core/src/*`: `STUDIO`, `SERVICE_AREA`, `LAUNCH_SERVICES`, `DEFAULT_PRICING_SETTINGS` stay in `core` and `launch.ts` imports them (the orchestrator's allowed fallback, keeping T013 under the 400-line guard); the plan line says they move. AC-025's import check is T021's.
 
 ---

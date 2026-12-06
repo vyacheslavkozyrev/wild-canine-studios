@@ -1,4 +1,4 @@
-import type { PageTextId, PolicyId } from "@wcs/core";
+import type { PageTextId, PolicyId, PolicyVersionDocument } from "@wcs/core";
 import {
   CATALOG_TAG,
   createContentReader,
@@ -93,6 +93,17 @@ export const publishedPolicyVersion = cached(
   "publishedPolicyVersion",
   (id: PolicyId) => [policyTag(id)],
   async (r, id) => orNull(await r.currentPolicyVersion(id)),
+);
+
+/** A published or retired version of a policy, or `null` when it is missing
+ * or a draft (the endpoint answers 404, F-07 AC-021). */
+export const policyVersion = cached<
+  [PolicyId, string],
+  PolicyVersionDocument | null
+>(
+  "policyVersion",
+  (id) => [policyTag(id)],
+  async (r, id, version) => orNull(await r.policyVersion(id, version)),
 );
 
 export const activeServices = cached(
