@@ -1,6 +1,7 @@
 import type { PageTextId, PolicyId, PolicyVersionDocument } from "@wcs/core";
 import {
   CATALOG_TAG,
+  createAdminContentReader,
   createContentReader,
   pageTag,
   policyTag,
@@ -90,6 +91,14 @@ function cached<Args extends string[], T>(
  * them (F-08 AC-026, AC-044). */
 export const storedStudioSettings = () =>
   valueOf(contentReader().studioSettings());
+
+/** The page texts' last changes, read fresh for the admin (F-08 AC-030). */
+export const storedPageTexts = () =>
+  valueOf(createAdminContentReader(contentRepositories()).pageTexts());
+
+/** A page text, read fresh for the admin's editor (AC-031). */
+export const storedPageText = (id: PageTextId) =>
+  valueOf(contentReader().pageText(id));
 
 export const studioSettings = cached(
   "studioSettings",

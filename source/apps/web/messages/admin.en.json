@@ -100,6 +100,42 @@
         "es": "Statement — Spanish"
       }
     },
+    "PageTexts": {
+      "editorBack": "← Page texts",
+      "text": "Text",
+      "showsOn": "Shows on",
+      "lastChanged": "Last changed",
+      "intro": "Markdown: # for a heading, - for a list, [text](link) for a link.",
+      "names": {
+        "home": "Home",
+        "services": "Services notes",
+        "about": "About",
+        "faq": "FAQ",
+        "prepare": "What to prepare",
+        "contact": "Contact"
+      },
+      "shownOn": {
+        "home": "Home",
+        "services": "Services",
+        "about": "About",
+        "faq": "FAQ",
+        "prepare": "FAQ",
+        "contact": "Contact"
+      },
+      "body": {
+        "en": "English",
+        "es": "Spanish"
+      }
+    },
+    "Markdown": {
+      "write": "Write",
+      "preview": "Preview",
+      "previewFailed": "This text can't be shown: write a [ or ] only as [[placeholder:…]] or [[blank:…]].",
+      "placeholderTag": {
+        "en": "Placeholder",
+        "es": "Pendiente"
+      }
+    },
     "Form": {
       "optional": "(optional)",
       "save": "Save",

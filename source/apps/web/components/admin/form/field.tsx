@@ -26,6 +26,8 @@ export interface AdminFieldProps {
   readonly hint?: string;
   readonly optional?: boolean;
   readonly error?: string | undefined;
+  /** Controls at the right end of the label row ("Write" / "Preview"). */
+  readonly aside?: ReactNode;
   readonly children: (control: ControlProps) => ReactNode;
 }
 
@@ -48,6 +50,7 @@ export function AdminField(props: AdminFieldProps) {
             {props.hint}
           </span>
         )}
+        {props.aside}
       </div>
       {props.children({
         id,

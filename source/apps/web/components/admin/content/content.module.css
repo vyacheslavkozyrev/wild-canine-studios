@@ -75,6 +75,77 @@
   margin-top: calc(var(--space) * 3);
 }
 
+/* The page texts table of screen 11: a sand header row, white rows. */
+.table {
+  width: 100%;
+  margin: calc(var(--space) * 3) 0 calc(var(--space) * 4);
+  border-collapse: collapse;
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: calc(var(--space) * 2) calc(var(--space) * 1.5);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.table thead th {
+  background: var(--sand);
+  color: var(--bark);
+  font-size: 0.875rem; /* The 14 px table headers of the legend. */
+  font-weight: 800;
+}
+
+.table :is(th, td):last-child {
+  text-align: right;
+}
+
+/* "Write" / "Preview" (screen 12): the shown one rust, the other a link. */
+.tabs {
+  display: flex;
+  gap: var(--space);
+}
+
+.tab {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space);
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  font: inherit;
+  font-size: 0.875rem; /* 14 px on screen 12. */
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.tab[aria-pressed="true"] {
+  color: var(--rust);
+  text-decoration: none;
+}
+
+/* The Markdown area and its preview, the same box (screen 12). */
+.editor textarea,
+.editor .preview {
+  min-height: 240px;
+  padding: calc(var(--space) * 2);
+}
+
+.editor .preview {
+  max-width: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+/* A "#" heading at 22 px in the preview (screen 12); font from globals.css. */
+.preview h1 {
+  font-size: var(--text-lg);
+}
+
 @media (min-width: 1024px) {
   .breadcrumb {
     font-size: 0.875rem; /* 14 px on screens 08 and 09. */

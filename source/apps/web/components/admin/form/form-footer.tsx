@@ -8,7 +8,7 @@ import { LeaveLink } from "./unsaved-changes";
 export function FormFooter(props: {
   backHref: string;
   backLabel: string;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <div className={styles.footer}>
