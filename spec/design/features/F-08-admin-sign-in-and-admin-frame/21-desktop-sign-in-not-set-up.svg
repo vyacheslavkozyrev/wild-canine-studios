@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="t d">
+<title id="t">F-08 21 Desktop 1280: sign-in not set up</title>
+<desc id="d">The admin error page shown when the sign-in settings are missing: the mark, Sign-in isn't set up, and a link to the public site.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#FBF6EE"/>
+<rect x="440" y="200" width="400" height="300" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/><use href="#mark" xlink:href="#mark" x="608" y="232" width="64" height="64"/><text x="640" y="350" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" fill="#2B2118" text-anchor="middle">Sign-in isn't set up.</text><text x="640" y="386" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="middle">The admin area can't be opened right now.</text><text x="640" y="410" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="middle">The public site keeps working.</text><text x="640" y="456" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">View site</text><rect x="80" y="640" width="1120" height="72" rx="8" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="5 4"/><text x="96" y="662" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start">Review notes (not part of the page)</text><text x="96" y="684" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">1. Shown on every admin page when ADMIN_EMAIL, AUTH_SECRET, AUTH_GOOGLE_ID or AUTH_GOOGLE_SECRET is missing (AC-005).</text><text x="96" y="706" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">2. No sign-in button; the missing variable is only in the log, never on the page.</text>
+</svg>
