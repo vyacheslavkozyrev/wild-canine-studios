@@ -19,7 +19,7 @@ Before AC-010 and AC-027: Docker running; `source/apps/web/.env.local` copied fr
 - Step 2: the script prints `localhost` as the host and created/kept counts per document type; no key and no content in the output.
 - Step 3: Vitest runs the `server-cosmos` project (the contract suites of studio settings, page texts, policy versions, services, pricing settings and portfolio photos) and every test passes, none skipped.
 
-**Result:**
+**Result:** PASS (2026-12-05, local emulator): the seed created 25 documents and printed only `localhost` and counts; a second run created 0 and kept 25; `test:cosmos` passed 34 of 34.
 
 ---
 
@@ -39,7 +39,7 @@ Before AC-010 and AC-027: Docker running; `source/apps/web/.env.local` copied fr
 
 Note: in development nothing is cached (D8, AC-033). In production, a document edited directly in the database (not through a change function) shows within an hour, when the cached read expires.
 
-**Result:**
+**Result:** PASS (2026-12-05, confirmed by the user).
 
 ---
 
@@ -57,4 +57,4 @@ Needs the first deployment of F-03 to the develop environment.
 - Step 2: the pages show the seeded launch content (no error page); the policy page shows `v0.1` with the "under legal review" banner.
 - Step 3: `az cosmosdb sql role assignment list` no longer lists your principal.
 
-**Result:**
+**Result:** DEFERRED by the user until the first deployment to the develop environment (Azure subscription expected 2026-12-08), together with F-03's device checks.

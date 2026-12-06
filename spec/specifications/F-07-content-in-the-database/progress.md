@@ -9,7 +9,7 @@
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
 | Build    | ✅ Complete | 2026-12-05 | 27 of 27 tasks committed |
-| Verify   | 🔄 In Progress | 2026-12-05 | 29 of 29 auto criteria pass; 3 device criteria awaiting the user (`checklist.md`) |
+| Verify   | ✅ Complete | 2026-12-05 | 30 of 30 auto criteria pass (3102 tests); manual AC-010 and AC-027 pass; AC-030 deferred by the user until the first deployment (Azure expected 2026-12-08) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -91,11 +91,10 @@ _Review suggestions intentionally not applied, with the reason._
 
 _Criteria coverage matrix and manual checklist outcome._
 
-Verify run 2026-12-05 on `main` at `27ed481`: `source/scripts/task-check.sh` exit 0 (type check, lint, format check, tests, build); `PASS — tests: 96 files, 3083 passed`, 0 failed, 0 skipped. Covering tests found by the name `F-07 AC-###` in the per-test results of `vitest run --reporter=json` (counts in brackets; a test naming several criteria, such as `F-07 AC-011 AC-017`, counts for each).
+Verify run 2026-12-05 on `main` at `cec08d9` (re-run after the Verify amendment: D8, AC-033, T024): `source/scripts/task-check.sh` exit 0 (type check, lint, format check, tests, build); `PASS — tests: 96 files, 3102 passed`, 0 failed, 0 skipped. Covering tests found by the name `F-07 AC-###` in the per-test results of `vitest run --reporter=json` (counts in brackets; a test naming several criteria, such as `F-07 AC-011 AC-017`, counts for each).
 
 | Criterion | Tag | Covering tests | Result |
 | --------- | --- | -------------- | ------ |
-files 329 pending 0 todo 0 96
 | AC-001 | auto | `source/packages/core/test/catalog-documents.test.ts` (9); `source/packages/core/test/content-documents.test.ts` (13); `source/packages/core/test/policy-versions.test.ts` (14) | Pass |
 | AC-002 | auto | `source/packages/core/test/catalog-documents.test.ts` (53); `source/packages/core/test/content-documents.test.ts` (51); `source/packages/core/test/policy-versions.test.ts` (29) | Pass |
 | AC-003 | auto | `source/packages/core/test/policy-versions.test.ts` (35) | Pass |
@@ -105,7 +104,7 @@ files 329 pending 0 todo 0 96
 | AC-007 | auto | `source/packages/server/test/repositories-cosmos-policies.test.ts` (8); `source/packages/server/test/repositories-cosmos.test.ts` (12) | Pass |
 | AC-008 | auto | `source/scripts/test/lint-boundaries.test.ts` (18) | Pass |
 | AC-009 | auto | `source/packages/server/test/repository-factory.test.ts` (18) | Pass |
-| AC-010 | device | Supporting: `source/packages/server/test/repository-factory.test.ts` (2); manual: `checklist.md` | Awaiting confirmation |
+| AC-010 | device | Supporting: `source/packages/server/test/repository-factory.test.ts` (2); manual: `checklist.md` | Pass (user, 2026-12-05: seed created 25, re-run created 0; `test:cosmos` 34 of 34 on the local emulator) |
 | AC-011 | auto | `source/packages/server/test/content-read.test.ts` (36) | Pass |
 | AC-012 | auto | `source/packages/server/test/content-change.test.ts` (11) | Pass |
 | AC-013 | auto | `source/packages/server/test/content-change.test.ts` (8); `source/packages/server/test/content-read.test.ts` (1) | Pass |
@@ -116,22 +115,23 @@ files 329 pending 0 todo 0 96
 | AC-018 | auto | `source/scripts/test/lint-boundaries.test.ts` (58) | Pass |
 | AC-019 | auto | `source/apps/web/test/content-access.test.ts` (7); `source/apps/web/test/render-mode.test.ts` (8); `source/apps/web/test/stub-routes.test.tsx` (1) | Pass |
 | AC-020 | auto | `source/apps/web/test/content-access.test.ts` (5); `source/apps/web/test/studio-settings.test.tsx` (3) | Pass |
+| AC-033 | auto | `source/apps/web/test/content-access.test.ts` (18); `source/scripts/test/infra/dockerfile.test.ts` (1) | Pass |
 | AC-021 | auto | `source/apps/web/test/api-content.test.ts` (11); `source/apps/web/test/api-portfolio.test.ts` (2); `source/apps/web/test/api-services.test.ts` (2); `source/packages/core/test/policy-versions.test.ts` (1) | Pass |
 | AC-022 | auto | `source/apps/web/test/api-content.test.ts` (12); `source/apps/web/test/api-portfolio.test.ts` (2); `source/apps/web/test/api-services.test.ts` (3) | Pass |
 | AC-023 | auto | `source/packages/server/test/seed-launch.test.ts` (30); `source/packages/server/test/seed.test.ts` (2) | Pass |
 | AC-024 | auto | `source/packages/server/test/seed.test.ts` (2) | Pass |
 | AC-025 | auto | `source/apps/web/test/launch-content.test.ts` (14); `source/packages/server/test/seed-content.test.ts` (47); `source/packages/server/test/seed-launch.test.ts` (2) | Pass |
 | AC-026 | auto | `source/packages/server/test/seed.test.ts` (2) | Pass |
-| AC-027 | device | manual: `checklist.md` | Awaiting confirmation |
+| AC-027 | device | manual: `checklist.md` | Pass (confirmed by the user) |
 | AC-028 | auto | `source/scripts/test/infra/cosmos.test.ts` (2) | Pass |
 | AC-029 | auto | `source/scripts/test/infra/cosmos.test.ts` (1); `source/scripts/test/infra/web.test.ts` (1) | Pass |
-| AC-030 | device | Supporting: `source/scripts/test/infra/runbook.test.ts` (1); manual: `checklist.md` | Awaiting confirmation |
+| AC-030 | device | Supporting: `source/scripts/test/infra/runbook.test.ts` (1); manual: `checklist.md` | Deferred by the user until the first deployment |
 | AC-031 | auto | `source/scripts/test/documents.test.ts` (18) | Pass |
 | AC-032 | auto | `source/apps/web/test/messages.test.ts` (3) | Pass |
 
-Automated: 29 of 29 `[auto]` criteria covered by passing tests, no gaps. Scope: every item of the F-07 entry in `spec/documents/features.md` maps to at least one criterion (Requirement Coverage in `stories.md`).
+Automated: 30 of 30 `[auto]` criteria covered by passing tests, no gaps. Scope: every item of the F-07 entry in `spec/documents/features.md` maps to at least one criterion (Requirement Coverage in `stories.md`).
 
-Manual: 3 `[device]` criteria (AC-010, AC-027, AC-030) in `checklist.md`, awaiting the user's results.
+Manual: 3 `[device]` criteria in `checklist.md`: AC-010 PASS and AC-027 PASS (user's results); AC-030 deferred by the user until the first deployment to the develop environment (Azure expected 2026-12-08).
 
 ---
 
