@@ -26,10 +26,11 @@ const nextConfig: NextConfig = {
   // value, and a `notFound()` raised while rendering answers with an empty,
   // script-filled document. These addresses go where no route matches, so the
   // server-rendered `app/global-not-found.tsx` answers (F-05 AC-016, AC-022):
-  // a first segment that is no language (`/missing.png`, `/api`, which the
-  // proxy skips), a page of the site under `/api` (`/api/about`) and a policy
-  // outside the D1 list. Any other `api/…` address is left to its routes; a
-  // dynamic API route would otherwise lose to these rewrites.
+  // a first segment that is no language and not the English-only admin area
+  // (`/missing.png`, `/api`, which the proxy skips; `/admin` is kept, F-08
+  // D3), a page of the site under `/api` (`/api/about`) and a policy outside
+  // the D1 list. Any other `api/…` or `admin/…` address is left to its routes;
+  // a dynamic route would otherwise lose to these rewrites.
   rewrites: () =>
     Promise.resolve({
       beforeFiles: [],
@@ -40,7 +41,7 @@ const nextConfig: NextConfig = {
           destination: "/en/missing",
         },
         {
-          source: "/:first((?!(?:en|es|api)(?:/|$))[^/]+)/:rest*",
+          source: "/:first((?!(?:en|es|api|admin)(?:/|$))[^/]+)/:rest*",
           destination: "/en/missing",
         },
         {

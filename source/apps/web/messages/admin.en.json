@@ -1,0 +1,46 @@
+{
+  "Admin": {
+    "Metadata": {
+      "title": "{page} — Admin — Wild Canine Studios",
+      "defaultTitle": "Admin — Wild Canine Studios"
+    },
+    "Brand": {
+      "name": "Wild Canine Studios",
+      "logoName": "Wild Canine",
+      "tag": "Admin"
+    },
+    "Frame": {
+      "viewSite": "View site",
+      "signedInAs": "Signed in as {name}",
+      "signOut": "Sign out",
+      "menu": "Menu",
+      "close": "Close",
+      "navigationLabel": "Admin sections"
+    },
+    "Sections": {
+      "dashboard": "Dashboard",
+      "requests": "Requests",
+      "sessions": "Sessions",
+      "holidays": "Holiday dates",
+      "portfolio": "Portfolio",
+      "services": "Services",
+      "referrals": "Referrals",
+      "reviews": "Reviews",
+      "content": "Content"
+    },
+    "SignIn": {
+      "title": "Admin sign-in",
+      "intro": "For the studio's photographer only.",
+      "button": "Sign in with Google",
+      "signedOut": "You're signed out.",
+      "refused": "This Google account can't sign in to the admin area.",
+      "failed": "Sign-in didn't finish. Please try again."
+    },
+    "NotConfigured": {
+      "title": "Sign-in isn't set up.",
+      "text": "The admin area can't be opened right now.",
+      "publicSite": "The public site keeps working.",
+      "viewSite": "View site"
+    }
+  }
+}

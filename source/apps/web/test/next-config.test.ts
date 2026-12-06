@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 // pins the Next version, and an API change fails this test loudly.
 import {
   getRedirectUrl,
+  getRewrittenUrl,
   unstable_getResponseFromNextConfig,
 } from "next/experimental/testing/server";
 import { describe, expect, it } from "vitest";
@@ -85,4 +86,28 @@ describe("@wcs/web Next.js configuration", () => {
     expect(response.status).toBe(200);
     expect(getRedirectUrl(response)).toBeNull();
   });
+
+  it.each([
+    "/admin",
+    "/admin/sign-in",
+    "/admin/portfolio",
+    "/admin/content/policies/privacy",
+  ])(
+    "F-08 AC-013 %s is left to the admin routes, not sent to the 404 page",
+    async (path) => {
+      const response = await request(`https://wildcaninestudios.com${path}`);
+      expect(getRewrittenUrl(response)).toBeNull();
+    },
+  );
+
+  it.each(["/administrator", "/admins/sign-in"])(
+    "F-05 AC-022 %s, only looking like the admin area, is sent to the 404 page",
+    async (path) => {
+      const response = await request(`https://wildcaninestudios.com${path}`);
+      const target = getRewrittenUrl(response);
+      expect(target === null ? null : new URL(target).pathname).toBe(
+        "/en/missing",
+      );
+    },
+  );
 });

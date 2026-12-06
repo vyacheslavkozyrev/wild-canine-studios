@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 49 criteria (45 auto, 4 device; 50 with AC-050 added at UX); decisions D1–D8; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
-| Build    | 🔄 In Progress | 2026-12-06 | 8 of 24 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 9 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -33,6 +33,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T006 | next-auth v4 and the admin sign-in configuration (464 lines, accepted by the user) | 0 blockers, 2 warnings and 1 suggestion fixed, 1 deferred to T007 | 3253 passed (99 files) |
 | T007 | Admin guard for pages and routes (620 lines, within the amended size guard) | 0 blockers, 3 warnings and 2 suggestions fixed, 1 deferred | 3305 passed (100 files) |
 | T008 | Admin area outside the language routing; robots and sitemap | 0 blockers, 1 warning and 1 suggestion fixed | 3319 passed (100 files) |
+| T009 | Admin root layout, admin message file and the admin rewrite exception | 0 blockers, 1 warning fixed, 2 suggestions deferred | 3351 passed (101 files) |
 
 ---
 
@@ -45,6 +46,8 @@ _Review suggestions intentionally not applied, with the reason._
 - T006 `source/apps/web/app/api/auth/[...nextauth]/route.ts:29`: `NEXTAUTH_URL` is set from `AUTH_URL` only when the sign-in route runs; T007's guard (`getServerSession` outside this route) must set it the same way from `adminAuthConfig`, so the guard does not depend on the auth route having run first; belongs to T007's scope.
 - T007 (resolves the T006 entry above): `source/apps/web/auth/guard.ts` `configure` sets `NEXTAUTH_URL` before every session read.
 - T007 `source/apps/web/auth/guard.ts:44` (`configure`) and `source/apps/web/app/api/auth/[...nextauth]/route.ts:18`: the not-configured log line and the `NEXTAUTH_URL` write are duplicated; the route could call one shared helper, but the route file is outside T007's file list, so the change belongs to a task that touches it.
+- T009 `source/apps/web/test/admin-messages.test.tsx:51` (`missingKeys`): only literal keys (`t("…")`) are read, so a key built at run time (``t(`Sections.${id}`)``, as T011's section list will do) is not checked; T011's frame test should check every section key of `web/admin/sections.ts` against `admin.en.json`.
+- T009 `source/apps/web/test/admin-messages.test.tsx:250` (AC-012 no-store): proven through the layout's `dynamic = "force-dynamic"` only, not the response header; a page under `app/admin/` exists from T010, so the header belongs to that task's tests or Verify.
 
 ---
 
