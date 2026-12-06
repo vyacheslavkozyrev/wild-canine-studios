@@ -180,6 +180,7 @@ describe("F-08 AC-016 the admin frame", () => {
         texts.Brand.tag,
         texts.Frame.viewSite,
         texts.Frame.signOut,
+        texts.Frame.menu,
       ].join(""),
     );
   });

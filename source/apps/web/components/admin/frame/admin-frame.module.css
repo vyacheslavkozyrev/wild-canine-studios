@@ -1,5 +1,12 @@
-/* Admin frame (F-08 screen 03, legend "Frame"), mobile first: the top bar
-   and the navigation above the page, side by side from 1024 px. */
+/* Admin frame (F-08 screens 03–05, legend "Frame"), mobile first: below
+   1024 px the top bar with the "Menu" button, the navigation and the account
+   in the phone menu; from 1024 px the account in the top bar and the
+   navigation beside the page. */
+
+.frame {
+  /* The phone menu and the dimmed page are placed under the top bar. */
+  position: relative;
+}
 
 .topBar {
   display: flex;
@@ -12,6 +19,9 @@
   padding: var(--space) 18px;
   border-bottom: 1px solid var(--line);
   background: var(--paper);
+  /* Above the dimmed page, so "Close" stays usable while the menu is open. */
+  position: relative;
+  z-index: 2;
 }
 
 .brand {
@@ -39,8 +49,10 @@
   font-weight: 800;
 }
 
+/* "View site", the name and "Sign out" of the top bar, from 1024 px; below
+   it they are in the phone menu (.menuAccount). */
 .account {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   align-items: center;
   /* 20–24 px between "View site", the name and "Sign out" (legend). */
@@ -94,17 +106,81 @@
   background: var(--sand);
 }
 
-.nav {
-  padding: var(--space) 18px;
-  border-bottom: 1px solid var(--line);
+.menuButton {
+  /* The 76 × 44 px "Menu" / "Close" pill of screens 04 and 05. */
+  width: 76px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--bark);
+  border-radius: 999px;
   background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* The open phone menu right under the top bar and its line (screen 05), also
+   when a narrow screen wraps the top bar: no `top`, so the panel keeps its
+   place in the flow; hidden until the menu button opens it. */
+.panel {
+  display: none;
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  padding-bottom: 22px;
+  background: var(--paper);
+}
+
+.panel.open {
+  display: block;
+}
+
+/* The page under the open menu, dimmed with bark at 60 % (legend) down to
+   the bottom of the screen, under the top bar; a tap on it closes the menu. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: var(--bark);
+  opacity: 0.6;
+}
+
+/* Below the sections: a line, "View site", "Signed in as …" and the
+   full-width "Sign out" (screen 05). */
+.menuAccount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 18px;
+  padding: 14px 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.menuName {
+  margin: 0 0 var(--space);
+  color: var(--bark-soft);
+  font-size: 0.875rem; /* The 14 px "Signed in as" of screen 05. */
+}
+
+.menuAccount .signOut {
+  width: 100%;
+}
+
+.nav {
+  /* The current entry's box 12 px from the screen's edge (screen 05). */
+  padding: 18px 12px 10px;
 }
 
 .navList {
   display: flex;
   flex-direction: column;
-  /* Entries 44 px apart: 40 px boxes and 4 px between them (legend). */
-  gap: 4px;
+  /* Phone menu entries 52 px apart: 44 px boxes and 8 px between them
+     (screen 05). */
+  gap: var(--space);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -146,6 +222,23 @@
     grid-template-rows: auto 1fr;
   }
 
+  /* The navigation is the side column; the menu button, the phone account
+     and the dimmed page are gone. */
+  .panel,
+  .panel.open {
+    display: contents;
+  }
+
+  .menuButton,
+  .menuAccount,
+  .backdrop {
+    display: none;
+  }
+
+  .account {
+    display: flex;
+  }
+
   .topBar {
     flex-wrap: nowrap;
     grid-column: 1 / -1;
@@ -158,9 +251,15 @@
   }
 
   .nav {
+    grid-column: 1;
     padding: 5px calc(var(--space) * 2);
     border-right: 1px solid var(--line);
-    border-bottom: none;
+    background: var(--paper);
+  }
+
+  .navList {
+    /* Entries 44 px apart: 40 px boxes and 4 px between them (legend). */
+    gap: 4px;
   }
 
   .navLink {
@@ -168,6 +267,7 @@
   }
 
   .content {
+    grid-column: 2;
     /* The page from x = 296, 928 px wide (legend). */
     width: 100%;
     max-width: calc(928px + var(--space) * 6 * 2);

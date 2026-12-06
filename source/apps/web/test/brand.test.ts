@@ -439,6 +439,10 @@ describe("F-08 AC-021 colours of the admin area", () => {
     ["--paper", "--error", "the error icon's sign"],
   ];
 
+  // The one background that carries no text: the dimmed page behind the
+  // phone menu (`.backdrop`), left out of the pair check by its rule alone.
+  const withoutText = /\.backdrop \{[^}]*\}/g;
+
   it.each(pairs)("F-08 AC-021 %s on %s (%s) is at least 4.5:1", (fg, bg) => {
     expect(contrast(token(fg), token(bg))).toBeGreaterThanOrEqual(4.5);
   });
@@ -464,7 +468,7 @@ describe("F-08 AC-021 colours of the admin area", () => {
         [],
       );
       expect(
-        used(css, /^background(-color)?$/).filter(
+        used(css.replace(withoutText, ""), /^background(-color)?$/).filter(
           (name) => !background.has(name),
         ),
       ).toEqual([]);

@@ -2,13 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { adminTranslator } from "../../../i18n/admin";
+import { AdminMenu } from "./admin-menu";
 import { AdminNav } from "./admin-nav";
 import { SignOutButton } from "./sign-out-button";
 import styles from "./admin-frame.module.css";
 
 // The admin frame (F-08 AC-016, screen 03): the top bar with the mark,
 // "Wild Canine" and the "Admin" tag, "View site", the Google name (never the
-// email) and "Sign out"; the side navigation; the page in `main`.
+// email) and "Sign out"; the side navigation; the page in `main`. Below
+// 1024 px the navigation, "View site", the name and "Sign out" are in the
+// phone menu instead (AC-017, screens 04 and 05).
 export function AdminFrame({
   name,
   children,
@@ -19,29 +22,47 @@ export function AdminFrame({
   const t = adminTranslator();
   return (
     <div className={styles.frame}>
-      <header className={styles.topBar}>
-        <p className={styles.brand}>
-          <Image src="/brand/mark.svg" alt="" width={40} height={40} />
-          <span className={styles.logoName}>{t("Brand.logoName")}</span>
-          <span className={styles.tag}>{t("Brand.tag")}</span>
-        </p>
-        <div className={styles.account}>
-          {/* The public site has its own root layout: Next.js loads it in full. */}
-          <Link className={styles.viewSite} href="/">
-            {t("Frame.viewSite")}
-          </Link>
-          {name === null ? null : (
-            <p className={styles.name}>
-              <span className={styles.hiddenText}>
-                {t("Frame.signedInAs", { name })}
-              </span>
-              <span aria-hidden="true">{name}</span>
+      <AdminMenu
+        bar={
+          <>
+            <p className={styles.brand}>
+              <Image src="/brand/mark.svg" alt="" width={40} height={40} />
+              <span className={styles.logoName}>{t("Brand.logoName")}</span>
+              <span className={styles.tag}>{t("Brand.tag")}</span>
             </p>
-          )}
-          <SignOutButton />
-        </div>
-      </header>
-      <AdminNav />
+            <div className={styles.account}>
+              {/* The public site has its own root layout: Next.js loads it in full. */}
+              <Link className={styles.viewSite} href="/">
+                {t("Frame.viewSite")}
+              </Link>
+              {name === null ? null : (
+                <p className={styles.name}>
+                  <span className={styles.hiddenText}>
+                    {t("Frame.signedInAs", { name })}
+                  </span>
+                  <span aria-hidden="true">{name}</span>
+                </p>
+              )}
+              <SignOutButton />
+            </div>
+          </>
+        }
+        account={
+          <>
+            <Link className={styles.viewSite} href="/">
+              {t("Frame.viewSite")}
+            </Link>
+            {name === null ? null : (
+              <p className={styles.menuName}>
+                {t("Frame.signedInAs", { name })}
+              </p>
+            )}
+            <SignOutButton />
+          </>
+        }
+      >
+        <AdminNav />
+      </AdminMenu>
       <main className={styles.content}>{children}</main>
     </div>
   );
