@@ -16,6 +16,12 @@ param databaseName string = 'wcs'
 
 // The free tier covers 1000 RU/s; the account limit keeps throughput from ever exceeding it.
 var freeThroughput = 1000
+// The containers of F-07 D7; none has throughput of its own, so all share the database's.
+var containers = [
+  { id: 'content', partitionKey: '/type' }
+  { id: 'catalog', partitionKey: '/type' }
+  { id: 'portfolio', partitionKey: '/id' }
+]
 // Built-in data-plane role "Cosmos DB Built-in Data Contributor": read and write items,
 // no account management and no keys.
 var dataContributorRoleId = '00000000-0000-0000-0000-000000000002'
@@ -65,6 +71,22 @@ resource account 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' = {
     }
   }
 }
+
+resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers@2024-11-15' = [
+  for each in containers: {
+    parent: account::database
+    name: each.id
+    properties: {
+      resource: {
+        id: each.id
+        partitionKey: {
+          paths: [each.partitionKey]
+          kind: 'Hash'
+        }
+      }
+    }
+  }
+]
 
 resource dataContributor 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2024-11-15' = [
   for principalId in dataPrincipalIds: {

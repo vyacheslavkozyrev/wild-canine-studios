@@ -39,6 +39,24 @@ The templates need things done in this order. A resource that is missing a step 
 
    Wait for each Deploy run to finish before the next step. Never set `customDomains` back. A lower value removes the host names or the certificates.
 7. **Email domain.** Add the email records (see [DNS records](#dns-records)) and verify each one in the portal: Email Communication Service → Provision domains → the domain. When the domain, SPF and DKIM all show *Verified*, set `param linkEmailDomain = true` in `infra/main.bicepparam`, commit and push. **Never set it back to `false`.** `false` unlinks the domain, and email stops.
+8. **Seed the database** (F-07). The deployment creates the `content`, `catalog` and `portfolio` containers empty, and the site shows its error page until the launch content is in them. The seed script creates only the documents that are missing, so running it again is safe and keeps the photographer's edits. Keys are off on the account, so the script signs in with your Azure CLI sign-in (`COSMOS_AUTH=azure-cli`), which needs a data role on the account for the length of the run:
+   ```
+   account=$(az cosmosdb list -g <rg> --query "[0].name" -o tsv)
+   me=$(az ad signed-in-user show --query id -o tsv)
+   az cosmosdb sql role assignment create -g <rg> -a "$account" --scope "/" \
+     --principal-id "$me" --role-definition-name "Cosmos DB Built-in Data Contributor"
+   endpoint=$(az deployment group show -g <rg> -n main --query properties.outputs.cosmosEndpoint.value -o tsv)
+   database=$(az deployment group show -g <rg> -n main --query properties.outputs.cosmosDatabaseName.value -o tsv)
+   (cd source && COSMOS_AUTH=azure-cli COSMOS_KEY= COSMOS_ENDPOINT="$endpoint" \
+     COSMOS_DATABASE="$database" npm run seed -w @wcs/server)
+   ```
+   A new role can take a few minutes to apply. `COSMOS_KEY=` blanks an emulator key in `source/apps/web/.env.local`, which the script refuses beside `COSMOS_AUTH`. The script prints the counts per document type. Then open the home, contact and one policy page of the live site and check they show the content. Remove your role when you are done:
+   ```
+   for id in $(az cosmosdb sql role assignment list -g <rg> -a "$account" \
+       --query "[?principalId=='$me'].id" -o tsv); do
+     az cosmosdb sql role assignment delete -g <rg> -a "$account" --yes --role-assignment-id "$id"
+   done
+   ```
 
 **Recreating the resource group.** The Key Vault name is derived from the resource group, so it is the same for every group with the same name. Purge protection is on. After you delete the group, the vault stays soft-deleted for 90 days, and its name cannot be used. After you create the group again (step 1) and before you deploy into it, recover the vault, which keeps its secrets:
 ```

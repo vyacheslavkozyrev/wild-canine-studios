@@ -109,6 +109,9 @@ module web 'modules/web.bicep' = {
     prefix: prefix
     workspaceName: monitoring.outputs.workspaceName
     identityId: identities.outputs.webId
+    identityClientId: identities.outputs.webClientId
+    cosmosEndpoint: cosmos.outputs.endpoint
+    cosmosDatabase: cosmos.outputs.databaseName
     registryLoginServer: registry.outputs.registryLoginServer
     vaultUri: keyVault.outputs.vaultUri
     domain: domain

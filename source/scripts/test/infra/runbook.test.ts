@@ -68,6 +68,22 @@ describe("F-03 infrastructure runbook", () => {
     }
   });
 
+  it("F-07 AC-030 the first deployment ends by seeding the database with the operator's Azure CLI sign-in, no key", () => {
+    const firstDeployment =
+      readme.split("## First deployment")[1]?.split("\n## ")[0] ?? "";
+    const seed = firstDeployment.split(/^8\. \*\*Seed the database\*\*/m)[1];
+    expect(seed).toBeDefined();
+    expect(seed).toContain("npm run seed -w @wcs/server");
+    expect(seed).toContain("COSMOS_AUTH=azure-cli");
+    expect(seed).toContain('"Cosmos DB Built-in Data Contributor"');
+    expect(seed).toContain("az cosmosdb sql role assignment delete");
+    for (const output of ["cosmosEndpoint", "cosmosDatabaseName"]) {
+      expect(seed, output).toContain(`properties.outputs.${output}.value`);
+    }
+    expect(seed).not.toMatch(/COSMOS_KEY=[^\s`]/);
+    expect(seed).not.toMatch(/az cosmosdb keys/);
+  });
+
   it("F-03 AC-047 contains no subscription, tenant or client id", () => {
     expect(guid.test("id 0b5c6d2e-1f3a-4b7c-9d8e-2a4f6c8e0b1d")).toBe(true);
     expect(readme).not.toMatch(guid);

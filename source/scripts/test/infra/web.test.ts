@@ -77,6 +77,9 @@ describe("F-03 web container app", () => {
       env: [
         { name: "PORT", value: "[string(variables('port'))]" },
         { name: "HOSTNAME", value: "0.0.0.0" },
+        { name: "COSMOS_ENDPOINT", value: "[parameters('cosmosEndpoint')]" },
+        { name: "COSMOS_DATABASE", value: "[parameters('cosmosDatabase')]" },
+        { name: "AZURE_CLIENT_ID", value: "[parameters('identityClientId')]" },
       ],
     });
     expect(body.scale).toEqual({ minReplicas: 1, maxReplicas: 1 });
@@ -97,6 +100,24 @@ describe("F-03 web container app", () => {
       type: "[createArray('Liveness', 'Readiness')[copyIndex('probes')]]",
       httpGet: { path: "/api/health", port: "[variables('port')]" },
     });
+  });
+
+  it("F-07 AC-029 the app reaches Cosmos DB with its own identity's client id, never a key", () => {
+    const deployment = (name: string) =>
+      `reference(resourceId('Microsoft.Resources/deployments', '${name}'), '2025-04-01')`;
+    expect(passed["cosmosEndpoint"]?.value).toBe(
+      `[${deployment("cosmos")}.outputs.endpoint.value]`,
+    );
+    expect(passed["cosmosDatabase"]?.value).toBe(
+      `[${deployment("cosmos")}.outputs.databaseName.value]`,
+    );
+    expect(passed["identityClientId"]?.value).toBe(
+      `[${deployment("identities")}.outputs.webClientId.value]`,
+    );
+    // No key, no operator sign-in and no way to read a key: the module never touches the account itself.
+    expect(JSON.stringify(nested)).not.toContain("COSMOS_KEY");
+    expect(JSON.stringify(nested)).not.toContain("COSMOS_AUTH");
+    expect(JSON.stringify(nested)).not.toContain("Microsoft.DocumentDB");
   });
 
   it("F-03 AC-015 multiple revisions, at most five inactive kept, traffic on the live revision", () => {

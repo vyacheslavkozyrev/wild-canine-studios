@@ -19,6 +19,15 @@ param registryLoginServer string
 @description('Key Vault URI, ending with a slash.')
 param vaultUri string
 
+@description('Client id of the web identity, which signs in to Cosmos DB.')
+param identityClientId string
+
+@description('Cosmos DB endpoint.')
+param cosmosEndpoint string
+
+@description('Name of the Cosmos DB database.')
+param cosmosDatabase string
+
 @description('Apex domain of the site; www is bound beside it.')
 param domain string
 
@@ -123,6 +132,10 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployed) {
           env: [
             { name: 'PORT', value: string(port) }
             { name: 'HOSTNAME', value: '0.0.0.0' }
+            // Cosmos DB with the managed identity (F-07 AC-029); keys are off, so no COSMOS_KEY.
+            { name: 'COSMOS_ENDPOINT', value: cosmosEndpoint }
+            { name: 'COSMOS_DATABASE', value: cosmosDatabase }
+            { name: 'AZURE_CLIENT_ID', value: identityClientId }
           ]
           probes: [
             for type in ['Liveness', 'Readiness']: {

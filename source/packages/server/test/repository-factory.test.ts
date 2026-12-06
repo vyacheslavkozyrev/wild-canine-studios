@@ -27,6 +27,21 @@ describe("F-07 AC-009 Cosmos DB settings from the environment", () => {
     });
   });
 
+  it("F-07 AC-009 uses the Azure CLI sign-in only when COSMOS_AUTH opts in", () => {
+    expect(
+      cosmosSettingsFromEnv({
+        COSMOS_ENDPOINT: azure.COSMOS_ENDPOINT,
+        COSMOS_DATABASE: "wcs",
+        COSMOS_AUTH: "azure-cli",
+      }),
+    ).toEqual({
+      endpoint: azure.COSMOS_ENDPOINT,
+      host: "wcs-cosmos.documents.azure.com",
+      database: "wcs",
+      auth: { kind: "azureCli" },
+    });
+  });
+
   it.each([
     ["localhost", "http://localhost:8081"],
     ["127.0.0.1", "https://127.0.0.1:8081/"],
@@ -73,6 +88,16 @@ describe("F-07 AC-009 Cosmos DB settings from the environment", () => {
       "AZURE_CLIENT_ID",
     ],
     [
+      "a sign-in other than azure-cli",
+      { ...azure, COSMOS_AUTH: STAND_IN },
+      "COSMOS_AUTH",
+    ],
+    [
+      "the Azure CLI sign-in beside an emulator key",
+      { ...emulator, COSMOS_AUTH: "azure-cli" },
+      "COSMOS_AUTH",
+    ],
+    [
       "a key for an Azure endpoint",
       { ...azure, COSMOS_KEY: STAND_IN },
       "COSMOS_KEY",
@@ -103,6 +128,11 @@ describe("F-07 AC-009 Cosmos DB settings from the environment", () => {
 describe("F-07 AC-009 repositories from the environment", () => {
   it.each([
     ["the managed identity", azure, "wcs-cosmos.documents.azure.com"],
+    [
+      "the Azure CLI sign-in",
+      { ...azure, AZURE_CLIENT_ID: "", COSMOS_AUTH: "azure-cli" },
+      "wcs-cosmos.documents.azure.com",
+    ],
     ["the emulator key", emulator, "localhost"],
   ])(
     "F-07 AC-009 builds every repository with %s, without a request",

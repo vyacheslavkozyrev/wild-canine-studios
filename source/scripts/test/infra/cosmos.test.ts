@@ -55,7 +55,7 @@ const prefixes = [
 ];
 
 describe("F-03 Cosmos DB", () => {
-  it("F-03 AC-028 the NoSQL account is on the free tier, capped at the free 1000 RU/s, with keys off", () => {
+  it("F-03 AC-028 F-07 AC-028 the NoSQL account is on the free tier, capped at the free 1000 RU/s, with keys off", () => {
     expect(ofType(template, accountType)).toHaveLength(1);
     expect(account?.["kind"]).toBe("GlobalDocumentDB");
     expect(variables["freeThroughput"]).toBe(1000);
@@ -82,7 +82,33 @@ describe("F-03 Cosmos DB", () => {
       resource: { id: "[parameters('databaseName')]" },
       options: { throughput: freeThroughput },
     });
-    expect(ofType(template, `${databaseType}/containers`)).toEqual([]);
+  });
+
+  it("F-07 AC-028 the content, catalog and portfolio containers share the database's throughput", () => {
+    expect(variables["containers"]).toEqual([
+      { id: "content", partitionKey: "/type" },
+      { id: "catalog", partitionKey: "/type" },
+      { id: "portfolio", partitionKey: "/id" },
+    ]);
+    const containers = ofType(template, `${databaseType}/containers`);
+    expect(containers).toHaveLength(1);
+    const [container] = containers;
+    expect(container?.["copy"]).toMatchObject({
+      count: "[length(variables('containers'))]",
+    });
+    expect(container?.name).toBe(
+      `[format('{0}/{1}/{2}', ${accountName}, parameters('databaseName'), variables('containers')[copyIndex()].id)]`,
+    );
+    // No `options`: a container with throughput of its own would bill beyond the free tier.
+    expect(container?.properties).toEqual({
+      resource: {
+        id: "[variables('containers')[copyIndex()].id]",
+        partitionKey: {
+          paths: ["[variables('containers')[copyIndex()].partitionKey]"],
+          kind: "Hash",
+        },
+      },
+    });
   });
 
   it("F-03 AC-028 the account name is valid for Azure for every allowed prefix", () => {
@@ -131,7 +157,7 @@ describe("F-03 Cosmos DB", () => {
     expect(retentionMinutes / interval).toBe(2);
   });
 
-  it("F-03 AC-030 web and jobs get the built-in data contributor role, scoped to the account", () => {
+  it("F-03 AC-030 F-07 AC-029 web and jobs get the built-in data contributor role, scoped to the account", () => {
     expect(moduleParameters["dataPrincipalIds"]?.value).toEqual([
       webPrincipal,
       jobsPrincipal,

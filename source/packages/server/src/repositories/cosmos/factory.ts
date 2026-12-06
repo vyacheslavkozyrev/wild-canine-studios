@@ -1,5 +1,5 @@
 import { CosmosClient } from "@azure/cosmos";
-import { ManagedIdentityCredential } from "@azure/identity";
+import { AzureCliCredential, ManagedIdentityCredential } from "@azure/identity";
 import type { Repositories } from "../types";
 import {
   createCosmosPageTextRepository,
@@ -13,14 +13,21 @@ import { COSMOS_CONTAINERS, cosmosDatabase } from "./sdk";
 
 // The one place that builds the repositories from the environment (F-07
 // AC-009, D1): Cosmos DB with the app's managed identity in Azure, and with a
-// key only for the local emulator. An error names the variable, never a value.
+// key only for the local emulator. An operator seeding the develop database
+// from a laptop opts in with `COSMOS_AUTH=azure-cli` (their `az login` and a
+// data role on the account, infra/README.md). An error names the variable,
+// never a value.
 
 export type Environment = Readonly<Record<string, string | undefined>>;
 
-/** How the client signs in: the managed identity, or the emulator's key. */
+/** How the client signs in: the managed identity, the Azure CLI sign-in, or the emulator's key. */
 export type CosmosAuth =
   | { readonly kind: "managedIdentity"; readonly clientId: string }
+  | { readonly kind: "azureCli" }
   | { readonly kind: "emulatorKey"; readonly key: string };
+
+/** The value of `COSMOS_AUTH` that selects the Azure CLI sign-in. */
+const AZURE_CLI = "azure-cli";
 
 export interface CosmosSettings {
   readonly endpoint: string;
@@ -55,6 +62,10 @@ export function cosmosSettingsFromEnv(env: Environment): CosmosSettings {
     throw new Error("COSMOS_ENDPOINT is not a URL");
   }
   const key = read(env, "COSMOS_KEY");
+  const auth = read(env, "COSMOS_AUTH");
+  if (key !== undefined && auth !== undefined) {
+    throw new Error("COSMOS_AUTH and COSMOS_KEY cannot both be set");
+  }
   if (key !== undefined) {
     if (!EMULATOR_HOSTS.includes(host)) {
       throw new Error(
@@ -62,6 +73,12 @@ export function cosmosSettingsFromEnv(env: Environment): CosmosSettings {
       );
     }
     return { endpoint, host, database, auth: { kind: "emulatorKey", key } };
+  }
+  if (auth !== undefined) {
+    if (auth !== AZURE_CLI) {
+      throw new Error(`COSMOS_AUTH accepts only ${AZURE_CLI}`);
+    }
+    return { endpoint, host, database, auth: { kind: "azureCli" } };
   }
   const clientId = required(env, "AZURE_CLIENT_ID");
   return {
@@ -93,9 +110,10 @@ export function repositoriesFromEnv(env: Environment): CosmosRepositories {
         })
       : new CosmosClient({
           endpoint,
-          aadCredentials: new ManagedIdentityCredential({
-            clientId: auth.clientId,
-          }),
+          aadCredentials:
+            auth.kind === "azureCli"
+              ? new AzureCliCredential()
+              : new ManagedIdentityCredential({ clientId: auth.clientId }),
         });
   const db = cosmosDatabase(client.database(database));
   return {
