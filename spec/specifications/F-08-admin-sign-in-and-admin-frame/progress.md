@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 49 criteria (45 auto, 4 device; 50 with AC-050 added at UX); decisions D1–D8; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
-| Build    | 🔄 In Progress | 2026-12-06 | 13 of 24 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 14 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -38,6 +38,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T011 | Admin frame: top bar, side navigation and the section list | 0 blockers, 1 suggestion fixed, 1 deferred; 1 warning moved to T013 (Amendment) | 3441 passed (103 files) |
 | T012 | Admin phone menu | 0 blockers, 2 warnings and 1 suggestion fixed | 3455 passed (104 files) |
 | T013 | Dashboard, sections not built yet, and the frame's return-to path | 0 blockers, 1 warning and 3 suggestions fixed | 3499 passed (106 files) |
+| T014 | Admin routes for studio settings and page texts | 0 blockers, 0 warnings, 2 suggestions fixed, 1 deferred | 3524 passed (108 files) |
 
 ---
 
@@ -54,6 +55,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T009 `source/apps/web/test/admin-messages.test.tsx:250` (AC-012 no-store): proven through the layout's `dynamic = "force-dynamic"` only, not the response header; a page under `app/admin/` exists from T010, so the header belongs to that task's tests or Verify.
 - T011 WARNING, unresolved `source/apps/web/app/admin/(frame)/layout.tsx:17`: the layout calls `requireAdminPage("/admin")` because a layout is not told the path; it renders in parallel with its page, so a visitor with no session may land on sign-in with `returnTo=/admin` instead of the page asked for (AC-004, AC-008). Fix chosen by the orchestrator: `proxy.ts` also matches `/admin` and, for those paths only, forwards the request with a header holding pathname + search (no language handling, no redirect); the layout reads it with `headers()` through `safeReturnTo`. Not applied: about 45 more lines take T011 past the 650-line guard (647 now), and T008's AC-013 tests assert the proxy matcher skips `/admin`, so they would have to be rewritten as behaviour tests. Proposal: amend T013 (the first pages under `(frame)`, and AC-008's guard test) to carry it.
 - T011 `source/apps/web/admin/sections.ts:13` (`ADMIN_ROOT_PATH`) and `source/apps/web/auth/guard.ts:34` (`ADMIN_ROOT`): the same `/admin` constant twice; the guard could import it, but `guard.ts` is outside T011's file list and the task is at its size limit.
+- T014 `source/apps/web/app/api/admin/content/pages/[id]/route.ts:16` (`isPageTextId`): the same guard as F-07's `source/apps/web/app/api/pages/[id]/route.ts:9`; `core` could export one, but that touches `core` and the F-07 route, outside T014's file list.
 
 ---
 

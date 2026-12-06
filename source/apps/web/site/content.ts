@@ -22,15 +22,23 @@ import { unstable_cache } from "next/cache";
 // Server code only. The repositories are built from the environment on the
 // first read, never at import, so `next build` needs no `COSMOS_*` variable.
 
+let repositories: Repositories | undefined;
 let reader: ContentReader | undefined;
 
-/** Reads from `repositories` from now on (the tests' in-memory ones). */
-export function setContentRepositories(repositories: Repositories): void {
-  reader = createContentReader(repositories);
+/** Reads from `stored` from now on (the tests' in-memory ones). */
+export function setContentRepositories(stored: Repositories): void {
+  repositories = stored;
+  reader = createContentReader(stored);
+}
+
+/** The repositories the pages and the admin routes share (F-08 AC-042). */
+export function contentRepositories(): Repositories {
+  repositories ??= repositoriesFromEnv(process.env).repositories;
+  return repositories;
 }
 
 function contentReader(): ContentReader {
-  reader ??= createContentReader(repositoriesFromEnv(process.env).repositories);
+  reader ??= createContentReader(contentRepositories());
   return reader;
 }
 
