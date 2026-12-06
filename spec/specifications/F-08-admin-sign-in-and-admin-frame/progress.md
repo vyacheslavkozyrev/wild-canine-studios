@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 49 criteria (45 auto, 4 device; 50 with AC-050 added at UX); decisions D1–D8; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
-| Build    | 🔄 In Progress | 2026-12-06 | 14 of 24 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 15 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -39,6 +39,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T012 | Admin phone menu | 0 blockers, 2 warnings and 1 suggestion fixed | 3455 passed (104 files) |
 | T013 | Dashboard, sections not built yet, and the frame's return-to path | 0 blockers, 1 warning and 3 suggestions fixed | 3499 passed (106 files) |
 | T014 | Admin routes for studio settings and page texts | 0 blockers, 0 warnings, 2 suggestions fixed, 1 deferred | 3524 passed (108 files) |
+| T015 | Admin routes for policy versions | 0 blockers, 1 warning and 3 suggestions fixed | 3556 passed (109 files) |
 
 ---
 

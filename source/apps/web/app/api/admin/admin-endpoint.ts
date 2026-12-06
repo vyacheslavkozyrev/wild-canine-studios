@@ -1,5 +1,11 @@
-import type { DomainError } from "@wcs/core";
 import {
+  isPolicyVersionLabel,
+  type DomainError,
+  type PolicyDraftInput,
+  type PolicyId,
+} from "@wcs/core";
+import {
+  createAdminContentReader,
   createContentChanges,
   createContentReader,
   type ReadError,
@@ -7,6 +13,7 @@ import {
 import { withAdminRoute } from "../../../auth/guard";
 import { contentRepositories } from "../../../site/content";
 import { revalidateContent } from "../../../site/revalidate";
+import { isPolicyId } from "../public-endpoint";
 
 // What the admin routes share (F-08 AC-042, AC-043): the read and change
 // functions, the reading of a JSON body and the answers. A route checks the
@@ -23,12 +30,14 @@ export function adminJson(body: unknown, status = 200): Response {
   });
 }
 
-/** The read and change functions over the site's repositories; the changes
- * revalidate the public pages they touch (F-07 AC-013). */
+/** The read and change functions over the site's repositories, with the
+ * admin reader that also returns drafts (F-08 AC-040); the changes revalidate
+ * the public pages they touch (F-07 AC-013). */
 export function adminContent() {
   const repositories = contentRepositories();
   return {
     reader: createContentReader(repositories),
+    adminReader: createAdminContentReader(repositories),
     changes: createContentChanges(repositories, revalidateContent),
   };
 }
@@ -42,9 +51,17 @@ type Outcome =
   | { readonly ok: true; readonly value: unknown }
   | { readonly ok: false; readonly error: ReadError | DomainError };
 
+/** The codes of a rule that refuses a change to the stored versions (AC-043). */
+const CONFLICTS: readonly string[] = [
+  "draft_exists",
+  "not_a_draft",
+  "version_not_greater",
+];
+
 /**
  * The answer to a read or a change: 200 with the document; 404 for
- * `not_found`; 503 with the code alone for `unavailable` and
+ * `not_found`; 409 with the rule's code for a conflict with what is stored;
+ * 503 with the code alone for `unavailable` and
  * `invalid_document`, logged by document type and code; 400 with `core`'s
  * code and field path for refused input, never the value (AC-043).
  */
@@ -57,7 +74,8 @@ export function adminResult(outcome: Outcome): Response {
     return adminJson({ error: error.code }, 503);
   }
   const path = error.path === undefined ? {} : { path: error.path };
-  return adminJson({ error: error.code, ...path }, 400);
+  const status = CONFLICTS.includes(error.code) ? 409 : 400;
+  return adminJson({ error: error.code, ...path }, status);
 }
 
 export type JsonBody =
@@ -115,4 +133,49 @@ export function adminMethodNotAllowed(allow: string) {
   return withAdminRoute<unknown>(
     async () => new Response(null, { status: 405, headers: { Allow: allow } }),
   );
+}
+
+/** The path segments of a policy route: `[id]` and, below it, `[version]`. */
+export interface PolicyContext {
+  readonly params: Promise<{ id: string; version?: string }>;
+}
+
+export type PolicyTarget =
+  | { readonly ok: true; readonly policyId: PolicyId; readonly version: string }
+  | { readonly ok: false; readonly response: Response };
+
+/**
+ * The policy and version a route names (`version` is empty on the versions
+ * route, which has no `[version]` segment); an unknown policy, or a segment
+ * that is not a version label, is a 404 without a read (AC-043).
+ */
+export async function policyTarget(
+  context: PolicyContext,
+): Promise<PolicyTarget> {
+  const { id, version = "" } = await context.params;
+  const known =
+    isPolicyId(id) && (version === "" || isPolicyVersionLabel(version));
+  if (!known) {
+    return { ok: false, response: adminJson({ error: "not_found" }, 404) };
+  }
+  return { ok: true, policyId: id, version };
+}
+
+/**
+ * A draft as the body gives it, picked by name: the policy comes from the
+ * path, and `core` checks every field before the write (AC-042).
+ */
+export function policyDraftInput(
+  policyId: PolicyId,
+  version: unknown,
+  body: Readonly<Record<string, unknown>>,
+): PolicyDraftInput {
+  // Only the shape is known here: `createDraft` and `editDraft` validate it.
+  return {
+    policyId,
+    version,
+    legalReview: body.legalReview,
+    title: body.title,
+    body: body.body,
+  } as PolicyDraftInput;
 }

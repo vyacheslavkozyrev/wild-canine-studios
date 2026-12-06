@@ -50,6 +50,7 @@ const apiRoot = "app/api/admin";
 /** The value each dynamic segment is called with. */
 const segmentValues: Readonly<Record<string, string>> = {
   id: "home",
+  version: "v0.1",
 };
 
 const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] as const;
@@ -82,11 +83,14 @@ async function snapshot() {
 }
 
 describe("F-08 AC-009 every admin route is guarded", () => {
-  it("F-08 AC-009 finds the studio settings and page text routes", () => {
+  it("F-08 AC-009 finds the studio settings, page text and policy routes", () => {
     expect(routeFiles.map((file) => file.replaceAll("\\", "/"))).toEqual(
       expect.arrayContaining([
         "content/studio/route.ts",
         "content/pages/[id]/route.ts",
+        "content/policies/[id]/route.ts",
+        "content/policies/[id]/[version]/route.ts",
+        "content/policies/[id]/[version]/publish/route.ts",
       ]),
     );
   });
