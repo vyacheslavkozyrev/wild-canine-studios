@@ -19,6 +19,7 @@ export * from "./studio";
 export * from "./content";
 export * from "./content-documents";
 export * from "./policy-versions";
+export * from "./admin";
 export * from "./catalog-documents";
 export * from "./schemas/signature";
 export * from "./schemas/booking-request";
