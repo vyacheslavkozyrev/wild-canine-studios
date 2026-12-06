@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 49 criteria (45 auto, 4 device; 50 with AC-050 added at UX); decisions D1–D8; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
-| Build    | 🔄 In Progress | 2026-12-06 | 9 of 24 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 10 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -34,6 +34,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T007 | Admin guard for pages and routes (620 lines, within the amended size guard) | 0 blockers, 3 warnings and 2 suggestions fixed, 1 deferred | 3305 passed (100 files) |
 | T008 | Admin area outside the language routing; robots and sitemap | 0 blockers, 1 warning and 1 suggestion fixed | 3319 passed (100 files) |
 | T009 | Admin root layout, admin message file and the admin rewrite exception | 0 blockers, 1 warning fixed, 2 suggestions deferred | 3351 passed (101 files) |
+| T010 | Sign-in page and the not-set-up page | 0 blockers, 1 warning and 1 suggestion fixed | 3390 passed (102 files) |
 
 ---
 

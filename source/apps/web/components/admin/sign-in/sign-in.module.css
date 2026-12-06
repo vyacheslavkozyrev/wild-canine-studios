@@ -1,0 +1,142 @@
+/* Admin sign-in page (F-08 screens 01 desktop, 02 phone), mobile first. */
+
+.page {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  /* 96 px above the card on a phone (screen 02). */
+  padding: 96px 18px calc(var(--space) * 6);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  /* The 480 px card of screen 01. */
+  max-width: 480px;
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  text-align: center;
+}
+
+.mark {
+  margin-bottom: calc(var(--space) * 2);
+}
+
+.studio {
+  margin-bottom: var(--space);
+  font-family: var(--font-display);
+  /* The 24 px studio name of screens 01 and 02. */
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.title {
+  margin-bottom: calc(var(--space) * 3);
+  font-size: var(--text-xl);
+}
+
+.info,
+.error {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  width: 100%;
+  /* The 48 px band of screen 01: 12 px above and below a 24 px line. */
+  padding: 12px calc(var(--space) * 2) 12px calc(var(--space) * 2.5);
+  border-left: 4px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.info {
+  background: var(--forest-tint);
+  color: var(--forest);
+}
+
+.error {
+  background: var(--error-tint);
+  color: var(--error);
+}
+
+.icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  /* The 18 px round icon of screens 01 and 02. */
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* The icon's sign drawn by the stylesheet, so the band reads only its text. */
+.icon::before {
+  color: var(--paper);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.info .icon::before {
+  content: "i";
+}
+
+.error .icon::before {
+  content: "!";
+}
+
+.intro {
+  margin: calc(var(--space) * 2) 0 calc(var(--space) * 3);
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+.google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 1.5);
+  width: 100%;
+  /* The 48 px pill of screens 01 and 02. */
+  min-height: 48px;
+  padding: 0 calc(var(--space) * 3);
+  border: 1.5px solid var(--bark);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  /* The 16 px label of screens 01 and 02. */
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.google:hover {
+  background: var(--sand);
+}
+
+.googleIcon {
+  flex: none;
+  /* A 24 px box around the 22 px circle of screens 01 and 02. */
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@media (min-width: 1024px) {
+  .page {
+    /* 160 px above the card on the desktop (screen 01). */
+    padding-top: 160px;
+  }
+}

@@ -1,6 +1,7 @@
 import { adminSignInDecision } from "@wcs/core";
 import type { AuthOptions, LoggerInstance } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
+import { ADMIN_SIGN_IN_PATH } from "./paths";
 
 /** The variables without which nobody can sign in (F-08 AC-005). */
 export const ADMIN_AUTH_VARIABLES = [
@@ -36,8 +37,7 @@ const DAY_SECONDS = 24 * 60 * 60;
 export const SESSION_MAX_AGE_SECONDS = 30 * DAY_SECONDS;
 export const SESSION_UPDATE_AGE_SECONDS = DAY_SECONDS;
 
-/** The admin sign-in page; Auth.js's sign-in and error pages (AC-003). */
-export const ADMIN_SIGN_IN_PATH = "/admin/sign-in";
+export { ADMIN_SIGN_IN_PATH };
 
 /** Auth.js's own default address when `AUTH_URL` is not set (local runs). */
 const LOCAL_URL = "http://localhost:3000";

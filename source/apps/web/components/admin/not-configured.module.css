@@ -1,0 +1,55 @@
+/* Admin error page while sign-in is not set up (F-08 screen 21). */
+
+.page {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  /* The phone margins of the sign-in page (screen 02). */
+  padding: 96px 18px calc(var(--space) * 6);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  /* The 400 px card of screen 21. */
+  max-width: 400px;
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  text-align: center;
+}
+
+.mark {
+  margin-bottom: calc(var(--space) * 3);
+}
+
+.title {
+  margin-bottom: calc(var(--space) * 2);
+  /* The 28 px heading of screen 21. */
+  font-size: 1.75rem;
+}
+
+.text {
+  margin-bottom: calc(var(--space) * 3);
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  /* A 44 px touch target below 1024 px. */
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .page {
+    /* 200 px above the card on the desktop (screen 21). */
+    padding-top: 200px;
+  }
+}
