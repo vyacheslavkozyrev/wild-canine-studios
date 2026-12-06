@@ -1,0 +1,108 @@
+/* The dashboard and the page of a section not built yet (F-08 screens 03, 04
+   and 06), mobile first: shortcuts in one column, three from 1024 px. */
+
+.greeting {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.875rem; /* The 30 px phone page title of screen 04. */
+  font-weight: 600;
+}
+
+.intro {
+  margin: var(--space) 0 0;
+  color: var(--bark-soft);
+}
+
+.shortcuts {
+  display: grid;
+  gap: 12px; /* Cards 12 px apart on a phone (screen 04). */
+  margin: calc(var(--space) * 3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card,
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--space) / 2);
+  height: 100%;
+  padding: 18px calc(var(--space) * 2.5); /* 18 px above (screens 03, 04). */
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--bark);
+  text-decoration: none;
+}
+
+.card {
+  min-height: 108px; /* The 108 px cards of screen 04, 112 px on desktop. */
+}
+
+.notice {
+  margin-top: calc(var(--space) * 3);
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem; /* The 20 px card titles of the legend. */
+  font-weight: 600;
+}
+
+.description {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: 0.875rem; /* The 14 px descriptions of screens 03 and 04. */
+}
+
+.status,
+.open {
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.status {
+  color: var(--bark-soft);
+}
+
+.open {
+  color: var(--forest);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.notice .description {
+  font-size: var(--text-sm); /* 15 px on screen 06. */
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* A 44 px touch target below 1024 px. */
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .greeting {
+    font-size: 2.25rem; /* The 36 px desktop page title of the legend. */
+  }
+
+  .intro {
+    font-size: var(--text-md);
+  }
+
+  .shortcuts {
+    /* Three cards a row, 24 px apart (screen 03). */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--space) * 3);
+    margin-top: calc(var(--space) * 6);
+  }
+
+  .card {
+    min-height: 112px;
+  }
+}

@@ -28,6 +28,28 @@
       "reviews": "Reviews",
       "content": "Content"
     },
+    "Dashboard": {
+      "greeting": "Hello, {name}",
+      "greetingNoName": "Hello",
+      "intro": "Choose what to work on.",
+      "notAvailable": "Not available yet",
+      "open": "Open →",
+      "descriptions": {
+        "requests": "Booking requests to approve or decline",
+        "sessions": "Booked sessions, galleries and uploads",
+        "holidays": "Holiday mini sessions and their slots",
+        "portfolio": "Portfolio photos, captions and filters",
+        "services": "Services, lengths and prices",
+        "referrals": "Referrers, codes and what each is owed",
+        "reviews": "Client reviews to publish or remove",
+        "content": "Studio settings, page texts and policies"
+      }
+    },
+    "NotAvailable": {
+      "title": "This section isn't available yet.",
+      "text": "It will be added in a later update of the admin area.",
+      "back": "← Back to the dashboard"
+    },
     "SignIn": {
       "title": "Admin sign-in",
       "intro": "For the studio's photographer only.",

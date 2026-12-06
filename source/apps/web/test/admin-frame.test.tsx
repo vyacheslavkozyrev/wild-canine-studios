@@ -29,6 +29,14 @@ vi.mock("next/navigation", async (importOriginal) => ({
   usePathname: () => navigation.pathname,
 }));
 vi.mock("next-auth/next", () => ({ getServerSession: vi.fn() }));
+// The path and query the proxy hands to the frame layout (AC-004).
+const request = vi.hoisted(() => ({ asked: null as string | null }));
+vi.mock("next/headers", () => ({
+  headers: async () =>
+    new Headers(
+      request.asked === null ? {} : { "x-admin-path": request.asked },
+    ),
+}));
 vi.mock("next-auth/react", () => ({ signOut: vi.fn() }));
 
 const readSession = vi.mocked(getServerSession);
@@ -53,6 +61,7 @@ beforeEach(() => {
   // The guard writes NEXTAUTH_URL; undone after each test.
   vi.stubEnv("NEXTAUTH_URL", undefined);
   navigation.pathname = "/admin";
+  request.asked = null;
   readSession.mockResolvedValue(session(env.ADMIN_EMAIL, "Timofey"));
 });
 
@@ -234,4 +243,21 @@ describe("F-08 the frame shows only for the admin session", () => {
       "/admin/sign-in?returnTo=%2Fadmin",
     );
   });
+
+  it.each([
+    ["/admin/portfolio", "%2Fadmin%2Fportfolio"],
+    ["/admin/content?tab=pages", "%2Fadmin%2Fcontent%3Ftab%3Dpages"],
+    ["//elsewhere.example/admin", "%2Fadmin"],
+    ["/services", "%2Fadmin"],
+    ["/admin/sign-in", "%2Fadmin"],
+  ])(
+    "F-08 AC-004 AC-008 keeps the asked-for %s as the return-to value only when it is an admin page",
+    async (asked, returnTo) => {
+      request.asked = asked;
+      readSession.mockResolvedValue(null);
+      expect(await redirectTarget(openFrame())).toBe(
+        `/admin/sign-in?returnTo=${returnTo}`,
+      );
+    },
+  );
 });

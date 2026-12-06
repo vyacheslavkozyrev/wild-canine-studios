@@ -10,6 +10,7 @@ import { relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
+import { ADMIN_PATH_HEADER } from "../auth/paths";
 import nextConfig from "../next.config";
 import { config, proxy } from "../proxy";
 
@@ -109,22 +110,55 @@ describe("F-05 language routing", () => {
 describe("F-08 the admin area outside the language routing", () => {
   it.each([
     "/admin",
-    "/admin/",
     "/admin/sign-in",
     "/admin/sign-in?returnTo=%2Fadmin%2Fcontent",
+    "/admin/portfolio",
     "/admin/content/policies/privacy/v0.2",
-  ])("F-08 AC-013 the proxy leaves %s alone", (url) => {
+    "/admin/content?tab=pages&x=1",
+  ])(
+    "F-08 AC-013 AC-004 leaves %s alone (no language, no redirect) and hands its path and query to the frame",
+    async (path) => {
+      const response = await proxy(request(path));
+      expect(response.status).toBeLessThan(300);
+      expect(getRedirectUrl(response)).toBeNull();
+      expect(isRewrite(response)).toBe(false);
+      expect(servedLocale(response)).toBeNull();
+      expect(response.headers.get("set-cookie")).toBeNull();
+      expect(
+        response.headers.get(`x-middleware-request-${ADMIN_PATH_HEADER}`),
+      ).toBe(path);
+    },
+  );
+
+  it("F-08 AC-004 replaces a path header the browser sent itself", async () => {
+    const sent = new NextRequest(`${site}/admin/reviews`, {
+      headers: { [ADMIN_PATH_HEADER]: "https://elsewhere.example" },
+    });
+    const response = await proxy(sent);
+    expect(
+      response.headers.get(`x-middleware-request-${ADMIN_PATH_HEADER}`),
+    ).toBe("/admin/reviews");
+  });
+
+  it.each([
+    "/admin",
+    "/admin/",
+    "/admin/sign-in",
+    "/admin/content/policies/privacy/v0.2",
+  ])("F-08 AC-004 the proxy runs on %s", (url) => {
     expect(unstable_doesMiddlewareMatch({ config, nextConfig, url })).toBe(
-      false,
+      true,
     );
   });
 
   it.each(["/administrator", "/admins", "/es/admin", "/es/admin/content"])(
-    "F-08 AC-013 the proxy still handles %s (only the /admin segment is skipped)",
-    (url) => {
-      expect(unstable_doesMiddlewareMatch({ config, nextConfig, url })).toBe(
-        true,
-      );
+    "F-08 AC-013 %s is not the admin area: the language routing handles it",
+    async (path) => {
+      const response = await proxy(request(path));
+      expect(
+        response.headers.get(`x-middleware-request-${ADMIN_PATH_HEADER}`),
+      ).toBeNull();
+      expect(servedLocale(response)).not.toBeNull();
     },
   );
 
