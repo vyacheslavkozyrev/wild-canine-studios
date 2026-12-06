@@ -86,6 +86,11 @@ function cached<Args extends string[], T>(
   };
 }
 
+/** The studio settings as stored now, never cached: the admin form edits
+ * them (F-08 AC-026, AC-044). */
+export const storedStudioSettings = () =>
+  valueOf(contentReader().studioSettings());
+
 export const studioSettings = cached(
   "studioSettings",
   () => [STUDIO_TAG],

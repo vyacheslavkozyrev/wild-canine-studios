@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 49 criteria (45 auto, 4 device; 50 with AC-050 added at UX); decisions D1–D8; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
-| Build    | 🔄 In Progress | 2026-12-06 | 17 of 24 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 18 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -42,6 +42,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T015 | Admin routes for policy versions | 0 blockers, 1 warning and 3 suggestions fixed | 3556 passed (109 files) |
 | T016 | Shared admin form pieces and the save hook | 0 blockers, 0 warnings, 1 suggestion fixed, 1 deferred | 3586 passed (110 files) |
 | T017 | Leave without saving prompt and the browser's leave prompt | 0 blockers, 0 warnings, 1 suggestion fixed | 3605 passed (111 files) |
+| T018 | Content index and studio settings form | 0 blockers, 0 warnings, 3 suggestions fixed, 2 deferred | 3632 passed (113 files) |
 
 ---
 
@@ -60,6 +61,8 @@ _Review suggestions intentionally not applied, with the reason._
 - T011 `source/apps/web/admin/sections.ts:13` (`ADMIN_ROOT_PATH`) and `source/apps/web/auth/guard.ts:34` (`ADMIN_ROOT`): the same `/admin` constant twice; the guard could import it, but `guard.ts` is outside T011's file list and the task is at its size limit.
 - T014 `source/apps/web/app/api/admin/content/pages/[id]/route.ts:16` (`isPageTextId`): the same guard as F-07's `source/apps/web/app/api/pages/[id]/route.ts:9`; `core` could export one, but that touches `core` and the F-07 route, outside T014's file list.
 - T016 `source/apps/web/components/admin/form/message-band.tsx:16`: the band is a live region (`role="status"`) mounted together with its text, which some screen readers do not announce; a region kept mounted in the form with only its text changing would be, but that moves into each form (T018 onward) and T016 is at its size limit (no code lines may be added).
+- T018 `source/apps/web/app/admin/(frame)/content/studio/page.tsx:26`: the breadcrumb separator `›` is written in the component (`aria-hidden`, decorative); moving it to a CSS `::before` with `content: "›" / ""` adds about four lines, and T018 is at its size limit (648 lines, fixes may add none).
+- T018 `source/apps/web/test/admin-studio.test.tsx:190` (AC-029): the test proves the "Couldn't save" text but not that it sits above the save button; the order is fixed in `studio-form.tsx`, and an order assertion adds lines T018's size limit does not allow; Verify can check it.
 
 ---
 
@@ -87,3 +90,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: `plan.md` T018, T020, T021, T022
 **Reason**: T016 (shared admin form pieces) reached the size guard (641 lines, 399 code) after leaving out four pieces: the error summary of screen 09, the policy error messages, a one-line text input, and the phone footer of screen 20.
 **Impact**: each piece moves to the task that first uses it: error summary and text input → T018; `invalid_version`, `version_not_greater`, `draft_exists`, `unknown_field` → T020; phone footer → T021; `not_a_draft`, `invalid_legal_review` → T022.
+
+### Amendment — 2026-12-06 (T018)
+**Changed**: `plan.md` T020
+**Reason**: T018 reached the size guard (648 lines, 378 code) without screen 07's right-hand notes on the three Content cards.
+**Impact**: T020, which reads the policy list, adds them.

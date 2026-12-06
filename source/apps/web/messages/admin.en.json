@@ -64,12 +64,49 @@
       "publicSite": "The public site keeps working.",
       "viewSite": "View site"
     },
+    "Content": {
+      "intro": "What the public site says, in English and Spanish.",
+      "breadcrumb": "Breadcrumb",
+      "studio": {
+        "title": "Studio settings",
+        "description": "Name, email, phone, Instagram, service area"
+      },
+      "pages": {
+        "title": "Page texts",
+        "description": "Home, Services notes, About, FAQ, What to prepare, Contact"
+      },
+      "policies": {
+        "title": "Policies",
+        "description": "Versions of the eight policies: drafts and publishing"
+      }
+    },
+    "Studio": {
+      "back": "← Content",
+      "name": "Studio name",
+      "ownerFirstName": "Owner's first name",
+      "email": "Email",
+      "phone": "Phone",
+      "siteUrl": "Site address",
+      "siteUrlHint": "Starts with https://, no / at the end",
+      "instagramHandle": "Instagram handle",
+      "instagramHandleHint": "Without the @",
+      "serviceArea": "Service area",
+      "baseCity": "Town",
+      "baseState": "State",
+      "radiusMiles": "Radius in miles",
+      "radiusMilesHint": "Whole number",
+      "statement": {
+        "en": "Statement — English",
+        "es": "Statement — Spanish"
+      }
+    },
     "Form": {
       "optional": "(optional)",
       "save": "Save",
       "saving": "Saving…",
       "saved": "Saved. The site shows the change now.",
-      "failed": "Couldn't save. Please try again."
+      "failed": "Couldn't save. Please try again.",
+      "summary": "Please fix {count, plural, one {# field} other {# fields}}: {fields}."
     },
     "Unsaved": {
       "title": "Leave without saving?",
