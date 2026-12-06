@@ -1,0 +1,176 @@
+/* Admin frame (F-08 screen 03, legend "Frame"), mobile first: the top bar
+   and the navigation above the page, side by side from 1024 px. */
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space) calc(var(--space) * 2);
+  /* 64 px high (legend), 18 px phone margins. */
+  min-height: 64px;
+  padding: var(--space) 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  margin: 0;
+}
+
+.logoName {
+  font-family: var(--font-display);
+  /* The 19 px "Wild Canine" of screen 03. */
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tag {
+  padding: 2px calc(var(--space) * 1.5);
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--rust);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* 20–24 px between "View site", the name and "Sign out" (legend). */
+  gap: calc(var(--space) * 2.5);
+}
+
+.viewSite {
+  display: inline-flex;
+  align-items: center;
+  /* A 44 px touch target below 1024 px. */
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.name {
+  margin: 0;
+  /* The divider between "View site" and the name. */
+  padding-left: calc(var(--space) * 2.5);
+  border-left: 1px solid var(--line);
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.hiddenText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.signOut {
+  /* The 136 × 40 px outlined pill of screen 03; 44 px high below 1024 px. */
+  min-width: 136px;
+  min-height: 44px;
+  padding: 0 calc(var(--space) * 2.5);
+  border: 1.5px solid var(--bark);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.signOut:hover {
+  background: var(--sand);
+}
+
+.nav {
+  padding: var(--space) 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  /* Entries 44 px apart: 40 px boxes and 4 px between them (legend). */
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  /* 44 px touch targets below 1024 px, the 40 px boxes of screen 03 above. */
+  min-height: 44px;
+  padding: 0 calc(var(--space) * 2);
+  border-radius: var(--radius-sm);
+  color: var(--bark);
+  font-size: 1rem; /* The 16 px navigation of the legend. */
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  background: var(--sand);
+}
+
+.navLink[aria-current="page"] {
+  background: var(--sand);
+  color: var(--rust);
+  font-weight: 800;
+}
+
+.content {
+  padding: calc(var(--space) * 4) 18px calc(var(--space) * 6);
+}
+
+@media (min-width: 1024px) {
+  .frame {
+    display: grid;
+    min-height: 100vh;
+    /* The 248 px side navigation of the legend. */
+    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .topBar {
+    flex-wrap: nowrap;
+    grid-column: 1 / -1;
+    height: 64px;
+    padding: 0 calc(var(--space) * 3);
+  }
+
+  .signOut {
+    min-height: 40px;
+  }
+
+  .nav {
+    padding: 5px calc(var(--space) * 2);
+    border-right: 1px solid var(--line);
+    border-bottom: none;
+  }
+
+  .navLink {
+    min-height: 40px;
+  }
+
+  .content {
+    /* The page from x = 296, 928 px wide (legend). */
+    width: 100%;
+    max-width: calc(928px + var(--space) * 6 * 2);
+    padding: calc(var(--space) * 6);
+  }
+}

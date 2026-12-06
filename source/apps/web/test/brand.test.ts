@@ -415,3 +415,60 @@ describe("F-06 AC-042 colours of the public pages", () => {
     },
   );
 });
+
+describe("F-08 AC-021 colours of the admin area", () => {
+  const adminModules = [
+    "components/admin/frame/admin-frame.module.css",
+    "components/admin/sign-in/sign-in.module.css",
+    "components/admin/not-configured.module.css",
+  ];
+
+  // Text and background pairs of the admin screens (F-08 screens legend):
+  // text inherits bark and links forest (`globals.css`), on the cream page,
+  // the white top bar, navigation and cards, and the sand boxes.
+  const pairs: [string, string, string][] = [
+    ["--bark", "--cream", "page text"],
+    ["--bark", "--paper", "navigation entries, Sign out, cards"],
+    ["--bark", "--sand", "a navigation entry or a button on hover"],
+    ["--bark-soft", "--paper", "the Google name, the intro"],
+    ["--forest", "--paper", "View site, the links on a card"],
+    ["--rust", "--sand", "the Admin tag, the current section"],
+    ["--forest", "--forest-tint", "the signed-out message"],
+    ["--error", "--error-tint", "the refused and failed messages"],
+    ["--paper", "--forest", "the info icon's sign"],
+    ["--paper", "--error", "the error icon's sign"],
+  ];
+
+  it.each(pairs)("F-08 AC-021 %s on %s (%s) is at least 4.5:1", (fg, bg) => {
+    expect(contrast(token(fg), token(bg))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  /** The colour tokens set by `property` declarations of a module. */
+  function used(css: string, property: RegExp): string[] {
+    return [...stripComments(css).matchAll(/([\w-]+)\s*:\s*([^;{}]+);/g)]
+      .filter(([, name]) => property.test(name ?? ""))
+      .flatMap(([, , value]) =>
+        [...(value ?? "").matchAll(/var\((--[\w-]+)\)/g)].map(
+          (match) => match[1] ?? "",
+        ),
+      );
+  }
+
+  it.each(adminModules)(
+    "F-08 AC-021 every text and background colour of %s is in a checked pair, with no literal colour",
+    (module) => {
+      const css = read(join(webDir, module));
+      const text = new Set(pairs.map(([fg]) => fg));
+      const background = new Set(pairs.map(([, bg]) => bg));
+      expect(used(css, /^color$/).filter((name) => !text.has(name))).toEqual(
+        [],
+      );
+      expect(
+        used(css, /^background(-color)?$/).filter(
+          (name) => !background.has(name),
+        ),
+      ).toEqual([]);
+      expect(literalColours(css)).toEqual([]);
+    },
+  );
+});
