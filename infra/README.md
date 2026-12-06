@@ -98,8 +98,8 @@ The templates hold only the **names** of the secrets. The apps reference each on
 | `stripe-secret-key` | `web` | F-16 (Stripe deposit) |
 | `stripe-webhook-secret` | `web` | F-16 (verified Stripe webhook) |
 | `email-connection` | `web`, `jobs` (`EMAIL_CONNECTION`) | F-09 (email service) |
-| `auth-secret` | `web` | F-08 (admin sign-in) |
-| `auth-google-secret` | `web` (`AUTH_GOOGLE_SECRET`) | F-08 (admin sign-in, Google client secret) |
+| `auth-secret` | `web` (`AUTH_SECRET`) | F-08 ([Admin sign-in](#admin-sign-in)) |
+| `auth-google-secret` | `web` (`AUTH_GOOGLE_SECRET`) | F-08 ([Admin sign-in](#admin-sign-in), Google client secret) |
 
 To set a secret, read the value from a hidden prompt. `-o none` stops the CLI from printing the stored value back:
 
@@ -151,6 +151,32 @@ GitHub Actions signs in to Azure with OpenID Connect (OIDC). No client secret is
 You can also set them with the GitHub CLI, for example `gh variable set AZURE_RESOURCE_GROUP --body <rg>`.
 
 4. Add the repository **secret** `ADMIN_EMAIL` (F-08): Settings → Secrets and variables → Actions → Secrets. Its value is the email of the studio's Google account, the only one allowed into the admin area. It is not a secret of access, but it is personal, so it never goes in a committed file such as `main.bicepparam`; as a secret, GitHub masks it in the logs. The Deploy workflow hands it to `infra/scripts/deploy-web.sh`, which passes it to the template as `adminEmail`. Set it from a hidden prompt with `gh secret set ADMIN_EMAIL` (the CLI reads the value without echoing it). Until it is set, the app gets an empty `ADMIN_EMAIL` and the admin sign-in answers "not configured".
+
+## Admin sign-in
+
+The photographer signs in to the admin area (`/admin`, F-08) with the studio's Google account, and only with that account. The sign-in needs a Google OAuth client, which needs no Azure, so it also works locally. Do these steps once, signed in to the Google Cloud Console (`console.cloud.google.com`) with the studio's Google account.
+
+1. **Create the Google Cloud project.** Select a project → New project, named for example `wcs-admin`. It needs no billing account.
+2. **Set up the consent screen.** APIs & Services → OAuth consent screen: user type **"External"**, publishing status **"Testing"**. Add the studio's Google account as the only **test user**. In "Testing" only test users can sign in, and the app needs no Google verification.
+3. **Create the OAuth client.** APIs & Services → Credentials → Create credentials → OAuth client ID, application type **Web application**. Add every redirect URI the app returns to:
+   - `http://localhost:3000/api/auth/callback/google` for local runs;
+   - `https://<fqdn>/api/auth/callback/google`, the app's own address (`webFqdn` output), while `customDomains` is not yet `bound`;
+   - `https://<domain>/api/auth/callback/google` for the site (`https://wildcaninestudios.com/...`) once `customDomains` is `bound` (First deployment step 6).
+
+   Google then shows the **client ID** and the **client secret**. Copy the secret straight into `.env.local` and Key Vault (below); never paste it into a committed file, an issue or a chat.
+
+4. **Generate `AUTH_SECRET`,** the random secret that signs the session cookie: `openssl rand -base64 32`. Use one value locally and a different one in Azure.
+5. **Locally,** fill in the five sign-in variables in `source/apps/web/.env.local` (git-ignored; `source/apps/web/.env.example` lists them, empty): `ADMIN_EMAIL` the studio's Google account, `AUTH_SECRET` the generated secret, `AUTH_GOOGLE_ID` the client ID, `AUTH_GOOGLE_SECRET` the client secret, and `AUTH_URL` `http://localhost:3000`. Then `(cd source && npm run dev -w @wcs/web)` and open `http://localhost:3000/admin`.
+6. **In Azure,** each value comes from one place; none is typed into a parameter file except the client ID:
+   - `ADMIN_EMAIL`: the GitHub repository secret `ADMIN_EMAIL` ([GitHub setup](#github-setup) step 4);
+   - `AUTH_GOOGLE_ID`: `param authGoogleId` in `infra/main.bicepparam` (the client ID is not a secret); commit and push it;
+   - `AUTH_SECRET`: the Key Vault secret `auth-secret`;
+   - `AUTH_GOOGLE_SECRET`: the Key Vault secret `auth-google-secret`;
+   - `AUTH_URL`: set by the template from the site's address (`https://<fqdn>` before `customDomains` is `bound`, `https://<domain>` after).
+
+   Set the two Key Vault secrets from a hidden prompt as under [Secrets](#secrets), replacing their placeholders. While a value is missing or still a placeholder, nobody can sign in: an empty one makes the sign-in page answer "not configured".
+
+7. **Check it.** On the live site open `/admin` and sign in with the studio's account: the dashboard opens. Signing in with any other Google account is refused.
 
 ## Deploy and promote
 

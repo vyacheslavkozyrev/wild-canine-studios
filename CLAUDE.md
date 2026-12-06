@@ -44,7 +44,7 @@ Node.js 22 LTS or later (`source/.nvmrc`; `engine-strict` refuses older versions
 
 Local runs read the content from the Cosmos DB emulator in Docker (Linux vNext image, runs on ARM64). Copy `source/apps/web/.env.example` to `source/apps/web/.env.local` (git-ignored) and fill in the values there: `COSMOS_ENDPOINT=http://localhost:8081`, `COSMOS_DATABASE=wcs` and `COSMOS_KEY`, the emulator's well-known key from Microsoft's emulator documentation. The key goes only in `.env.local`, never in a committed file. `task-check.sh` does not need the emulator: its tests use the in-memory repositories.
 
-The admin sign-in (F-08) reads five more variables from `.env.local`: `ADMIN_EMAIL` (the one Google account allowed to sign in), `AUTH_SECRET` (a generated random secret), `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` (the Google OAuth client) and `AUTH_URL` (`http://localhost:3000` locally). Where each value comes from: the runbook step "Admin sign-in" in `infra/README.md`. The values go only in `.env.local`, never in a committed file.
+The admin sign-in (F-08) reads five more variables from `.env.local`: `ADMIN_EMAIL` (the one Google account allowed to sign in), `AUTH_SECRET` (a generated random secret), `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` (the Google OAuth client) and `AUTH_URL` (`http://localhost:3000` locally). Where each value comes from: the runbook step ["Admin sign-in"](infra/README.md#admin-sign-in) in `infra/README.md`. The values go only in `.env.local`, never in a committed file.
 
 ```
 az bicep install                       # Bicep for the infra tests (once, with the Azure CLI installed)

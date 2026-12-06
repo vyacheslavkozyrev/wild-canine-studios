@@ -33,6 +33,11 @@ const variables = readdirSync(workflowsDir)
   ])
   .map((match) => match[1] ?? "");
 
+/** The text of a `## ` section, up to the next `## ` heading. */
+function section(heading: string): string {
+  return readme.split(`\n## ${heading}\n`)[1]?.split("\n## ")[0] ?? "";
+}
+
 // base.test.ts already scans every file under infra/, this one included, for values
 // that look like a secret. The runbook adds one rule: no subscription, tenant or client
 // id pasted in (the commands read them from the CLI).
@@ -40,7 +45,7 @@ const guid =
   /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i;
 
 describe("F-03 infrastructure runbook", () => {
-  it("F-03 AC-047 has the seven sections in order", () => {
+  it("F-03 AC-047 F-08 AC-047 has the sections in order, Admin sign-in after GitHub setup", () => {
     const sections = [...readme.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
     expect(sections).toEqual([
       "Prerequisites",
@@ -48,6 +53,7 @@ describe("F-03 infrastructure runbook", () => {
       "DNS records",
       "Secrets",
       "GitHub setup",
+      "Admin sign-in",
       "Deploy and promote",
       "Costs",
     ]);
@@ -87,5 +93,95 @@ describe("F-03 infrastructure runbook", () => {
   it("F-03 AC-047 contains no subscription, tenant or client id", () => {
     expect(guid.test("id 0b5c6d2e-1f3a-4b7c-9d8e-2a4f6c8e0b1d")).toBe(true);
     expect(readme).not.toMatch(guid);
+  });
+});
+
+describe("F-08 infrastructure runbook: Admin sign-in", () => {
+  const signIn = section("Admin sign-in");
+  const repo = join(infraDir, "..");
+
+  it("F-08 AC-047 creates the Google Cloud project and a Web application OAuth client", () => {
+    for (const statement of [
+      "Google Cloud project",
+      "Google Cloud Console",
+      "OAuth client ID",
+      "**Web application**",
+    ]) {
+      expect(signIn, statement).toContain(statement);
+    }
+  });
+
+  it("F-08 AC-047 sets the consent screen to External in Testing with the studio account as test user", () => {
+    expect(signIn).toContain('**"External"**');
+    expect(signIn).toContain('**"Testing"**');
+    expect(signIn).toMatch(
+      /studio's Google account as the only \*\*test user\*\*/,
+    );
+  });
+
+  it("F-08 AC-047 lists the local, app-address and site redirect URIs", () => {
+    for (const uri of [
+      "`http://localhost:3000/api/auth/callback/google`",
+      "`https://<fqdn>/api/auth/callback/google`",
+      "`https://<domain>/api/auth/callback/google`",
+    ]) {
+      expect(signIn, uri).toContain(uri);
+    }
+  });
+
+  it("F-08 AC-047 puts the client ID, client secret, a generated AUTH_SECRET and ADMIN_EMAIL in .env.local locally", () => {
+    const local = signIn.split(/^5\. \*\*Locally,\*\*/m)[1]?.split(/^6\. /m)[0];
+    expect(local).toBeDefined();
+    for (const statement of [
+      "`source/apps/web/.env.local`",
+      "`ADMIN_EMAIL`",
+      "`AUTH_SECRET`",
+      "`AUTH_GOOGLE_ID` the client ID",
+      "`AUTH_GOOGLE_SECRET` the client secret",
+      "`AUTH_URL`",
+    ]) {
+      expect(local, statement).toContain(statement);
+    }
+    expect(signIn).toContain("`openssl rand -base64 32`");
+  });
+
+  it("F-08 AC-047 sends each value in Azure to its source: repository secret, main.bicepparam, Key Vault", () => {
+    const azure = signIn
+      .split(/^6\. \*\*In Azure,\*\*/m)[1]
+      ?.split(/^7\. /m)[0];
+    expect(azure).toBeDefined();
+    for (const statement of [
+      "`ADMIN_EMAIL`: the GitHub repository secret `ADMIN_EMAIL` ([GitHub setup](#github-setup) step 4)",
+      "`AUTH_GOOGLE_ID`: `param authGoogleId` in `infra/main.bicepparam`",
+      "`AUTH_SECRET`: the Key Vault secret `auth-secret`",
+      "`AUTH_GOOGLE_SECRET`: the Key Vault secret `auth-google-secret`",
+      "`AUTH_URL`: set by the template",
+    ]) {
+      expect(azure, statement).toContain(statement);
+    }
+    expect(section("GitHub setup")).toMatch(
+      /^4\. Add the repository \*\*secret\*\* `ADMIN_EMAIL`/m,
+    );
+    expect(readFileSync(join(infraDir, "main.bicepparam"), "utf8")).toMatch(
+      /^param authGoogleId = /m,
+    );
+  });
+
+  it("F-08 AC-047 lists the sign-in secrets in the Secrets table for F-08", () => {
+    const table = section("Secrets");
+    for (const name of ["auth-secret", "auth-google-secret"]) {
+      expect(table, name).toMatch(
+        new RegExp(`^\\| \`${name}\` \\| \`web\`.*\\| F-08 `, "m"),
+      );
+    }
+  });
+
+  it.each([
+    ["CLAUDE.md", "infra/README.md#admin-sign-in"],
+    ["spec/documents/architecture.md", "../../infra/README.md#admin-sign-in"],
+  ])("F-08 AC-047 %s links to the Admin sign-in heading", (file, link) => {
+    expect(readFileSync(join(repo, file), "utf8")).toContain(
+      `["Admin sign-in"](${link})`,
+    );
   });
 });
