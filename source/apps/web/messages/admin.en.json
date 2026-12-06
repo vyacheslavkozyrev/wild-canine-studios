@@ -69,15 +69,18 @@
       "breadcrumb": "Breadcrumb",
       "studio": {
         "title": "Studio settings",
-        "description": "Name, email, phone, Instagram, service area"
+        "description": "Name, email, phone, Instagram, service area",
+        "note": "Changed {date}"
       },
       "pages": {
         "title": "Page texts",
-        "description": "Home, Services notes, About, FAQ, What to prepare, Contact"
+        "description": "Home, Services notes, About, FAQ, What to prepare, Contact",
+        "note": "{count, plural, one {# text} other {# texts}}"
       },
       "policies": {
         "title": "Policies",
-        "description": "Versions of the eight policies: drafts and publishing"
+        "description": "Versions of the eight policies: drafts and publishing",
+        "note": "{count, plural, =0 {None under legal review} other {# under legal review}}"
       }
     },
     "Studio": {

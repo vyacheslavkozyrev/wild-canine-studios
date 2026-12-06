@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 49 criteria (45 auto, 4 device; 50 with AC-050 added at UX); decisions D1–D8; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
-| Build    | 🔄 In Progress | 2026-12-06 | 22 of 25 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 23 of 25 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -47,6 +47,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T020 | Policies list, versions page and new draft | 0 blockers, 2 warnings and 3 suggestions fixed | 3697 passed (115 files) |
 | T021 | Policy draft editor and read-only versions | 0 blockers, 0 warnings, 1 suggestion deferred | 3721 passed (116 files) |
 | T022 | Discard and publish confirmations | 0 blockers, 1 warning and 3 suggestions fixed, 1 deferred | 3744 passed (117 files) |
+| T025 | Content card notes | 0 blockers, 2 warnings and 1 suggestion fixed, 2 deferred | 3747 passed (117 files) |
 
 ---
 
@@ -70,6 +71,8 @@ _Review suggestions intentionally not applied, with the reason._
 - T019 `source/apps/web/components/admin/content/content.module.css:98,120` (`.table thead th`, `.tab`): the 14 px size has no token and is now written three times in this module (and once in `form.module.css`), where the styling rule asks for once; a `--text-14`-style token in `tokens.css` (or one shared selector) adds lines, and T019 is at its size limit (fixes may add none).
 - T021 `source/apps/web/components/admin/content/policy-read-only.tsx:25` (the `renderMarkdown` catch): the "preview failed" band of a read-only version whose body the renderer refuses has no test; a test with such a body adds about 15 lines, and T021 is at its size limit (fixes may add no net lines); Verify can check it.
 - T022 `source/apps/web/components/admin/form/unsaved-changes.tsx:126` (`LeaveDialog`): it duplicates `ConfirmDialog`'s scrim, focus and Escape handling; reusing `ConfirmDialog` means moving it from `content/` to `form/` and touching T017's file outside T022's plan line, so it is left for a later task.
+- T025 `source/apps/web/app/admin/(frame)/content/page.tsx:15` (`day`): the third copy of the "Dec 5, 2026" studio-time-zone formatter (also `content/pages/page.tsx:12`, `components/admin/content/policy-versions.tsx:23`); one shared formatter means touching files outside T025's plan line, so it is left for a later task.
+- T025 `source/apps/web/components/admin/content/content.module.css:87` (`.note`): one more 14 px literal in the module, the same gap as the T019 entry above; the shared token or selector belongs to that follow-up.
 
 ---
 

@@ -67,7 +67,7 @@
 
 .part::after {
   content: "›" / ""; /* Decorative: the link names the part. */
-  grid-area: 1 / 2 / 3 / 3;
+  grid-area: 1 / 2 / 4 / 3;
   align-self: center;
   color: var(--forest);
   font-size: var(--text-lg);
@@ -77,6 +77,15 @@
 .description {
   margin: 0;
   font-size: var(--text-sm);
+}
+
+/* The right-hand note of a part (screen 07): below the description on a
+   phone, its own column before the "›" from 1024 px. */
+.note {
+  margin-top: var(--space);
+  color: var(--bark-soft);
+  font-size: 0.875rem; /* 14 px on screen 07. */
+  font-weight: 700;
 }
 
 .form {
@@ -215,6 +224,21 @@
 
   .title {
     font-size: 2.25rem; /* The 36 px desktop page title of the legend. */
+  }
+
+  .part {
+    grid-template-columns: 1fr auto auto;
+    column-gap: calc(var(--space) * 2);
+  }
+
+  .part::after {
+    grid-area: 1 / 3 / 3 / 4;
+  }
+
+  .note {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    margin-top: 0;
   }
 
   .columns {

@@ -6,6 +6,8 @@ import {
   screen,
 } from "@testing-library/react";
 import { getServerSession } from "next-auth/next";
+import { POLICY_IDS } from "@wcs/core";
+import type { Repositories } from "@wcs/server";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -24,6 +26,7 @@ vi.mock("next-auth/next", () => ({ getServerSession: vi.fn() }));
 const texts = adminMessages.Admin;
 const studio = texts.Studio;
 const fetchMock = vi.fn<typeof fetch>();
+let repositories: Repositories;
 
 beforeEach(async () => {
   vi.stubEnv("ADMIN_EMAIL", "owner@example.com");
@@ -39,7 +42,7 @@ beforeEach(async () => {
   });
   fetchMock.mockReset();
   vi.stubGlobal("fetch", fetchMock);
-  await setLaunchContent();
+  repositories = await setLaunchContent();
 });
 
 afterEach(() => {
@@ -89,6 +92,81 @@ describe("F-08 AC-025 the Content section", () => {
       "Page texts /admin/content/pages",
       "Policies /admin/content/policies",
     ]);
+  });
+
+  /** Each part's title, then its right-hand note. */
+  const notes = () =>
+    [...screen.getByRole("list").querySelectorAll("a")].map(
+      (a) =>
+        `${a.querySelector("h2")?.textContent}: ${a.lastElementChild?.textContent}`,
+    );
+
+  it("F-08 AC-025 notes the settings' last change, the number of page texts and the policies under legal review", async () => {
+    await renderInAdmin(ContentPage());
+    expect(notes()).toEqual([
+      "Studio settings: Changed Dec 5, 2026",
+      "Page texts: 6 texts",
+      "Policies: 8 under legal review",
+    ]);
+  });
+
+  it("F-08 AC-025 dates the change in the studio's time zone and counts only published versions under legal review", async () => {
+    // 03:00 UTC on December 7 is still December 6 in Buffalo Grove.
+    const now = "2026-12-07T03:00:00.000Z";
+    await repositories.studioSettings.put({ ...launchStudio, updatedAt: now });
+    const published = await repositories.policyVersions.get("privacy", "v0.1");
+    if (!published.ok || published.value === null) throw new Error("no seed");
+    const { title, body } = published.value;
+    const draft = {
+      policyId: "privacy",
+      version: "v0.2",
+      title,
+      body,
+    } as const;
+    await repositories.policyVersions.createDraft(
+      { ...draft, legalReview: "pending" },
+      now,
+    );
+    await repositories.policyVersions.publish(
+      "privacy",
+      "v0.2",
+      "reviewed",
+      now,
+    );
+    // A draft under legal review is not counted, only published versions.
+    const next = await repositories.policyVersions.createDraft(
+      { ...draft, version: "v0.3", legalReview: "pending" },
+      now,
+    );
+    expect(next.ok).toBe(true);
+    await renderInAdmin(ContentPage());
+    expect(notes()).toEqual([
+      "Studio settings: Changed Dec 6, 2026",
+      "Page texts: 6 texts",
+      "Policies: 7 under legal review",
+    ]);
+  });
+
+  it("F-08 AC-025 says none is under legal review once every published version is reviewed", async () => {
+    const now = "2026-12-07T03:00:00.000Z";
+    for (const policyId of POLICY_IDS) {
+      const seeded = await repositories.policyVersions.get(policyId, "v0.1");
+      if (!seeded.ok || seeded.value === null) throw new Error("no seed");
+      const { title, body } = seeded.value;
+      const draft = await repositories.policyVersions.createDraft(
+        { policyId, version: "v0.2", title, body, legalReview: "pending" },
+        now,
+      );
+      const published = await repositories.policyVersions.publish(
+        policyId,
+        "v0.2",
+        "reviewed",
+        now,
+      );
+      expect([draft.ok, published.ok]).toEqual([true, true]);
+    }
+    await renderInAdmin(ContentPage());
+    expect(notes()[2]).toBe("Policies: None under legal review");
   });
 });
 
