@@ -22,6 +22,14 @@
   font-size: 1.875rem; /* The 30 px phone page title of screen 10. */
 }
 
+/* The page title with its tags beside it (screens 16, 19). */
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space) calc(var(--space) * 2);
+}
+
 .intro,
 .description {
   margin: var(--space) 0 0;
@@ -171,6 +179,33 @@
 /* A "#" heading at 22 px in the preview (screen 12); font from globals.css. */
 .preview h1 {
   font-size: var(--text-lg);
+}
+
+/* A language of a policy version (screens 16, 19, 20). */
+.language {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.languageLabel {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+/* The read-only version in a box, its title 22 px (screen 19). */
+.readOnly {
+  padding: calc(var(--space) * 3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.documentTitle {
+  margin: 0 0 calc(var(--space) * 2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
 }
 
 @media (min-width: 1024px) {

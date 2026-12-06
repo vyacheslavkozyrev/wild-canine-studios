@@ -12,6 +12,7 @@ import { adminTranslator } from "../../../i18n/admin";
 import { storedPolicyVersions } from "../../../site/content";
 import { FormFooter } from "../form/form-footer";
 import { MessageBand } from "../form/message-band";
+import { LeaveLink } from "../form/unsaved-changes";
 import formStyles from "../form/form.module.css";
 import styles from "./content.module.css";
 
@@ -26,11 +27,18 @@ const day = new Intl.DateTimeFormat("en-US", {
 
 const POLICIES = "/admin/content/policies";
 
-/** A policy's page at its address plus `path` (screens 14, 15): guarded, 404
- * for an unknown id, with the breadcrumb and the heading (`title` or name). */
+/** A policy's page at its address plus `path` (screens 14–16, 19): guarded,
+ * 404 for an unknown id, with the breadcrumb (ending in `crumb` if given) and
+ * the heading (`title` or name) followed by `tags`. The links ask before
+ * leaving unsaved edits (AC-050). */
 export async function policyPage(
   params: Promise<{ policyId: string }>,
-  page: { path?: string; title?: (name: string) => string },
+  page: {
+    path?: string;
+    title?: (name: string) => string;
+    crumb?: string;
+    tags?: (versions: readonly PolicyVersionDocument[]) => ReactNode;
+  },
   content: (
     versions: readonly PolicyVersionDocument[],
     name: string,
@@ -50,19 +58,37 @@ export async function policyPage(
   return (
     <>
       <nav aria-label={t("Content.breadcrumb")} className={styles.breadcrumb}>
-        <Link href="/admin/content">{t("Sections.content")}</Link>
+        <LeaveLink href="/admin/content">{t("Sections.content")}</LeaveLink>
         <span aria-hidden="true">›</span>
-        <Link href={POLICIES}>{t("Content.policies.title")}</Link>
+        <LeaveLink href={POLICIES}>{t("Content.policies.title")}</LeaveLink>
         <span aria-hidden="true">›</span>
         {page.title ? (
-          <Link href={`${POLICIES}/${id}`}>{name}</Link>
+          <LeaveLink href={`${POLICIES}/${id}`}>{name}</LeaveLink>
         ) : (
           <span aria-current="page">{name}</span>
         )}
+        {page.crumb === undefined ? null : (
+          <>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">{page.crumb}</span>
+          </>
+        )}
       </nav>
-      <h1 className={styles.title}>{page.title?.(name) ?? name}</h1>
+      <div className={styles.heading}>
+        <h1 className={styles.title}>{page.title?.(name) ?? name}</h1>
+        {page.tags?.(versions)}
+      </div>
       {content(versions, name)}
     </>
+  );
+}
+
+/** A version's status tag (screens 14, 16, 19). */
+export function StatusTag({ version }: { version: PolicyVersionDocument }) {
+  return (
+    <span className={`${styles.tag} ${styles[version.status] ?? ""}`}>
+      {t(`Policies.${version.status}`)}
+    </span>
   );
 }
 
@@ -96,13 +122,15 @@ export function PolicyVersions(props: {
         <tbody>
           {props.versions.map((version) => (
             <tr key={version.id}>
-              <th scope="row">{version.version}</th>
-              <td>
-                <span
-                  className={`${styles.tag} ${styles[version.status] ?? ""}`}
+              <th scope="row">
+                <Link
+                  href={`${POLICIES}/${version.policyId}/${version.version}`}
                 >
-                  {t(`Policies.${version.status}`)}
-                </span>
+                  {version.version}
+                </Link>
+              </th>
+              <td>
+                <StatusTag version={version} />
               </td>
               <td>
                 {version.status === "draft" ? (

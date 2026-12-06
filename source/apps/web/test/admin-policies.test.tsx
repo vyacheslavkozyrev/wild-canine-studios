@@ -114,13 +114,13 @@ describe("F-08 AC-033 the policies and their versions", () => {
     ]);
   });
 
-  it("F-08 AC-033 a policy's versions are listed newest first with status, legal review and dates; a draft offers no New draft and says why", async () => {
+  it("F-08 AC-033 a policy's versions are listed newest first with status, legal review and dates, each opening its page; a draft offers no New draft and says why", async () => {
     await privacyDraft();
     await renderInAdmin(PolicyPage(params("privacy")));
     screen.getByRole("heading", { level: 1, name: "Privacy policy" });
     expect(rows()).toEqual([
-      "v0.2 | Draft | Chosen at publish | — | Dec 6, 2026",
-      "v0.1 | Published | Under legal review | Dec 1, 2026 | Dec 1, 2026",
+      "v0.2 | Draft | Chosen at publish | — | Dec 6, 2026 /admin/content/policies/privacy/v0.2",
+      "v0.1 | Published | Under legal review | Dec 1, 2026 | Dec 1, 2026 /admin/content/policies/privacy/v0.1",
     ]);
     expect(screen.getByRole("status").textContent).toBe(
       "This policy has a draft (v0.2). Publish or discard it to start another.",
@@ -139,8 +139,8 @@ describe("F-08 AC-033 the policies and their versions", () => {
     );
     await renderInAdmin(PolicyPage(params("privacy")));
     expect(rows()).toEqual([
-      "v0.2 | Published | Reviewed | Dec 7, 2026 | Dec 7, 2026",
-      "v0.1 | Retired | Under legal review | Dec 1, 2026 | Dec 7, 2026",
+      "v0.2 | Published | Reviewed | Dec 7, 2026 | Dec 7, 2026 /admin/content/policies/privacy/v0.2",
+      "v0.1 | Retired | Under legal review | Dec 1, 2026 | Dec 7, 2026 /admin/content/policies/privacy/v0.1",
     ]);
     const crumb = screen.getByRole("navigation", { name: "Breadcrumb" });
     expect(crumb.querySelector('[aria-current="page"]')?.tagName).toBe("SPAN");

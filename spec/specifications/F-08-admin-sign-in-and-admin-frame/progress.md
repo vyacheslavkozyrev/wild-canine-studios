@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 49 criteria (45 auto, 4 device; 50 with AC-050 added at UX); decisions D1–D8; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
-| Build    | 🔄 In Progress | 2026-12-06 | 20 of 25 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 21 of 25 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -45,6 +45,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T018 | Content index and studio settings form | 0 blockers, 0 warnings, 3 suggestions fixed, 2 deferred | 3632 passed (113 files) |
 | T019 | Page texts list and the Markdown editor with preview | 0 blockers, 0 warnings, 1 suggestion fixed, 1 deferred | 3658 passed (114 files) |
 | T020 | Policies list, versions page and new draft | 0 blockers, 2 warnings and 3 suggestions fixed | 3697 passed (115 files) |
+| T021 | Policy draft editor and read-only versions | 0 blockers, 0 warnings, 1 suggestion deferred | 3721 passed (116 files) |
 
 ---
 
@@ -66,6 +67,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T018 `source/apps/web/app/admin/(frame)/content/studio/page.tsx:26`: the breadcrumb separator `›` is written in the component (`aria-hidden`, decorative); moving it to a CSS `::before` with `content: "›" / ""` adds about four lines, and T018 is at its size limit (648 lines, fixes may add none).
 - T018 `source/apps/web/test/admin-studio.test.tsx:190` (AC-029): the test proves the "Couldn't save" text but not that it sits above the save button; the order is fixed in `studio-form.tsx`, and an order assertion adds lines T018's size limit does not allow; Verify can check it.
 - T019 `source/apps/web/components/admin/content/content.module.css:98,120` (`.table thead th`, `.tab`): the 14 px size has no token and is now written three times in this module (and once in `form.module.css`), where the styling rule asks for once; a `--text-14`-style token in `tokens.css` (or one shared selector) adds lines, and T019 is at its size limit (fixes may add none).
+- T021 `source/apps/web/components/admin/content/policy-read-only.tsx:25` (the `renderMarkdown` catch): the "preview failed" band of a read-only version whose body the renderer refuses has no test; a test with such a body adds about 15 lines, and T021 is at its size limit (fixes may add no net lines); Verify can check it.
 
 ---
 

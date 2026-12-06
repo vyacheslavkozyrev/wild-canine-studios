@@ -4,17 +4,21 @@ import { LeaveLink } from "./unsaved-changes";
 
 // The footer of an admin page (F-08 legend "Footer of a page"): a line, the
 // Back link (its text with "←") at the left edge, the actions at the right.
-// Back asks before leaving unsaved edits (AC-050).
+// Back asks before leaving unsaved edits (AC-050). An `aside` action
+// ("Discard draft") sits right of Back on desktop and under the actions on a
+// phone, Back last (screens 16, 20).
 export function FormFooter(props: {
   backHref: string;
   backLabel: string;
+  aside?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <div className={styles.footer}>
+    <div className={`${styles.footer} ${props.aside ? styles.withAside : ""}`}>
       <LeaveLink className={styles.back} href={props.backHref}>
         {props.backLabel}
       </LeaveLink>
+      {props.aside}
       <div className={styles.actions}>{props.children}</div>
     </div>
   );

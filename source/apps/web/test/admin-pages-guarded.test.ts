@@ -38,6 +38,7 @@ const segmentValues: Readonly<Record<string, readonly string[]>> = {
     .map((section) => section.path.slice("/admin/".length)),
   "[pageId]": PAGE_TEXT_IDS,
   "[policyId]": POLICY_IDS,
+  "[version]": ["v0.1"],
 };
 
 /** Each address of a page file with its `params`; a route group `(name)`

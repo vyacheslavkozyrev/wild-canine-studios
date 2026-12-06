@@ -146,7 +146,25 @@
       "newDraft": "New draft",
       "newDraftTitle": "New draft of {policy}",
       "newDraftIntro": "The draft starts as a copy of the published version {version}, in English and Spanish.",
-      "create": "Create draft"
+      "create": "Create draft",
+      "versionTitle": "{policy} {version}",
+      "languages": {
+        "en": "English",
+        "es": "Spanish"
+      },
+      "fields": {
+        "title": {
+          "en": "Title — English",
+          "es": "Title — Spanish"
+        },
+        "body": {
+          "en": "Body — English",
+          "es": "Body — Spanish"
+        }
+      },
+      "discard": "Discard draft",
+      "publish": "Publish…",
+      "readOnly": "A published version can't be changed. Changes go in a new draft."
     },
     "Markdown": {
       "write": "Write",
