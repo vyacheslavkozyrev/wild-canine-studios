@@ -14,11 +14,13 @@ import {
 } from "@wcs/server";
 import { unstable_cache } from "next/cache";
 
-// The pages' access to the content (F-07 AC-019, AC-020; architecture
+// The pages' access to the content (F-07 AC-019, AC-020, AC-033; architecture
 // decision 30): the server's read functions, each cached with the tags its
-// change functions revalidate. Server code only. The repositories are built
-// from the environment on the first read, never at import, so `next build`
-// needs no `COSMOS_*` variable.
+// change functions revalidate and an expiry of one hour, so a document edited
+// directly in the database shows within the hour (D8). In development
+// (`next dev`) nothing is cached, so such an edit shows on the next reload.
+// Server code only. The repositories are built from the environment on the
+// first read, never at import, so `next build` needs no `COSMOS_*` variable.
 
 let reader: ContentReader | undefined;
 
@@ -53,18 +55,27 @@ async function valueOf<T>(read: Promise<ReadResult<T>>): Promise<T> {
   throw failure;
 }
 
-/** A read function of the reader, cached under its name, arguments and tags. */
+/** Seconds a cached read is kept before the database is read again (D8). */
+const CONTENT_REVALIDATE_SECONDS = 3600;
+
+/**
+ * A read function of the reader, cached under its name, arguments and tags;
+ * read fresh on every call in development (`next dev`). A production build
+ * and its image run with `NODE_ENV` set to `production`, so they always cache.
+ */
 function cached<Args extends string[], T>(
   name: string,
   tags: (...args: Args) => string[],
   read: (reader: ContentReader, ...args: Args) => Promise<ReadResult<T>>,
 ): (...args: Args) => Promise<T> {
-  return (...args) =>
-    unstable_cache(
-      async () => valueOf(read(contentReader(), ...args)),
-      ["content", name, ...args],
-      { tags: tags(...args) },
-    )();
+  return (...args) => {
+    const readNow = async () => valueOf(read(contentReader(), ...args));
+    if (process.env.NODE_ENV === "development") return readNow();
+    return unstable_cache(readNow, ["content", name, ...args], {
+      tags: tags(...args),
+      revalidate: CONTENT_REVALIDATE_SECONDS,
+    })();
+  };
 }
 
 export const studioSettings = cached(

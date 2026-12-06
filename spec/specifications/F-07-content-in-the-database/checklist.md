@@ -23,19 +23,21 @@ Before AC-010 and AC-027: Docker running; `source/apps/web/.env.local` copied fr
 
 ---
 
-## AC-027 — Local site reads the emulator; a changed phone shows after a restart
+## AC-027 — Local site reads the emulator; a changed phone shows on reload
 
 1. With the emulator running and seeded (AC-010 steps 1–2), run `(cd source && npm run dev -w @wcs/web)`.
 2. Open http://localhost:3000, then `/services`, `/about`, `/faq`, `/contact` and `/policies/release`.
 3. Open the same pages in Spanish: http://localhost:3000/es, `/es/services`, `/es/about`, `/es/faq`, `/es/contact`, `/es/policies/release`.
 4. Compare each page with the site before F-07: `git worktree add ../wcs-f06 ddde9fe` (the last F-06 commit), then in it `(cd source && npm ci && npm run dev -w @wcs/web -- --port 3001)` and open the same addresses on port 3001. Remove it afterwards with `git worktree remove ../wcs-f06`.
 5. Open the emulator's data explorer at http://localhost:1234. In database `wcs`, container `content`, open the document with id `studioSettings`, set `phone` to `(847) 555-0123`, and save.
-6. Stop the dev server (Ctrl+C) and start it again (step 1). Reload `/contact` and `/es/contact`.
+6. Keep the dev server running (`npm run dev`, step 1): no restart and no cache deletion. Reload `/contact` and `/es/contact` in the browser.
 
 **Expected:**
 
 - Steps 2–4: every page shows the same texts, services, prices, photos, studio details and policy text as before F-07, in both languages; the policy page shows `v0.1` and the "under legal review" banner; no error page.
-- Step 6: the contact page and the footer (on every page) show `(847) 555-0123` in both languages, in place of the empty-phone placeholder.
+- Step 6: on the reload, the contact page and the footer (on every page) show `(847) 555-0123` in both languages, in place of the empty-phone placeholder.
+
+Note: in development nothing is cached (D8, AC-033). In production, a document edited directly in the database (not through a change function) shows within an hour, when the cached read expires.
 
 **Result:**
 

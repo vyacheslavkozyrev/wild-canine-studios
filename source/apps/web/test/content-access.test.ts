@@ -12,24 +12,27 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const cache = {
   entries: new Map<string, { value: unknown; tags: readonly string[] }>(),
   revalidated: [] as unknown[][],
+  options: [] as { tags: string[]; revalidate?: number }[],
 };
 
 vi.resetModules();
 vi.doMock("next/cache", () => ({
-  unstable_cache:
-    (
-      read: () => Promise<unknown>,
-      keyParts: string[],
-      { tags }: { tags: string[] },
-    ) =>
-    async () => {
+  unstable_cache: (
+    read: () => Promise<unknown>,
+    keyParts: string[],
+    options: { tags: string[]; revalidate?: number },
+  ) => {
+    cache.options.push(options);
+    const { tags } = options;
+    return async () => {
       const key = keyParts.join("|");
       const entry = cache.entries.get(key);
       if (entry !== undefined) return entry.value;
       const value = await read();
       cache.entries.set(key, { value, tags });
       return value;
-    },
+    };
+  },
   revalidateTag: (...args: unknown[]) => {
     cache.revalidated.push(args);
     for (const [key, entry] of cache.entries) {
@@ -46,6 +49,7 @@ let repositories: Repositories;
 beforeEach(async () => {
   cache.entries.clear();
   cache.revalidated = [];
+  cache.options = [];
   repositories = createMemoryRepositories();
   await seedContent(repositories, now);
   content.setContentRepositories(repositories);
@@ -53,6 +57,7 @@ beforeEach(async () => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
 });
 
 describe("F-07 AC-019 cached reads and their tags", () => {
@@ -152,6 +157,101 @@ describe("F-07 AC-016 a policy with no published version", () => {
         content.publishedPolicyVersion("terms"),
       ).rejects.toMatchObject({ error: { code } });
       expect(cache.entries.size).toBe(0);
+    },
+  );
+});
+
+describe("F-07 AC-033 fresh reads in development, a one-hour expiry in production", () => {
+  const reads = [
+    ["studioSettings", () => content.studioSettings(), ["studio"]],
+    ["pageText", () => content.pageText("faq"), ["page:faq"]],
+    [
+      "publishedPolicyVersion",
+      () => content.publishedPolicyVersion("release"),
+      ["policy:release"],
+    ],
+    [
+      "policyVersion",
+      () => content.policyVersion("release", "v0.1"),
+      ["policy:release"],
+    ],
+    ["activeServices", () => content.activeServices(), ["catalog"]],
+    ["pricingSettings", () => content.pricingSettings(), ["catalog"]],
+    ["featuredPhotos", () => content.featuredPhotos(), ["portfolio"]],
+  ] as const;
+
+  it.each(reads)(
+    "F-07 AC-033 in production %s is cached with its tags and revalidate 3600",
+    async (_name, read, tags) => {
+      vi.stubEnv("NODE_ENV", "production");
+      await read();
+      expect(cache.options).toEqual([{ tags, revalidate: 3600 }]);
+    },
+  );
+
+  it.each(reads)(
+    "F-07 AC-033 in development %s is not cached",
+    async (_name, read) => {
+      vi.stubEnv("NODE_ENV", "development");
+      await read();
+      await read();
+      expect(cache.options).toEqual([]);
+      expect(cache.entries.size).toBe(0);
+    },
+  );
+
+  it("F-07 AC-033 in development a document changed directly in the database shows on the next read", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    const get = vi.spyOn(repositories.studioSettings, "get");
+    const before = await content.studioSettings();
+    const put = await repositories.studioSettings.put({
+      ...before,
+      phone: "(847) 555-0123",
+    });
+    expect(put.ok).toBe(true);
+    expect((await content.studioSettings()).phone).toBe("(847) 555-0123");
+    expect(get).toHaveBeenCalledTimes(2);
+  });
+
+  it("F-07 AC-033 in production a direct change waits for the expiry; a change function's tag still drops it at once", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    const get = vi.spyOn(repositories.studioSettings, "get");
+    const before = await content.studioSettings();
+    const put = await repositories.studioSettings.put({
+      ...before,
+      phone: "(847) 555-0123",
+    });
+    expect(put.ok).toBe(true);
+    expect((await content.studioSettings()).phone).toBe(before.phone);
+    expect(get).toHaveBeenCalledTimes(1);
+    const changes = createContentChanges(repositories, revalidateContent);
+    await changes.saveStudioSettings(
+      { ...before, phone: "(847) 555-0199" },
+      now,
+    );
+    expect((await content.studioSettings()).phone).toBe("(847) 555-0199");
+  });
+
+  it.each(["development", "production"] as const)(
+    "F-07 AC-033 in %s a failed read is still thrown, logged by type and code, and not kept",
+    async (mode) => {
+      vi.stubEnv("NODE_ENV", mode);
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      vi.spyOn(repositories.policyVersions, "list").mockResolvedValueOnce({
+        ok: false,
+        error: { code: "unavailable", documentType: "policyVersion" },
+      });
+      await expect(
+        content.publishedPolicyVersion("terms"),
+      ).rejects.toMatchObject({
+        name: "ContentReadError",
+        error: { code: "unavailable" },
+      });
+      expect(log.mock.calls).toEqual([
+        ["content read failed: policyVersion unavailable"],
+      ]);
+      expect(cache.entries.size).toBe(0);
+      expect(await content.publishedPolicyVersion("terms")).not.toBeNull();
     },
   );
 });

@@ -137,6 +137,10 @@ describe("F-03 web container image (apps/web/Dockerfile)", () => {
     expect(args(finalStage, "ENTRYPOINT")).toEqual([]);
   });
 
+  it("F-07 AC-033 the runtime stage sets NODE_ENV to production, so content reads are cached", () => {
+    expect(envOf(finalStage).get("NODE_ENV")).toBe("production");
+  });
+
   it("F-03 AC-006 has no ARG or ENV whose name suggests a secret", () => {
     const names = argAndEnvNames();
     expect(names.length).toBeGreaterThan(0);
