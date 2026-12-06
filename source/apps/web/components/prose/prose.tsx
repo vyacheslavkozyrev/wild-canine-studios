@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { renderMarkdown } from "../../content/render";
+import { renderMarkdown } from "../../site/markdown";
 import styles from "./prose.module.css";
 
 // The written text of a page, from a content file's Markdown (F-06 AC-030,

@@ -4,10 +4,10 @@ import { SEED_CONTENT_DIR } from "@wcs/server";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { loadContent } from "../content/load";
-import { renderMarkdown } from "../content/render";
+import { renderMarkdown } from "../site/markdown";
 import { catalogValues } from "../site/catalog-values";
 import { sitePages } from "../site/pages";
+import { seedText } from "./content-helpers";
 import { addressOf, renderInFrame, routeOf } from "./frame-helpers";
 import { messageAt } from "./intl-helpers";
 
@@ -108,13 +108,10 @@ const values = {
 /** The addresses of the links of a content file, as the page renders them. */
 function linksOf(locale: Locale, name: string): string[] {
   const root = document.createElement("div");
-  root.innerHTML = renderMarkdown(
-    loadContent(locale, name, values[locale]).body,
-    {
-      placeholderTag: String(messageAt(locale, "Prose.placeholderTag")),
-      file: `${locale}/${name}.md`,
-    },
-  );
+  root.innerHTML = renderMarkdown(seedText(locale, name, values[locale]), {
+    placeholderTag: String(messageAt(locale, "Prose.placeholderTag")),
+    file: `${locale}/${name}.md`,
+  });
   return [...root.querySelectorAll("a")].map(
     (link) => link.getAttribute("href") ?? "",
   );

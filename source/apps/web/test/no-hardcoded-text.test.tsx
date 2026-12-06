@@ -10,8 +10,7 @@ import GlobalNotFound, {
 } from "../app/global-not-found";
 import LocaleNotFound from "../app/[locale]/not-found";
 import { formatPolicyDate } from "../components/policy/policy-date";
-import { loadContent } from "../content/load";
-import { renderMarkdown } from "../content/render";
+import { renderMarkdown } from "../site/markdown";
 import { catalogValues } from "../site/catalog-values";
 import {
   activeServices,
@@ -20,6 +19,7 @@ import {
 } from "../site/content";
 import { formatUsd } from "../site/format";
 import { policyIds, sitePages } from "../site/pages";
+import { seedText } from "./content-helpers";
 import {
   addressOf,
   renderDocument,
@@ -141,12 +141,9 @@ function contentTexts(locale: Locale): string[] {
     .map((file) => file.slice(0, -".md".length).split("\\").join("/"));
   return names.flatMap((name) => {
     const root = document.createElement("div");
-    root.innerHTML = renderMarkdown(
-      loadContent(locale, name, values[locale]).body,
-      {
-        placeholderTag: messages[locale].get("Prose.placeholderTag") ?? "",
-      },
-    );
+    root.innerHTML = renderMarkdown(seedText(locale, name, values[locale]), {
+      placeholderTag: messages[locale].get("Prose.placeholderTag") ?? "",
+    });
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const texts: string[] = [];
     for (

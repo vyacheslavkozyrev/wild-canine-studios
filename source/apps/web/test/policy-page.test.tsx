@@ -11,7 +11,7 @@ import { PolicyView } from "../components/policy/policy";
 import { formatPolicyDate } from "../components/policy/policy-date";
 import { PolicyRow } from "../components/policy/policy-row";
 import { loadPolicyText } from "../components/policy/policy-text";
-import { renderMarkdown } from "../content/render";
+import { renderMarkdown } from "../site/markdown";
 import {
   publishedPolicyVersion,
   setContentRepositories,

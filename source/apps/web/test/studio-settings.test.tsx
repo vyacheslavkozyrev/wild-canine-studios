@@ -41,17 +41,9 @@ afterEach(async () => {
 
 const webDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-// The code and the written text of the pages: components, pages, site helpers,
-// the content files and the message files (tests, build output and
-// dependencies left out).
-const scannedFolders = [
-  "app",
-  "components",
-  "site",
-  "content",
-  "i18n",
-  "messages",
-];
+// The code and the written text of the pages: components, pages, site helpers
+// and the message files (tests, build output and dependencies left out).
+const scannedFolders = ["app", "components", "site", "i18n", "messages"];
 const scannedFile = /\.(ts|tsx|md|json)$/;
 
 function filesUnder(folder: string): string[] {

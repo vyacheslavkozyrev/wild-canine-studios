@@ -1,25 +1,12 @@
 import { cleanup, screen } from "@testing-library/react";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  fillValueFields,
-  loadContent,
-  splitFrontMatter,
-  VALUE_FIELDS,
-} from "../content/load";
-import { renderMarkdown } from "../content/render";
 import { Prose } from "../components/prose/prose";
+import { renderMarkdown } from "../site/markdown";
+import { fillValueFields, VALUE_FIELDS } from "../site/value-fields";
 import { renderInLocale } from "./intl-helpers";
 
 afterEach(cleanup);
-
-const fixtures = join(
-  dirname(fileURLToPath(import.meta.url)),
-  "fixtures",
-  "content",
-);
 
 const options = { placeholderTag: "Placeholder" };
 
@@ -233,78 +220,6 @@ describe("F-06 AC-030 value fields", () => {
 
   it("F-06 AC-030 leaves a text with no value field as it is", () => {
     expect(fillValueFields("Plain text.", {})).toBe("Plain text.");
-  });
-});
-
-describe("F-06 AC-030 front matter", () => {
-  it("F-06 AC-030 splits flat key: value lines from the body", () => {
-    expect(
-      splitFrontMatter(
-        "---\ntitle: Photo release\nversion: v0.1\n---\n\n## Body\n",
-      ),
-    ).toEqual({
-      frontMatter: { title: "Photo release", version: "v0.1" },
-      body: "\n## Body\n",
-    });
-  });
-
-  it("F-06 AC-030 reads a file with no front matter as all body", () => {
-    expect(splitFrontMatter("## Body\n")).toEqual({
-      frontMatter: {},
-      body: "## Body\n",
-    });
-  });
-
-  it.each([
-    ["a line with no colon", "---\ntitle\n---\n", "line 2"],
-    ["a field set twice", "---\na: 1\na: 2\n---\n", 'field "a"'],
-  ])("F-06 AC-030 fails on %s", (_, source, message) => {
-    expect(() => splitFrontMatter(source, "en/x.md")).toThrow(message);
-  });
-});
-
-describe("F-06 AC-030 loading a content file", () => {
-  it("F-06 AC-030 reads content/<locale>/<name>.md and fills its fields", () => {
-    expect(
-      loadContent(
-        "en",
-        "steps",
-        { deposit: "$20", deliveryDays: "3" },
-        fixtures,
-      ),
-    ).toEqual({
-      frontMatter: {},
-      body: "1. Book online and pay the $20 deposit.\n2. Your gallery is ready within 3 days.\n",
-    });
-  });
-
-  it("F-06 AC-030 reads a policy file's front matter", () => {
-    const file = loadContent("en", "policies/sample", {}, fixtures);
-    expect(file.frontMatter).toEqual({
-      title: "Sample policy",
-      version: "v0.1",
-      status: "draft",
-      updated: "2026-12-02",
-    });
-    expect(file.body).toContain("## Contact");
-  });
-
-  it.each([
-    ["a name leaving the folder", "en", "../secret"],
-    ["a name with a folder going up", "en", "policies/../../secret"],
-    ["an absolute name", "en", "/etc/passwd"],
-    ["a locale leaving the folder", "..", "steps"],
-    ["an empty name", "en", ""],
-  ])("F-06 AC-030 refuses %s", (_, locale, name) => {
-    expect(() => loadContent(locale, name, {}, fixtures)).toThrow(
-      "is not a content file name",
-    );
-  });
-
-  it("F-06 AC-030 fails the build naming a field with no value", () => {
-    expect(() =>
-      loadContent("en", "steps", { deposit: "$20" }, fixtures),
-    ).toThrow('en/steps.md: value field "deliveryDays" has no value');
   });
 });
 

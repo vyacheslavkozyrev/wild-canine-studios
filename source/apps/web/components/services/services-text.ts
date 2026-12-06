@@ -1,4 +1,4 @@
-import { fillValueFields } from "../../content/load";
+import { fillValueFields } from "../../site/value-fields";
 import type { Locale } from "../../i18n/routing";
 import { catalogValues } from "../../site/catalog-values";
 import { pageText } from "../../site/content";

@@ -19,11 +19,6 @@ const nextConfig: NextConfig = {
     dirname(fileURLToPath(import.meta.url)),
     "../..",
   ),
-  // The pages not yet switched to the database read the launch text from
-  // `server`'s seed data at request time; T021 (F-07) removes this.
-  outputFileTracingIncludes: {
-    "/\\[locale\\]/**": ["../../packages/server/seed/content/**/*.md"],
-  },
   images: { unoptimized: true },
   // `app/global-not-found.tsx`: the server-rendered 404 page (F-05 AC-022).
   experimental: { globalNotFound: true },

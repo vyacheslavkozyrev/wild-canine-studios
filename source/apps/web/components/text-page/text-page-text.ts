@@ -1,5 +1,5 @@
 import type { PageTextId } from "@wcs/core";
-import { fillValueFields, type ValueFields } from "../../content/load";
+import { fillValueFields, type ValueFields } from "../../site/value-fields";
 import type { Locale } from "../../i18n/routing";
 import { catalogValues } from "../../site/catalog-values";
 import { pageText } from "../../site/content";

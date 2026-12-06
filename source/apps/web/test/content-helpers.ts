@@ -16,17 +16,36 @@ import {
 } from "@wcs/server";
 import type { Locale } from "../i18n/routing";
 import { setContentRepositories } from "../site/content";
+import { fillValueFields, type ValueFields } from "../site/value-fields";
 
 // The web tests' content (F-07 AC-015): in-memory launch documents.
 const now = "2026-12-05T10:00:00.000Z";
+const launch = launchDocuments(now);
 
 /** The launch studio settings, as the seed stores them. */
-export const launchStudio: StudioSettingsDocument =
-  launchDocuments(now).studioSettings;
+export const launchStudio: StudioSettingsDocument = launch.studioSettings;
 
 /** The launch best photos, as the seed stores them. */
 export const launchPhotos: readonly PortfolioPhotoDocument[] =
-  launchDocuments(now).portfolioPhotos;
+  launch.portfolioPhotos;
+
+/** The seed text `<locale>/<name>` (`faq`, `policies/release`) with its
+ * value fields filled, as its page shows it. */
+export function seedText(
+  locale: Locale,
+  name: string,
+  values: ValueFields,
+): string {
+  const page = launch.pageTexts.find((text) => text.id === name);
+  const policy = launch.policyVersions.find(
+    (version) => `policies/${version.policyId}` === name,
+  );
+  const body = (page ?? policy)?.body[locale];
+  if (body === undefined) {
+    throw new Error(`the seed data has no "${locale}/${name}" text`);
+  }
+  return fillValueFields(body, values, `${locale}/${name}.md`);
+}
 
 /** Fresh repositories with the launch content, read by the pages. */
 export async function setLaunchContent(): Promise<Repositories> {

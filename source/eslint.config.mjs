@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import importX from "eslint-plugin-import-x";
 import tseslint from "typescript-eslint";
+import noOwnApi from "./eslint/no-own-api.mjs";
 import noServerInClient from "./eslint/no-server-in-client.mjs";
 
 const root = import.meta.dirname;
@@ -43,17 +44,33 @@ const repositoryZones = [
   },
 ];
 
+// The pages, layouts, components and route handlers of web read through the
+// read functions: they import no repository, the factory or the seed from the
+// package entry of server (F-07 AC-018). Only web/site/content.ts builds the
+// repositories; the tests of web fill in-memory ones.
+const repositoryNames = {
+  group: ["@wcs/server"],
+  importNamePattern:
+    "^(createMemory|createCosmos|repositoriesFromEnv$|cosmosSettingsFromEnv$|seedContent$|runSeed$|launchDocuments$|SEED_CONTENT_DIR$|splitSeedFile$)",
+  message:
+    "Pages and components call the read functions, never a repository, the factory or the seed (architecture.md decision 30).",
+};
+
 // Forbids importing packages (by name or subpath, statically or by a dynamic
-// import()), each group with its own reason.
-function restrictedImports(groups) {
+// import()), each group with its own reason, and the `names` patterns (an
+// import of given names from a package).
+function restrictedImports(groups, names = []) {
   return {
     "no-restricted-imports": [
       "error",
       {
-        patterns: groups.map(({ packages, reason }) => ({
-          group: packages.flatMap((name) => [name, `${name}/*`]),
-          message: reason,
-        })),
+        patterns: [
+          ...groups.map(({ packages, reason }) => ({
+            group: packages.flatMap((name) => [name, `${name}/*`]),
+            message: reason,
+          })),
+          ...names,
+        ],
       },
     ],
     "no-restricted-syntax": [
@@ -75,13 +92,12 @@ function restrictedImports(groups) {
 // name or subpath, by a dynamic import() and by a relative path into their
 // folders. Every workspace also keeps the database SDK and the repositories
 // rules; `sdk: false` is only for the Cosmos DB repositories.
-function boundary({ target, packages, folders, reason, sdk = true }) {
+function boundary({ target, packages, folders, reason, sdk = true, names }) {
   return {
-    ...restrictedImports([
-      { packages, reason },
-      ...(sdk ? [databaseSdk] : []),
-      repositoriesByName,
-    ]),
+    ...restrictedImports(
+      [{ packages, reason }, ...(sdk ? [databaseSdk] : []), repositoriesByName],
+      names,
+    ),
     "import-x/no-restricted-paths": [
       "error",
       {
@@ -107,6 +123,13 @@ const serverBoundary = {
   packages: ["@wcs/web", "@wcs/jobs"],
   folders: ["./apps"],
   reason: "server never imports web or jobs (architecture.md §1).",
+};
+
+const webBoundary = {
+  target: "./apps/web",
+  packages: ["@wcs/jobs"],
+  folders: ["./apps/jobs"],
+  reason: "web and jobs never import each other (architecture.md §1).",
 };
 
 const coreIsPure =
@@ -206,15 +229,25 @@ export default tseslint.config(
   },
   {
     files: webFiles,
-    plugins: { local: { rules: { "no-server-in-client": noServerInClient } } },
+    plugins: {
+      local: {
+        rules: {
+          "no-server-in-client": noServerInClient,
+          "no-own-api": noOwnApi,
+        },
+      },
+    },
     rules: {
-      ...boundary({
-        target: "./apps/web",
-        packages: ["@wcs/jobs"],
-        folders: ["./apps/jobs"],
-        reason: "web and jobs never import each other (architecture.md §1).",
-      }),
+      ...boundary(webBoundary),
       "local/no-server-in-client": "error",
+    },
+  },
+  {
+    files: webFiles,
+    ignores: ["apps/web/test/**", "apps/web/site/content.ts"],
+    rules: {
+      ...boundary({ ...webBoundary, names: [repositoryNames] }),
+      "local/no-own-api": "error",
     },
   },
   {

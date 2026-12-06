@@ -6,7 +6,7 @@ import {
   type Service,
 } from "@wcs/core";
 import { afterEach, describe, expect, it } from "vitest";
-import { VALUE_FIELDS } from "../content/load";
+import { VALUE_FIELDS } from "../site/value-fields";
 import { catalogValues, sessionMinutesList } from "../site/catalog-values";
 import { formatUsd } from "../site/format";
 import {

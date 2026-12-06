@@ -1,5 +1,5 @@
 import type { Service } from "@wcs/core";
-import type { ValueField } from "../content/load";
+import type { ValueField } from "./value-fields";
 import { activeServices, pricingSettings, studioSettings } from "./content";
 import { formatUsd } from "./format";
 

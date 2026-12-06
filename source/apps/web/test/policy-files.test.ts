@@ -1,14 +1,14 @@
 import { STUDIO, validatePolicyFrontMatter } from "@wcs/core";
-import { SEED_CONTENT_DIR } from "@wcs/server";
+import { SEED_CONTENT_DIR, splitSeedFile } from "@wcs/server";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { loadContent, splitFrontMatter } from "../content/load";
-import { renderMarkdown } from "../content/render";
+import { renderMarkdown } from "../site/markdown";
 import en from "../messages/en.json";
 import es from "../messages/es.json";
 import { policyIds, type PolicyId } from "../site/pages";
+import { seedText } from "./content-helpers";
 
 const webDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = SEED_CONTENT_DIR;
@@ -40,17 +40,13 @@ function frontMatterProblem(
 }
 
 function frontMatterOf(locale: string, id: string) {
-  return splitFrontMatter(
-    readFileSync(policyFile(locale, id), "utf8"),
-    `${locale}/policies/${id}.md`,
-  ).frontMatter;
+  return splitSeedFile(readFileSync(policyFile(locale, id), "utf8"))
+    .frontMatter;
 }
 
 /** The rendered text of a policy as a page in the language shows it. */
 function renderedText(id: PolicyId, locale: Locale = "en"): HTMLElement {
-  const { body } = loadContent(locale, `policies/${id}`, {
-    email: STUDIO.email,
-  });
+  const body = seedText(locale, `policies/${id}`, { email: STUDIO.email });
   const root = document.createElement("div");
   root.innerHTML = renderMarkdown(body, {
     placeholderTag: placeholderTags[locale],

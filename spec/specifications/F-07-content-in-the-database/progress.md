@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-05 | Approved by the user: 32 criteria (29 auto, 3 device); decisions D1–D7; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ➖ Not needed | 2026-12-05 | No new screens: the F-06 pages keep their look; editing screens are F-08 |
 | Plan     | ✅ Complete | 2026-12-05 | Approved by the user; 23 tasks; `@azure/cosmos` and `@azure/identity` approved; AC-020 amended (status 500) |
-| Build    | 🔄 In Progress | 2026-12-05 | 23 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-05 | 24 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -48,6 +48,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T018 | About, FAQ (with What to prepare) and contact texts from the database | 1 warning and 1 suggestion fixed | 2977 passed (92 files) |
 | T019 | Policy pages from published versions; legal review banner; 404 with no published version; F-06 policy loader removed (473 lines, accepted by the user) | 2 suggestions fixed | 2971 passed (92 files) |
 | T020 | Public read routes: /api/studio, /api/pages/[id], /api/policies/[id], /api/policies/[id]/[version] | 2 warnings and 1 suggestion fixed; 1 suggestion deferred | 2995 passed (93 files) |
+| T021 | web/content removed, seed tracing removed, presentation lint rule, launch-content check (896 lines, accepted by the user) | 1 warning and 2 suggestions fixed; 2 suggestions deferred | 3055 passed (95 files) |
 
 ---
 
@@ -66,9 +67,11 @@ _Review suggestions intentionally not applied, with the reason._
 - T009 `source/packages/server/src/repositories/cosmos/policy-versions.ts:86` (`unavailable`): repeats the failure shape of `fail` in `documents.ts`; expose `fail` from `stored()` in a later task, deferred to keep T009 under the 400-line guard.
 - T010 `source/packages/server/test/cosmos/contracts.cosmos.ts:23` (`fresh`): each contract test creates a database on the emulator and none is deleted; they vanish when the `--rm` container stops, but pile up in a long-running emulator. Delete them in an `afterAll` once the factory exposes the client or a `dispose`; deferred to keep T010 under the 400-line guard.
 - T010 `source/packages/server/src/repositories/cosmos/factory.ts:52` (`cosmosSettingsFromEnv`): an endpoint with a scheme other than `http:` or `https:` (`localhost:8081` parses as a URL with an empty host) is accepted and fails only on the first request; refuse it with `COSMOS_ENDPOINT is not a URL`. Deferred to keep T010 under the 400-line guard.
-- T013 `source/packages/server/src/seed/launch.ts:33` (`SEED_CONTENT_DIR`): Turbopack resolves `import.meta.url` to the source path, so the build's prerender reads the seed files, but the standalone output does not contain `server/seed/content/` (checked: pages are prerendered and `/api/*` answer 200 with no seed files). Once T015 renders `[locale]` on demand, any page still calling `loadContent()` without a root would fail at runtime until T016–T019 switch it; T015 must not ship a page on the loader (or trace the folder with `outputFileTracingIncludes`).
+- T013 `source/packages/server/src/seed/launch.ts:33` (`SEED_CONTENT_DIR`): Turbopack resolves `import.meta.url` to the source path, so the build's prerender reads the seed files, but the standalone output does not contain `server/seed/content/` (checked: pages are prerendered and `/api/*` answer 200 with no seed files). Once T015 renders `[locale]` on demand, any page still calling `loadContent()` without a root would fail at runtime until T016–T019 switch it; T015 must not ship a page on the loader (or trace the folder with `outputFileTracingIncludes`). **Done in T021**: no `web` file outside its tests reads the seed folder (`web/test/launch-content.test.ts`), and the `outputFileTracingIncludes` entry T015 added is removed from `next.config.ts`.
 - T020 `source/apps/web/app/api/public-endpoint.ts:50` (`isPolicyId`): the same guard is written again in `app/[locale]/policies/[policy]/page.tsx:21`; export one guard from `core` beside `POLICY_IDS`. Deferred to keep T020 under the 400-line guard.
-- T013 `source/packages/core/src/*`: `STUDIO`, `SERVICE_AREA`, `LAUNCH_SERVICES`, `DEFAULT_PRICING_SETTINGS` stay in `core` and `launch.ts` imports them (the orchestrator's allowed fallback, keeping T013 under the 400-line guard); the plan line says they move. AC-025's import check is T021's.
+- T021 `source/eslint.config.mjs:51` (`repositoryNames`): an `importNamePattern` sees static imports and re-exports only, so `const { createMemoryRepositories } = await import("@wcs/server")` in a page passes the presentation rule (the dynamic import of the package itself is allowed for server components). A `no-restricted-syntax` selector on a destructured `await import("@wcs/server")` would close it; deferred as no code uses dynamic imports of `@wcs/server` and the plan's rule names static imports.
+- T021 `source/eslint/no-own-api.mjs:7` (`addressStart`): only an address that starts with `/api` is caught; an absolute address of the site's own origin (`${origin}/api/...`) or one built in a variable passes. Deferred: the site's origin is not known to the lint rule, and recognising it would risk false positives on outside URLs.
+- T013 `source/packages/core/src/*`: `STUDIO`, `SERVICE_AREA`, `LAUNCH_SERVICES`, `DEFAULT_PRICING_SETTINGS` stay in `core` and `launch.ts` imports them (the orchestrator's allowed fallback, keeping T013 under the 400-line guard); the plan line says they move. AC-025's import check is T021's. **Done in T021**: `web/test/launch-content.test.ts` fails naming any `web` file outside its tests, or any read function of `server`, that uses one of these names.
 
 ---
 
@@ -77,7 +80,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T017 (from T016): `web/site/catalog-values.ts:40` still fills the `email` and `radiusMiles` value fields from `STUDIO` and `SERVICE_AREA`, so a page text with them shows the launch values after the settings change; the plan gives the file to T017, which must read them from `studioSettings()` with the pricing settings (AC-015).
 
 - T003 `source/packages/core/src/policy-versions.ts:75-92` (`missingOr`, `text`, `markdown`, `time`): the same schema helpers are written again in `content-documents.ts`. Not moved now: sharing them means a new internal module outside T003's planned files (exporting them from `content-documents.ts` would add them to `core`'s public API); T004 needs them too, so extract them there into one module not exported from `index.ts`. **Done in T004** (`core/src/document-schema.ts`).
-- T007 `source/packages/server/src/index.ts:4-6`: the package entry re-exports the repository interfaces and the in-memory implementations (T005), so `web` and `jobs` can still reach a repository through `@wcs/server`, which the T007 lint rules (deep paths and relative paths only) do not catch. Not changed: the re-export is T005's planned design and narrowing it touches files outside T007; the task that wires the read functions into `web` (T014 or later) should move the in-memory repositories to a test-only entry or restrict those names with `no-restricted-imports` `importNames`.
+- T007 `source/packages/server/src/index.ts:4-6`: the package entry re-exports the repository interfaces and the in-memory implementations (T005), so `web` and `jobs` can still reach a repository through `@wcs/server`, which the T007 lint rules (deep paths and relative paths only) do not catch. Not changed: the re-export is T005's planned design and narrowing it touches files outside T007; the task that wires the read functions into `web` (T014 or later) should move the in-memory repositories to a test-only entry or restrict those names with `no-restricted-imports` `importNames`. **Done in T021 for `web`**: `eslint.config.mjs` (`repositoryNames`) forbids the in-memory and Cosmos DB repository factories, `repositoriesFromEnv`, `cosmosSettingsFromEnv` and the seed names from `@wcs/server` in every `web` file except `web/test/**` and `web/site/content.ts`. `jobs` is not covered: it has no content code yet; the feature that first wires a job to the content should add the same `names` to the `jobs` boundary.
 
 ---
 
@@ -117,6 +120,11 @@ _Criteria coverage matrix and manual checklist outcome._
 ### Amendment — 2026-12-05 (T019 size)
 **Changed**: size guard for T019 only
 **Reason**: T019 is 464 changed lines (about 190 of them deleting F-06's policy loader and its sample files); the user accepted it as one task.
+**Impact**: none.
+
+### Amendment — 2026-12-05 (T021 size)
+**Changed**: size guard for T021 only
+**Reason**: T021 is 896 changed lines (about 200 of them the old loader, which git does not detect as a move, plus the deleted fixtures); the user accepted it as one task.
 **Impact**: none.
 
 ```

@@ -1,5 +1,5 @@
 /* The written text of the public pages (F-06 screens 06, 07, 11, 12). The
-   elements inside are made by the Markdown renderer (content/render.ts), not
+   elements inside are made by the Markdown renderer (site/markdown.ts), not
    by a component, so they are styled by element and by their `data-mark` and
    `data-scroll` attributes under the one module class. */
 

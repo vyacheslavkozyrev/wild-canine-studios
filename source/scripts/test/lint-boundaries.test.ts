@@ -157,7 +157,7 @@ describe("server, web and jobs imports", () => {
   ])(
     "F-01 AC-011 passes when %s imports %s, in the allowed direction",
     async (file, name) => {
-      const code = `import * as a from "${name}";\nexport { a };\n`;
+      const code = `import { a } from "${name}";\nexport { a };\n`;
       expect(await lint(file, code)).toEqual([]);
     },
   );
@@ -192,7 +192,7 @@ describe("client components", () => {
   });
 
   it("F-01 AC-012 passes when a server component imports @wcs/server", async () => {
-    const code = 'import * as a from "@wcs/server";\nexport { a };\n';
+    const code = 'import { a } from "@wcs/server";\nexport { a };\n';
     expect(await lint(webFile, code)).toEqual([]);
   });
 
@@ -353,5 +353,102 @@ describe("repository imports", () => {
     const code =
       'export const a = import("@wcs/server/src/repositories/memory");\n';
     expect(await lint(webFile, code)).toContain("no-restricted-syntax");
+  });
+});
+
+describe("presentation layer", () => {
+  const presentationFiles = [
+    "apps/web/app/[locale]/page.tsx",
+    "apps/web/app/[locale]/layout.tsx",
+    "apps/web/components/home/hero.tsx",
+    "apps/web/app/api/studio/route.ts",
+    "apps/web/site/catalog-values.ts",
+  ];
+
+  it.each(
+    presentationFiles.flatMap((file) =>
+      [
+        "createMemoryRepositories",
+        "createMemoryServiceRepository",
+        "createCosmosRepositories",
+        "repositoriesFromEnv",
+        "seedContent",
+        "launchDocuments",
+        "SEED_CONTENT_DIR",
+      ].map((name) => [file, name] as const),
+    ),
+  )(
+    "F-07 AC-018 fails when %s imports %s from @wcs/server",
+    async (file, name) => {
+      const code = `import { ${name} as a } from "@wcs/server";\nexport { a };\n`;
+      expect(await lint(file, code)).toContain("no-restricted-imports");
+    },
+  );
+
+  it("F-07 AC-018 fails when a page imports all of @wcs/server as a namespace", async () => {
+    const code = 'import * as a from "@wcs/server";\nexport { a };\n';
+    expect(await lint(presentationFiles[0] ?? "", code)).toContain(
+      "no-restricted-imports",
+    );
+  });
+
+  it("F-07 AC-018 fails when a page imports the database SDK", async () => {
+    const code =
+      'import { CosmosClient } from "@azure/cosmos";\nexport { CosmosClient };\n';
+    expect(await lint(presentationFiles[0] ?? "", code)).toContain(
+      "no-restricted-imports",
+    );
+  });
+
+  it.each([
+    ["apps/web/site/content.ts", "repositoriesFromEnv"],
+    ["apps/web/test/content-helpers.ts", "createMemoryRepositories"],
+    ["apps/web/test/sample.test.ts", "launchDocuments"],
+    ["apps/web/app/[locale]/page.tsx", "createContentReader"],
+    ["apps/web/app/[locale]/page.tsx", "STUDIO_TAG"],
+  ])("F-07 AC-018 passes when %s imports %s", async (file, name) => {
+    const code = `import { ${name} as a } from "@wcs/server";\nexport { a };\n`;
+    expect(await lint(file, code)).toEqual([]);
+  });
+
+  it.each([
+    ["apps/web/site/content.ts", "@wcs/jobs"],
+    ["apps/web/site/content.ts", "@azure/cosmos"],
+    ["apps/web/test/sample.test.ts", "@wcs/jobs"],
+    ["apps/web/test/sample.test.ts", "@azure/cosmos"],
+  ])(
+    "F-01 AC-011 F-07 AC-018 %s, an exception to the presentation rule, still fails importing %s",
+    async (file, name) => {
+      const code = `import { a } from "${name}";\nexport { a };\n`;
+      expect(await lint(file, code)).toContain("no-restricted-imports");
+    },
+  );
+
+  it.each([
+    ['fetch("/api/studio")'],
+    ['fetch("/api")'],
+    ["fetch(`/api/pages/${id}`)"],
+    ['globalThis.fetch("/api/services?x=1")'],
+    ['window.fetch("/api/portfolio/featured")'],
+    ['fetch(new URL("/api/policies/terms", base))'],
+    ['fetch(new Request("/api/studio"))'],
+  ])("F-07 AC-018 fails when web calls %s", async (call) => {
+    const code = `declare const id: string;\ndeclare const base: string;\nexport const a = ${call};\n`;
+    for (const file of presentationFiles) {
+      expect(await lint(file, code), file).toContain("local/no-own-api");
+    }
+  });
+
+  it.each([
+    ['fetch("https://api.stripe.com/v1/charges")'],
+    ['fetch("https://example.com/api/studio")'],
+    ['fetch(new URL("https://example.com/api/studio"))'],
+    ['fetch("/apis")'],
+    ["fetch(address)"],
+  ])("F-07 AC-018 passes when web calls %s", async (call) => {
+    const code = `declare const address: string;\nexport const a = ${call};\n`;
+    expect(await lint(presentationFiles[0] ?? "", code)).not.toContain(
+      "local/no-own-api",
+    );
   });
 });

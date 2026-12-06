@@ -1,5 +1,5 @@
 import { isUnderLegalReview, type PolicyId } from "@wcs/core";
-import { fillValueFields } from "../../content/load";
+import { fillValueFields } from "../../site/value-fields";
 import type { Locale } from "../../i18n/routing";
 import { publishedPolicyVersion, studioSettings } from "../../site/content";
 
