@@ -4,10 +4,12 @@ import {
   compareVersions,
   createDraft,
   currentPolicyVersion,
+  discardDraft,
   editDraft,
   isPolicyVersionLabel,
   isUnderLegalReview,
   publishDraft,
+  suggestNextVersion,
   validatePolicyVersion,
   type PolicyDraftInput,
   type PolicyVersionDocument,
@@ -330,7 +332,9 @@ describe("F-07 editDraft", () => {
 
 describe("F-07 publishDraft", () => {
   it("F-07 AC-003 publishes the draft and retires the previous version", () => {
-    expect(publishDraft([retired, published, draft], "v0.2", NOW)).toEqual({
+    expect(
+      publishDraft([retired, published, draft], "v0.2", "pending", NOW),
+    ).toEqual({
       ok: true,
       value: {
         published: {
@@ -345,7 +349,7 @@ describe("F-07 publishDraft", () => {
   });
 
   it("F-07 AC-003 publishes the first version with nothing to retire", () => {
-    expect(publishDraft([draft], "v0.2", NOW)).toEqual({
+    expect(publishDraft([draft], "v0.2", "pending", NOW)).toEqual({
       ok: true,
       value: {
         published: {
@@ -364,7 +368,9 @@ describe("F-07 publishDraft", () => {
   ])(
     "F-07 AC-003 refuses to publish a %s version with not_a_draft",
     (_, version) => {
-      expect(publishDraft([retired, published, draft], version, NOW)).toEqual({
+      expect(
+        publishDraft([retired, published, draft], version, "pending", NOW),
+      ).toEqual({
         ok: false,
         error: { code: "not_a_draft" },
       });
@@ -372,7 +378,7 @@ describe("F-07 publishDraft", () => {
   );
 
   it("F-07 AC-003 refuses a missing version with not_found", () => {
-    expect(publishDraft([published], "v0.2", NOW)).toEqual({
+    expect(publishDraft([published], "v0.2", "pending", NOW)).toEqual({
       ok: false,
       error: { code: "not_found" },
     });
@@ -380,7 +386,9 @@ describe("F-07 publishDraft", () => {
 
   it("F-07 AC-004 refuses to publish over more than one published version", () => {
     const second = { ...published, id: "booking-v0.0", version: "v0.0" };
-    expect(publishDraft([second, published, draft], "v0.2", NOW)).toEqual({
+    expect(
+      publishDraft([second, published, draft], "v0.2", "pending", NOW),
+    ).toEqual({
       ok: false,
       error: { code: "multiple_published" },
     });
@@ -392,7 +400,9 @@ describe("F-07 publishDraft", () => {
       id: "terms-v0.1",
       policyId: "terms" as const,
     };
-    expect(publishDraft([otherPublished, draft], "v0.2", NOW)).toEqual({
+    expect(
+      publishDraft([otherPublished, draft], "v0.2", "pending", NOW),
+    ).toEqual({
       ok: true,
       value: {
         published: {
@@ -406,7 +416,7 @@ describe("F-07 publishDraft", () => {
   });
 
   it("F-07 AC-003 refuses a time that is not ISO 8601", () => {
-    expect(publishDraft([published, draft], "v0.2", "now")).toEqual({
+    expect(publishDraft([published, draft], "v0.2", "pending", "now")).toEqual({
       ok: false,
       error: { code: "invalid_time", path: ["updatedAt"] },
     });
@@ -415,7 +425,7 @@ describe("F-07 publishDraft", () => {
   it("F-07 AC-003 never changes the versions it is given", () => {
     const versions = [retired, published, draft];
     const before = JSON.parse(JSON.stringify(versions)) as unknown;
-    publishDraft(versions, "v0.2", NOW);
+    publishDraft(versions, "v0.2", "pending", NOW);
     expect(versions).toEqual(before);
   });
 });
@@ -448,6 +458,141 @@ describe("F-07 currentPolicyVersion and isUnderLegalReview", () => {
     "F-07 AC-004 a version whose legal review is %s is under review: %s",
     (legalReview, expected) => {
       expect(isUnderLegalReview({ ...published, legalReview })).toBe(expected);
+    },
+  );
+});
+
+describe("F-08 publishDraft with the chosen legal review", () => {
+  it.each(["pending", "reviewed"] as const)(
+    "F-08 AC-041 stores the chosen legal review %s on the published version",
+    (legalReview) => {
+      expect(
+        publishDraft([published, draft], "v0.2", legalReview, NOW),
+      ).toEqual({
+        ok: true,
+        value: {
+          published: {
+            ...draft,
+            status: "published",
+            legalReview,
+            updatedAt: NOW,
+            publishedAt: NOW,
+          },
+          retired: { ...published, status: "retired", updatedAt: NOW },
+        },
+      });
+    },
+  );
+
+  it("F-08 AC-041 replaces the draft's own legal review with the choice", () => {
+    const reviewedDraft = { ...draft, legalReview: "reviewed" as const };
+    const result = publishDraft([reviewedDraft], "v0.2", "pending", NOW);
+    expect(result.ok && result.value.published.legalReview).toBe("pending");
+  });
+
+  it.each([
+    ["an unknown state", "approved"],
+    ["a status", "published"],
+    ["another case", "Reviewed"],
+    ["an empty text", ""],
+    ["a missing value", undefined],
+    ["null", null],
+    ["a boolean", true],
+    ["an array", ["reviewed"]],
+  ])("F-08 AC-041 refuses %s with invalid_legal_review", (_, legalReview) => {
+    expect(publishDraft([published, draft], "v0.2", legalReview, NOW)).toEqual({
+      ok: false,
+      error: { code: "invalid_legal_review", path: ["legalReview"] },
+    });
+  });
+
+  it("F-08 AC-041 never puts the refused legal review in the error", () => {
+    const secret = "a-value-that-must-not-leak";
+    const result = publishDraft([draft], "v0.2", secret, NOW);
+    expect(JSON.stringify(result)).not.toContain(secret);
+  });
+
+  it.each([
+    ["not_found", [published], "v0.2"],
+    ["not_a_draft", [published, draft], "v0.1"],
+  ] as const)(
+    "F-08 AC-041 reports %s before checking the legal review",
+    (code, versions, version) => {
+      expect(publishDraft(versions, version, "approved", NOW)).toEqual({
+        ok: false,
+        error: { code },
+      });
+    },
+  );
+});
+
+describe("F-08 discardDraft", () => {
+  it("F-08 AC-036 allows discarding a draft and returns it", () => {
+    expect(discardDraft([retired, published, draft], "v0.2")).toEqual({
+      ok: true,
+      value: draft,
+    });
+  });
+
+  it.each([
+    ["a published version", "v0.1", "not_a_draft"],
+    ["a retired version", "v0.0", "not_a_draft"],
+    ["a missing version", "v0.9", "not_found"],
+    ["an empty version", "", "not_found"],
+  ] as const)("F-08 AC-036 refuses %s with %s", (_, version, code) => {
+    expect(discardDraft([retired, published, draft], version)).toEqual({
+      ok: false,
+      error: { code },
+    });
+  });
+
+  it("F-08 AC-036 refuses when the policy has no versions", () => {
+    expect(discardDraft([], "v0.2")).toEqual({
+      ok: false,
+      error: { code: "not_found" },
+    });
+  });
+
+  it("F-08 AC-036 never changes the versions it is given", () => {
+    const versions = [retired, published, draft];
+    const before = JSON.parse(JSON.stringify(versions)) as unknown;
+    discardDraft(versions, "v0.2");
+    expect(versions).toEqual(before);
+  });
+});
+
+describe("F-08 suggestNextVersion", () => {
+  it.each([
+    ["v0.1", "v0.2"],
+    ["v1.9", "v1.10"],
+    ["v2", "v3"],
+    ["v0.0", "v0.1"],
+    ["v1.10", "v1.11"],
+    ["v1.2.3", "v1.2.4"],
+    ["v1.09", "v1.10"],
+    ["v9", "v10"],
+    ["v1.99999999999999999999", "v1.100000000000000000000"],
+  ])("F-08 AC-034 suggests %s → %s", (current, next) => {
+    expect(suggestNextVersion(current)).toEqual({ ok: true, value: next });
+  });
+
+  it.each(["v1.9", "v0.1", "v2"])(
+    "F-08 AC-034 the suggestion for %s is greater than it",
+    (version) => {
+      const next = suggestNextVersion(version);
+      expect(next.ok && compareVersions(next.value, version)).toBeGreaterThan(
+        0,
+      );
+    },
+  );
+
+  it.each(["", "0.1", "v", "v0.", "v1..2", "V1.0", "v0.1-beta"])(
+    "F-08 AC-034 refuses the label %j with invalid_version",
+    (label) => {
+      expect(suggestNextVersion(label)).toEqual({
+        ok: false,
+        error: { code: "invalid_version", path: ["version"] },
+      });
     },
   );
 });

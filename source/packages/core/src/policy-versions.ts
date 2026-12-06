@@ -203,24 +203,46 @@ export function editDraft(
   });
 }
 
+/** The draft `version`; any other version is refused (F-08 AC-036). */
+function findDraft(
+  versions: readonly PolicyVersionDocument[],
+  version: string,
+): Result<PolicyVersionDocument> {
+  const draft = versions.find((candidate) => candidate.version === version);
+  if (draft === undefined) return err("not_found");
+  if (draft.status !== "draft") return err("not_a_draft");
+  return ok(draft);
+}
+
+function isLegalReview(value: unknown): value is LegalReview {
+  return LEGAL_REVIEW_STATES.some((state) => state === value);
+}
+
 /**
- * Publishes the draft `version` at `now` and retires the previously published
- * version of the same policy, if any. `versions` are the versions of one
- * policy; a version of another policy is never retired.
+ * Publishes the draft `version` at `now` with the legal review the owner
+ * chose (F-08 AC-041) and retires the previously published version of the
+ * same policy, if any. `versions` are the versions of one policy; a version
+ * of another policy is never retired.
  */
 export function publishDraft(
   versions: readonly PolicyVersionDocument[],
   version: string,
+  legalReview: unknown,
   now: DocumentTime,
 ): Result<PublishedPolicyVersion> {
-  const draft = versions.find((candidate) => candidate.version === version);
-  if (draft === undefined) return err("not_found");
-  if (draft.status !== "draft") return err("not_a_draft");
-  const current = currentPolicyVersion(ofPolicy(versions, draft.policyId));
+  const draft = findDraft(versions, version);
+  if (!draft.ok) return draft;
+  if (!isLegalReview(legalReview)) {
+    return err("invalid_legal_review", ["legalReview"]);
+  }
+  const current = currentPolicyVersion(
+    ofPolicy(versions, draft.value.policyId),
+  );
   if (!current.ok) return current;
   const published = validatePolicyVersion({
-    ...draft,
+    ...draft.value,
     status: "published",
+    legalReview,
     updatedAt: now,
     publishedAt: now,
   });
@@ -230,6 +252,32 @@ export function publishDraft(
     published: published.value,
     retired: { ...current.value, status: "retired", updatedAt: now },
   });
+}
+
+/**
+ * The draft `version` to delete (F-08 AC-036): only a draft may be discarded;
+ * a published or retired version is refused with `not_a_draft`. `versions`
+ * are the versions of one policy.
+ */
+export function discardDraft(
+  versions: readonly PolicyVersionDocument[],
+  version: string,
+): Result<PolicyVersionDocument> {
+  return findDraft(versions, version);
+}
+
+/**
+ * The version suggested for a new draft (F-08 AC-034): the published version
+ * with its last number raised by one (`v0.1` → `v0.2`, `v1.9` → `v1.10`,
+ * `v2` → `v3`). A label that is not a version is refused.
+ */
+export function suggestNextVersion(published: string): Result<string> {
+  if (!isPolicyVersionLabel(published)) {
+    return err("invalid_version", ["version"]);
+  }
+  return ok(
+    published.replace(/\d+$/, (last) => (BigInt(last) + 1n).toString()),
+  );
 }
 
 /**

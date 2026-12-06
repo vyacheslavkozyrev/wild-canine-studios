@@ -50,7 +50,13 @@ export function createMemoryPolicyVersionRepository(): PolicyVersionRepository {
       return structuredClone(draft);
     },
     publish: async (policyId, version, now) => {
-      const result = publishDraft(versionsOf(policyId), version, now);
+      const versions = versionsOf(policyId);
+      // Keeps the draft's own legal review until the repository takes the
+      // owner's choice (F-08 T004).
+      const legalReview = versions.find(
+        (candidate) => candidate.version === version,
+      )?.legalReview;
+      const result = publishDraft(versions, version, legalReview, now);
       if (result.ok) {
         const { published, retired } = result.value;
         write(published, ...(retired === undefined ? [] : [retired]));

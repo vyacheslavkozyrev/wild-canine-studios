@@ -81,7 +81,12 @@ export function createCosmosPolicyVersionRepository(
     publish: async (policyId, version, now) => {
       const versions = await list(policyId);
       if (!versions.ok) return versions;
-      const result = publishDraft(versions.value, version, now);
+      // Keeps the draft's own legal review until the repository takes the
+      // owner's choice (F-08 T004).
+      const legalReview = versions.value.find(
+        (candidate) => candidate.version === version,
+      )?.legalReview;
+      const result = publishDraft(versions.value, version, legalReview, now);
       if (!result.ok) return result;
       const { published, retired } = result.value;
       const written =
