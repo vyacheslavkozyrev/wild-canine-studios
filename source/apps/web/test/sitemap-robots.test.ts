@@ -90,3 +90,19 @@ describe("F-06 robots file (AC-039)", () => {
     expect(file.sitemap).toBe("https://wildcaninestudios.com/sitemap.xml");
   });
 });
+
+describe("F-08 the admin area hidden from search engines", () => {
+  const rules = Array.isArray(file.rules) ? file.rules : [file.rules];
+
+  it("F-08 AC-012 robots.txt disallows /admin and /api/admin", () => {
+    expect(rules[0]?.disallow).toEqual(
+      expect.arrayContaining(["/admin", "/api/admin"]),
+    );
+  });
+
+  it("F-08 AC-012 the sitemap lists no admin URL", () => {
+    for (const url of urls) {
+      expect(new URL(url).pathname).not.toMatch(/(^|\/)admin(\/|$)/);
+    }
+  });
+});

@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import { routing } from "../i18n/routing";
 import { studioSettings } from "../site/content";
 
-// The areas search engines must not visit (F-06 AC-039): the HTTP API, and the
-// admin area and the client gallery in every language's address.
+// The areas search engines must not visit (F-06 AC-039, F-08 AC-012): the HTTP
+// API, the admin API by name, and the admin area and the client gallery in
+// every language's address.
 const privatePaths = ["/admin", "/gallery"];
 
 function disallowed(): string[] {
@@ -12,6 +13,7 @@ function disallowed(): string[] {
     .map((locale) => `/${locale}`);
   return [
     "/api/",
+    "/api/admin",
     ...privatePaths,
     ...prefixes.flatMap((prefix) =>
       privatePaths.map((path) => `${prefix}${path}`),

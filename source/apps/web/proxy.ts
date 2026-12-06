@@ -19,7 +19,8 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything but the API (the F-03 health check), Next's own files and
+  // Everything but the API (the F-03 health check), the English-only admin
+  // area (F-08 AC-013: no language prefix, no redirect), Next's own files and
   // static files (any path with a dot).
-  matcher: ["/((?!api(?:/|$)|_next/|.*\\..*).*)"],
+  matcher: ["/((?!api(?:/|$)|admin(?:/|$)|_next/|.*\\..*).*)"],
 };

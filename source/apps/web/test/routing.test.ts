@@ -5,6 +5,9 @@ import {
   isRewrite,
   unstable_doesMiddlewareMatch,
 } from "next/experimental/testing/server";
+import { readdirSync } from "node:fs";
+import { relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import nextConfig from "../next.config";
@@ -101,4 +104,59 @@ describe("F-05 language routing", () => {
       );
     },
   );
+});
+
+describe("F-08 the admin area outside the language routing", () => {
+  it.each([
+    "/admin",
+    "/admin/",
+    "/admin/sign-in",
+    "/admin/sign-in?returnTo=%2Fadmin%2Fcontent",
+    "/admin/content/policies/privacy/v0.2",
+  ])("F-08 AC-013 the proxy leaves %s alone", (url) => {
+    expect(unstable_doesMiddlewareMatch({ config, nextConfig, url })).toBe(
+      false,
+    );
+  });
+
+  it.each(["/administrator", "/admins", "/es/admin", "/es/admin/content"])(
+    "F-08 AC-013 the proxy still handles %s (only the /admin segment is skipped)",
+    (url) => {
+      expect(unstable_doesMiddlewareMatch({ config, nextConfig, url })).toBe(
+        true,
+      );
+    },
+  );
+
+  it.each(["/es/admin", "/es/admin/content"])(
+    "F-08 AC-013 does not send %s to the admin area",
+    async (path) => {
+      const response = await proxy(request(path));
+      expect(response.status).toBeLessThan(300);
+      expect(getRedirectUrl(response)).toBeNull();
+      expect(isRewrite(response)).toBe(false);
+      expect(servedLocale(response)).toBe("es");
+    },
+  );
+
+  it("F-08 AC-013 /es/admin answers 404: no route under the locale segment can match admin", () => {
+    const localeRoot = fileURLToPath(
+      new URL("../app/[locale]", import.meta.url),
+    );
+    const folders = readdirSync(localeRoot, {
+      recursive: true,
+      withFileTypes: true,
+    }).filter((entry) => entry.isDirectory());
+    // A route group `(name)` adds no segment: an `admin` folder or a dynamic
+    // folder whose parents are all groups would answer `/es/admin`.
+    const underGroupsOnly = (parent: string) =>
+      relative(localeRoot, parent)
+        .split(sep)
+        .every((segment) => segment === "" || /^\(.+\)$/.test(segment));
+    const firstSegments = folders
+      .filter((entry) => underGroupsOnly(entry.parentPath))
+      .map((entry) => entry.name)
+      .filter((name) => name === "admin" || name.startsWith("["));
+    expect(firstSegments).toEqual([]);
+  });
 });
