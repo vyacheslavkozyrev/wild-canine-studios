@@ -1,6 +1,7 @@
 import {
   compareVersions,
   createDraft,
+  discardDraft,
   editDraft,
   policyVersionId,
   publishDraft,
@@ -21,7 +22,8 @@ import {
 // in-memory one, it reads the policy's versions, applies the `core` rule and
 // writes only what the rule allows. A publish replaces the draft and the
 // previous published version in one transactional batch in the
-// `policyVersion` partition of `content`: both are written, or neither is.
+// `policyVersion` partition of `content`: both are written, or neither is. A
+// discarded draft is removed by a point delete in the same partition.
 
 const TYPE = "policyVersion";
 
@@ -32,6 +34,11 @@ const succeeded = ({ code, result }: CosmosBatchResponse, operations: number) =>
   (code === undefined || isSuccess(code)) &&
   result?.length === operations &&
   result.every(({ statusCode }) => isSuccess(statusCode));
+
+const unavailable = {
+  ok: false,
+  error: { code: "unavailable", documentType: TYPE },
+} as const;
 
 const replace = (document: PolicyVersionDocument): CosmosReplaceOperation => ({
   operationType: "Replace",
@@ -78,29 +85,32 @@ export function createCosmosPolicyVersionRepository(
       const draft = editDraft(versions.value, input, now);
       return draft.ok ? documents.put(draft.value) : draft;
     },
-    publish: async (policyId, version, now) => {
+    publish: async (policyId, version, legalReview, now) => {
       const versions = await list(policyId);
       if (!versions.ok) return versions;
-      // Keeps the draft's own legal review until the repository takes the
-      // owner's choice (F-08 T004).
-      const legalReview = versions.value.find(
-        (candidate) => candidate.version === version,
-      )?.legalReview;
       const result = publishDraft(versions.value, version, legalReview, now);
       if (!result.ok) return result;
       const { published, retired } = result.value;
       const written =
         retired === undefined ? [published] : [published, retired];
-      const unavailable = {
-        ok: false,
-        error: { code: "unavailable", documentType: TYPE },
-      } as const;
       try {
         const response = await container.items.batch(
           written.map(replace),
           TYPE,
         );
         return succeeded(response, written.length) ? result : unavailable;
+      } catch {
+        return unavailable;
+      }
+    },
+    deleteDraft: async (policyId, version) => {
+      const versions = await list(policyId);
+      if (!versions.ok) return versions;
+      const draft = discardDraft(versions.value, version);
+      if (!draft.ok) return draft;
+      try {
+        await container.item(draft.value.id, TYPE).delete();
+        return draft;
       } catch {
         return unavailable;
       }

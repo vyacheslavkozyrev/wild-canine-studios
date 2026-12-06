@@ -1,6 +1,7 @@
 import {
   compareVersions,
   createDraft,
+  discardDraft,
   editDraft,
   policyVersionId,
   publishDraft,
@@ -11,8 +12,9 @@ import type { PolicyVersionRepository } from "./types";
 
 // The in-memory policy version repository (architecture decision 30). It
 // applies the `core` rules to the stored versions of the policy and writes
-// only when they allow the change; a publish writes both documents at once.
-// It keeps its own copies, as the other in-memory repositories do.
+// only when they allow the change; a publish writes both documents at once,
+// and a discarded draft is deleted. It keeps its own copies, as the other
+// in-memory repositories do.
 
 export function createMemoryPolicyVersionRepository(): PolicyVersionRepository {
   const stored = new Map<string, PolicyVersionDocument>();
@@ -49,19 +51,23 @@ export function createMemoryPolicyVersionRepository(): PolicyVersionRepository {
       if (draft.ok) write(draft.value);
       return structuredClone(draft);
     },
-    publish: async (policyId, version, now) => {
-      const versions = versionsOf(policyId);
-      // Keeps the draft's own legal review until the repository takes the
-      // owner's choice (F-08 T004).
-      const legalReview = versions.find(
-        (candidate) => candidate.version === version,
-      )?.legalReview;
-      const result = publishDraft(versions, version, legalReview, now);
+    publish: async (policyId, version, legalReview, now) => {
+      const result = publishDraft(
+        versionsOf(policyId),
+        version,
+        legalReview,
+        now,
+      );
       if (result.ok) {
         const { published, retired } = result.value;
         write(published, ...(retired === undefined ? [] : [retired]));
       }
       return structuredClone(result);
+    },
+    deleteDraft: async (policyId, version) => {
+      const draft = discardDraft(versionsOf(policyId), version);
+      if (draft.ok) stored.delete(draft.value.id);
+      return structuredClone(draft);
     },
   };
 }

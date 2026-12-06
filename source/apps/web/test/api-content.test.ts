@@ -39,7 +39,9 @@ async function withTermsDraft(publish: boolean): Promise<void> {
   const { policyVersions } = await setLaunchContent();
   expect((await policyVersions.createDraft(draft, at)).ok).toBe(true);
   if (publish) {
-    expect((await policyVersions.publish("terms", "v0.2", at)).ok).toBe(true);
+    expect(
+      (await policyVersions.publish("terms", "v0.2", "reviewed", at)).ok,
+    ).toBe(true);
   }
 }
 

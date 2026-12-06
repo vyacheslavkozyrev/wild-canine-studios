@@ -48,9 +48,9 @@ async function filledReader(): Promise<ContentReader> {
   });
   const { policyVersions } = repositories;
   await policyVersions.createDraft(draft("v0.1"), now);
-  await policyVersions.publish("release", "v0.1", now);
+  await policyVersions.publish("release", "v0.1", "pending", now);
   await policyVersions.createDraft(draft("v0.2"), now);
-  await policyVersions.publish("release", "v0.2", now);
+  await policyVersions.publish("release", "v0.2", "pending", now);
   await policyVersions.createDraft(draft("v0.3"), now);
   return createContentReader(repositories);
 }
@@ -71,6 +71,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
       createDraft: answer,
       replaceDraft: answer,
       publish: answer,
+      deleteDraft: answer,
     },
   };
 }

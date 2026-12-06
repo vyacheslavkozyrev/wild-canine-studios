@@ -34,6 +34,9 @@ function fakeDatabase(failWith?: unknown) {
           const document = stored.get(`${container}/${id}`);
           return { resource: document && returned(document) };
         },
+        delete: async () => {
+          throw new Error("the simple types delete nothing");
+        },
       }),
       items: {
         query: (query, options) => ({

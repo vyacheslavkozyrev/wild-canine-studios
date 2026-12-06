@@ -16,7 +16,11 @@ export interface CosmosContainer {
   item(
     id: string,
     partitionKeyValue: string,
-  ): { read(): Promise<{ readonly resource?: unknown }> };
+  ): {
+    read(): Promise<{ readonly resource?: unknown }>;
+    /** A point delete; throws when it fails. */
+    delete(): Promise<unknown>;
+  };
   readonly items: {
     query(
       query: CosmosQuery,

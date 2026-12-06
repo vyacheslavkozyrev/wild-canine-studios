@@ -43,7 +43,7 @@ async function setup() {
   await repositories.pricingSettings.put(samples.pricingSettings);
   const { policyVersions } = repositories;
   await policyVersions.createDraft(draft("v0.1"), now);
-  await policyVersions.publish("release", "v0.1", now);
+  await policyVersions.publish("release", "v0.1", "pending", now);
   await policyVersions.createDraft(draft("v0.2"), now);
   const calls: (readonly string[])[] = [];
   const changes = createContentChanges(repositories, (tags) => {

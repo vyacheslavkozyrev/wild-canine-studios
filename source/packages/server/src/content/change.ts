@@ -121,9 +121,14 @@ export function createContentChanges(
         policyVersions.replaceDraft(input, now),
       ),
     publishPolicy: (policyId: PolicyId, version: string, now: DocumentTime) =>
-      change("policyVersion", [policyTag(policyId)], () =>
-        policyVersions.publish(policyId, version, now),
-      ),
+      change("policyVersion", [policyTag(policyId)], async () => {
+        // Keeps the draft's own legal review until the change function takes
+        // the owner's choice (F-08 T005).
+        const draft = await policyVersions.get(policyId, version);
+        if (!draft.ok) return draft;
+        const legalReview = draft.value?.legalReview;
+        return policyVersions.publish(policyId, version, legalReview, now);
+      }),
     /** Also checks the price against the current pricing settings (F-04). */
     saveService: (input: ChangeInput<ServiceDocument>, now: DocumentTime) =>
       change<ServiceDocument>("service", [CATALOG_TAG], async () => {

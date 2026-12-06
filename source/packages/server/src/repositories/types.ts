@@ -107,14 +107,25 @@ export interface PolicyVersionRepository {
     now: DocumentTime,
   ): Promise<PolicyChangeResult<PolicyVersionDocument>>;
   /**
-   * Publishes a draft (`publishDraft`): the published draft and the retired
-   * previous version are written together, or neither is.
+   * Publishes a draft with the owner's choice of `legalReview` (`publishDraft`,
+   * which refuses a value outside `pending` and `reviewed`): the published
+   * draft and the retired previous version are written together, or neither
+   * is.
    */
   publish(
     policyId: PolicyId,
     version: string,
+    legalReview: unknown,
     now: DocumentTime,
   ): Promise<PolicyChangeResult<PublishedPolicyVersion>>;
+  /**
+   * Deletes a draft (`discardDraft`, F-08 AC-036) and returns it; a published
+   * or retired version is refused with `not_a_draft`.
+   */
+  deleteDraft(
+    policyId: PolicyId,
+    version: string,
+  ): Promise<PolicyChangeResult<PolicyVersionDocument>>;
 }
 
 /** One repository per document type, as the read and change functions use them. */
