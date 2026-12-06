@@ -152,7 +152,7 @@ describe("F-03 infrastructure base", () => {
     expect(secretsIn(text)).toEqual([]);
   });
 
-  it("F-03 AC-011 the parameter file holds only names, the region, the domain, the alert email, the budget start, identifiers and the two DNS switches", () => {
+  it("F-03 AC-011 the parameter file holds only names, the region, the domain, the alert email, the budget start, identifiers and the two DNS switches; F-08 AC-046 no admin account", () => {
     const shapes: Record<string, RegExp> = {
       location: /^[a-z0-9]+$/,
       prefix: /^[a-z][a-z0-9]{2,11}$/,
@@ -161,6 +161,9 @@ describe("F-03 infrastructure base", () => {
       budgetStartDate: /^20\d\d-(0[1-9]|1[0-2])-01$/,
       customDomains: /^(off|added|bound)$/,
       linkEmailDomain: /^(true|false)$/,
+      // F-08 AC-046: the Google client id, empty until the owner sets it. The admin account
+      // (adminEmail) is not allowed here: it comes from a repository secret, never committed.
+      authGoogleId: /^([0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com)?$/,
     };
     expect(Object.keys(parameters).sort()).toEqual(Object.keys(shapes).sort());
     for (const [name, { value }] of Object.entries(parameters)) {

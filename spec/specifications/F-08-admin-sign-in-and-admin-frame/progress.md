@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 49 criteria (45 auto, 4 device; 50 with AC-050 added at UX); decisions D1–D8; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
-| Build    | 🔄 In Progress | 2026-12-06 | 23 of 25 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 24 of 25 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -48,6 +48,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T021 | Policy draft editor and read-only versions | 0 blockers, 0 warnings, 1 suggestion deferred | 3721 passed (116 files) |
 | T022 | Discard and publish confirmations | 0 blockers, 1 warning and 3 suggestions fixed, 1 deferred | 3744 passed (117 files) |
 | T025 | Content card notes | 0 blockers, 2 warnings and 1 suggestion fixed, 2 deferred | 3747 passed (117 files) |
+| T023 | Sign-in settings and secrets in Azure | 1 blocker and 1 warning fixed, 4 notes deferred | 3754 passed (117 files) |
 
 ---
 
@@ -60,6 +61,9 @@ _Review suggestions intentionally not applied, with the reason._
 - T006 `source/apps/web/app/api/auth/[...nextauth]/route.ts:29`: `NEXTAUTH_URL` is set from `AUTH_URL` only when the sign-in route runs; T007's guard (`getServerSession` outside this route) must set it the same way from `adminAuthConfig`, so the guard does not depend on the auth route having run first; belongs to T007's scope.
 - T007 (resolves the T006 entry above): `source/apps/web/auth/guard.ts` `configure` sets `NEXTAUTH_URL` before every session read.
 - T007 `source/apps/web/auth/guard.ts:44` (`configure`) and `source/apps/web/app/api/auth/[...nextauth]/route.ts:18`: the not-configured log line and the `NEXTAUTH_URL` write are duplicated; the route could call one shared helper, but the route file is outside T007's file list, so the change belongs to a task that touches it.
+- T023 for T024: `.github/workflows/deploy.yml` now holds `ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}` (a reference, not a value); the AC-045 scan for the sign-in names followed by a non-empty value must accept `${{ secrets.… }}` references. The "Admin sign-in" step should send `ADMIN_EMAIL` for Azure to the repository secret (`infra/README.md`, GitHub setup step 4) and list both site redirect URIs (`https://<fqdn>/…` before `customDomains` is `bound`, `https://<domain>/…` after; noted in First deployment step 6).
+- T023 `infra/modules/web.bicep` (`siteUrl`): `AUTH_URL` is the live address for every revision, so signing in on the `staging` label URL returns to the live site; a per-revision address would need `deploy-web.sh` to set it on the staging revision, outside T023's scope.
+- T023 AC-048 says "the develop environment", but the infrastructure has one environment (`deploy-production`, one resource group); Verify should read it as the deployed site.
 - T009 `source/apps/web/test/admin-messages.test.tsx:51` (`missingKeys`): only literal keys (`t("…")`) are read, so a key built at run time (``t(`Sections.${id}`)``, as T011's section list will do) is not checked; T011's frame test should check every section key of `web/admin/sections.ts` against `admin.en.json`.
 - T009 `source/apps/web/test/admin-messages.test.tsx:250` (AC-012 no-store): proven through the layout's `dynamic = "force-dynamic"` only, not the response header; a page under `app/admin/` exists from T010, so the header belongs to that task's tests or Verify.
 - T011 WARNING, unresolved `source/apps/web/app/admin/(frame)/layout.tsx:17`: the layout calls `requireAdminPage("/admin")` because a layout is not told the path; it renders in parallel with its page, so a visitor with no session may land on sign-in with `returnTo=/admin` instead of the page asked for (AC-004, AC-008). Fix chosen by the orchestrator: `proxy.ts` also matches `/admin` and, for those paths only, forwards the request with a header holding pathname + search (no language handling, no redirect); the layout reads it with `headers()` through `safeReturnTo`. Not applied: about 45 more lines take T011 past the 650-line guard (647 now), and T008's AC-013 tests assert the proxy matcher skips `/admin`, so they would have to be rewritten as behaviour tests. Proposal: amend T013 (the first pages under `(frame)`, and AC-008's guard test) to carry it.

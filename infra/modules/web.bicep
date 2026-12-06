@@ -41,15 +41,27 @@ param liveRevision string
 @allowed(['off', 'added', 'bound'])
 param customDomains string
 
+@description('Email of the studio\'s Google account, the only one allowed into the admin area (F-08); never committed.')
+param adminEmail string
+
+@description('Client id of the Google OAuth client of the admin sign-in (F-08); not a secret, empty until the owner sets it.')
+param authGoogleId string
+
 // Secrets the later features read, as Key Vault references (AC-034); never values.
 var secretNames = [
   'stripe-secret-key'
   'stripe-webhook-secret'
   'email-connection'
   'auth-secret'
+  'auth-google-secret'
 ]
 var port = 3000
 var deployed = !empty(webImage)
+// The address the Google sign-in comes back to (F-08 AUTH_URL): the apex once its certificate
+// is bound, before that the app's own address, the only one with a valid certificate.
+var siteUrl = customDomains == 'bound'
+  ? 'https://${domain}'
+  : 'https://${prefix}-web.${environment.properties.defaultDomain}'
 var hosts = [
   { name: domain, validation: 'HTTP', cert: 'apex' }
   { name: 'www.${domain}', validation: 'CNAME', cert: 'www' }
@@ -136,6 +148,13 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployed) {
             { name: 'COSMOS_ENDPOINT', value: cosmosEndpoint }
             { name: 'COSMOS_DATABASE', value: cosmosDatabase }
             { name: 'AZURE_CLIENT_ID', value: identityClientId }
+            // Admin sign-in (F-08 AC-046): the allow-list and client id as settings, the two
+            // secrets as Key Vault references, and the site's address.
+            { name: 'ADMIN_EMAIL', value: adminEmail }
+            { name: 'AUTH_GOOGLE_ID', value: authGoogleId }
+            { name: 'AUTH_SECRET', secretRef: 'auth-secret' }
+            { name: 'AUTH_GOOGLE_SECRET', secretRef: 'auth-google-secret' }
+            { name: 'AUTH_URL', value: siteUrl }
           ]
           probes: [
             for type in ['Liveness', 'Readiness']: {

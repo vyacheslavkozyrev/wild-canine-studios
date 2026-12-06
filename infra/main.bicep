@@ -31,6 +31,12 @@ param liveRevision string = ''
 @allowed(['off', 'added', 'bound'])
 param customDomains string = 'off'
 
+@description('Email of the studio\'s Google account, the only one allowed into the admin area (F-08 ADMIN_EMAIL); never in main.bicepparam: deploy-web.sh passes it from the ADMIN_EMAIL repository secret.')
+param adminEmail string = ''
+
+@description('Client id of the Google OAuth client of the admin sign-in (F-08 AUTH_GOOGLE_ID); not a secret; empty until the owner sets it in main.bicepparam.')
+param authGoogleId string = ''
+
 module monitoring 'modules/monitoring.bicep' = {
   name: 'monitoring'
   params: {
@@ -118,6 +124,8 @@ module web 'modules/web.bicep' = {
     webImage: webImage
     liveRevision: liveRevision
     customDomains: customDomains
+    adminEmail: adminEmail
+    authGoogleId: authGoogleId
   }
 }
 

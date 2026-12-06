@@ -82,6 +82,7 @@ describe("F-03 deploy workflow", () => {
     expect(script?.env).toEqual({
       RESOURCE_GROUP: "${{ vars.AZURE_RESOURCE_GROUP }}",
       IMAGE: "${{ needs.build.outputs.image }}",
+      ADMIN_EMAIL: "${{ secrets.ADMIN_EMAIL }}",
     });
     const deploy = job("deploy")
       .steps.map((step) => step.run)
@@ -154,6 +155,8 @@ function runStubbed(args: string[], env: Record<string, string>) {
       PATH: `${workdir}${delimiter}${process.env.PATH ?? ""}`,
       STUB_LOG: stubLog,
       GITHUB_RUN_ATTEMPT: "2",
+      // Not inherited from the shell running the tests.
+      ADMIN_EMAIL: "",
       ...env,
     },
   });
@@ -219,10 +222,34 @@ describe("F-03 deploy-web.sh and image pruning", () => {
 
     expect(result.status).toBe(0);
     expect(result.deployment).toMatch(
-      new RegExp(`webImage=${newImage} liveRevision= -o none$`),
+      new RegExp(`webImage=${newImage} liveRevision= adminEmail= -o none$`),
     );
     expect(result.calls.some((call) => call.includes("update"))).toBe(false);
     expect(result.calls.some((call) => call.includes("label"))).toBe(false);
     expect(result.stdout).toContain("serves the live site directly");
+  });
+});
+
+describe("F-08 admin account at deployment", () => {
+  it("F-08 AC-046 deploy-web.sh passes the admin account from the environment to the template", () => {
+    const result = runStubbed([deployScript, "wcs-rg", newImage], {
+      ADMIN_EMAIL: "owner@example.com",
+    });
+
+    expect(result.status).toBe(0);
+    expect(result.deployment).toMatch(
+      new RegExp(
+        `webImage=${newImage} liveRevision= adminEmail=owner@example\\.com -o none$`,
+      ),
+    );
+  });
+
+  it("F-08 AC-046 deploy-web.sh passes an empty admin account when the secret is not set", () => {
+    const result = runStubbed([deployScript, "wcs-rg", newImage], {
+      ADMIN_EMAIL: "",
+    });
+
+    expect(result.status).toBe(0);
+    expect(result.deployment).toMatch(/ liveRevision= adminEmail= -o none$/);
   });
 });

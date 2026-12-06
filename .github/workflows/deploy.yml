@@ -93,6 +93,8 @@ jobs:
       - env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           IMAGE: ${{ needs.build.outputs.image }}
+          # F-08: the admin account, a secret only so that the logs mask it.
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
         run: infra/scripts/deploy-web.sh "$RESOURCE_GROUP" "$IMAGE"
       - env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}

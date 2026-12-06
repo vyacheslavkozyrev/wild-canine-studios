@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { compile, modules, ofType, type ArmTemplate } from "./bicep";
 
-const { template, lint } = compile();
+const { template, lint, parameters } = compile();
 
 const found = modules(template).find((each) => each.name === "web");
 if (!found) throw new Error("module web not found");
@@ -33,6 +33,23 @@ const copy = (of: Copies | undefined, name: string) =>
   of?.copy.find((each) => each.name === name);
 const secrets = copy(configuration, "secrets");
 const domains = copy(configuration.ingress, "customDomains");
+
+const env = (container?.["env"] ?? []) as Record<string, unknown>[];
+
+// The settings and secrets of F-03 and F-07, which later features only append to.
+const earlierEnv = [
+  { name: "PORT", value: "[string(variables('port'))]" },
+  { name: "HOSTNAME", value: "0.0.0.0" },
+  { name: "COSMOS_ENDPOINT", value: "[parameters('cosmosEndpoint')]" },
+  { name: "COSMOS_DATABASE", value: "[parameters('cosmosDatabase')]" },
+  { name: "AZURE_CLIENT_ID", value: "[parameters('identityClientId')]" },
+];
+const earlierSecrets = [
+  "stripe-secret-key",
+  "stripe-webhook-secret",
+  "email-connection",
+  "auth-secret",
+];
 
 const identityId = "[parameters('identityId')]";
 const workspaceId =
@@ -74,14 +91,8 @@ describe("F-03 web container app", () => {
       name: "web",
       image: "[parameters('webImage')]",
       resources: { cpu: "[json('0.25')]", memory: "0.5Gi" },
-      env: [
-        { name: "PORT", value: "[string(variables('port'))]" },
-        { name: "HOSTNAME", value: "0.0.0.0" },
-        { name: "COSMOS_ENDPOINT", value: "[parameters('cosmosEndpoint')]" },
-        { name: "COSMOS_DATABASE", value: "[parameters('cosmosDatabase')]" },
-        { name: "AZURE_CLIENT_ID", value: "[parameters('identityClientId')]" },
-      ],
     });
+    expect(env.slice(0, earlierEnv.length)).toEqual(earlierEnv);
     expect(body.scale).toEqual({ minReplicas: 1, maxReplicas: 1 });
     expect(configuration.ingress).toMatchObject({
       external: true,
@@ -153,12 +164,9 @@ describe("F-03 web container app", () => {
       identity: identityId,
     });
     expect(configuration).not.toHaveProperty("secrets");
-    expect(variables["secretNames"]).toEqual([
-      "stripe-secret-key",
-      "stripe-webhook-secret",
-      "email-connection",
-      "auth-secret",
-    ]);
+    expect(
+      (variables["secretNames"] as string[]).slice(0, earlierSecrets.length),
+    ).toEqual(earlierSecrets);
   });
 
   it("F-03 AC-017 the apex and www host names, the domain given as a parameter", () => {
@@ -235,5 +243,71 @@ describe("F-03 web container app", () => {
         value: `[reference(resourceId('${environmentType}', format('{0}-env', parameters('prefix'))), '2024-03-01').staticIp]`,
       },
     });
+  });
+});
+
+// The address the Google sign-in comes back to: the apex once bound, the app's own before.
+const appAddress =
+  "format('https://{0}-web.{1}', parameters('prefix'), reference(resourceId('Microsoft.App/managedEnvironments', format('{0}-env', parameters('prefix'))), '2024-03-01').defaultDomain)";
+const siteUrl = `[if(equals(parameters('customDomains'), 'bound'), format('https://{0}', parameters('domain')), ${appAddress})]`;
+
+describe("F-08 admin sign-in settings", () => {
+  it("F-08 AC-046 ADMIN_EMAIL and AUTH_GOOGLE_ID are plain settings from parameters, empty by default", () => {
+    for (const [name, parameter] of [
+      ["ADMIN_EMAIL", "adminEmail"],
+      ["AUTH_GOOGLE_ID", "authGoogleId"],
+    ] as const) {
+      expect(env, name).toContainEqual({
+        name,
+        value: `[parameters('${parameter}')]`,
+      });
+      expect(template.parameters?.[parameter], parameter).toMatchObject({
+        type: "string",
+        defaultValue: "",
+      });
+      expect(passed[parameter]?.value, parameter).toBe(
+        `[parameters('${parameter}')]`,
+      );
+    }
+    expect(parameters["authGoogleId"]?.value).toBe("");
+  });
+
+  it("F-08 AC-046 the admin account is never in the committed parameter file", () => {
+    // deploy-web.sh passes it from the ADMIN_EMAIL repository secret (deploy-workflow.test.ts).
+    expect(parameters).not.toHaveProperty("adminEmail");
+  });
+
+  it("F-08 AC-046 AUTH_SECRET and AUTH_GOOGLE_SECRET are Key Vault references with no value", () => {
+    expect(variables["secretNames"]).toEqual([
+      ...earlierSecrets,
+      "auth-google-secret",
+    ]);
+    // Each secret setting names a declared secret, which is a Key Vault reference (F-03 AC-034).
+    for (const [name, secretRef] of [
+      ["AUTH_SECRET", "auth-secret"],
+      ["AUTH_GOOGLE_SECRET", "auth-google-secret"],
+    ] as const) {
+      expect(env.find((each) => each["name"] === name)).toEqual({
+        name,
+        secretRef,
+      });
+    }
+    expect(secrets?.input).not.toHaveProperty("value");
+  });
+
+  it("F-08 AC-046 AUTH_URL is the apex once its certificate is bound, the app's own address before", () => {
+    // A variable that reads the environment's domain is inlined where it is used.
+    expect(env).toContainEqual({ name: "AUTH_URL", value: siteUrl });
+  });
+
+  it("F-08 AC-046 the earlier settings are unchanged and the sign-in ones follow them", () => {
+    expect(env).toEqual([
+      ...earlierEnv,
+      { name: "ADMIN_EMAIL", value: "[parameters('adminEmail')]" },
+      { name: "AUTH_GOOGLE_ID", value: "[parameters('authGoogleId')]" },
+      { name: "AUTH_SECRET", secretRef: "auth-secret" },
+      { name: "AUTH_GOOGLE_SECRET", secretRef: "auth-google-secret" },
+      { name: "AUTH_URL", value: siteUrl },
+    ]);
   });
 });

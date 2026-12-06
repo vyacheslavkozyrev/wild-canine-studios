@@ -35,7 +35,7 @@ The templates need things done in this order. A resource that is missing a step 
 5. **Set up GitHub** (see [GitHub setup](#github-setup)), then **push to `main`**. If there is nothing new to push, re-run the latest Deploy run instead (Actions → Deploy → Re-run all jobs). The Deploy workflow builds the image, pushes it to the registry, and creates the `web` app with that image. On this first run the new image serves the site directly; there is no staging revision yet.
 6. **Custom domains.** Add the DNS records under [DNS records](#dns-records) (apex and `www`). Then change `customDomains` in `infra/main.bicepparam` in two steps, committing and pushing to `main` each time:
    1. `'off'` → `'added'`: the host names are added to the app, without certificates.
-   2. `'added'` → `'bound'`: Azure issues managed certificates and binds them with SNI. It does this only for host names that are already on the app, which is why the previous step comes first.
+   2. `'added'` → `'bound'`: Azure issues managed certificates and binds them with SNI. It does this only for host names that are already on the app, which is why the previous step comes first. This step also moves the admin sign-in's `AUTH_URL` (F-08) from the app's own address (`https://<fqdn>`, the `webFqdn` output) to `https://<domain>`, so the Google client needs both redirect URIs, `https://<fqdn>/api/auth/callback/google` and `https://<domain>/api/auth/callback/google`.
 
    Wait for each Deploy run to finish before the next step. Never set `customDomains` back. A lower value removes the host names or the certificates.
 7. **Email domain.** Add the email records (see [DNS records](#dns-records)) and verify each one in the portal: Email Communication Service → Provision domains → the domain. When the domain, SPF and DKIM all show *Verified*, set `param linkEmailDomain = true` in `infra/main.bicepparam`, commit and push. **Never set it back to `false`.** `false` unlinks the domain, and email stops.
@@ -99,6 +99,7 @@ The templates hold only the **names** of the secrets. The apps reference each on
 | `stripe-webhook-secret` | `web` | F-16 (verified Stripe webhook) |
 | `email-connection` | `web`, `jobs` (`EMAIL_CONNECTION`) | F-09 (email service) |
 | `auth-secret` | `web` | F-08 (admin sign-in) |
+| `auth-google-secret` | `web` (`AUTH_GOOGLE_SECRET`) | F-08 (admin sign-in, Google client secret) |
 
 To set a secret, read the value from a hidden prompt. `-o none` stops the CLI from printing the stored value back:
 
@@ -148,6 +149,8 @@ GitHub Actions signs in to Azure with OpenID Connect (OIDC). No client secret is
 | `AZURE_RESOURCE_GROUP` | `<rg>` |
 
 You can also set them with the GitHub CLI, for example `gh variable set AZURE_RESOURCE_GROUP --body <rg>`.
+
+4. Add the repository **secret** `ADMIN_EMAIL` (F-08): Settings → Secrets and variables → Actions → Secrets. Its value is the email of the studio's Google account, the only one allowed into the admin area. It is not a secret of access, but it is personal, so it never goes in a committed file such as `main.bicepparam`; as a secret, GitHub masks it in the logs. The Deploy workflow hands it to `infra/scripts/deploy-web.sh`, which passes it to the template as `adminEmail`. Set it from a hidden prompt with `gh secret set ADMIN_EMAIL` (the CLI reads the value without echoing it). Until it is set, the app gets an empty `ADMIN_EMAIL` and the admin sign-in answers "not configured".
 
 ## Deploy and promote
 

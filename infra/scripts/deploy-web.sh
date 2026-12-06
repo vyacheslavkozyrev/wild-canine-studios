@@ -19,9 +19,10 @@ if [[ -n "$live" ]]; then
     --query "properties.template.containers[0].image" -o tsv)
 fi
 
+# The admin account (F-08) comes from the environment, never from the committed parameter file.
 az deployment group create -g "$group" -n main \
   -f "$infra/main.bicep" -p "$infra/main.bicepparam" \
-  -p webImage="$live_image" liveRevision="$live" -o none
+  -p webImage="$live_image" liveRevision="$live" adminEmail="${ADMIN_EMAIL:-}" -o none
 
 if [[ -z "$live" ]]; then
   echo "No live web revision yet: the new image serves the live site directly (no staging revision)."
