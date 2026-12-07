@@ -7,7 +7,7 @@ Automated run before this checklist (2026-12-06, `main` at `7bce6e5`): `source/s
 Before AC-007, AC-022 and AC-039 (local runs):
 
 - The Google OAuth client exists as `infra/README.md` "Admin sign-in" steps 1–4 say (consent screen "External" in "Testing", the studio account as the only test user, redirect URI `http://localhost:3000/api/auth/callback/google`).
-- `source/apps/web/.env.local` holds the Cosmos DB values (`CLAUDE.md` Setup) and the five sign-in variables (runbook step 5): `ADMIN_EMAIL` = the studio's Google account, `AUTH_SECRET` = `openssl rand -base64 32`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `AUTH_URL=http://localhost:3000`.
+- `source/apps/web/.env.local` holds the Cosmos DB values (`CLAUDE.md` Setup) and the five sign-in variables (runbook step 5): `ADMIN_EMAIL` = the studio's Google account, `AUTH_SECRET` = `openssl rand -base64 32`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `AUTH_URL` = `http://localhost:3000`.
 - The Cosmos DB emulator is running and seeded: `docker run --rm --detach --name cosmos-emulator --publish 8081:8081 --publish 1234:1234 mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-preview`, then `(cd source && npm run seed -w @wcs/server)`.
 - The site runs: `(cd source && npm run dev -w @wcs/web)`.
 

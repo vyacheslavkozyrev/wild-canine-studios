@@ -206,6 +206,38 @@ describe("F-08 AC-017 AC-022 the menu's layout", () => {
     expect(rule).toContain("height: 44px;");
   });
 
+  it("F-08 AC-022 the frame takes the window's height from 1024 px, in dvh with a vh fallback", () => {
+    const frame = /\.frame \{([^}]*)\}/.exec(desktop)?.[1] ?? "";
+    expect(frame).toMatch(/min-height: 100vh;\s*min-height: 100dvh;/);
+    expect(frame).toContain("grid-template-rows: auto 1fr;");
+    expect(frame).not.toMatch(/(?<!min-)height:/);
+  });
+
+  it("F-08 AC-022 places the top bar in the first row and the navigation and the page in the second", () => {
+    const rule = (name: string) =>
+      new RegExp(`\\.${name} \\{([^}]*)\\}`).exec(desktop)?.[1] ?? "";
+    expect(rule("topBar")).toContain("grid-row: 1;");
+    expect(rule("nav")).toContain("grid-row: 2;");
+    expect(rule("content")).toContain("grid-row: 2;");
+  });
+
+  it("F-08 AC-022 the notice of a section not built yet keeps its own height, not the content area's (screen 06)", () => {
+    const dashboard = readFileSync(
+      "components/admin/dashboard/dashboard.module.css",
+      { encoding: "utf8" },
+    );
+    const rules = [...dashboard.matchAll(/([^{}]+)\{([^}]*)\}/g)];
+    const notice = rules.filter(([, selector]) =>
+      /\.notice\b/.test(selector ?? ""),
+    );
+    expect(notice.length).toBeGreaterThan(0);
+    for (const [, , body] of notice) {
+      expect(body).not.toMatch(/(?<!-)height:\s*100%/);
+    }
+    const card = /\n\.card \{([^}]*)\}/.exec(dashboard)?.[1] ?? "";
+    expect(card).toContain("height: 100%;");
+  });
+
   it("F-08 AC-017 keeps the brand's focus outline: no rule removes it", () => {
     expect(css).not.toMatch(/outline:\s*(none|0)/);
     const globals = readFileSync("app/globals.css", { encoding: "utf8" });

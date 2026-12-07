@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 49 criteria (45 auto, 4 device; 50 with AC-050 added at UX); decisions D1–D8; dependency F-03 (Verify blocked on Azure) overridden by the user |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
-| Build    | ✅ Complete | 2026-12-06 | 25 of 25 tasks committed |
+| Build    | ✅ Complete | 2026-12-06 | 26 of 26 tasks committed |
 | Verify   | 🔄 In Progress | 2026-12-06 | 46 of 46 auto criteria pass (3785 tests); awaiting the manual checklist (AC-007, AC-022, AC-039; AC-048 blocked on Azure) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -50,6 +50,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T025 | Content card notes | 0 blockers, 2 warnings and 1 suggestion fixed, 2 deferred | 3747 passed (117 files) |
 | T023 | Sign-in settings and secrets in Azure | 1 blocker and 1 warning fixed, 4 notes deferred | 3754 passed (117 files) |
 | T024 | Local and runbook setup for the admin sign-in | 0 blockers, 1 warning and 2 suggestions fixed | 3785 passed (118 files) |
+| T026 | Admin frame fits the window | 0 blockers, 0 warnings, 2 suggestions fixed | 3788 passed (118 files) |
 
 ---
 

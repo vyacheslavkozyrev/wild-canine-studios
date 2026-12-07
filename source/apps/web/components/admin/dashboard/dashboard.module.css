@@ -27,7 +27,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: calc(var(--space) / 2);
-  height: 100%;
   padding: 18px calc(var(--space) * 2.5); /* 18 px above (screens 03, 04). */
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -37,6 +36,10 @@
 }
 
 .card {
+  /* Cards of a row as high as the highest. Only the cards: on the notice
+     (screen 06) 100 % is the height of the stretched content area from
+     1024 px, which pushed the page past the window (F-08 T026). */
+  height: 100%;
   min-height: 108px; /* The 108 px cards of screen 04, 112 px on desktop. */
 }
 
