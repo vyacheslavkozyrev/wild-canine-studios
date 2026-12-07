@@ -1,49 +1,49 @@
 # WildCaNineStudios — Features
 
-Status: draft (2026-12-02), drafted from `idea.md` and updated the same day from the photographer's brainstorm (holiday minis, the signed release, reviews, policy pages and referral codes moved into the MVP; features from F-03 on renumbered; on 2026-12-05 "Content in the database" was added as F-07 and the features from the old F-07 on renumbered by one); needs the owner's review. Only F-02 has started. Each feature gets its own specification (stories, screens, plan) when it is started, in the order below. The IDs are the build order: MVP first, then post MVP. A feature marked **Not planned** cannot be run by the commands.
+Status: draft (2026-12-02), drafted from `idea.md` and updated the same day from the photographer's brainstorm (holiday minis, the signed release, reviews, policy pages and referral codes moved into the MVP; features from F-03 on renumbered; on 2026-12-05 "Content in the database" was added as F-07 and the features from the old F-07 on renumbered by one); needs the owner's review. Status as of 2026-12-07 (from each feature's `progress.md`): the features marked ✅ Complete are done; F-03 is ⛔ Blocked in Verify until the Azure resources exist (see its `progress.md`); the rest are ⏳ Pending. Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ⛔ Blocked. Each feature gets its own specification (stories, screens, plan) when it is started, in the order below. The IDs are the build order: MVP first, then post MVP. A feature marked **Not planned** cannot be run by the commands.
 
 Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`, `server` (adapters), `web` (Next.js: public site, client gallery, admin area and the HTTP API), `jobs` (Azure Functions) and `infra`.
 
 ## 1. MVP
 
-| ID | Title | Depends on |
-|---|---|---|
-| F-01 | Project scaffolding: workspace, TypeScript strict, lint, format, Vitest, `task-check.sh` | — |
-| F-02 | Brand identity and clickable prototype: logo, palette, type, watermark, an HTML prototype of the site for the photographer's approval | — |
-| F-03 | Azure infrastructure and deployment: Bicep, custom domain, backups, CI/CD | F-01 |
-| F-04 | Domain model: services, prices, totals, holiday slots, releases, booking and order states, gallery window, reviews | F-01 |
-| F-05 | Site frame and languages: layout, navigation, footer, English and Spanish | F-01, F-02 |
-| F-06 | Public pages: home, services and prices, about, FAQ, contact, policy pages, local search setup | F-04, F-05 |
-| F-07 | Content in the database: studio settings, page texts, policy versions, services and prices, featured photos in Cosmos DB, with the data, API and presentation layers | F-03, F-06 |
-| F-08 | Admin sign-in and admin frame | F-03, F-05, F-07 |
-| F-09 | Email service: bilingual templates, sending from the studio's domain | F-03, F-04 |
-| F-10 | Portfolio: admin management and the public portfolio with filters | F-07, F-08 |
-| F-11 | Service and price settings in the admin area | F-07, F-08 |
-| F-12 | Holiday mini sessions: dates and slots in the admin area, the holiday offer on the home page | F-06, F-11 |
-| F-13 | Referral program: referrers, codes and shares in the admin area, the 10% discount, payouts | F-04, F-08 |
-| F-14 | Booking request: the request form, receipt and photographer notification | F-06, F-09, F-12, F-13 |
-| F-15 | Session rules and photo release: acceptance, release choice, electronic signature, signed copies, releases for other adults | F-14 |
-| F-16 | Booking approval and deposit: approve, decline, Stripe deposit, cancellations and refund | F-08, F-15 |
-| F-17 | Session upload and watermarked previews | F-03, F-16 |
-| F-18 | Client gallery: private link and password, previews, publish and email | F-17 |
-| F-19 | Photo selection and final payment: service, extras, Stripe balance | F-11, F-18 |
-| F-20 | Delivery: downloads while the gallery is open, single photos and zip, delivery email | F-19 |
-| F-21 | Gallery closing, restoring and retention | F-20 |
-| F-22 | Reviews: invitation, submission, moderation by the policy, public reviews page | F-09, F-20 |
-| F-23 | Admin dashboard: bookings, due dates, signatures, orders, payments, referral shares and reviews at a glance | F-16, F-19, F-22 |
-| F-31 | Portfolio filters managed in the admin area | F-10 |
+| ID | Title | Status | Depends on |
+|---|---|---|---|
+| F-01 | Project scaffolding: workspace, TypeScript strict, lint, format, Vitest, `task-check.sh` | ✅ Complete | — |
+| F-02 | Brand identity and clickable prototype: logo, palette, type, watermark, an HTML prototype of the site for the photographer's approval | ✅ Complete | — |
+| F-03 | Azure infrastructure and deployment: Bicep, custom domain, backups, CI/CD | ⛔ Blocked | F-01 |
+| F-04 | Domain model: services, prices, totals, holiday slots, releases, booking and order states, gallery window, reviews | ✅ Complete | F-01 |
+| F-05 | Site frame and languages: layout, navigation, footer, English and Spanish | ✅ Complete | F-01, F-02 |
+| F-06 | Public pages: home, services and prices, about, FAQ, contact, policy pages, local search setup | ✅ Complete | F-04, F-05 |
+| F-07 | Content in the database: studio settings, page texts, policy versions, services and prices, featured photos in Cosmos DB, with the data, API and presentation layers | ✅ Complete | F-03, F-06 |
+| F-08 | Admin sign-in and admin frame | ✅ Complete | F-03, F-05, F-07 |
+| F-09 | Email service: bilingual templates, sending from the studio's domain | ⏳ Pending | F-03, F-04 |
+| F-10 | Portfolio: admin management and the public portfolio with filters | ✅ Complete | F-07, F-08 |
+| F-11 | Service and price settings in the admin area | ✅ Complete | F-07, F-08 |
+| F-12 | Holiday mini sessions: dates and slots in the admin area, the holiday offer on the home page | ⏳ Pending | F-06, F-11 |
+| F-13 | Referral program: referrers, codes and shares in the admin area, the 10% discount, payouts | ⏳ Pending | F-04, F-08 |
+| F-14 | Booking request: the request form, receipt and photographer notification | ⏳ Pending | F-06, F-09, F-12, F-13 |
+| F-15 | Session rules and photo release: acceptance, release choice, electronic signature, signed copies, releases for other adults | ⏳ Pending | F-14 |
+| F-16 | Booking approval and deposit: approve, decline, Stripe deposit, cancellations and refund | ⏳ Pending | F-08, F-15 |
+| F-17 | Session upload and watermarked previews | ⏳ Pending | F-03, F-16 |
+| F-18 | Client gallery: private link and password, previews, publish and email | ⏳ Pending | F-17 |
+| F-19 | Photo selection and final payment: service, extras, Stripe balance | ⏳ Pending | F-11, F-18 |
+| F-20 | Delivery: downloads while the gallery is open, single photos and zip, delivery email | ⏳ Pending | F-19 |
+| F-21 | Gallery closing, restoring and retention | ⏳ Pending | F-20 |
+| F-22 | Reviews: invitation, submission, moderation by the policy, public reviews page | ⏳ Pending | F-09, F-20 |
+| F-23 | Admin dashboard: bookings, due dates, signatures, orders, payments, referral shares and reviews at a glance | ⏳ Pending | F-16, F-19, F-22 |
+| F-31 | Portfolio filters managed in the admin area | ⏳ Pending | F-10 |
 
 ## 2. Post MVP
 
-| ID | Title | Depends on |
-|---|---|---|
-| F-24 | Studio sessions (as well as on location) | F-16 |
-| F-25 | Client cancellation and rescheduling from the client's own link | F-16 |
-| F-26 | Prints and products ordered online through a print lab, with Illinois sales tax | F-20 |
-| F-27 | Gift cards and other discount codes | F-19 |
-| F-28 | Reminders by SMS and calendar sync | F-16 |
-| F-29 | Client accounts with session and order history | F-20 |
-| F-30 | Blog and more search engine pages | F-06 |
+| ID | Title | Status | Depends on |
+|---|---|---|---|
+| F-24 | Studio sessions (as well as on location) | ⏳ Pending | F-16 |
+| F-25 | Client cancellation and rescheduling from the client's own link | ⏳ Pending | F-16 |
+| F-26 | Prints and products ordered online through a print lab, with Illinois sales tax | ⏳ Pending | F-20 |
+| F-27 | Gift cards and other discount codes | ⏳ Pending | F-19 |
+| F-28 | Reminders by SMS and calendar sync | ⏳ Pending | F-16 |
+| F-29 | Client accounts with session and order history | ⏳ Pending | F-20 |
+| F-30 | Blog and more search engine pages | ⏳ Pending | F-06 |
 
 ## 3. Descriptions
 
