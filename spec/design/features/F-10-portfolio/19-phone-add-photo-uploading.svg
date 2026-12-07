@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="1250" viewBox="0 0 390 1250" role="img" aria-labelledby="t d">
+<title id="t">F-10 19 Phone 390: add a photo, uploading</title>
+<desc id="d">/admin/portfolio/new on a phone while the photo uploads: Uploading… disabled.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="390" height="1250" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="64" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="18" y="14" width="36" height="36"/>
+<text x="64" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="17" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="184" y="21" width="56" height="22" rx="11" fill="#EFE3D2"/>
+<text x="212" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="middle">Admin</text>
+<rect x="296" y="10" width="76" height="44" rx="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="334" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Menu</text>
+<text x="18" y="112" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5E4D40" text-anchor="start">Portfolio  ›  Add a photo</text>
+<text x="18" y="156" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#2B2118" text-anchor="start">Add a photo</text>
+<text x="18" y="200" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Photo</text>
+<text x="372" y="200" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">JPEG, PNG or WebP · up to 15 MB</text>
+<rect x="18" y="209" width="354" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<rect x="26" y="215" width="112" height="32" rx="16.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="82.0" y="236.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="middle">Choose file</text>
+<text x="150" y="237" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">beagle-fireplace.jpg</text>
+<text x="18" y="276" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">At least 1000 px on the long side. The site keeps</text>
+<text x="18" y="294" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">a web-size copy only; your original is not stored.</text>
+<text x="18" y="340" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Description — English</text>
+<rect x="18" y="349" width="354" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="377" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">A beagle in a red scarf by a fireplace</text>
+<text x="18" y="420" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Description — Spanish</text>
+<rect x="18" y="429" width="354" height="72" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="455" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Un beagle con bufanda roja junto</text>
+<text x="32" y="479" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">a una chimenea</text>
+<g transform="translate(0,28)">
+<text x="18" y="500" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Caption — English</text>
+<text x="372" y="500" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Optional</text>
+<rect x="18" y="509" width="354" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="537" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Holiday fireplace</text>
+<text x="18" y="580" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Caption — Spanish</text>
+<text x="372" y="580" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Optional</text>
+<rect x="18" y="589" width="354" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="617" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Chimenea de fiestas</text>
+<text x="18" y="660" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Filters</text>
+<text x="372" y="660" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Choose at least one</text>
+<rect x="18" y="676" width="22" height="22" rx="5" fill="#A4471F"/>
+<text x="29" y="693" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">✓</text>
+<text x="52" y="693" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start">Dogs</text>
+<rect x="18" y="720" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="52" y="737" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start">Pets with People</text>
+<rect x="18" y="764" width="22" height="22" rx="5" fill="#A4471F"/>
+<text x="29" y="781" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">✓</text>
+<text x="52" y="781" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start">Holiday</text>
+<rect x="18" y="808" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="52" y="825" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start">Gotcha Day</text>
+<rect x="18" y="876" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="52" y="893" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start">Published (shown on the site)</text>
+<rect x="18" y="920" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="52" y="937" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start">Best photo (home page)</text>
+<line x1="18" y1="986.5" x2="372" y2="986.5" stroke="#E2D4C1"/>
+<rect x="18" y="1010" width="354" height="48" rx="24.0" fill="#EDE5DA"/>
+<text x="195.0" y="1039.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#8C7D70" text-anchor="middle">Uploading…</text>
+<text x="18" y="1094" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">← Portfolio</text>
+<rect x="18" y="1146" width="354" height="56" rx="4" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="34" y="1168" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start">Review notes</text>
+<text x="34" y="1190" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">1. Buttons stack full width; Back below (AC-022).</text>
+</g>
+</svg>

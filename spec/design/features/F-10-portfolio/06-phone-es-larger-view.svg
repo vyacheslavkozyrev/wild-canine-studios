@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="940" viewBox="0 0 390 940" role="img" aria-labelledby="t d">
+<title id="t">F-10 06 Phone 390: larger view in Spanish</title>
+<desc id="d">The larger view on a phone: full width photo, caption, Cerrar, Anterior and Siguiente at 48 px.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="64" rx="0" fill="#FBF6EE"/>
+<line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="18" y="12" width="40" height="40"/>
+<text x="70" y="35" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="71" y="51" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="3.3">STUDIOS</text>
+<rect x="212" y="10" width="88" height="44" rx="22" fill="none" stroke="#E2D4C1" stroke-width="1"/>
+<rect x="256" y="10" width="44" height="44" rx="22" fill="#2B2118"/>
+<text x="278" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">ES</text>
+<text x="234" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">EN</text>
+<rect x="308" y="10" width="64" height="44" rx="22" fill="none" stroke="#2B2118" stroke-width="2"/>
+<text x="340" y="36" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Menú</text>
+<text x="18" y="108" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="1.6">PORTAFOLIO</text>
+<text x="18" y="152" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" fill="#2B2118" text-anchor="start">Portafolio</text>
+<rect x="18" y="280" width="171" height="214" rx="12" fill="#E3D3BA"/>
+<text x="103.5" y="392.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="middle">Photo 1</text>
+<rect x="201" y="280" width="171" height="214" rx="12" fill="#D8C5A8"/>
+<text x="286.5" y="392.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="middle">Photo 2</text>
+<rect x="18" y="506" width="171" height="214" rx="12" fill="#EADFCB"/>
+<text x="103.5" y="618.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="middle">Photo 3</text>
+<rect x="201" y="506" width="171" height="214" rx="12" fill="#DCCBB0"/>
+<text x="286.5" y="618.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="middle">Photo 4</text>
+<rect x="18" y="732" width="171" height="214" rx="12" fill="#E6D9C2"/>
+<text x="103.5" y="844.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="middle">Photo 5</text>
+<rect x="201" y="732" width="171" height="214" rx="12" fill="#D5C2A4"/>
+<text x="286.5" y="844.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="middle">Photo 6</text>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#2B2118" fill-opacity="0.6"/>
+<rect x="0" y="64" width="390" height="780" rx="16" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="18" y="100" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="start">3 de 6</text>
+<rect x="276" y="76" width="96" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="324.0" y="103.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Cerrar</text>
+<rect x="18" y="136" width="354" height="442" rx="10" fill="#EADFCB"/>
+<text x="195" y="362" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="middle">Photo 3 (web size)</text>
+<rect x="18" y="598" width="170" height="48" rx="24.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="103.0" y="627.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Anterior</text>
+<rect x="202" y="598" width="170" height="48" rx="24.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="287.0" y="627.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Siguiente</text>
+<text x="195" y="688" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="600" fill="#2B2118" text-anchor="middle">Luz de otoño en el bosque</text>
+<rect x="18" y="864" width="354" height="56" rx="4" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="34" y="886" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start">Review notes (not part of the page)</text>
+<text x="34" y="908" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">1. Full-screen dialog; 44 px buttons (AC-015, AC-017).</text>
+</svg>

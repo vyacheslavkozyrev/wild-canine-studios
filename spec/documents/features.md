@@ -31,6 +31,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 | F-21 | Gallery closing, restoring and retention | F-20 |
 | F-22 | Reviews: invitation, submission, moderation by the policy, public reviews page | F-09, F-20 |
 | F-23 | Admin dashboard: bookings, due dates, signatures, orders, payments, referral shares and reviews at a glance | F-16, F-19, F-22 |
+| F-31 | Portfolio filters managed in the admin area | F-10 |
 
 ## 2. Post MVP
 
@@ -163,6 +164,11 @@ _Superseded on 2026-12-05 by F-07: the written text, the policies and the studio
 
 **Scope:** one page with bookings by state, upcoming sessions, missing signatures, galleries due for delivery (7-day and holiday due dates), galleries waiting for selection or payment, payments received and refunds, referral shares owed, reviews waiting, and galleries closing or photos being deleted in the next 30 days.
 **Where:** `web` (admin), `server`.
+
+### F-31 — Portfolio filters managed in the admin area
+
+**Scope:** the photographer adds, renames (English and Spanish), reorders and removes portfolio filters without a deploy; the four launch filters (Dogs, Pets with People, Holiday, Gotcha Day, F-10 decision D4) are the initial data; the photo forms and the public filter links read the list from the database; a filter still used by a photo cannot be removed. Replaces the fixed filter list of F-10 (owner, 2026-12-07).
+**Where:** `web` (admin and public), `server`, `core`.
 
 ## 4. Order
 

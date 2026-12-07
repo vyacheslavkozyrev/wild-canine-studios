@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="824" viewBox="0 0 1280 824" role="img" aria-labelledby="t d">
+<title id="t">F-10 08 Desktop 1280: portfolio list, order not saved</title>
+<desc id="d">The list back in its stored order with Couldn't save the order.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="1280" height="824" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="64" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="64.5" x2="1280" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="24" y="12" width="40" height="40"/>
+<text x="76" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="208" y="21" width="60" height="22" rx="11" fill="#EFE3D2"/>
+<text x="238" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="middle">Admin</text>
+<text x="1000" y="39" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A3A" text-anchor="end" text-decoration="underline">View site</text>
+<line x1="1020.5" y1="22" x2="1020.5" y2="44" stroke="#E2D4C1"/>
+<text x="1040" y="39" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="start">Timofey</text>
+<rect x="1120" y="12" width="136" height="40" rx="20.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1188.0" y="37.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Sign out</text>
+<rect x="0" y="65" width="248" height="759" rx="0" fill="#FFFFFF"/>
+<line x1="248.5" y1="65" x2="248.5" y2="824" stroke="#E2D4C1"/>
+<text x="32" y="96" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Dashboard</text>
+<text x="32" y="140" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Requests</text>
+<text x="32" y="184" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Sessions</text>
+<text x="32" y="228" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Holiday dates</text>
+<rect x="16" y="246" width="216" height="40" rx="8" fill="#EFE3D2"/>
+<text x="32" y="272" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="start">Portfolio</text>
+<text x="32" y="316" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Services</text>
+<text x="32" y="360" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Referrals</text>
+<text x="32" y="404" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Reviews</text>
+<text x="32" y="448" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Content</text>
+<text x="296" y="136" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="36" font-weight="600" fill="#2B2118" text-anchor="start">Portfolio</text>
+<rect x="1064" y="104" width="160" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1144.0" y="131.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Add a photo</text>
+<text x="296" y="168" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="400" fill="#5E4D40" text-anchor="start">The photos on the public portfolio and the home page, in the order the site shows them.</text>
+<rect x="296" y="196" width="928" height="48" rx="8" fill="#FDECEA"/>
+<rect x="296" y="196" width="4" height="48" rx="2" fill="#B42318"/>
+<circle cx="322" cy="220.0" r="9" fill="#B42318"/>
+<text x="322" y="225.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">!</text>
+<text x="342" y="225.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#B42318" text-anchor="start">Couldn't save the order. Please try again.</text>
+<rect x="296" y="260" width="928" height="48" rx="8" fill="#EFE3D2"/>
+<text x="312" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Photo</text>
+<text x="392" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Description</text>
+<text x="604" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Filters</text>
+<text x="724" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Status</text>
+<text x="836" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Source</text>
+<text x="1024" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Order</text>
+<rect x="312" y="318" width="64" height="80" rx="12" fill="#E3D3BA"/>
+<text x="344" y="363" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<text x="392" y="336" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">A husky with blue eyes</text>
+<text x="392" y="356" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">lies in autumn leaves</text>
+<text x="392" y="376" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">under a warm evening glow</text>
+<text x="392" y="396" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Caption: Autumn light</text>
+<text x="604" y="342" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Dogs</text>
+<rect x="724" y="330" width="88" height="24" rx="12" fill="#E6F2E8"/>
+<text x="768.0" y="347" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2E6B40" text-anchor="middle">Published</text>
+<rect x="724" y="362" width="96" height="24" rx="12" fill="#EFE3D2"/>
+<text x="772.0" y="379" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="middle">Best photo</text>
+<text x="836" y="342" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Uploaded directly</text>
+<rect x="1128" y="340" width="96" height="36" rx="18.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1176.0" y="363.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="middle">Move down</text>
+<line x1="296" y1="408.5" x2="1224" y2="408.5" stroke="#E2D4C1"/>
+<rect x="312" y="418" width="64" height="80" rx="12" fill="#D8C5A8"/>
+<text x="344" y="463" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<text x="392" y="436" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">A smiling tan dog in a</text>
+<text x="392" y="456" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">blue “Adopt me” bandana</text>
+<text x="392" y="476" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">stands on a log</text>
+<text x="392" y="496" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Caption: Gotcha Day in the woods</text>
+<text x="604" y="442" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Dogs,</text>
+<text x="604" y="462" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Gotcha Day</text>
+<rect x="724" y="430" width="88" height="24" rx="12" fill="#E6F2E8"/>
+<text x="768.0" y="447" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2E6B40" text-anchor="middle">Published</text>
+<rect x="724" y="462" width="96" height="24" rx="12" fill="#EFE3D2"/>
+<text x="772.0" y="479" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="middle">Best photo</text>
+<text x="836" y="442" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Uploaded directly</text>
+<rect x="1024" y="440" width="96" height="36" rx="18.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1072.0" y="463.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="middle">Move up</text>
+<rect x="1128" y="440" width="96" height="36" rx="18.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1176.0" y="463.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="middle">Move down</text>
+<line x1="296" y1="508.5" x2="1224" y2="508.5" stroke="#E2D4C1"/>
+<rect x="312" y="518" width="64" height="80" rx="12" fill="#EADFCB"/>
+<text x="344" y="563" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<text x="392" y="536" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">A family and their beagle</text>
+<text x="392" y="556" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">in matching red scarves by</text>
+<text x="392" y="576" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">a fireplace</text>
+<text x="604" y="542" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Pets with</text>
+<text x="604" y="562" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">People, Holiday</text>
+<rect x="724" y="530" width="106" height="24" rx="12" fill="#EDE5DA"/>
+<text x="777.0" y="547" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5E4D40" text-anchor="middle">Not published</text>
+<text x="836" y="542" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">From a session</text>
+<text x="836" y="562" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Release: Full promotion</text>
+<rect x="1024" y="540" width="96" height="36" rx="18.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1072.0" y="563.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="middle">Move up</text>
+<rect x="1128" y="540" width="96" height="36" rx="18.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1176.0" y="563.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="middle">Move down</text>
+<line x1="296" y1="608.5" x2="1224" y2="608.5" stroke="#E2D4C1"/>
+<rect x="312" y="618" width="64" height="80" rx="12" fill="#DCCBB0"/>
+<text x="344" y="663" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<text x="392" y="636" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">A spaniel leaping into a</text>
+<text x="392" y="656" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">pile of leaves</text>
+<text x="392" y="676" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Caption: Leaf pile</text>
+<text x="604" y="642" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Dogs</text>
+<rect x="724" y="630" width="88" height="24" rx="12" fill="#E6F2E8"/>
+<text x="768.0" y="647" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2E6B40" text-anchor="middle">Published</text>
+<text x="836" y="642" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">From a session</text>
+<text x="836" y="662" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Release not found</text>
+<rect x="1024" y="640" width="96" height="36" rx="18.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1072.0" y="663.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="middle">Move up</text>
+<line x1="296" y1="708.5" x2="1224" y2="708.5" stroke="#E2D4C1"/>
+<rect x="0" y="0" width="1280" height="64" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="64.5" x2="1280" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="24" y="12" width="40" height="40"/>
+<text x="76" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="208" y="21" width="60" height="22" rx="11" fill="#EFE3D2"/>
+<text x="238" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="middle">Admin</text>
+<text x="1000" y="39" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A3A" text-anchor="end" text-decoration="underline">View site</text>
+<line x1="1020.5" y1="22" x2="1020.5" y2="44" stroke="#E2D4C1"/>
+<text x="1040" y="39" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="start">Timofey</text>
+<rect x="1120" y="12" width="136" height="40" rx="20.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1188.0" y="37.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Sign out</text>
+<rect x="0" y="65" width="248" height="759" rx="0" fill="#FFFFFF"/>
+<line x1="248.5" y1="65" x2="248.5" y2="824" stroke="#E2D4C1"/>
+<text x="32" y="96" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Dashboard</text>
+<text x="32" y="140" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Requests</text>
+<text x="32" y="184" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Sessions</text>
+<text x="32" y="228" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Holiday dates</text>
+<rect x="16" y="246" width="216" height="40" rx="8" fill="#EFE3D2"/>
+<text x="32" y="272" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="start">Portfolio</text>
+<text x="32" y="316" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Services</text>
+<text x="32" y="360" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Referrals</text>
+<text x="32" y="404" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Reviews</text>
+<text x="32" y="448" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Content</text>
+<rect x="296" y="748" width="928" height="56" rx="4" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="312" y="770" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start">Review notes (not part of the page)</text>
+<text x="312" y="792" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">1. The list goes back to the stored order and shows the message (AC-019).</text>
+</svg>
