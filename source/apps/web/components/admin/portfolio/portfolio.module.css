@@ -414,7 +414,13 @@
 
 /* The native file field: its "Choose file" button is the pill of the legend. */
 .fileInput {
-  padding: 0 6px; /* The 6 px frame round the 32 px button of screen 11. */
+  /* The 44 px field of screen 11 with the 32 px button 5 px from the top and
+     bottom borders; the line height of the button makes the chosen name sit
+     on the button's middle line. */
+  box-sizing: border-box;
+  height: 44px;
+  padding: 5px 6px;
+  line-height: 32px;
 }
 
 .fileInput::file-selector-button {
