@@ -15,3 +15,6 @@ local.settings.json
 
 # Written by `next dev` on every run
 source/apps/web/AGENTS.md
+
+# Local portfolio images (F-10)
+/source/apps/web/.portfolio-images/

@@ -8,3 +8,5 @@ export * from "./content/tags";
 export * from "./content/change";
 export * from "./seed/launch";
 export { seedContent } from "./seed/seed";
+export * from "./portfolio/image-store";
+export * from "./portfolio/image-store-folder";
