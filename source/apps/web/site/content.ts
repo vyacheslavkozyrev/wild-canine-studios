@@ -104,6 +104,16 @@ export const storedPolicies = () =>
 export const storedPolicyVersions = (id: PolicyId) =>
   valueOf(createAdminContentReader(contentRepositories()).policyVersions(id));
 
+/** Every service, active and inactive, in sort order, read fresh for the
+ * admin (F-11 AC-004). */
+export const storedServices = () =>
+  valueOf(createAdminContentReader(contentRepositories()).services());
+
+/** The pricing settings as stored now, read fresh for the admin (F-11
+ * AC-017). */
+export const storedPricingSettings = () =>
+  valueOf(createAdminContentReader(contentRepositories()).pricingSettings());
+
 /** A page text, read fresh for the admin's editor (AC-031). */
 export const storedPageText = (id: PageTextId) =>
   valueOf(contentReader().pageText(id));

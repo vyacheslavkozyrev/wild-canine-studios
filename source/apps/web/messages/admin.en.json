@@ -182,6 +182,30 @@
       "publishConfirm": "Publish",
       "cancel": "Cancel"
     },
+    "Services": {
+      "lead": "What clients can book, in the order the site shows them.",
+      "add": "Add a service",
+      "columns": {
+        "service": "Service",
+        "length": "Length",
+        "photos": "Photos",
+        "price": "Price",
+        "availability": "Availability",
+        "status": "Status"
+      },
+      "length": "{minutes} min",
+      "photos": "{count, plural, one {# photo} other {# photos}}",
+      "availability": {
+        "holiday": "Holiday dates only",
+        "any_date": "Any date"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "unavailable": "Couldn't load the services. Please try again.",
+      "reload": "Reload the page to try again."
+    },
     "Markdown": {
       "write": "Write",
       "preview": "Preview",

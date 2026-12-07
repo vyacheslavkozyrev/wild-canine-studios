@@ -74,7 +74,7 @@ type Page = (props: {
 }) => Promise<unknown>;
 
 describe("F-08 AC-008 every admin page is guarded", () => {
-  it("F-08 AC-008 finds the sign-in page, the dashboard and the seven sections not built yet", () => {
+  it("F-08 AC-008 finds the sign-in page, the dashboard and the page of every section", () => {
     expect(pages.map((page) => page.url)).toEqual(
       expect.arrayContaining([
         ADMIN_SIGN_IN_PATH,

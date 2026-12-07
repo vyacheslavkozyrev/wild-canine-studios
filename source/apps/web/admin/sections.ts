@@ -17,7 +17,7 @@ export const adminSections = [
   { id: "sessions", path: "/admin/sessions", built: false },
   { id: "holidays", path: "/admin/holidays", built: false },
   { id: "portfolio", path: "/admin/portfolio", built: false },
-  { id: "services", path: "/admin/services", built: false },
+  { id: "services", path: "/admin/services", built: true },
   { id: "referrals", path: "/admin/referrals", built: false },
   { id: "reviews", path: "/admin/reviews", built: false },
   { id: "content", path: "/admin/content", built: true },

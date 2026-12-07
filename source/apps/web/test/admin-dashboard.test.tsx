@@ -84,7 +84,7 @@ describe("F-08 AC-023 the dashboard", () => {
         : texts.Dashboard.notAvailable;
       expect(card.getByText(status)).toBeDefined();
     });
-    expect(screen.getAllByText(texts.Dashboard.notAvailable)).toHaveLength(7);
+    expect(screen.getAllByText(texts.Dashboard.notAvailable)).toHaveLength(6);
   });
 
   it.each([
@@ -133,7 +133,7 @@ describe("F-08 AC-018 the sections not built yet", () => {
     },
   );
 
-  it.each(["content", "dashboard", "unknown", "Portfolio"])(
+  it.each(["content", "services", "dashboard", "unknown", "Portfolio"])(
     "F-08 AC-018 /admin/%s is not a section page: it answers 404",
     async (id) => {
       await expect(openSection(id)).rejects.toMatchObject({

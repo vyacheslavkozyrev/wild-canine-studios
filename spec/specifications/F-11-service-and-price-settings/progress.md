@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 24 criteria (23 auto, 1 device; 25 with AC-025 added at UX); decisions D1–D7; size guard waived by the user for this run |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 13 screens; usability review (2 major fixed) and visual review (4 minor fixed); stories amended (AC-015, AC-025 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 11 tasks |
-| Build    | 🔄 In Progress | 2026-12-06 | 6 of 11 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 7 of 11 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -31,6 +31,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T004 | Catalog rules for the admin area | 0 blockers, 1 warning fixed, 1 suggestion deferred | 3897 passed (120 files) |
 | T005 | Admin read and change functions for the catalog | 1 blocker, 0 warnings, 1 suggestion fixed | 3948 passed (121 files); emulator contract 47 passed |
 | T006 | Admin catalog routes | 1 blocker, 0 warnings, 1 suggestion fixed | 3996 passed (122 files) |
+| T007 | Services list in the admin area | 0 blockers, 1 warning fixed | 4015 passed (123 files) |
 
 ---
 
