@@ -4,6 +4,7 @@ export * from "./calendar";
 export * from "./validate";
 export * from "./pricing";
 export * from "./services";
+export * from "./booking-terms";
 export * from "./order-total";
 export * from "./referral";
 export * from "./holiday";

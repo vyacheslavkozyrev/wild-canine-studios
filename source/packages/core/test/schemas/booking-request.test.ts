@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { validateBookingRequest } from "../../src/schemas/booking-request";
+import { describe, expect, expectTypeOf, it } from "vitest";
+import {
+  validateBookingRequest,
+  type BookingRequest,
+} from "../../src/schemas/booking-request";
 
 const now = new Date("2026-12-03T12:00:00Z");
 const t1 = "2026-12-10T15:00:00Z";
@@ -116,6 +119,27 @@ describe("F-04 booking request schema", () => {
     const path = at.split(".").map((k) => (/^\d+$/.test(k) ? Number(k) : k));
     const result = validateBookingRequest({ ...base, ...change }, now);
     expect(result).toEqual({ ok: false, error: { code, path } });
+  });
+
+  it("F-11 AC-002 a request body with terms does not set them", () => {
+    const terms = {
+      serviceId: "standard",
+      name: { en: "Standard", es: "Estándar" },
+      sessionMinutes: 60,
+      photoCount: 15,
+      priceCents: 100,
+      depositCents: 0,
+      extraPhotoCents: 0,
+      referralDiscountPercent: 100,
+      deliveryDays: 1,
+    };
+    const result = validateBookingRequest({ ...base, terms }, now);
+    expect(result.ok).toBe(true);
+    expect(result.ok && "terms" in result.value).toBe(false);
+  });
+
+  it("F-11 AC-002 the booking request type has no terms", () => {
+    expectTypeOf<BookingRequest>().not.toHaveProperty("terms");
   });
 
   it("F-04 AC-045 a rejected request carries no submitted value", () => {

@@ -44,6 +44,22 @@ export interface PricingSettings {
   readonly reopenDays: number;
 }
 
+/**
+ * The service and prices in force when a booking was requested (F-11 D1), so
+ * a later catalog change never alters a booking or order already priced.
+ */
+export interface BookingTerms {
+  readonly serviceId: Id;
+  readonly name: LocalizedText;
+  readonly sessionMinutes: number;
+  readonly photoCount: number;
+  readonly priceCents: Cents;
+  readonly depositCents: Cents;
+  readonly extraPhotoCents: Cents;
+  readonly referralDiscountPercent: number;
+  readonly deliveryDays: number;
+}
+
 export interface Referrer {
   readonly id: Id;
   readonly name: string;
@@ -147,6 +163,8 @@ export interface Booking {
   };
   readonly agreedTime?: Instant;
   readonly serviceId: Id;
+  /** Built by `bookingTerms` at request time; never sent by the client. */
+  readonly terms: BookingTerms;
   readonly referral?: BookingReferral;
   readonly notes?: string;
   readonly language: Language;

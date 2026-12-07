@@ -2,6 +2,7 @@ import { describe, expectTypeOf, it } from "vitest";
 import type {
   Booking,
   BookingStatus,
+  BookingTerms,
   Cents,
   HolidayDate,
   Order,
@@ -30,6 +31,14 @@ describe("F-04 entity types", () => {
       [Booking, Release, SignatureRequest, SessionGallery, Photo, Order]
     >().toBeArray();
     expectTypeOf<[Payment, Review, PortfolioImage]>().toBeArray();
+  });
+
+  it("F-11 AC-002 Booking carries its required terms, with money in cents", () => {
+    expectTypeOf<Booking["terms"]>().toEqualTypeOf<BookingTerms>();
+    type TermsOptional = undefined extends Booking["terms"] ? true : false;
+    expectTypeOf<TermsOptional>().toEqualTypeOf<false>();
+    type Money = "priceCents" | "depositCents" | "extraPhotoCents";
+    expectTypeOf<BookingTerms[Money]>().toEqualTypeOf<Cents>();
   });
 
   it("F-04 AC-001 types every amount of money as cents", () => {
