@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 24 criteria (23 auto, 1 device; 25 with AC-025 added at UX); decisions D1–D7; size guard waived by the user for this run |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 13 screens; usability review (2 major fixed) and visual review (4 minor fixed); stories amended (AC-015, AC-025 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 11 tasks |
-| Build    | ⏳ Pending  |      | 0 of 11 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 1 of 11 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -25,6 +25,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
+| T001 | Record the F-11 booking terms and catalog decisions | 0 blockers, 1 warning, 1 suggestion fixed | 3791 passed (118 files) |
 
 ---
 

@@ -296,3 +296,64 @@ describe("F-08 AC-049 the decision checks catch faults", () => {
     ]);
   });
 });
+
+const bookingTermsFields = [
+  "service id",
+  "names",
+  "length",
+  "photo count",
+  "price",
+  "deposit",
+  "extra photo price",
+  "referral discount percent",
+  "delivery days",
+];
+
+describe("F-11 AC-001 AC-002 the documents record the booking terms before code depends on them", () => {
+  const domain = section(architecture, "3. Domain model");
+
+  it("F-11 AC-002 architecture.md §3 gives Booking its terms", () => {
+    const booking = row(domain, "`Booking`");
+    const terms =
+      /terms \(the service and prices in force at request time: ([^;)]+);/.exec(
+        booking,
+      )?.[1] ?? "";
+    expect(terms.split(", ")).toEqual(bookingTermsFields);
+    expect(booking).toContain("never sent by the client");
+  });
+
+  it("F-11 AC-001 architecture.md §3 computes the order totals from the booking's terms", () => {
+    expect(row(domain, "`Order`")).toContain(
+      "computed from the booking's terms, never from the live catalog",
+    );
+    expect(domain).toContain(
+      "Totals are computed only in `core`, never in browser code, from the booking's terms",
+    );
+  });
+
+  it("F-11 AC-001 architecture.md §6 has decision 32 for F-11 D1–D7", () => {
+    const entry = decision(section(architecture, "6. Decisions"), 32);
+    expect(
+      missingStatements(entry, [
+        "D1:",
+        "D2:",
+        "D3:",
+        "D4:",
+        "D5:",
+        "D6:",
+        "D7:",
+        "`bookingTerms(service, settings)`",
+        "never from the live catalog",
+        "add, never delete",
+        "at least $1.00",
+        "at or above the deposit",
+        "no active service",
+        '"Move up" and "Move down"',
+        "`/admin/services`",
+        "`/admin/services/<id>`",
+        "`/admin/services/new`",
+        "F-11",
+      ]),
+    ).toEqual([]);
+  });
+});
