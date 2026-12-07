@@ -227,6 +227,33 @@
         "days": "days",
         "save": "Save prices and delivery",
         "depositAboveService": "The deposit can't be more than {name}'s price after the referral discount ({price})."
+      },
+      "breadcrumb": "Breadcrumb",
+      "form": {
+        "nameEn": "Name — English",
+        "nameEs": "Name — Spanish",
+        "descriptionEn": "Description — English",
+        "descriptionEs": "Description — Spanish",
+        "sessionMinutes": "Session length",
+        "photoCount": "Number of photos",
+        "price": "Price",
+        "countHint": "Whole number",
+        "amountHint": "At least $1.00",
+        "currency": "$",
+        "minutes": "minutes",
+        "availability": "Availability",
+        "availabilityNote": "Can't be changed after the service is added.",
+        "active": "Active (offered to clients)",
+        "activeSummary": "Active",
+        "back": "← Services",
+        "missing": {
+          "nameEn": "Enter the English name.",
+          "nameEs": "Enter the Spanish name.",
+          "descriptionEn": "Enter the English description.",
+          "descriptionEs": "Enter the Spanish description."
+        },
+        "priceBelowDeposit": "After the {percent}% referral discount, the price must still cover the {deposit} deposit.",
+        "lastActive": "At least one service must stay active."
       }
     },
     "Markdown": {

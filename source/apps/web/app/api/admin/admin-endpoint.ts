@@ -1,6 +1,8 @@
 import {
   isPolicyVersionLabel,
   parseDollars,
+  parseWith,
+  serviceSchema,
   type DomainError,
   type PolicyDraftInput,
   type PolicyId,
@@ -195,16 +197,23 @@ export function dollarsField(value: unknown, field: string): Result<number> {
 /** The fields of a service the service form sends (F-11 AC-008, AC-013). */
 type ServiceFields = Omit<NewServiceInput, "priceCents">;
 
+/** The fields the service form shows above the price, in its order. */
+const fieldsBeforePrice = serviceSchema.pick({
+  name: true,
+  description: true,
+  sessionMinutes: true,
+  photoCount: true,
+});
+
 /**
  * A service as the body gives it, picked by name, with its price typed in
  * dollars (`price`) parsed into `priceCents`; a refused price answers 400
- * with the path `["priceCents"]` (F-11 AC-023).
+ * with the path `["priceCents"]` (F-11 AC-023), unless a field above it is
+ * wrong too: the first wrong field in the form's order is refused (AC-009).
  */
 export function serviceBody(
   body: Readonly<Record<string, unknown>>,
 ): Result<NewServiceInput> {
-  const price = dollarsField(body.price, "priceCents");
-  if (!price.ok) return price;
   // Only the shape is known here: the change function validates every field.
   const fields = {
     name: body.name,
@@ -214,5 +223,10 @@ export function serviceBody(
     availability: body.availability,
     active: body.active,
   } as ServiceFields;
+  const price = dollarsField(body.price, "priceCents");
+  if (!price.ok) {
+    const before = parseWith(fieldsBeforePrice, fields);
+    return before.ok ? price : before;
+  }
   return { ok: true, value: { ...fields, priceCents: price.value } };
 }

@@ -273,7 +273,120 @@
   border-top: 1px solid var(--line);
 }
 
+/* A service's form (screens 06 to 09): one column on a phone; from 1024 px
+   the names side by side and the length, photos and price in three
+   columns. */
+.breadcrumb {
+  display: flex;
+  gap: var(--space);
+  margin-bottom: var(--space);
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.serviceForm {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin-top: calc(var(--space) * 3);
+}
+
+.pair,
+.numbers {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.description {
+  min-height: 72px; /* The description fields of screen 06. */
+  padding-top: calc(var(--space) * 1.5);
+  padding-bottom: calc(var(--space) * 1.5);
+  resize: vertical;
+}
+
+.minutesInput {
+  padding-right: 80px; /* Room for "minutes" at the field's right end. */
+}
+
+/* The availability as text with its note (legend "Availability"). */
+.availabilityText {
+  display: grid;
+  gap: var(--space);
+}
+
+.availabilityText > p {
+  margin: 0;
+}
+
+.availabilityLabel {
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.availabilityValue {
+  font-size: 1rem; /* The 16 px value of screen 06. */
+  font-weight: 600;
+}
+
+.activeField {
+  display: grid;
+  gap: var(--space);
+}
+
+/* "Active (offered to clients)", a 44 px touch target (screen 06). */
+.activeChoice {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.activeChoice input {
+  width: 22px; /* The checkbox of screen 06. */
+  height: 22px;
+  margin: 0;
+  accent-color: var(--rust);
+}
+
+/* The footer line, then Save the full width above "← Services" on a phone
+   (screen 09). */
+.serviceFooter {
+  display: grid;
+  gap: var(--space);
+  padding-top: calc(var(--space) * 3);
+  border-top: 1px solid var(--line);
+}
+
+.serviceFooter > button {
+  order: -1;
+}
+
 @media (min-width: 1024px) {
+  .breadcrumb {
+    font-size: 0.875rem; /* 14 px on screen 06. */
+  }
+
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* "← Services" at the left edge, Save at the right (screen 06). */
+  .serviceFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .serviceFooter > button {
+    order: 0;
+  }
+
   .amounts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

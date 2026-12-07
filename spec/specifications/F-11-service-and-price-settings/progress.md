@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 24 criteria (23 auto, 1 device; 25 with AC-025 added at UX); decisions D1–D7; size guard waived by the user for this run |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 13 screens; usability review (2 major fixed) and visual review (4 minor fixed); stories amended (AC-015, AC-025 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 11 tasks |
-| Build    | 🔄 In Progress | 2026-12-06 | 9 of 11 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-06 | 10 of 11 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -34,6 +34,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T007 | Services list in the admin area | 0 blockers, 1 warning fixed | 4015 passed (123 files) |
 | T008 | Move services up and down | 0 blockers, 1 warning, 2 suggestions fixed | 4028 passed (124 files) |
 | T009 | Prices and delivery form | 0 blockers, 1 warning, 1 suggestion fixed | 4065 passed (125 files) |
+| T010 | Edit a service | 0 blockers, 1 warning, 3 suggestions fixed, 1 deferred | 4110 passed (126 files) |
 
 ---
 
@@ -43,6 +44,7 @@ _Review suggestions intentionally not applied, with the reason._
 
 - T002 `source/packages/core/src/booking-terms.ts:9-14` repeats the `text` and `count` schema helpers of `services.ts`; sharing them means exporting from `services.ts` or `validate.ts`, files outside T002's plan line (reason: scope).
 - T004 `source/packages/core/src/catalog-admin.ts:46-56` repeats the price-after-discount-covers-deposit check of `validateService` (`services.ts:85-93`); sharing it means a helper exported from `services.ts`, a file outside T004's plan line, and aligning `validateService`'s percent error path (reason: scope).
+- T010 `source/apps/web/components/admin/services/service-form.tsx` shows one refused field at a time, while screen 07 draws two ("Please fix 2 fields: Name — Spanish, Price."); `core` reports the first issue only (`validate.ts` `parseWith`, F-04 D6) and D7 says the forms work as F-08's, whose studio form shows one field at a time against its screen 09 too. Showing every wrong field needs either `core` results with all issues or browser checks through `core`, for the F-08 and F-11 forms together (reason: spec D7 and the F-08 precedent; a decision for the user at Verify, not a T010 change). The summary already counts and names several fields.
 
 ---
 
