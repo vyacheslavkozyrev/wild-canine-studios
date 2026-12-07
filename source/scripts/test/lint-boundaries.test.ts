@@ -289,6 +289,28 @@ describe("database SDK", () => {
     },
   );
 
+  const blobStoreFile = "packages/server/src/portfolio/image-store-blob.ts";
+
+  it("F-10 AC-007 lets the Blob image store sign in with the managed identity", async () => {
+    const code =
+      'import { ManagedIdentityCredential } from "@azure/identity";\nexport { ManagedIdentityCredential };\n';
+    expect(await lint(blobStoreFile, code)).toEqual([]);
+  });
+
+  it("F-10 AC-007 keeps the Cosmos DB SDK out of the Blob image store", async () => {
+    const code =
+      'import { CosmosClient } from "@azure/cosmos";\nexport { CosmosClient };\n';
+    expect(await lint(blobStoreFile, code)).toContain("no-restricted-imports");
+  });
+
+  it("F-10 AC-007 keeps the identity exception to the Blob image store file", async () => {
+    const code =
+      'import { ManagedIdentityCredential } from "@azure/identity";\nexport { ManagedIdentityCredential };\n';
+    expect(
+      await lint("packages/server/src/portfolio/image-store.ts", code),
+    ).toContain("no-restricted-imports");
+  });
+
   it("F-07 AC-008 keeps the server boundary inside the Cosmos DB repositories", async () => {
     const code = 'import { a } from "@wcs/web";\nexport { a };\n';
     expect(await lint(cosmosFile, code)).toContain("no-restricted-imports");

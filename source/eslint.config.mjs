@@ -228,6 +228,21 @@ export default tseslint.config(
     rules: boundary({ ...serverBoundary, sdk: false }),
   },
   {
+    // The Blob image store signs in with the managed identity, like the
+    // Cosmos DB factory, but must not use the database SDK itself.
+    files: ["packages/server/src/portfolio/image-store-blob.ts"],
+    rules: boundary({
+      ...serverBoundary,
+      sdk: false,
+      names: [
+        {
+          group: ["@azure/cosmos", "@azure/cosmos/*"],
+          message: databaseSdk.reason,
+        },
+      ],
+    }),
+  },
+  {
     files: webFiles,
     plugins: {
       local: {

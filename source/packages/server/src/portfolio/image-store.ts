@@ -1,7 +1,7 @@
 // The store of a photo's two files (F-10 AC-007, decision 33): the web size
 // and the thumbnail, found by the photo id and the image version. Three
 // implementations: memory (tests), a folder (local runs) and Azure Blob
-// Storage (T006). An error carries only a code, never a path or an address.
+// Storage. An error carries only a code, never a path or an address.
 
 export type ImageKind = "web" | "thumb";
 
@@ -74,7 +74,7 @@ export function createMemoryImageStore(): PortfolioImageStore {
 
 /**
  * Builds the image store from the environment: the Blob store when
- * `PORTFOLIO_BLOB_ENDPOINT` is set (T006), the folder store when
+ * `PORTFOLIO_BLOB_ENDPOINT` is set, the folder store when
  * `PORTFOLIO_IMAGE_DIR` is set, otherwise an error naming the variables.
  */
 export async function createPortfolioImageStore(
@@ -85,7 +85,19 @@ export async function createPortfolioImageStore(
     return text === undefined || text === "" ? undefined : text;
   };
   if (value("PORTFOLIO_BLOB_ENDPOINT") !== undefined) {
-    throw new Error("PORTFOLIO_BLOB_ENDPOINT is not supported yet");
+    const clientId = value("AZURE_CLIENT_ID");
+    if (clientId === undefined) {
+      throw new Error("AZURE_CLIENT_ID is not set");
+    }
+    const endpoint = value("PORTFOLIO_BLOB_ENDPOINT") as string;
+    try {
+      new URL(endpoint);
+    } catch {
+      throw new Error("PORTFOLIO_BLOB_ENDPOINT is not a URL");
+    }
+    const { createBlobImageStoreFromEndpoint } =
+      await import("./image-store-blob");
+    return createBlobImageStoreFromEndpoint(endpoint, clientId);
   }
   const dir = value("PORTFOLIO_IMAGE_DIR");
   if (dir !== undefined) {
