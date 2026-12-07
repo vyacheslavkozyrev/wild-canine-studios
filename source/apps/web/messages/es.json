@@ -138,7 +138,11 @@
     "noMatch": "Aún no hay fotos aquí.",
     "seeAll": "Ver todas las fotos",
     "comingSoon": "Las fotos llegarán pronto.",
-    "book": "Reservar sesión"
+    "book": "Reservar sesión",
+    "viewPosition": "{current} de {total}",
+    "viewClose": "Cerrar",
+    "viewPrevious": "Anterior",
+    "viewNext": "Siguiente"
   },
   "Prose": {
     "placeholderTag": "Pendiente"

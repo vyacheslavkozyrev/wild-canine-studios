@@ -144,3 +144,119 @@
     gap: calc(var(--space) * 3);
   }
 }
+
+/* The larger view (screens 05 and 06): the bark overlay at 60 %, a panel of
+   800 x 720 px on desktop, the whole screen on a phone. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bark) 60%, transparent);
+}
+
+.dialog {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "position position close"
+    "image image image"
+    "caption caption caption"
+    "previous . next";
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(var(--space) * 2);
+  background: var(--paper);
+  color: var(--bark);
+}
+
+.position {
+  grid-area: position;
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.viewButton {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 calc(var(--space) * 2);
+  border: 1.5px solid var(--bark);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.viewButton:hover {
+  background: var(--sand);
+}
+
+.viewButton:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.close {
+  grid-area: close;
+}
+
+.previous {
+  grid-area: previous;
+}
+
+.next {
+  grid-area: next;
+}
+
+.viewImage {
+  grid-area: image;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  height: 100%;
+}
+
+.viewPhoto {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.viewCaption {
+  grid-area: caption;
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-md);
+}
+
+@media (min-width: 1024px) {
+  .overlay {
+    align-items: center;
+  }
+
+  .dialog {
+    width: 800px;
+    height: min(720px, calc(100vh - 80px));
+    padding: calc(var(--space) * 3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    grid-template-areas:
+      "position . close"
+      "previous image next"
+      "caption caption caption";
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}

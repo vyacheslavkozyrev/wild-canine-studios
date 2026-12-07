@@ -10,6 +10,7 @@ import { Link } from "../../i18n/navigation";
 import { routing } from "../../i18n/routing";
 import { bookPage, pageById } from "../../site/pages";
 import { photoImageSize, photoImageUrl } from "../../site/photo-image";
+import { LargerView } from "./larger-view";
 import styles from "./portfolio.module.css";
 
 /** The filter's message key under `Portfolio`. */
@@ -83,26 +84,40 @@ export function Portfolio({
           </Link>
         </div>
       ) : (
-        <ul className={styles.grid}>
-          {shown.map((photo, index) => {
-            const { width, height } = photoImageSize(photo, "thumb");
-            return (
-              <li key={photo.id}>
-                <a href={photoImageUrl(photo, "web")} className={styles.photo}>
-                  <Image
-                    src={photoImageUrl(photo, "thumb")}
-                    width={width}
-                    height={height}
-                    alt={photo.description[language]}
-                    loading={index < FIRST_ROW ? "eager" : "lazy"}
-                    sizes="(min-width: 1024px) 361px, 50vw"
-                    className={styles.image}
-                  />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <LargerView
+          photos={shown.map((photo) => ({
+            id: photo.id,
+            src: photoImageUrl(photo, "web"),
+            ...photoImageSize(photo, "web"),
+            alt: photo.description[language],
+            caption: photo.caption[language],
+          }))}
+        >
+          <ul className={styles.grid}>
+            {shown.map((photo, index) => {
+              const { width, height } = photoImageSize(photo, "thumb");
+              return (
+                <li key={photo.id}>
+                  <a
+                    href={photoImageUrl(photo, "web")}
+                    data-photo-id={photo.id}
+                    className={styles.photo}
+                  >
+                    <Image
+                      src={photoImageUrl(photo, "thumb")}
+                      width={width}
+                      height={height}
+                      alt={photo.description[language]}
+                      loading={index < FIRST_ROW ? "eager" : "lazy"}
+                      sizes="(min-width: 1024px) 361px, 50vw"
+                      className={styles.image}
+                    />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </LargerView>
       )}
     </div>
   );

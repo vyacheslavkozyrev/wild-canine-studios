@@ -138,7 +138,11 @@
     "noMatch": "No photos here yet.",
     "seeAll": "See all photos",
     "comingSoon": "Photos are coming soon.",
-    "book": "Book a session"
+    "book": "Book a session",
+    "viewPosition": "{current} of {total}",
+    "viewClose": "Close",
+    "viewPrevious": "Previous",
+    "viewNext": "Next"
   },
   "Prose": {
     "placeholderTag": "Placeholder"
