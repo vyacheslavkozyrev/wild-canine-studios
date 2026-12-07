@@ -79,6 +79,8 @@ async function snapshot() {
     await repositories.studioSettings.get(),
     await repositories.pageTexts.list(),
     await repositories.policyVersions.list("terms"),
+    await repositories.services.list(),
+    await repositories.pricingSettings.get(),
   ];
 }
 
@@ -91,6 +93,17 @@ describe("F-08 AC-009 every admin route is guarded", () => {
         "content/policies/[id]/route.ts",
         "content/policies/[id]/[version]/route.ts",
         "content/policies/[id]/[version]/publish/route.ts",
+      ]),
+    );
+  });
+
+  it("F-11 AC-023 finds the service, order and pricing routes", () => {
+    expect(routeFiles.map((file) => file.replaceAll("\\", "/"))).toEqual(
+      expect.arrayContaining([
+        "services/route.ts",
+        "services/[id]/route.ts",
+        "services/order/route.ts",
+        "pricing/route.ts",
       ]),
     );
   });

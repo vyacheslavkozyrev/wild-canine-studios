@@ -1,13 +1,16 @@
 import {
   isPolicyVersionLabel,
+  parseDollars,
   type DomainError,
   type PolicyDraftInput,
   type PolicyId,
+  type Result,
 } from "@wcs/core";
 import {
   createAdminContentReader,
   createContentChanges,
   createContentReader,
+  type NewServiceInput,
   type ReadError,
 } from "@wcs/server";
 import { withAdminRoute } from "../../../auth/guard";
@@ -178,4 +181,38 @@ export function policyDraftInput(
     title: body.title,
     body: body.body,
   } as PolicyDraftInput;
+}
+
+/**
+ * An amount the owner typed in dollars, as whole cents (F-11 D3); a value
+ * that is not text is `invalid_amount`. The error's path is the document
+ * field the amount is stored in, as `core`'s own checks of it give it.
+ */
+export function dollarsField(value: unknown, field: string): Result<number> {
+  return parseDollars(typeof value === "string" ? value : "", [field]);
+}
+
+/** The fields of a service the service form sends (F-11 AC-008, AC-013). */
+type ServiceFields = Omit<NewServiceInput, "priceCents">;
+
+/**
+ * A service as the body gives it, picked by name, with its price typed in
+ * dollars (`price`) parsed into `priceCents`; a refused price answers 400
+ * with the path `["priceCents"]` (F-11 AC-023).
+ */
+export function serviceBody(
+  body: Readonly<Record<string, unknown>>,
+): Result<NewServiceInput> {
+  const price = dollarsField(body.price, "priceCents");
+  if (!price.ok) return price;
+  // Only the shape is known here: the change function validates every field.
+  const fields = {
+    name: body.name,
+    description: body.description,
+    sessionMinutes: body.sessionMinutes,
+    photoCount: body.photoCount,
+    availability: body.availability,
+    active: body.active,
+  } as ServiceFields;
+  return { ok: true, value: { ...fields, priceCents: price.value } };
 }

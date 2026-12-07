@@ -65,9 +65,16 @@ export function checkCatalog(
 const FALLBACK_ID = "service";
 
 /**
+ * Ids no service may have: the admin paths `/admin/services/new` (the add
+ * page) and `/api/admin/services/order` (the order route) take them.
+ */
+const RESERVED_IDS: readonly Id[] = ["new", "order"];
+
+/**
  * The id of a new service, made once from its English name (F-11 D2): lower
  * case, accents removed, the Latin letters and digits kept, words joined by
- * `-`; `service` when nothing is left; `-2`, `-3`… added when the id is taken.
+ * `-`; `service` when nothing is left; `-2`, `-3`… added when the id is taken
+ * or reserved (`new`, `order`).
  */
 export function serviceIdFromName(name: string, takenIds: Iterable<Id>): Id {
   const base =
@@ -77,7 +84,7 @@ export function serviceIdFromName(name: string, takenIds: Iterable<Id>): Id {
       .replace(/\p{M}/gu, "")
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "") || FALLBACK_ID;
-  const taken = new Set(takenIds);
+  const taken = new Set([...RESERVED_IDS, ...takenIds]);
   if (!taken.has(base)) return base;
   let suffix = 2;
   while (taken.has(`${base}-${suffix}`)) suffix += 1;

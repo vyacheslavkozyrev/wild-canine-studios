@@ -186,6 +186,11 @@ describe("F-11 serviceIdFromName", () => {
     ["", [], "service"],
     ["★", ["service"], "service-2"],
     ["Gotcha Day", ["holiday-mini", "standard"], "gotcha-day"],
+    ["New", [], "new-2"],
+    ["Order", [], "order-2"],
+    ["ORDER!", ["order-2"], "order-3"],
+    ["New year", [], "new-year"],
+    ["Order of the day", [], "order-of-the-day"],
   ])("F-11 AC-013 %j with %j taken is %j", (name, taken, id) => {
     expect(serviceIdFromName(name, taken)).toBe(id);
   });

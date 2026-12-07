@@ -95,7 +95,7 @@ Every automated test names the feature and criterion it covers (`F-11 AC-003`).
 #### Acceptance Criteria
 
 - [ ] AC-012 `[auto]`: `/admin/services/new` shows the fields of AC-007, empty, with "Active" ticked, and an availability choice "Holiday dates only" / "Any date" with nothing preselected and the note "Can't be changed after the service is added."
-- [ ] AC-013 `[auto]`: Saving a valid new service stores it last in the order, with an id made from its English name by `core` (lower case, letters and digits of the Latin alphabet with accents removed, words joined by `-`; `-2`, `-3`… when the id is taken; `service` when nothing is left), then opens `/admin/services/<id>` with "Service added. The site shows the change now." Table test of the id function: `Puppy portrait` → `puppy-portrait`, `Día de playa!` → `dia-de-playa`, `Standard` with `standard` taken → `standard-2`, `★★★` → `service`.
+- [ ] AC-013 `[auto]`: Saving a valid new service stores it last in the order, with an id made from its English name by `core` (lower case, letters and digits of the Latin alphabet with accents removed, words joined by `-`; `-2`, `-3`… when the id is taken or reserved — `new` and `order` are admin paths; `service` when nothing is left), then opens `/admin/services/<id>` with "Service added. The site shows the change now." Table test of the id function: `Puppy portrait` → `puppy-portrait`, `Día de playa!` → `dia-de-playa`, `Standard` with `standard` taken → `standard-2`, `★★★` → `service`, `New` → `new-2`.
 - [ ] AC-014 `[auto]`: The checks of AC-009 apply, and a missing availability is shown next to the choice with "Choose when this service can be booked."; nothing is saved and no id is used up.
 
 ---
