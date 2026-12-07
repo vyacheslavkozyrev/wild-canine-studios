@@ -23,6 +23,7 @@ import type {
 } from "../types";
 import {
   COSMOS_CONTAINERS,
+  batchSucceeded,
   type CosmosDatabase,
   type CosmosQuery,
 } from "./sdk";
@@ -164,13 +165,44 @@ export const createCosmosPageTextRepository = (
     (a, b) => PAGE_TEXT_IDS.indexOf(a.id) - PAGE_TEXT_IDS.indexOf(b.id),
   );
 
-export const createCosmosServiceRepository = (
+/**
+ * The services, partitioned by `/type` in `catalog`: `replaceAll` is one
+ * transactional batch in the `service` partition, so every service is written
+ * or none is (a batch holds at most 100 operations, far above the catalog).
+ */
+export function createCosmosServiceRepository(
   db: CosmosDatabase,
-): ServiceRepository =>
-  collection(
-    stored(db, "catalog", "service", validateServiceDocument),
-    (a, b) => a.sortOrder - b.sortOrder || byId(a, b),
-  );
+): ServiceRepository {
+  const container = db.container(COSMOS_CONTAINERS.catalog.id);
+  return {
+    ...collection(
+      stored(db, "catalog", "service", validateServiceDocument),
+      (a, b) => a.sortOrder - b.sortOrder || byId(a, b),
+    ),
+    async replaceAll(documents) {
+      if (documents.length === 0) return { ok: true, value: [] };
+      try {
+        const response = await container.items.batch(
+          documents.map((document) => ({
+            operationType: "Replace",
+            id: document.id,
+            resourceBody: document,
+          })),
+          "service",
+        );
+        if (batchSucceeded(response, documents.length)) {
+          return { ok: true, value: documents };
+        }
+      } catch {
+        // A thrown batch failed as a whole, as a returned failed one.
+      }
+      return {
+        ok: false,
+        error: { code: "unavailable", documentType: "service" },
+      };
+    },
+  };
+}
 
 export const createCosmosPortfolioPhotoRepository = (
   db: CosmosDatabase,

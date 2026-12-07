@@ -68,7 +68,16 @@ export type PageTextRepository = CollectionRepository<
 >;
 
 /** Lists by sort order, then by id. */
-export type ServiceRepository = CollectionRepository<ServiceDocument>;
+export interface ServiceRepository extends CollectionRepository<ServiceDocument> {
+  /**
+   * Replaces stored services together (F-11 D6, the order of the services):
+   * every one is written, or none is. A service not stored yet fails the
+   * whole write, so it never creates one.
+   */
+  replaceAll(
+    documents: readonly ServiceDocument[],
+  ): Promise<RepositoryResult<readonly ServiceDocument[]>>;
+}
 
 export type PricingSettingsRepository =
   SingletonRepository<PricingSettingsDocument>;

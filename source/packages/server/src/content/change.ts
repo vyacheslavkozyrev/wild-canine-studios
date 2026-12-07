@@ -1,6 +1,10 @@
 import {
   PRICING_SETTINGS_ID,
   STUDIO_SETTINGS_ID,
+  checkCatalog,
+  err,
+  reorderServices,
+  serviceIdFromName,
   validatePageTextDocument,
   validatePortfolioPhotoDocument,
   validatePricingSettingsDocument,
@@ -8,6 +12,8 @@ import {
   validateServiceDocument,
   validateStudioSettingsDocument,
   type DocumentTime,
+  type Id,
+  type LocalizedText,
   type PageTextDocument,
   type PolicyDraftInput,
   type PolicyId,
@@ -54,6 +60,18 @@ export type SingletonInput<Doc> = Omit<Doc, "id" | "type" | "updatedAt">;
 
 export type ContentChanges = ReturnType<typeof createContentChanges>;
 
+/** A new service as the owner adds it: its id and sort order are made for it. */
+export type NewServiceInput = Omit<
+  ChangeInput<ServiceDocument>,
+  "id" | "sortOrder"
+>;
+
+/** The three pricing settings of the Prices and delivery form (F-11 AC-018). */
+export type PricesAndDeliveryInput = Pick<
+  PricingSettingsDocument,
+  "depositCents" | "extraPhotoCents" | "deliveryDays"
+>;
+
 /** Writes the document only when `core` accepted it. */
 const put = async <Doc>(
   checked: Result<Doc>,
@@ -85,6 +103,38 @@ export function createContentChanges(
   }
 
   const { policyVersions } = repositories;
+
+  /** The stored pricing settings; missing ones are `not_found` (F-11 AC-011). */
+  async function storedSettings(): Promise<
+    ChangeResult<PricingSettingsDocument>
+  > {
+    const settings = await repositories.pricingSettings.get();
+    if (!settings.ok) return settings;
+    return settings.value === null
+      ? err("not_found")
+      : { ok: true, value: settings.value };
+  }
+
+  /** Validates the settings, checks them against the stored services, writes. */
+  async function putPricingSettings(
+    input: SingletonInput<PricingSettingsDocument>,
+    now: DocumentTime,
+  ): Promise<ChangeResult<PricingSettingsDocument>> {
+    const checked = validatePricingSettingsDocument({
+      ...input,
+      id: PRICING_SETTINGS_ID,
+      type: "pricingSettings",
+      updatedAt: now,
+    });
+    if (!checked.ok) return checked;
+    const services = await repositories.services.list();
+    if (!services.ok) return services;
+    const catalog = checkCatalog(services.value, checked.value);
+    if (!catalog.ok && catalog.error.code !== "last_active_service") {
+      return catalog;
+    }
+    return repositories.pricingSettings.put(checked.value);
+  }
 
   return {
     saveStudioSettings: (
@@ -141,7 +191,13 @@ export function createContentChanges(
       change("policyVersion", [], () =>
         policyVersions.deleteDraft(policyId, version),
       ),
-    /** Also checks the price against the current pricing settings (F-04). */
+    /**
+     * Saves a service (F-11 AC-008, AC-022): checks its price against the
+     * current pricing settings (F-04), refuses a change of a stored service's
+     * availability (`availability_fixed`, D2) and runs the catalog check with
+     * the change applied (D4, D5). Missing pricing settings are `not_found`
+     * (F-11 AC-011). An id not stored yet creates the service, as the seed does.
+     */
     saveService: (input: ChangeInput<ServiceDocument>, now: DocumentTime) =>
       change<ServiceDocument>("service", [CATALOG_TAG], async () => {
         const checked = validateServiceDocument({
@@ -150,29 +206,135 @@ export function createContentChanges(
           updatedAt: now,
         });
         if (!checked.ok) return checked;
-        const settings = await repositories.pricingSettings.get();
+        const settings = await storedSettings();
         if (!settings.ok) return settings;
-        if (settings.value === null) {
-          return { ok: false, error: { code: "not_found" } };
-        }
         const priced = validateService(input, settings.value);
-        return priced.ok ? repositories.services.put(checked.value) : priced;
+        if (!priced.ok) return priced;
+        const stored = await repositories.services.list();
+        if (!stored.ok) return stored;
+        const previous = stored.value.find(({ id }) => id === input.id);
+        if (
+          previous !== undefined &&
+          previous.availability !== checked.value.availability
+        ) {
+          return err("availability_fixed", ["availability"]);
+        }
+        const catalog = checkCatalog(
+          previous === undefined
+            ? [...stored.value, checked.value]
+            : stored.value.map((service) =>
+                service.id === input.id ? checked.value : service,
+              ),
+          settings.value,
+        );
+        return catalog.ok ? repositories.services.put(checked.value) : catalog;
       }),
+    /**
+     * Adds a service (F-11 AC-013, AC-022): its id is made once from its
+     * English name (D2) and it goes last in the order. An id written by
+     * another change meanwhile is refused (`service_id_taken`).
+     */
+    addService: (input: NewServiceInput, now: DocumentTime) =>
+      change<ServiceDocument>("service", [CATALOG_TAG], async () => {
+        const stored = await repositories.services.list();
+        if (!stored.ok) return stored;
+        // An untyped caller may send no name; the schema then refuses it.
+        const name: unknown = (input.name as Partial<LocalizedText> | undefined)
+          ?.en;
+        const id = serviceIdFromName(
+          typeof name === "string" ? name : "",
+          stored.value.map((service) => service.id),
+        );
+        const sortOrder =
+          Math.max(0, ...stored.value.map((service) => service.sortOrder)) + 1;
+        const checked = validateServiceDocument({
+          ...input,
+          id,
+          sortOrder,
+          type: "service",
+          updatedAt: now,
+        });
+        if (!checked.ok) return checked;
+        const settings = await storedSettings();
+        if (!settings.ok) return settings;
+        const priced = validateService(checked.value, settings.value);
+        if (!priced.ok) return priced;
+        const catalog = checkCatalog(
+          [...stored.value, checked.value],
+          settings.value,
+        );
+        if (!catalog.ok) return catalog;
+        const taken = await repositories.services.get(id);
+        if (!taken.ok) return taken;
+        if (taken.value !== null) return err("service_id_taken", ["id"]);
+        return repositories.services.put(checked.value);
+      }),
+    /**
+     * Saves the order of the services (F-11 AC-015, AC-016, D6): `ids` must be
+     * exactly the stored ids, each once (`invalid_order`); the sort orders
+     * become 1, 2, 3… and the services whose sort order changed are written
+     * together, all or none. Answers the services in their new order.
+     */
+    saveServiceOrder: (ids: readonly Id[], now: DocumentTime) =>
+      change<readonly ServiceDocument[]>("service", [CATALOG_TAG], async () => {
+        const stored = await repositories.services.list();
+        if (!stored.ok) return stored;
+        const orders = reorderServices(
+          stored.value.map((service) => service.id),
+          ids,
+        );
+        if (!orders.ok) return orders;
+        const byId = new Map(
+          stored.value.map((service) => [service.id, service]),
+        );
+        const ordered: ServiceDocument[] = [];
+        const changed: ServiceDocument[] = [];
+        for (const { id, sortOrder } of orders.value) {
+          const service = byId.get(id);
+          // `reorderServices` accepted only the stored ids.
+          if (service === undefined) return err("invalid_order", ["ids"]);
+          if (service.sortOrder === sortOrder) {
+            ordered.push(service);
+            continue;
+          }
+          const moved = { ...service, sortOrder, updatedAt: now };
+          ordered.push(moved);
+          changed.push(moved);
+        }
+        const written = await repositories.services.replaceAll(changed);
+        return written.ok ? { ok: true, value: ordered } : written;
+      }),
+    /**
+     * Saves the pricing settings (F-07, F-11 AC-022): refused when a stored
+     * service's price after the referral discount would be below the deposit
+     * (D4). A prices change never changes which services are active, so the
+     * last active service rule does not apply to it (the seed saves the
+     * settings before any service).
+     */
     savePricingSettings: (
       input: SingletonInput<PricingSettingsDocument>,
       now: DocumentTime,
     ) =>
       change("pricingSettings", [CATALOG_TAG], () =>
-        put(
-          validatePricingSettingsDocument({
-            ...input,
-            id: PRICING_SETTINGS_ID,
-            type: "pricingSettings",
-            updatedAt: now,
-          }),
-          repositories.pricingSettings,
-        ),
+        putPricingSettings(input, now),
       ),
+    /**
+     * Saves the deposit, the extra photo price and the delivery time (F-11
+     * AC-018), every other setting as stored; refused as `savePricingSettings`.
+     */
+    savePricesAndDelivery: (
+      { depositCents, extraPhotoCents, deliveryDays }: PricesAndDeliveryInput,
+      now: DocumentTime,
+    ) =>
+      change("pricingSettings", [CATALOG_TAG], async () => {
+        const settings = await storedSettings();
+        if (!settings.ok) return settings;
+        // `putPricingSettings` sets the id, type and updatedAt again.
+        return putPricingSettings(
+          { ...settings.value, depositCents, extraPhotoCents, deliveryDays },
+          now,
+        );
+      }),
     savePortfolioPhoto: (
       input: ChangeInput<PortfolioPhotoDocument>,
       now: DocumentTime,

@@ -126,7 +126,9 @@ export function failingRead(
   const error = { code, documentType: documentType[name] };
   const failed = () => Promise.resolve({ ok: false as const, error });
   const repository = { get: failed, list: failed, put: failed };
-  if (name === "services") return { services: repository };
+  if (name === "services") {
+    return { services: { ...repository, replaceAll: failed } };
+  }
   if (name === "pricingSettings") return { pricingSettings: repository };
   return { portfolioPhotos: repository };
 }

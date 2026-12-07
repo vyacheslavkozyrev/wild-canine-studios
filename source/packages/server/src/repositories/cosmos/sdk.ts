@@ -48,6 +48,17 @@ export interface CosmosBatchResponse {
   readonly result?: readonly { readonly statusCode: number }[];
 }
 
+const isSuccess = (code: number) => code >= 200 && code < 300;
+
+/** Written only when every operation reports success; a missing result is a failure. */
+export const batchSucceeded = (
+  { code, result }: CosmosBatchResponse,
+  operations: number,
+) =>
+  (code === undefined || isSuccess(code)) &&
+  result?.length === operations &&
+  result.every(({ statusCode }) => isSuccess(statusCode));
+
 export interface CosmosDatabase {
   container(id: string): CosmosContainer;
 }

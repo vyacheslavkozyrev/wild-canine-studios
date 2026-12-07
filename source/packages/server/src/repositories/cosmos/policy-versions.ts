@@ -13,7 +13,7 @@ import type { PolicyVersionRepository, RepositoryResult } from "../types";
 import { stored } from "./documents";
 import {
   COSMOS_CONTAINERS,
-  type CosmosBatchResponse,
+  batchSucceeded,
   type CosmosDatabase,
   type CosmosReplaceOperation,
 } from "./sdk";
@@ -26,14 +26,6 @@ import {
 // discarded draft is removed by a point delete in the same partition.
 
 const TYPE = "policyVersion";
-
-const isSuccess = (code: number) => code >= 200 && code < 300;
-
-/** Written only when every operation reports success; a missing result is a failure. */
-const succeeded = ({ code, result }: CosmosBatchResponse, operations: number) =>
-  (code === undefined || isSuccess(code)) &&
-  result?.length === operations &&
-  result.every(({ statusCode }) => isSuccess(statusCode));
 
 const unavailable = {
   ok: false,
@@ -98,7 +90,7 @@ export function createCosmosPolicyVersionRepository(
           written.map(replace),
           TYPE,
         );
-        return succeeded(response, written.length) ? result : unavailable;
+        return batchSucceeded(response, written.length) ? result : unavailable;
       } catch {
         return unavailable;
       }

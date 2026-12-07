@@ -53,7 +53,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
   return {
     studioSettings: singleton,
     pageTexts: collection,
-    services: collection,
+    services: { ...collection, replaceAll: answer },
     pricingSettings: singleton,
     portfolioPhotos: collection,
     policyVersions: {
@@ -72,6 +72,8 @@ const reads: readonly [string, Read, DocumentType][] = [
   ["a policy's versions", (r) => r.policyVersions("release"), "policyVersion"],
   ["the policies", (r) => r.policies(), "policyVersion"],
   ["the page texts", (r) => r.pageTexts(), "pageText"],
+  ["the services", (r) => r.services(), "service"],
+  ["the pricing settings", (r) => r.pricingSettings(), "pricingSettings"],
 ];
 
 const version = (
@@ -269,4 +271,38 @@ describe("F-08 AC-040 admin read functions", () => {
       });
     },
   );
+});
+
+describe("F-11 AC-004 AC-017 admin catalog reads", () => {
+  it("F-11 AC-004 lists every service, active and inactive, in sort order", async () => {
+    const repositories = createMemoryRepositories();
+    const [first, ...rest] = samples.services;
+    if (!first) throw new Error("a sample service");
+    for (const service of [{ ...first, active: false }, ...rest]) {
+      await repositories.services.put(service);
+    }
+    const result = await createAdminContentReader(repositories).services();
+    expect(result.ok && result.value.map((s) => [s.id, s.active])).toEqual(
+      samples.services.map((s, index) => [s.id, index !== 0]),
+    );
+  });
+
+  it("F-11 AC-017 returns the pricing settings as stored", async () => {
+    const repositories = createMemoryRepositories();
+    await repositories.pricingSettings.put(samples.pricingSettings);
+    expect(
+      await createAdminContentReader(repositories).pricingSettings(),
+    ).toEqual({ ok: true, value: samples.pricingSettings });
+  });
+
+  it("F-11 AC-011 missing pricing settings are not_found", async () => {
+    expect(
+      await createAdminContentReader(
+        createMemoryRepositories(),
+      ).pricingSettings(),
+    ).toEqual({
+      ok: false,
+      error: { code: "not_found", documentType: "pricingSettings" },
+    });
+  });
 });

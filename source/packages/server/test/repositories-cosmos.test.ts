@@ -60,8 +60,16 @@ function fakeDatabase(failWith?: unknown) {
           stored.set(`${container}/${String(id)}`, structuredClone(body));
           return {};
         },
-        batch: async () => {
-          throw new Error("the simple types write no batch");
+        // Only the services write a batch (F-11 D6): every Replace or none.
+        batch: async (operations, partitionKey) => {
+          calls.push({ batch: [container, partitionKey] });
+          await fail();
+          const keys = operations.map(({ id }) => `${container}/${id}`);
+          if (!keys.every((key) => stored.has(key))) return { code: 404 };
+          operations.forEach(({ resourceBody }, index) => {
+            stored.set(keys[index] ?? "", structuredClone(resourceBody));
+          });
+          return { code: 200, result: keys.map(() => ({ statusCode: 200 })) };
         },
       },
     }),
@@ -168,6 +176,7 @@ describe("F-07 AC-007 Cosmos DB repositories", () => {
     ["a point read", "studioSettings", (db) => studioSettings(db).get()],
     ["a query", "portfolioPhoto", (db) => photos(db).list()],
     ["a write", "service", (db) => services(db).put(service)],
+    ["a batch", "service", (db) => services(db).replaceAll([service])],
   ])(
     "F-07 AC-007 maps an SDK error in %s to unavailable",
     async (_name, documentType, run) => {
@@ -178,4 +187,55 @@ describe("F-07 AC-007 Cosmos DB repositories", () => {
       expect(JSON.stringify(result)).not.toContain("detail");
     },
   );
+});
+
+describe("F-11 AC-016 AC-022 Cosmos DB service order", () => {
+  it("F-11 AC-022 replaces the services in one batch in the service partition of catalog", async () => {
+    const fake = fakeDatabase();
+    const repository = services(fake.database);
+    for (const document of samples.services) await repository.put(document);
+    fake.calls.length = 0;
+    const moved = samples.services.map((document, index) => ({
+      ...document,
+      sortOrder: samples.services.length - index,
+    }));
+    expect(await repository.replaceAll(moved)).toEqual({
+      ok: true,
+      value: moved,
+    });
+    expect(fake.calls).toEqual([{ batch: ["catalog", "service"] }]);
+    expect(await repository.list()).toEqual({
+      ok: true,
+      value: [...moved].reverse(),
+    });
+  });
+
+  it("F-11 AC-016 a batch the service answers as failed writes nothing and is unavailable", async () => {
+    const fake = fakeDatabase();
+    const repository = services(fake.database);
+    for (const document of samples.services) await repository.put(document);
+    const [first] = samples.services;
+    if (first === undefined) throw new Error("no samples");
+    const result = await repository.replaceAll([
+      { ...first, sortOrder: 9 },
+      { ...first, id: "service-missing" },
+    ]);
+    expect(result).toEqual({
+      ok: false,
+      error: { code: "unavailable", documentType: "service" },
+    });
+    expect(await repository.list()).toEqual({
+      ok: true,
+      value: samples.services,
+    });
+  });
+
+  it("F-11 AC-016 writes no batch for an empty list", async () => {
+    const fake = fakeDatabase();
+    expect(await services(fake.database).replaceAll([])).toEqual({
+      ok: true,
+      value: [],
+    });
+    expect(fake.calls).toEqual([]);
+  });
 });

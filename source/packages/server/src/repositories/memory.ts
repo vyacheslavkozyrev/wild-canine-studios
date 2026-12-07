@@ -61,10 +61,28 @@ export const createMemoryPageTextRepository = (): PageTextRepository =>
     (a, b) => PAGE_TEXT_IDS.indexOf(a.id) - PAGE_TEXT_IDS.indexOf(b.id),
   );
 
-export const createMemoryServiceRepository = (): ServiceRepository =>
-  memoryCollection<ServiceDocument, string>(
+export function createMemoryServiceRepository(): ServiceRepository {
+  const collection = memoryCollection<ServiceDocument, string>(
     (a, b) => a.sortOrder - b.sortOrder || byId(a, b),
   );
+  return {
+    ...collection,
+    replaceAll: async (documents) => {
+      for (const { id } of documents) {
+        const found = await collection.get(id);
+        // As a Cosmos DB batch whose Replace finds no document: nothing written.
+        if (found.ok && found.value === null) {
+          return {
+            ok: false,
+            error: { code: "unavailable", documentType: "service" },
+          };
+        }
+      }
+      for (const document of documents) await collection.put(document);
+      return succeed(structuredClone([...documents]));
+    },
+  };
+}
 
 export const createMemoryPortfolioPhotoRepository =
   (): PortfolioPhotoRepository =>

@@ -127,7 +127,7 @@ export const pageTextContract = (make: Make<PageTextRepository>) => {
   collectionContract("page text", make, present, missing.id);
 };
 
-export const serviceContract = (make: Make<ServiceRepository>) =>
+export const serviceContract = (make: Make<ServiceRepository>) => {
   collectionContract(
     "service",
     make,
@@ -135,6 +135,54 @@ export const serviceContract = (make: Make<ServiceRepository>) =>
     "service-missing",
     samples.tiedServices,
   );
+
+  describe("F-11 service repository contract: replace together", () => {
+    const store = async () => {
+      const repository = await make();
+      for (const service of samples.services) await repository.put(service);
+      return repository;
+    };
+    const [first, second] = samples.services;
+    if (first === undefined || second === undefined) {
+      throw new Error("two sample services");
+    }
+    const later = "2026-12-06T10:00:00.000Z";
+
+    it("F-11 AC-022 replaces every given service", async () => {
+      const repository = await store();
+      const swapped = [
+        { ...first, sortOrder: second.sortOrder, updatedAt: later },
+        { ...second, sortOrder: first.sortOrder, updatedAt: later },
+      ];
+      expect(await repository.replaceAll(swapped)).toEqual({
+        ok: true,
+        value: swapped,
+      });
+      for (const service of swapped) {
+        expect(await repository.get(service.id)).toEqual({
+          ok: true,
+          value: service,
+        });
+      }
+    });
+
+    it("F-11 AC-016 writes none when one of them is not stored", async () => {
+      const repository = await store();
+      const result = await repository.replaceAll([
+        { ...first, updatedAt: later },
+        { ...second, id: "service-missing" },
+      ]);
+      expect(result).toEqual({
+        ok: false,
+        error: { code: "unavailable", documentType: "service" },
+      });
+      expect(await repository.list()).toEqual({
+        ok: true,
+        value: samples.services,
+      });
+    });
+  });
+};
 
 export const portfolioPhotoContract = (make: Make<PortfolioPhotoRepository>) =>
   collectionContract(

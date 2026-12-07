@@ -6,9 +6,11 @@ import {
   type PageTextId,
   type PolicyId,
   type PolicyVersionDocument,
+  type PricingSettingsDocument,
+  type ServiceDocument,
 } from "@wcs/core";
 import type { Repositories } from "../repositories/types";
-import { fail, guarded, type ReadResult } from "./read-result";
+import { fail, guarded, required, type ReadResult } from "./read-result";
 
 // The read functions of the admin area (F-08 AC-040; architecture decision
 // 30). Unlike the public read functions, they return drafts: the owner edits
@@ -39,6 +41,10 @@ export interface AdminContentReader {
   policies(): Promise<ReadResult<readonly PolicyOverview[]>>;
   /** The six page texts, in the order of `PAGE_TEXT_IDS`. */
   pageTexts(): Promise<ReadResult<readonly PageTextOverview[]>>;
+  /** Every service, active and inactive, in sort order (F-11 AC-004). */
+  services(): Promise<ReadResult<readonly ServiceDocument[]>>;
+  /** The pricing settings as stored now (F-11 AC-017). */
+  pricingSettings(): Promise<ReadResult<PricingSettingsDocument>>;
 }
 
 /** The published and the draft version of one policy's versions. */
@@ -66,7 +72,7 @@ function overview(
 export function createAdminContentReader(
   repositories: Repositories,
 ): AdminContentReader {
-  const { policyVersions, pageTexts } = repositories;
+  const { policyVersions, pageTexts, services, pricingSettings } = repositories;
 
   return {
     policyVersions: async (id) => {
@@ -104,5 +110,9 @@ export function createAdminContentReader(
       }
       return { ok: true, value: pages };
     },
+    // The repository lists by sort order, then by id.
+    services: () => guarded("service", () => services.list()),
+    pricingSettings: () =>
+      required("pricingSettings", () => pricingSettings.get()),
   };
 }
