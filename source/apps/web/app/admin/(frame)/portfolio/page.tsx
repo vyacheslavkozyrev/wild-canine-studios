@@ -4,6 +4,7 @@ import Link from "next/link";
 import { requireAdminPage } from "../../../../auth/guard";
 import { MessageBand } from "../../../../components/admin/form/message-band";
 import { PortfolioOrder } from "../../../../components/admin/portfolio/portfolio-order";
+import { DELETED_QUERY } from "../../../../components/admin/portfolio/portfolio-paths";
 import styles from "../../../../components/admin/portfolio/portfolio.module.css";
 import { adminTranslator } from "../../../../i18n/admin";
 import {
@@ -31,10 +32,20 @@ async function readPhotos(): Promise<readonly AdminPortfolioPhoto[] | null> {
 
 // The Portfolio section at `/admin/portfolio` (F-10 AC-018, AC-020; screens
 // 07, 09, 10 and 18), read fresh.
-export default async function PortfolioPage() {
+export default async function PortfolioPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const session = await requireAdminPage("/admin/portfolio");
   if (session.status !== "admin") return null;
+  const deleted = (await searchParams)[DELETED_QUERY] === "1";
   const photos = await readPhotos();
+  const done = deleted ? (
+    <div className={styles.message}>
+      <MessageBand tone="success">{t("Portfolio.delete.done")}</MessageBand>
+    </div>
+  ) : null;
   const header = (
     <div className={styles.header}>
       <h1 className={styles.title} id={TITLE_ID}>
@@ -50,6 +61,7 @@ export default async function PortfolioPage() {
     return (
       <>
         {header}
+        {done}
         <div className={styles.message}>
           <MessageBand tone="error">{t("Portfolio.unavailable")}</MessageBand>
         </div>
@@ -60,6 +72,7 @@ export default async function PortfolioPage() {
     return (
       <>
         {header}
+        {done}
         <section className={styles.empty}>
           <h2 className={styles.emptyTitle}>{t("Portfolio.empty")}</h2>
           <p className={styles.emptyHint}>{t("Portfolio.emptyHint")}</p>
@@ -73,6 +86,7 @@ export default async function PortfolioPage() {
   return (
     <>
       {header}
+      {done}
       <PortfolioOrder photos={photos} labelledBy={TITLE_ID} />
     </>
   );

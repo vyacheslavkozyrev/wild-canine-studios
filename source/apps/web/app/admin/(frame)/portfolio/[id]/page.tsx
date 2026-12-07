@@ -3,10 +3,8 @@ import { notFound } from "next/navigation";
 import { requireAdminPage } from "../../../../../auth/guard";
 import { MessageBand } from "../../../../../components/admin/form/message-band";
 import { PhotoDetails } from "../../../../../components/admin/portfolio/photo-details";
-import {
-  ADDED_QUERY,
-  PhotoForm,
-} from "../../../../../components/admin/portfolio/photo-form";
+import { PhotoForm } from "../../../../../components/admin/portfolio/photo-form";
+import { ADDED_QUERY } from "../../../../../components/admin/portfolio/portfolio-paths";
 import styles from "../../../../../components/admin/portfolio/portfolio.module.css";
 import { adminTranslator } from "../../../../../i18n/admin";
 import {

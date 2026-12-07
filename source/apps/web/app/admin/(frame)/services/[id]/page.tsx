@@ -3,10 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdminPage } from "../../../../../auth/guard";
 import { MessageBand } from "../../../../../components/admin/form/message-band";
-import {
-  ADDED_QUERY,
-  ServiceForm,
-} from "../../../../../components/admin/services/service-form";
+import { ServiceForm } from "../../../../../components/admin/services/service-form";
+import { ADDED_QUERY } from "../../../../../components/admin/services/service-paths";
 import styles from "../../../../../components/admin/services/services.module.css";
 import { adminTranslator } from "../../../../../i18n/admin";
 import {

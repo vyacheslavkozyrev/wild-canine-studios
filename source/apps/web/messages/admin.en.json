@@ -221,6 +221,15 @@
         "upLabel": "Move photo {name} up",
         "downLabel": "Move photo {name} down"
       },
+      "delete": {
+        "button": "Delete photo",
+        "title": "Delete this photo?",
+        "text": "It is removed from the site and can't be brought back. To hide it for now, unpublish it instead.",
+        "keep": "Keep",
+        "confirm": "Delete",
+        "done": "Photo deleted. The site shows the change now.",
+        "failed": "Couldn't delete. Please try again."
+      },
       "orderSaved": "Order saved. The site shows the change now.",
       "orderFailed": "Couldn't save the order. Please try again.",
       "source": {

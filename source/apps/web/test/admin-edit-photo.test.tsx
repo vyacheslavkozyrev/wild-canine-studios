@@ -13,11 +13,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import EditPhotoPage, * as editPage from "../app/admin/(frame)/portfolio/[id]/page";
 import { UnsavedChangesProvider } from "../components/admin/form/unsaved-changes";
 import { PhotoDetails } from "../components/admin/portfolio/photo-details";
+import { PORTFOLIO_URL } from "../components/admin/portfolio/photo-form";
 import {
   ADDED_QUERY,
-  PORTFOLIO_URL,
   addedPhotoPath,
-} from "../components/admin/portfolio/photo-form";
+} from "../components/admin/portfolio/portfolio-paths";
 import { ADMIN_LOCALE, adminMessages, adminTranslator } from "../i18n/admin";
 import { setContentRepositories } from "../site/content";
 import {

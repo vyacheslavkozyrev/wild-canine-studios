@@ -13,6 +13,7 @@ import { AdminTextInput } from "../form/text-input";
 import { LeaveLink, useUnsavedChanges } from "../form/unsaved-changes";
 import { fieldOfPath, useAdminSave } from "../form/use-admin-save";
 import { dollarsText, formatDollars } from "../../../site/format";
+import { addedServicePath } from "./service-paths";
 import styles from "./services.module.css";
 
 // A service's form at `/admin/services/<id>` (F-11 AC-007 to AC-011, AC-025;
@@ -25,13 +26,6 @@ import styles from "./services.module.css";
 // and keeps the typed values.
 
 export const SERVICES_URL = "/api/admin/services";
-
-/** The query of a service's page right after it was added (screen 12). */
-export const ADDED_QUERY = "added";
-
-/** The page of a service just added, which says so (AC-013). */
-export const addedServicePath = (id: string) =>
-  `/admin/services/${encodeURIComponent(id)}?${ADDED_QUERY}=1`;
 
 const AVAILABILITIES = ["holiday", "any_date"] as const;
 type Availability = ServiceDocument["availability"];

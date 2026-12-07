@@ -107,7 +107,7 @@ describe("F-10 AC-018 the photos list", () => {
         }),
       ],
     });
-    await renderInAdmin(PortfolioPage());
+    await renderInAdmin(PortfolioPage({ searchParams: Promise.resolve({}) }));
     expect(
       screen.getByRole("heading", { level: 1, name: texts.Sections.portfolio }),
     ).toBeDefined();
@@ -166,7 +166,7 @@ describe("F-10 AC-018 the photos list", () => {
   );
 
   it('F-10 AC-018 "Add a photo" opens /admin/portfolio/new', async () => {
-    await renderInAdmin(PortfolioPage());
+    await renderInAdmin(PortfolioPage({ searchParams: Promise.resolve({}) }));
     const add = screen.getAllByRole("link", { name: texts.Portfolio.add });
     expect(add.map((link) => link.getAttribute("href"))).toEqual([
       "/admin/portfolio/new",
@@ -185,7 +185,7 @@ describe("F-10 AC-018 the photos list", () => {
 describe("F-10 AC-020 no photos and photos that can't be read", () => {
   it('F-10 AC-020 with no photos shows "No photos yet." and "Add a photo"', async () => {
     await setCatalogContent({ photos: [] });
-    await renderInAdmin(PortfolioPage());
+    await renderInAdmin(PortfolioPage({ searchParams: Promise.resolve({}) }));
     expect(screen.getByText(texts.Portfolio.empty)).toBeDefined();
     expect(screen.getByText(texts.Portfolio.emptyHint)).toBeDefined();
     expect(screen.queryByRole("table")).toBeNull();
@@ -205,7 +205,7 @@ describe("F-10 AC-020 no photos and photos that can't be read", () => {
         ...failingRead("portfolioPhotos", code),
       });
       const logged = vi.spyOn(console, "error").mockReturnValue();
-      await renderInAdmin(PortfolioPage());
+      await renderInAdmin(PortfolioPage({ searchParams: Promise.resolve({}) }));
       expect(screen.getByRole("alert").textContent).toBe(
         texts.Portfolio.unavailable,
       );

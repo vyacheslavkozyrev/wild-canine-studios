@@ -18,6 +18,29 @@ const files = adminFolders.flatMap((folder) =>
 const sourceOf = (file: string) => readFileSync(file, "utf8");
 const isClient = (source: string) => /^\s*["']use client["']/.test(source);
 
+const importsOf = (source: string) => [
+  ...source.matchAll(
+    /import\s+(?!type\b)\{([^}]*)\}\s+from\s+["']([^"']+)["']/g,
+  ),
+];
+const namesOf = (list: string) =>
+  list
+    .split(",")
+    .map(
+      (part) =>
+        part
+          .trim()
+          .replace(/^type\s+/, "")
+          .split(/\s+as\s+/)[0] ?? "",
+    )
+    .filter((name) => name !== "");
+/** The admin file a relative import points at, when it is one of ours. */
+const resolveImport = (from: string, specifier: string) => {
+  if (!specifier.startsWith(".")) return undefined;
+  const base = join(from, "..", specifier).split("\\").join("/");
+  return [`${base}.tsx`, `${base}.ts`].find((file) => files.includes(file));
+};
+
 /** What a client component must never import. */
 const SERVER_IMPORT =
   /from\s+["'](?:@wcs\/server|@azure\/[^"']+|[^"']*repositor[^"']*)["']/;
@@ -50,6 +73,32 @@ describe("F-08 AC-044 the admin files keep the layers", () => {
     expect(pages).toContain("app/admin/(frame)/content/studio/page.tsx");
     for (const file of pages)
       expect(sourceOf(file), file).not.toMatch(PAGE_ACCESS);
+  });
+
+  it("F-10 AC-025 a server file imports only components from a client module, never a constant or function (it would be a client reference)", () => {
+    const offenders: string[] = [];
+    for (const file of files.filter((f) => !isClient(sourceOf(f)))) {
+      for (const [, names, from] of importsOf(sourceOf(file))) {
+        const target = resolveImport(file, from ?? "");
+        if (target === undefined || !isClient(sourceOf(target))) continue;
+        for (const name of namesOf(names ?? "")) {
+          if (!/^[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*$/.test(name))
+            offenders.push(`${file}: ${name}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it.each([
+    [
+      `import { ADDED_QUERY, PhotoForm } from "./photo-form";`,
+      ["ADDED_QUERY", "PhotoForm"],
+    ],
+    [`import { a as B, type C } from "./x";`, ["a", "C"]],
+  ])("F-10 AC-025 the import check reads %s as %j", (source, names) => {
+    const [match] = importsOf(source);
+    expect(namesOf(match?.[1] ?? "")).toEqual(names);
   });
 
   it.each([

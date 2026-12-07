@@ -12,10 +12,8 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import NewPhotoPage from "../app/admin/(frame)/portfolio/new/page";
 import { UnsavedChangesProvider } from "../components/admin/form/unsaved-changes";
-import {
-  PORTFOLIO_URL,
-  addedPhotoPath,
-} from "../components/admin/portfolio/photo-form";
+import { PORTFOLIO_URL } from "../components/admin/portfolio/photo-form";
+import { addedPhotoPath } from "../components/admin/portfolio/portfolio-paths";
 import { ADMIN_LOCALE, adminMessages } from "../i18n/admin";
 
 // Adding a photo at `/admin/portfolio/new` (F-10 screens 11 to 14 and 19).

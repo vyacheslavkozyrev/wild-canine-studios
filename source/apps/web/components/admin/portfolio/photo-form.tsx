@@ -13,6 +13,8 @@ import { MessageBand } from "../form/message-band";
 import { AdminTextInput } from "../form/text-input";
 import { LeaveLink, useUnsavedChanges } from "../form/unsaved-changes";
 import { fieldOfPath, useAdminSave } from "../form/use-admin-save";
+import { DeletePhoto } from "./delete-photo";
+import { addedPhotoPath } from "./portfolio-paths";
 import styles from "./portfolio.module.css";
 
 // A photo's form (F-10 AC-021 to AC-024, AC-038; screens 11 to 14 and 19):
@@ -24,13 +26,6 @@ import styles from "./portfolio.module.css";
 // values.
 
 export const PORTFOLIO_URL = "/api/admin/portfolio";
-
-/** The query of a photo's page right after it was added. */
-export const ADDED_QUERY = "added";
-
-/** The page of a photo just added, which says so (AC-022). */
-export const addedPhotoPath = (id: string) =>
-  `/admin/portfolio/${encodeURIComponent(id)}?${ADDED_QUERY}=1`;
 
 const TEXTS = [
   "description.en",
@@ -399,6 +394,11 @@ export function PhotoForm({
           <LeaveLink className={formStyles.back} href="/admin/portfolio">
             {t("Portfolio.form.back")}
           </LeaveLink>
+          {adding ? null : (
+            <DeletePhoto
+              url={`${PORTFOLIO_URL}/${encodeURIComponent(photo.id)}`}
+            />
+          )}
           <button
             type="submit"
             className={formStyles.primary}

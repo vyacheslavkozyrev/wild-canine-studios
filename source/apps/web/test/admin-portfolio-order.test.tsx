@@ -68,7 +68,9 @@ afterEach(() => {
 });
 
 async function renderPortfolio() {
-  const page: ReactNode = await PortfolioPage();
+  const page: ReactNode = await PortfolioPage({
+    searchParams: Promise.resolve({}),
+  });
   render(
     <NextIntlClientProvider locale={ADMIN_LOCALE} messages={adminMessages}>
       {page}
