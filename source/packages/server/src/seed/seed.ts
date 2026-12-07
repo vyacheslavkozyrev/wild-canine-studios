@@ -13,6 +13,11 @@ import type {
   RepositoryResult,
 } from "../repositories/types";
 import { launchDocuments } from "./launch";
+import {
+  createPortfolioImageStore,
+  type PortfolioImageStore,
+} from "../portfolio/image-store";
+import { processPhoto } from "../portfolio/process-photo";
 
 // The seed script (F-07 AC-023, AC-024, AC-026; D3): writes each launch
 // document through the change functions only when it is missing, so the
@@ -42,10 +47,23 @@ function check<T>(
 const isFound = (found: Found<unknown>): RepositoryResult<boolean> =>
   found.ok ? { ok: true, value: found.value !== null } : found;
 
-/** Creates every missing launch document; `now` stamps all but the policies. */
+/** Where the seed gets the launch photo files: the store and the asset reader. */
+export interface SeedImages {
+  readonly store: PortfolioImageStore;
+  /** The original bytes of a launch photo, by its id. */
+  readonly readAsset: (id: string) => Promise<Uint8Array>;
+}
+
+/**
+ * Creates every missing launch document; `now` stamps all but the policies.
+ * With an image store, a missing launch photo's two files are made from its
+ * seed asset and stored before its record; files already there are kept
+ * (F-10 AC-034). Without one only the records are made.
+ */
 export async function seedContent(
   repositories: Repositories,
   now: DocumentTime,
+  images?: SeedImages,
 ): Promise<SeedReport> {
   const launch = launchDocuments(now);
   // A seed revalidates nothing: no page is cached from an empty store.
@@ -129,16 +147,54 @@ export async function seedContent(
       "portfolioPhoto",
       photo.id,
       isFound(await repositories.portfolioPhotos.get(photo.id)),
-      () => changes.savePortfolioPhoto(photo, now),
+      async () => {
+        if (images !== undefined) {
+          await seedPhotoFiles(images, photo.id, photo.imageVersion);
+        }
+        return changes.savePortfolioPhoto(photo, now);
+      },
     );
   }
   return report;
+}
+
+/** Stores a launch photo's files unless they are already there. */
+async function seedPhotoFiles(
+  { store, readAsset }: SeedImages,
+  id: string,
+  version: string,
+): Promise<void> {
+  const key = { id, version };
+  const there = await store.read(key, "web");
+  if (there.ok) return;
+  if (there.error.code !== "not_found") {
+    throw new Error(`seed of portfolioPhoto "${id}" failed: unavailable`);
+  }
+  const processed = await processPhoto(await readAsset(id));
+  if (!processed.ok) {
+    throw new Error(
+      `seed of portfolioPhoto "${id}" failed: ${processed.error.code}`,
+    );
+  }
+  const saved = await store.save(key, {
+    web: processed.value.web.bytes,
+    thumb: processed.value.thumb.bytes,
+  });
+  if (!saved.ok) {
+    throw new Error(
+      `seed of portfolioPhoto "${id}" failed: ${saved.error.code}`,
+    );
+  }
 }
 
 export interface SeedRun {
   readonly env: Environment;
   readonly now: DocumentTime;
   readonly print: (line: string) => void;
+  /** The image store; built from the environment unless a test gives one. */
+  readonly images?: PortfolioImageStore;
+  /** Reads a launch photo's seed asset. */
+  readonly readAsset: SeedImages["readAsset"];
   /** Builds the repositories; the Cosmos DB factory unless a test gives one. */
   readonly connect?: (env: Environment) => CosmosRepositories;
 }
@@ -148,12 +204,15 @@ export async function runSeed({
   env,
   now,
   print,
+  images,
+  readAsset,
   connect = repositoriesFromEnv,
 }: SeedRun): Promise<SeedReport> {
   const { host, repositories, ensureContainers } = connect(env);
   print(`Seeding the launch content at ${host}`);
   await ensureContainers();
-  const report = await seedContent(repositories, now);
+  const store = images ?? (await createPortfolioImageStore(env));
+  const report = await seedContent(repositories, now, { store, readAsset });
   for (const [documentType, { created, kept }] of Object.entries(report)) {
     print(`${documentType}: ${created} created, ${kept} kept`);
   }

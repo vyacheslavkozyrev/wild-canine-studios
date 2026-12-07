@@ -13,3 +13,4 @@ export * from "./portfolio/image-store-folder";
 export * from "./portfolio/image-store-blob";
 export * from "./portfolio/release-reader";
 export * from "./content/portfolio-changes";
+export * from "./content/portfolio-image";

@@ -30,12 +30,14 @@ registerHooks({
 });
 
 const { runSeed } = await import("./seed");
+const { readPhotoAsset } = await import("./photo-assets");
 
 try {
   await runSeed({
     env: process.env,
     now: new Date().toISOString(),
     print: (line) => console.log(line),
+    readAsset: readPhotoAsset,
   });
 } catch (error) {
   // The seed's own errors name a variable, a document type and a code; an SDK

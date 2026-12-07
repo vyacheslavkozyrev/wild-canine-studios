@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 38 criteria (35 auto, 3 device); decisions D1–D9; AC-037 (Azure) waits for the first deployment |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user: 19 screens; usability review (2 minor fixed) and visual review (3 major + 3 minor fixed); fixed filter list kept, managed filters become F-31 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 22 tasks; `sharp` approved |
-| Build    | 🔄 In Progress |      | 8 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 9 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -33,6 +33,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T006 | Blob implementation of the image store | 1 warning fixed | 131 files, 4220 passed |
 | T007 | Reads and changes of the portfolio records | 1 warning fixed | 132 files, 4246 passed |
 | T008 | Add and delete a portfolio photo, with repository delete | 2 warnings, 1 suggestion fixed | 133 files, 4263 passed |
+| T009 | Public image read and seed of the launch photos | 2 suggestions fixed | 135 files, 4275 passed |
 
 ---
 
@@ -49,6 +50,11 @@ _Criteria coverage matrix and manual checklist outcome._
 ---
 
 ## Amendments
+
+### Amendment — 2026-12-07
+**Changed**: `plan.md` T008, T009, T010 (file paths and names)
+**Reason**: the decision 30 lint rule lets only `content/` and `seed/` import repositories, so the add/delete functions and the image reader live in `server/src/content/` (`portfolio-changes.ts`, `portfolio-image.ts`) and the reader is the factory `createPortfolioImageReader(repositories, store)`; the seed's asset reader is its own file (`seed/photo-assets.ts`) because `next build` could not bundle `seed/photos/` through the package entry.
+**Impact**: none; T010 wraps the reader factory.
 
 ```
 ### Amendment — YYYY-MM-DD

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { createMemoryRepositories, type Repositories } from "../src/index";
+import {
+  createMemoryImageStore,
+  createMemoryRepositories,
+  type Repositories,
+} from "../src/index";
 import { launchDocuments } from "../src/seed/launch";
+import { readPhotoAsset as readAsset } from "../src/seed/photo-assets";
 import { runSeed, seedContent } from "../src/seed/seed";
 
 const now = "2026-12-06T09:30:00.000Z";
@@ -130,6 +135,8 @@ describe("F-07 AC-026 the seed run prints the host and counts only", () => {
       env,
       now,
       print: (line) => lines.push(line),
+      images: createMemoryImageStore(),
+      readAsset,
       connect: (given) => {
         expect(given).toBe(env);
         return {
@@ -165,6 +172,7 @@ describe("F-07 AC-026 the seed run prints the host and counts only", () => {
         env: { ...env, COSMOS_ENDPOINT: undefined },
         now,
         print: (line) => lines.push(line),
+        readAsset,
       }),
     ).rejects.toThrow("COSMOS_ENDPOINT is not set");
     expect(lines).toEqual([]);
