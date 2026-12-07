@@ -46,13 +46,15 @@ Local runs read the content from the Cosmos DB emulator in Docker (Linux vNext i
 
 The admin sign-in (F-08) reads five more variables from `.env.local`: `ADMIN_EMAIL` (the one Google account allowed to sign in), `AUTH_SECRET` (a generated random secret), `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` (the Google OAuth client) and `AUTH_URL` (`http://localhost:3000` locally). Where each value comes from: the runbook step ["Admin sign-in"](infra/README.md#admin-sign-in) in `infra/README.md`. The values go only in `.env.local`, never in a committed file.
 
+The portfolio (F-10) stores each photo's web size and thumbnail in an image store. Locally set `PORTFOLIO_IMAGE_DIR` in `.env.local` to an absolute folder path, for example `<repository>/source/apps/web/.portfolio-images` (that folder is git-ignored; use an absolute path so the app and the seed script, which run from different folders, share one folder). In Azure `PORTFOLIO_BLOB_ENDPOINT` is used instead (`infra/README.md`). The upload is resized by the web app with `sharp`; originals are never stored. The seed script also stores the launch photos in this store, so run it with the variable set (rerunning is safe).
+
 ```
 az bicep install                       # Bicep for the infra tests (once, with the Azure CLI installed)
 (cd source && npm ci)                  # install dependencies (once, and after the lock file changes)
 source/scripts/task-check.sh           # type check, lint, format check, tests and build; last line `PASS — tests: …`
 docker run --rm --detach --name cosmos-emulator --publish 8081:8081 --publish 1234:1234 mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-preview
 cp source/apps/web/.env.example source/apps/web/.env.local  # then fill in the values (above)
-(cd source && npm run seed -w @wcs/server)       # load the launch content into the emulator (reads apps/web/.env.local; safe to rerun)
+(cd source && npm run seed -w @wcs/server)       # load the launch content and the launch photos into the emulator and the image store (reads apps/web/.env.local; safe to rerun)
 (cd source && npm run test:cosmos -w @wcs/server) # repository contract tests against the emulator only
 (cd source && npm run dev -w @wcs/web) # run the web app locally (http://localhost:3000)
 ```

@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 38 criteria (35 auto, 3 device); decisions D1–D9; AC-037 (Azure) waits for the first deployment |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user: 19 screens; usability review (2 minor fixed) and visual review (3 major + 3 minor fixed); fixed filter list kept, managed filters become F-31 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 22 tasks; `sharp` approved |
-| Build    | 🔄 In Progress |      | 21 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 22 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -46,6 +46,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T019 | Edit a photo | 1 suggestion fixed | 145 files, 4404 passed |
 | T020 | Delete a photo | 2 blockers and 1 suggestion fixed (confirmation text; client-module constants, also in services) | 146 files, 4419 passed |
 | T021 | PORTFOLIO_BLOB_ENDPOINT for the web app; seed sign-in for the image store | 1 warning fixed (seed sign-in with the Azure CLI) | 146 files, 4421 passed |
+| T022 | Documentation of the portfolio behaviour and the manual checklist | 0 findings | 146 files, 4421 passed |
 
 ---
 
