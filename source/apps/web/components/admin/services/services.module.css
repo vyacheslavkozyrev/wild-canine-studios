@@ -61,13 +61,14 @@
 }
 
 /* A card (screen 13): the name and its tag, then "20 min · 5 photos ·
-   $100.00", then the availability. */
+   $100.00", then the availability, then the Move buttons. */
 .row {
   display: grid;
   grid-template-areas:
     "name name name status"
     "length photos price ."
-    "availability availability availability availability";
+    "availability availability availability availability"
+    "order order order order";
   grid-template-columns: auto auto 1fr auto;
   align-items: center;
   row-gap: var(--space);
@@ -124,6 +125,56 @@
 .status {
   grid-area: status;
   justify-self: end;
+}
+
+/* The message of a move, above the list (screens 02 and 05): 16 px above
+   the table instead of the table's own 24 px. */
+.orderMessage {
+  margin-top: calc(var(--space) * 3);
+}
+
+.orderMessage + .table {
+  margin-top: calc(var(--space) * 2);
+}
+
+/* "Move up" at the left and "Move down" at the right of the card; the
+   space of the one left out at an end of the list stays empty (legend
+   "Services table"). */
+.order {
+  display: grid;
+  grid-area: order;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(var(--space) * 2);
+}
+
+/* A secondary pill, 44 px high on a phone (legend "Services table"). */
+.move {
+  min-height: 44px;
+  padding: 0 var(--space);
+  border: 1.5px solid var(--bark);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Inactive while the order is saving; it keeps focus (F-11 AC-015). */
+.move[aria-disabled="true"] {
+  border-color: var(--disabled);
+  background: var(--disabled-fill);
+  color: var(--disabled);
+  cursor: progress;
+}
+
+.moveUp {
+  grid-column: 1;
+}
+
+.moveDown {
+  grid-column: 2;
 }
 
 /* "Active" in success on its tint, "Inactive" in bark-soft on the disabled
@@ -237,5 +288,29 @@
 
   .availability {
     color: var(--bark);
+  }
+
+  /* Two 96 px pills 8 px apart at the same x in every row (screen 01). */
+  .order {
+    --move-width: 96px;
+    display: table-cell;
+    white-space: nowrap;
+  }
+
+  .order > .move {
+    display: inline-block;
+    width: var(--move-width);
+    min-height: 36px;
+    padding: 0;
+    font-size: 0.875rem; /* 14 px, as the table text (visual review). */
+    vertical-align: middle;
+  }
+
+  .order > .moveDown {
+    margin-left: calc(var(--move-width) + var(--space));
+  }
+
+  .order > .moveUp + .moveDown {
+    margin-left: var(--space);
   }
 }

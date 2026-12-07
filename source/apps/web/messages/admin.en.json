@@ -191,7 +191,8 @@
         "photos": "Photos",
         "price": "Price",
         "availability": "Availability",
-        "status": "Status"
+        "status": "Status",
+        "order": "Order"
       },
       "length": "{minutes} min",
       "photos": "{count, plural, one {# photo} other {# photos}}",
@@ -203,6 +204,14 @@
         "active": "Active",
         "inactive": "Inactive"
       },
+      "move": {
+        "up": "Move up",
+        "down": "Move down",
+        "upLabel": "Move {name} up",
+        "downLabel": "Move {name} down"
+      },
+      "orderSaved": "Order saved. The site shows the change now.",
+      "orderFailed": "Couldn't save the order. Please try again.",
       "unavailable": "Couldn't load the services. Please try again.",
       "reload": "Reload the page to try again."
     },

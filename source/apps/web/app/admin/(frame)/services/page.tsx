@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdminPage } from "../../../../auth/guard";
 import { MessageBand } from "../../../../components/admin/form/message-band";
-import { ServicesList } from "../../../../components/admin/services/services-list";
+import { ServicesOrder } from "../../../../components/admin/services/services-order";
 import styles from "../../../../components/admin/services/services.module.css";
 import { adminTranslator } from "../../../../i18n/admin";
 import {
@@ -38,8 +38,8 @@ async function readCatalog(): Promise<readonly ServiceDocument[] | null> {
   }
 }
 
-// The Services section at `/admin/services` (F-11 AC-004 to AC-006, screens
-// 01, 04 and 13), read fresh.
+// The Services section at `/admin/services` (F-11 AC-004 to AC-006, AC-015,
+// AC-016; screens 01, 02, 04, 05 and 13), read fresh.
 export default async function ServicesPage() {
   const session = await requireAdminPage("/admin/services");
   if (session.status !== "admin") return null;
@@ -66,7 +66,7 @@ export default async function ServicesPage() {
           {t("Services.add")}
         </Link>
       </div>
-      <ServicesList services={services} labelledBy={TITLE_ID} />
+      <ServicesOrder services={services} labelledBy={TITLE_ID} />
     </>
   );
 }

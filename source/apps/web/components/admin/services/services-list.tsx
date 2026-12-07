@@ -1,21 +1,56 @@
 import type { ServiceDocument } from "@wcs/core";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { adminTranslator } from "../../../i18n/admin";
 import { formatDollars } from "../../../site/format";
 import styles from "./services.module.css";
 
-// The services, active and inactive, in sort order (F-11 AC-004, screens 01,
-// 02 and 13): a table from 1024 px, each row a card below; the name opens the
-// service.
+// The services, active and inactive, in sort order (F-11 AC-004, AC-015,
+// screens 01, 02 and 13): a table from 1024 px, each row a card below; the
+// name opens the service, the Move buttons move it one place. Rendered by
+// `ServicesOrder`, which holds the order.
+
+export type MoveDirection = "up" | "down";
+
+/** The id of a service's Move button, for the focus after a move. */
+export const moveButtonId = (id: string, direction: MoveDirection) =>
+  `move-${id}-${direction}`;
+
 export function ServicesList({
   services,
   labelledBy,
+  saving,
+  onMove,
 }: {
   services: readonly ServiceDocument[];
   /** The id of the heading that names the list. */
   labelledBy: string;
+  /** While the order is saving, every Move button is inactive. */
+  saving: boolean;
+  onMove: (index: number, direction: MoveDirection) => void;
 }) {
-  const t = adminTranslator();
+  const t = useTranslations("Admin");
+  const moveButton = (
+    service: ServiceDocument,
+    index: number,
+    direction: MoveDirection,
+  ) => (
+    <button
+      type="button"
+      id={moveButtonId(service.id, direction)}
+      className={`${styles.move} ${direction === "up" ? styles.moveUp : styles.moveDown}`}
+      aria-label={
+        direction === "up"
+          ? t("Services.move.upLabel", { name: service.name.en })
+          : t("Services.move.downLabel", { name: service.name.en })
+      }
+      aria-disabled={saving ? "true" : undefined}
+      onClick={() => {
+        if (!saving) onMove(index, direction);
+      }}
+    >
+      {direction === "up" ? t("Services.move.up") : t("Services.move.down")}
+    </button>
+  );
   return (
     <table className={styles.table} aria-labelledby={labelledBy}>
       <thead>
@@ -26,10 +61,11 @@ export function ServicesList({
           <th scope="col">{t("Services.columns.price")}</th>
           <th scope="col">{t("Services.columns.availability")}</th>
           <th scope="col">{t("Services.columns.status")}</th>
+          <th scope="col">{t("Services.columns.order")}</th>
         </tr>
       </thead>
       <tbody>
-        {services.map((service) => (
+        {services.map((service, index) => (
           <tr key={service.id} className={styles.row}>
             <th scope="row" className={styles.name}>
               <Link href={`/admin/services/${service.id}`}>
@@ -56,6 +92,12 @@ export function ServicesList({
                   ? t("Services.status.active")
                   : t("Services.status.inactive")}
               </span>
+            </td>
+            <td className={styles.order}>
+              {index > 0 ? moveButton(service, index, "up") : null}
+              {index < services.length - 1
+                ? moveButton(service, index, "down")
+                : null}
             </td>
           </tr>
         ))}

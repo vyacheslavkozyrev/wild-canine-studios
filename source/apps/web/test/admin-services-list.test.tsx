@@ -51,13 +51,16 @@ async function renderInAdmin(page: Promise<ReactNode>) {
   );
 }
 
-/** Each body row's cells, then the address its link opens. */
+/** Each body row's cells but the Move buttons (`admin-services-order`), then
+ * the address its link opens. */
 const rows = () =>
   screen
     .getAllByRole("row")
     .slice(1)
     .map((row) => {
-      const cells = [...row.children].map((cell) => cell.textContent);
+      const cells = [...row.children]
+        .slice(0, -1)
+        .map((cell) => cell.textContent);
       const link = row.querySelector("a")?.getAttribute("href");
       return `${cells.join(" | ")} ${link ?? ""}`;
     });
