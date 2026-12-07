@@ -12,11 +12,16 @@ import {
   createAdminContentReader,
   createContentChanges,
   createContentReader,
+  createPortfolioChanges,
+  type NewPhotoFields,
   type NewServiceInput,
   type ReadError,
 } from "@wcs/server";
 import { withAdminRoute } from "../../../auth/guard";
-import { contentRepositories } from "../../../site/content";
+import {
+  contentRepositories,
+  portfolioImageStoreInUse,
+} from "../../../site/content";
 import { revalidateContent } from "../../../site/revalidate";
 import { isPolicyId } from "../public-endpoint";
 
@@ -229,4 +234,81 @@ export function serviceBody(
     return before.ok ? price : before;
   }
   return { ok: true, value: { ...fields, priceCents: price.value } };
+}
+
+/** The largest body of the add route, the photo included (F-10 AC-032). */
+export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+
+/** The change functions that also move the photo files (F-10 AC-032); the
+ * store is built on the first call, and one that cannot be is `unavailable`. */
+export async function portfolioChanges() {
+  try {
+    return createPortfolioChanges(
+      contentRepositories(),
+      await portfolioImageStoreInUse(),
+      revalidateContent,
+    );
+  } catch {
+    return null;
+  }
+}
+
+/** The answer when the photo store cannot be built (F-10 AC-032). */
+export const portfolioUnavailable = (): Response =>
+  adminJson({ error: "unavailable" }, 503);
+
+export type FormBody =
+  | { readonly ok: true; readonly value: FormData }
+  | { readonly ok: false; readonly response: Response };
+
+/**
+ * The request's multipart form: 413 `too_large` past 15 MB, decided from the
+ * declared length before anything is read and again while reading; 400
+ * `invalid_input` for a body that is not a form (F-10 AC-032).
+ */
+export async function readFormBody(request: Request): Promise<FormBody> {
+  const tooBig = (): FormBody => ({
+    ok: false,
+    response: adminJson({ error: "too_large" }, 413),
+  });
+  if (Number(request.headers.get("content-length")) > MAX_UPLOAD_BYTES) {
+    return tooBig();
+  }
+  const type = request.headers.get("content-type") ?? "";
+  if (!type.toLowerCase().startsWith("multipart/form-data") || !request.body) {
+    return { ok: false, response: adminJson({ error: "invalid_input" }, 400) };
+  }
+  const reader = request.body.getReader();
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_UPLOAD_BYTES) {
+      await reader.cancel();
+      return tooBig();
+    }
+    chunks.push(new Uint8Array(value));
+  }
+  try {
+    const form = await new Response(new Blob(chunks), {
+      headers: { "content-type": type },
+    }).formData();
+    return { ok: true, value: form };
+  } catch {
+    return { ok: false, response: adminJson({ error: "invalid_input" }, 400) };
+  }
+}
+
+/** The fields of a photo as the form sends them, picked by name; `core`
+ * checks every one in the change function. */
+export function photoFields(body: Readonly<Record<string, unknown>>) {
+  return {
+    description: body.description,
+    caption: body.caption,
+    filters: body.filters,
+    published: body.published,
+    bestPhoto: body.bestPhoto,
+  } as unknown as NewPhotoFields;
 }

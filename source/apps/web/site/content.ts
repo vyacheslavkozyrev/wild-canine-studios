@@ -194,6 +194,15 @@ export function setPortfolioImageStore(store: PortfolioImageStore): void {
 }
 
 /**
+ * The store of the photo files, built from the environment on first use,
+ * never at import; one that cannot be built is a throw.
+ */
+export async function portfolioImageStoreInUse(): Promise<PortfolioImageStore> {
+  imageStore ??= await createPortfolioImageStore(process.env);
+  return imageStore;
+}
+
+/**
  * The bytes of a published photo's web size or thumbnail for its current image
  * version (F-10 AC-008). The store is built from the environment on the first
  * read, never at import; a store that cannot be built is `unavailable`.
@@ -203,12 +212,13 @@ export async function portfolioImage(
   size: string,
   version: string,
 ): Promise<PortfolioImageResult> {
+  let store: PortfolioImageStore;
   try {
-    imageStore ??= await createPortfolioImageStore(process.env);
+    store = await portfolioImageStoreInUse();
   } catch {
     return { ok: false, error: { code: "unavailable" } };
   }
-  return createPortfolioImageReader(contentRepositories(), imageStore)(
+  return createPortfolioImageReader(contentRepositories(), store)(
     id,
     size,
     version,
