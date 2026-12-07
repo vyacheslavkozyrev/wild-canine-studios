@@ -227,7 +227,39 @@
       },
       "empty": "No photos yet.",
       "emptyHint": "Add your first photo to start the portfolio.",
-      "unavailable": "Couldn't load the photos. Please try again."
+      "unavailable": "Couldn't load the photos. Please try again.",
+      "breadcrumb": "Breadcrumb",
+      "form": {
+        "file": "Photo",
+        "fileRules": "JPEG, PNG or WebP · up to 15 MB · at least 1000 px on the long side",
+        "fileNote": "The site keeps a web-size copy only; your original is not stored.",
+        "descriptionEn": "Description — English",
+        "descriptionEs": "Description — Spanish",
+        "descriptionNote": "Describe the photo for someone who can't see it.",
+        "captionEn": "Caption — English",
+        "captionEs": "Caption — Spanish",
+        "captionNote": "Shown under the photo in the larger view.",
+        "filters": "Filters",
+        "filtersHint": "Choose at least one",
+        "published": "Published (shown on the site)",
+        "bestPhoto": "Best photo (home page)",
+        "create": "Add photo",
+        "uploading": "Uploading…",
+        "back": "← Portfolio",
+        "missing": {
+          "file": "Choose a photo.",
+          "descriptionEn": "Enter the English description.",
+          "descriptionEs": "Enter the Spanish description.",
+          "filters": "Choose at least one filter."
+        },
+        "fileRefused": {
+          "required": "Choose a photo.",
+          "unsupported_type": "This file isn't a JPEG, PNG or WebP photo. Choose another.",
+          "too_large": "This photo is over 15 MB. Choose a smaller one.",
+          "too_small": "This photo is under 1000 px on the long side. Choose a larger one.",
+          "invalid_image": "This file can't be read as a photo. Choose another."
+        }
+      }
     },
     "Services": {
       "lead": "What clients can book, in the order the site shows them.",

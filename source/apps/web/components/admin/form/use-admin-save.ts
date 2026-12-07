@@ -61,10 +61,15 @@ export function useAdminSave<Doc>(options: {
     setState("saving");
     setFieldErrors({});
     setFormError(null);
+    // A form body (the photo and its fields) sets its own content type.
     const response = await fetch(options.url, {
       method: options.method ?? "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      ...(body instanceof FormData
+        ? { body }
+        : {
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          }),
     }).catch(() => Response.error());
     const answer: Record<string, unknown> =
       (await response.json().catch(() => null)) ?? {};
