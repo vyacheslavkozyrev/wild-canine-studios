@@ -62,7 +62,10 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const params = (id: string) => ({ params: Promise.resolve({ id }) });
+const params = (id: string) => ({
+  params: Promise.resolve({ id }),
+  searchParams: Promise.resolve({}),
+});
 
 async function renderService(id: string) {
   const page: ReactNode = await ServicePage(params(id));

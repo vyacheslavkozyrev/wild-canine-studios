@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdminPage } from "../../../../../auth/guard";
 import { MessageBand } from "../../../../../components/admin/form/message-band";
-import { ServiceForm } from "../../../../../components/admin/services/service-form";
+import {
+  ADDED_QUERY,
+  ServiceForm,
+} from "../../../../../components/admin/services/service-form";
 import styles from "../../../../../components/admin/services/services.module.css";
 import { adminTranslator } from "../../../../../i18n/admin";
 import {
@@ -12,7 +15,10 @@ import {
   storedServices,
 } from "../../../../../site/content";
 
-type ServiceProps = { params: Promise<{ id: string }> };
+type ServiceProps = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 const t = adminTranslator();
 
@@ -45,8 +51,12 @@ async function readService(id: string): Promise<Stored | null> {
 
 // A service's form at `/admin/services/<id>` (F-11 AC-006 to AC-011, AC-025;
 // screens 06 to 09), read fresh; an unknown id answers 404 after the guard,
-// so a visitor with no session learns nothing.
-export default async function ServicePage({ params }: ServiceProps) {
+// so a visitor with no session learns nothing. Opened by the add form with
+// `?added=1`, it says the service was added (AC-013, screen 12).
+export default async function ServicePage({
+  params,
+  searchParams,
+}: ServiceProps) {
   const { id } = await params;
   const session = await requireAdminPage(
     `/admin/services/${encodeURIComponent(id)}`,
@@ -65,5 +75,12 @@ export default async function ServicePage({ params }: ServiceProps) {
     );
   }
   if (stored.service === undefined) notFound();
-  return <ServiceForm service={stored.service} settings={stored.settings} />;
+  const added = (await searchParams)[ADDED_QUERY] === "1";
+  return (
+    <ServiceForm
+      service={stored.service}
+      settings={stored.settings}
+      added={added}
+    />
+  );
 }

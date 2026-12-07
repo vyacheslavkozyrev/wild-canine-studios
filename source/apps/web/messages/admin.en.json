@@ -242,10 +242,17 @@
         "currency": "$",
         "minutes": "minutes",
         "availability": "Availability",
+        "availabilityChoice": {
+          "holiday": "Holiday dates only — booked on a published holiday slot",
+          "any_date": "Any date — the client suggests times"
+        },
         "availabilityNote": "Can't be changed after the service is added.",
+        "availabilityMissing": "Choose when this service can be booked.",
         "active": "Active (offered to clients)",
         "activeSummary": "Active",
         "back": "← Services",
+        "create": "Add service",
+        "added": "Service added. The site shows the change now.",
         "missing": {
           "nameEn": "Enter the English name.",
           "nameEs": "Enter the Spanish name.",

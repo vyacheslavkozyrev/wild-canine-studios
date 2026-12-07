@@ -328,6 +328,47 @@
   font-weight: 600;
 }
 
+/* The availability choice of the add form (screens 10 and 11): 16 px
+   options in 44 px rows, the note and the message below them. */
+.availabilityChoice {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.availabilityChoice > legend {
+  padding: 0;
+  margin-bottom: var(--space);
+}
+
+.availabilityChoice > p {
+  margin-top: var(--space);
+}
+
+.availabilityOption {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  min-height: 44px;
+  font-size: 1rem; /* The 16 px options of screen 10. */
+}
+
+.availabilityOption input {
+  flex: none;
+  width: 20px; /* The radio buttons of screen 10. */
+  height: 20px;
+  margin: 0;
+  accent-color: var(--rust);
+}
+
+/* A missing choice rings both options in the error colour (screen 11). */
+.availabilityChoice[aria-invalid="true"] input {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--error);
+}
+
 .activeField {
   display: grid;
   gap: var(--space);

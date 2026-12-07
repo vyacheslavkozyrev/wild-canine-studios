@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-06 | Approved by the user: 24 criteria (23 auto, 1 device; 25 with AC-025 added at UX); decisions D1–D7; size guard waived by the user for this run |
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 13 screens; usability review (2 major fixed) and visual review (4 minor fixed); stories amended (AC-015, AC-025 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 11 tasks |
-| Build    | 🔄 In Progress | 2026-12-06 | 10 of 11 tasks committed |
+| Build    | ✅ Complete | 2026-12-06 | 11 of 11 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -35,6 +35,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T008 | Move services up and down | 0 blockers, 1 warning, 2 suggestions fixed | 4028 passed (124 files) |
 | T009 | Prices and delivery form | 0 blockers, 1 warning, 1 suggestion fixed | 4065 passed (125 files) |
 | T010 | Edit a service | 0 blockers, 1 warning, 3 suggestions fixed, 1 deferred | 4110 passed (126 files) |
+| T011 | Add a service | 0 blockers, 1 warning, 2 suggestions fixed | 4134 passed (127 files) |
 
 ---
 
