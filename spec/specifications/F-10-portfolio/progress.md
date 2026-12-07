@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 38 criteria (35 auto, 3 device); decisions D1–D9; AC-037 (Azure) waits for the first deployment |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user: 19 screens; usability review (2 minor fixed) and visual review (3 major + 3 minor fixed); fixed filter list kept, managed filters become F-31 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 22 tasks; `sharp` approved |
-| Build    | 🔄 In Progress |      | 3 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 4 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -28,6 +28,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T001 | Decision 33 and `sharp` recorded in architecture.md | 0 findings | 127 files, 4134 passed |
 | T002 | Photo document: filters, caption, image version, source booking | 0 findings | 127 files, 4147 passed |
 | T003 | Upload rules and the public selection | 0 findings | 128 files, 4185 passed |
+| T004 | Image processing with sharp | 1 warning fixed | 129 files, 4193 passed |
 
 ---
 

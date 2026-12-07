@@ -74,6 +74,7 @@ export const ERROR_CODES = [
   "unsupported_type",
   "too_large",
   "too_small",
+  "invalid_image",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
