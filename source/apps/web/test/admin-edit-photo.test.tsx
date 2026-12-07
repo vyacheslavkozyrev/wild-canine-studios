@@ -164,6 +164,18 @@ describe("F-10 AC-025 the edit page", () => {
     },
   );
 
+  it("F-10 AC-025 the details block shows the admin texts with no provider (it is a server component)", () => {
+    // `useTranslations` on the server reads the public messages, so labels
+    // would show as raw keys; the block must translate with adminTranslator().
+    render(
+      <PhotoDetails entry={{ photo: photo(), source: { kind: "direct" } }} />,
+    );
+    expect(screen.getByText(texts.Portfolio.details.photo)).toBeDefined();
+    expect(screen.getByText(texts.Portfolio.details.source)).toBeDefined();
+    expect(screen.getByText(texts.Portfolio.source.direct)).toBeDefined();
+    expect(screen.queryByText(/^Admin\.Portfolio/)).toBeNull();
+  });
+
   it("F-10 AC-025 an unknown id answers 404", async () => {
     await expect(renderEdit(photo(), {}, "nobody")).rejects.toMatchObject({
       digest: expect.stringContaining("404"),
