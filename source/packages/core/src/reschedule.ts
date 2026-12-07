@@ -9,7 +9,6 @@ import type {
   Booking,
   HolidayDate,
   Instant,
-  PricingSettings,
   RescheduleReason,
   TimeOfDay,
 } from "./entities";
@@ -24,7 +23,6 @@ export interface RescheduleInput {
   readonly booking: Booking;
   readonly reason: RescheduleReason;
   readonly now: Instant;
-  readonly settings: Pick<PricingSettings, "deliveryDays">;
   /** A booking without a holiday slot: the new agreed time. */
   readonly newTime?: Instant;
   /** A holiday booking: the new slot, with its holiday date as stored now. */
@@ -86,13 +84,14 @@ function newSession(input: RescheduleInput): Result<NewSession> {
 
 /**
  * Moves a confirmed booking to a new time (F-04 AC-026, D4): records the
- * change, recomputes the delivery due date (AC-031) and, for a holiday
- * booking, frees the old slot and books the new one.
+ * change, recomputes the delivery due date (AC-031) with the delivery days of
+ * the booking's terms (F-11 D1) and, for a holiday booking, frees the old slot
+ * and books the new one.
  */
 export function rescheduleBooking(
   input: RescheduleInput,
 ): Result<BookingChange> {
-  const { booking, reason, now, settings } = input;
+  const { booking, reason, now } = input;
   if (!isTime(now)) return err("invalid_time", ["now"]);
   if (booking.status !== "confirmed") {
     return err("transition_not_allowed", ["status"]);
@@ -104,7 +103,10 @@ export function rescheduleBooking(
   const next = newSession(input);
   if (!next.ok) return next;
   const { agreedTime, holidaySlot, holidayDate, effects } = next.value;
-  const due = deliveryDueDate(next.value, settings, holidayDate);
+  const due = deliveryDueDate(
+    { ...next.value, terms: booking.terms },
+    holidayDate,
+  );
   if (!due.ok) return due;
   const change = { at: now, from: current, to: agreedTime, reason };
   return ok({

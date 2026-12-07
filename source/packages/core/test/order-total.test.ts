@@ -1,32 +1,45 @@
 import { describe, expect, it } from "vitest";
+import { bookingTerms } from "../src/booking-terms";
+import type { BookingTerms } from "../src/entities";
 import { computeOrderTotals, countExtraPhotos } from "../src/order-total";
 import { DEFAULT_PRICING_SETTINGS } from "../src/pricing";
 import { LAUNCH_SERVICES } from "../src/services";
 
-function launch(id: string) {
+const settings = DEFAULT_PRICING_SETTINGS;
+
+function launch(id: string): BookingTerms {
   const service = LAUNCH_SERVICES.find((s) => s.id === id);
   if (!service) throw new Error(`no launch service ${id}`);
-  return service;
+  const terms = bookingTerms(service, settings);
+  if (!terms.ok) throw new Error(`no terms for ${id}`);
+  return terms.value;
 }
 
-const settings = DEFAULT_PRICING_SETTINGS;
-const tenPercent = { discountPercent: 10 };
+const terms = (
+  priceCents: number,
+  photoCount: number,
+  referralDiscountPercent = 10,
+) => ({
+  priceCents,
+  photoCount,
+  extraPhotoCents: 1000,
+  referralDiscountPercent,
+});
 
 describe("order totals", () => {
   it.each([
-    ["standard", undefined, 15, [20000, 0, 2000, 0, 18000]],
-    ["standard", tenPercent, 18, [20000, 2000, 2000, 3000, 19000]],
-    ["holiday-mini", tenPercent, 5, [10000, 1000, 2000, 0, 7000]],
-    ["gotcha-day", tenPercent, 10, [17500, 1750, 2000, 0, 13750]],
+    ["standard", false, 15, [20000, 0, 2000, 0, 18000]],
+    ["standard", true, 18, [20000, 2000, 2000, 3000, 19000]],
+    ["holiday-mini", true, 5, [10000, 1000, 2000, 0, 7000]],
+    ["gotcha-day", true, 10, [17500, 1750, 2000, 0, 13750]],
   ] as const)(
-    "F-04 AC-008 %s with referral %o and %i selected",
-    (id, referral, selectedPhotoCount, expected) => {
+    "F-04 AC-008 %s referred %s with %i selected",
+    (id, referred, selectedPhotoCount, expected) => {
       const result = computeOrderTotals({
-        service: launch(id),
-        ...(referral ? { referral } : {}),
+        terms: launch(id),
+        referred,
         selectedPhotoCount,
         depositPaidCents: 2000,
-        settings,
       });
       const [service, discount, deposit, extras, balance] = expected;
       expect(result).toEqual({
@@ -42,13 +55,13 @@ describe("order totals", () => {
     },
   );
 
-  it("F-04 AC-008 credits the deposit paid, not the current setting", () => {
-    const changed = { ...settings, depositCents: 3000 };
+  it("F-04 AC-008 credits the deposit paid, not the deposit in the terms", () => {
+    const terms: BookingTerms = { ...launch("standard"), depositCents: 3000 };
     const result = computeOrderTotals({
-      service: launch("standard"),
+      terms,
+      referred: false,
       selectedPhotoCount: 15,
       depositPaidCents: 1500,
-      settings: changed,
     });
     expect(result.ok && result.value).toMatchObject({
       depositCreditedCents: 1500,
@@ -63,11 +76,10 @@ describe("order totals", () => {
     "F-04 AC-009 rounds the discount of %i at 10 %% half up to %i",
     (priceCents, discount) => {
       const result = computeOrderTotals({
-        service: { priceCents, photoCount: 1 },
-        referral: tenPercent,
+        terms: terms(priceCents, 1),
+        referred: true,
         selectedPhotoCount: 1,
         depositPaidCents: 0,
-        settings: { extraPhotoCents: 1000 },
       });
       expect(result.ok && result.value.referralDiscountCents).toBe(discount);
     },
@@ -75,11 +87,10 @@ describe("order totals", () => {
 
   it("F-04 AC-009 never discounts extras", () => {
     const result = computeOrderTotals({
-      service: launch("standard"),
-      referral: { discountPercent: 50 },
+      terms: { ...launch("standard"), referralDiscountPercent: 50 },
+      referred: true,
       selectedPhotoCount: 17,
       depositPaidCents: 2000,
-      settings,
     });
     expect(result.ok && result.value).toMatchObject({
       referralDiscountCents: 10000,
@@ -88,18 +99,28 @@ describe("order totals", () => {
     });
   });
 
-  it("F-04 AC-010 uses the rate stored on the booking, not the setting", () => {
+  it("F-04 AC-010 uses the rate stored in the booking's terms", () => {
     const input = {
-      service: launch("standard"),
-      referral: tenPercent,
+      terms: launch("standard"),
+      referred: true,
       selectedPhotoCount: 15,
       depositPaidCents: 2000,
     };
-    const before = computeOrderTotals({ ...input, settings });
-    const changed = { ...settings, referralDiscountPercent: 25 };
-    const after = computeOrderTotals({ ...input, settings: changed });
-    expect(after).toEqual(before);
-    expect(before.ok && before.value.referralDiscountCents).toBe(2000);
+    const result = computeOrderTotals(input);
+    expect(result.ok && result.value.referralDiscountCents).toBe(2000);
+    const stored = { ...input.terms, referralDiscountPercent: 25 };
+    const later = computeOrderTotals({ ...input, terms: stored });
+    expect(later.ok && later.value.referralDiscountCents).toBe(5000);
+  });
+
+  it("F-04 AC-010 takes no discount for a booking without a referral", () => {
+    const result = computeOrderTotals({
+      terms: launch("standard"),
+      referred: false,
+      selectedPhotoCount: 15,
+      depositPaidCents: 2000,
+    });
+    expect(result.ok && result.value.referralDiscountCents).toBe(0);
   });
 
   it.each([
@@ -113,10 +134,10 @@ describe("order totals", () => {
     "F-04 AC-011 %i included, %i selected gives %i cents of extras",
     (photoCount, selectedPhotoCount, extrasCents) => {
       const result = computeOrderTotals({
-        service: { priceCents: 20000, photoCount },
+        terms: terms(20000, photoCount),
+        referred: false,
         selectedPhotoCount,
         depositPaidCents: 2000,
-        settings,
       });
       expect(result.ok && result.value.extrasCents).toBe(extrasCents);
       expect(countExtraPhotos(photoCount, selectedPhotoCount)).toEqual({
@@ -127,56 +148,42 @@ describe("order totals", () => {
   );
 
   const valid = {
-    service: { priceCents: 20000, photoCount: 15 },
-    referral: tenPercent,
+    terms: terms(20000, 15),
+    referred: true,
     selectedPhotoCount: 15,
     depositPaidCents: 2000,
-    settings,
   };
   it.each([
     [{ selectedPhotoCount: -1 }, "invalid_count", ["selectedPhotoCount"]],
     [{ selectedPhotoCount: 2.5 }, "invalid_count", ["selectedPhotoCount"]],
-    [
-      { service: { priceCents: 20000, photoCount: 1.5 } },
-      "invalid_count",
-      ["photoCount"],
-    ],
-    [
-      { service: { priceCents: -1, photoCount: 15 } },
-      "invalid_amount",
-      ["service", "priceCents"],
-    ],
-    [
-      { service: { priceCents: 199.5, photoCount: 15 } },
-      "invalid_amount",
-      ["service", "priceCents"],
-    ],
+    [{ terms: terms(20000, 1.5) }, "invalid_count", ["terms", "photoCount"]],
+    [{ terms: terms(-1, 15) }, "invalid_amount", ["terms", "priceCents"]],
+    [{ terms: terms(199.5, 15) }, "invalid_amount", ["terms", "priceCents"]],
     [{ depositPaidCents: -2000 }, "invalid_amount", ["depositPaidCents"]],
     [{ depositPaidCents: 1999.5 }, "invalid_amount", ["depositPaidCents"]],
     [
-      { settings: { ...settings, extraPhotoCents: 10.5 } },
+      { terms: { ...terms(20000, 15), extraPhotoCents: 10.5 } },
       "invalid_amount",
-      ["settings", "extraPhotoCents"],
+      ["terms", "extraPhotoCents"],
     ],
     [
-      { referral: { discountPercent: 10.5 } },
+      { terms: terms(20000, 15, 10.5) },
       "invalid_percent",
-      ["referral", "discountPercent"],
+      ["terms", "referralDiscountPercent"],
     ],
     [
-      { referral: { discountPercent: -10 } },
+      { terms: terms(20000, 15, -10) },
       "invalid_percent",
-      ["referral", "discountPercent"],
+      ["terms", "referralDiscountPercent"],
     ],
     [
-      { service: { priceCents: 1000, photoCount: 15 } },
+      { terms: terms(1000, 15) },
       "price_below_deposit",
-      ["service", "priceCents"],
+      ["terms", "priceCents"],
     ],
     [
       {
-        service: { priceCents: Number.MAX_SAFE_INTEGER, photoCount: 0 },
-        referral: { discountPercent: 0 },
+        terms: terms(Number.MAX_SAFE_INTEGER, 0, 0),
         selectedPhotoCount: 1,
         depositPaidCents: 0,
       },

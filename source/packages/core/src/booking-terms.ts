@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { BookingTerms, PricingSettings, Service } from "./entities";
+import type { BookingTerms, Cents, PricingSettings, Service } from "./entities";
 import { isWholeCents, isWholePercent } from "./money";
 import { pricingSettingsSchema } from "./pricing";
 import { err, ok, type Result } from "./result";
@@ -58,4 +58,16 @@ export function bookingTerms(
 /** Validates stored booking terms. */
 export function validateBookingTerms(input: unknown): Result<BookingTerms> {
   return parseWith(bookingTermsSchema, input);
+}
+
+/**
+ * The deposit a booking asks for: the amount in its terms, never the current
+ * setting (F-11 D1).
+ */
+export function depositDue(
+  terms: Pick<BookingTerms, "depositCents">,
+): Result<Cents> {
+  return isWholeCents(terms.depositCents)
+    ? ok(terms.depositCents)
+    : err("invalid_amount", ["terms", "depositCents"]);
 }

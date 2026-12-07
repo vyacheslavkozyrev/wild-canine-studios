@@ -1,23 +1,21 @@
-import type {
-  BookingReferral,
-  OrderTotals,
-  PricingSettings,
-  Service,
-} from "./entities";
+import type { BookingTerms, OrderTotals } from "./entities";
 import { isWholeCents, percentOfCents } from "./money";
 import { err, ok, type Result } from "./result";
 
 export interface OrderTotalsInput {
-  readonly service: Pick<Service, "priceCents" | "photoCount">;
-  /** The referral stored on the booking, with its rate at request time. */
-  readonly referral?: Pick<BookingReferral, "discountPercent">;
+  /** The booking's terms: the prices in force when it was requested. */
+  readonly terms: Pick<
+    BookingTerms,
+    "priceCents" | "photoCount" | "extraPhotoCents" | "referralDiscountPercent"
+  >;
+  /** Whether the booking has a referral; only then is the discount taken. */
+  readonly referred: boolean;
   readonly selectedPhotoCount: number;
   /**
    * The amount of the booking's deposit payment; the deposit actually paid is
    * credited, never the current setting, which may have changed since.
    */
   readonly depositPaidCents: number;
-  readonly settings: Pick<PricingSettings, "extraPhotoCents">;
 }
 
 function isWholeCount(value: unknown): value is number {
@@ -38,43 +36,43 @@ export function countExtraPhotos(
 
 /**
  * The totals of an order in cents: balance = service − referral discount −
- * deposit + extras. Only the service price is discounted, at the rate stored
- * on the booking, never at the current setting; the deposit credited is the
- * amount the client paid.
+ * deposit + extras, all from the booking's terms, never from the live catalog
+ * (F-11 D1). Only the service price is discounted, and only for a referred
+ * booking; the deposit credited is the amount the client paid.
  */
 export function computeOrderTotals(
   input: OrderTotalsInput,
 ): Result<OrderTotals> {
-  const { service, referral, selectedPhotoCount, depositPaidCents, settings } =
-    input;
-  const serviceCents = service.priceCents;
+  const { terms, referred, selectedPhotoCount, depositPaidCents } = input;
+  const serviceCents = terms.priceCents;
   if (!isWholeCents(serviceCents)) {
-    return err("invalid_amount", ["service", "priceCents"]);
+    return err("invalid_amount", ["terms", "priceCents"]);
   }
   if (!isWholeCents(depositPaidCents)) {
     return err("invalid_amount", ["depositPaidCents"]);
   }
-  if (!isWholeCents(settings.extraPhotoCents)) {
-    return err("invalid_amount", ["settings", "extraPhotoCents"]);
+  if (!isWholeCents(terms.extraPhotoCents)) {
+    return err("invalid_amount", ["terms", "extraPhotoCents"]);
   }
-  const extraCount = countExtraPhotos(service.photoCount, selectedPhotoCount);
+  if (!isWholeCount(terms.photoCount)) {
+    return err("invalid_count", ["terms", "photoCount"]);
+  }
+  const extraCount = countExtraPhotos(terms.photoCount, selectedPhotoCount);
   if (!extraCount.ok) return extraCount;
   const discount = percentOfCents(
     serviceCents,
-    referral?.discountPercent ?? 0,
-    {
-      percent: ["referral", "discountPercent"],
-    },
+    referred ? terms.referralDiscountPercent : 0,
+    { percent: ["terms", "referralDiscountPercent"] },
   );
   if (!discount.ok) return discount;
-  const extrasCents = extraCount.value * settings.extraPhotoCents;
+  const extrasCents = extraCount.value * terms.extraPhotoCents;
   if (!Number.isSafeInteger(extrasCents)) {
     return err("invalid_amount", ["selectedPhotoCount"]);
   }
   const balanceCents =
     serviceCents - discount.value - depositPaidCents + extrasCents;
   if (balanceCents < 0) {
-    return err("price_below_deposit", ["service", "priceCents"]);
+    return err("price_below_deposit", ["terms", "priceCents"]);
   }
   if (!isWholeCents(balanceCents)) {
     return err("invalid_amount", ["selectedPhotoCount"]);

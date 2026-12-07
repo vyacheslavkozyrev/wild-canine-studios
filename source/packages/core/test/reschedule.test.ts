@@ -17,6 +17,7 @@ const booking = (more: Partial<Booking> = {}): Booking =>
     status: "confirmed",
     agreedTime: agreed,
     deliveryDueDate: "2026-06-17",
+    terms: { deliveryDays: 7 },
     reschedules: [],
     ...more,
   }) as Booking;
@@ -35,7 +36,6 @@ const run = (more: Partial<RescheduleInput> = {}) =>
     booking: booking(),
     reason: "client",
     now,
-    settings: { deliveryDays: 7 },
     newTime,
     ...more,
   });
@@ -49,6 +49,19 @@ describe("F-04 AC-026 rescheduling an any-date booking", () => {
       reschedules: [past("weather", newTime)],
     });
     expect(run({ reason: "weather" })).toEqual(changed(moved));
+  });
+
+  it("F-11 AC-003 recomputes the due date with the delivery days of the booking's terms", () => {
+    const terms = { ...booking().terms, deliveryDays: 10 };
+    const moved = booking({
+      terms,
+      agreedTime: newTime,
+      deliveryDueDate: "2026-06-30",
+      reschedules: [past("weather", newTime)],
+    });
+    expect(run({ booking: booking({ terms }), reason: "weather" })).toEqual(
+      changed(moved),
+    );
   });
 
   it("F-04 AC-026 reason client: only at least 48 hours before, and once", () => {

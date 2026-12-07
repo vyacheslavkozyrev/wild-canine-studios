@@ -5,6 +5,9 @@ import {
   LAUNCH_SERVICES,
   bookingTerms,
   bookingTermsSchema,
+  computeOrderTotals,
+  deliveryDueDate,
+  depositDue,
   validateBookingTerms,
 } from "../src/index";
 
@@ -270,5 +273,93 @@ describe("F-11 booking terms schema", () => {
   ])("F-11 AC-002 accepts %s", (_, percent) => {
     const terms = { ...gotchaTerms, referralDiscountPercent: percent };
     expect(validateBookingTerms(terms)).toEqual({ ok: true, value: terms });
+  });
+});
+
+describe("F-11 computing from the booking's terms", () => {
+  const priced = bookingTerms(gotcha, settings);
+  if (!priced.ok) throw new Error("no Gotcha Day terms");
+  const booking = {
+    agreedTime: new Date("2026-06-10T17:00:00Z"), // noon in Chicago
+    terms: priced.value,
+  };
+  const compute = () => {
+    const deposit = depositDue(booking.terms);
+    const totals = computeOrderTotals({
+      terms: booking.terms,
+      referred: true,
+      selectedPhotoCount: 12,
+      depositPaidCents: deposit.ok ? deposit.value : 0,
+    });
+    return { totals, deposit, due: deliveryDueDate(booking) };
+  };
+  const expected = {
+    totals: {
+      ok: true,
+      value: {
+        serviceCents: 17500,
+        referralDiscountCents: 1750,
+        depositCreditedCents: 2000,
+        extrasCents: 2000,
+        balanceCents: 15750,
+      },
+    },
+    deposit: { ok: true, value: 2000 },
+    due: { ok: true, value: "2026-06-17" },
+  };
+  const later = {
+    ...settings,
+    depositCents: 3000,
+    extraPhotoCents: 1500,
+    referralDiscountPercent: 20,
+    deliveryDays: 10,
+  };
+  const repriced = { ...gotcha, priceCents: 25000 };
+
+  it.each([
+    ["the catalog it was priced with", gotcha, settings],
+    [
+      "the catalog changed to $250.00, $30.00, $15.00, 20 % and 10 days",
+      repriced,
+      later,
+    ],
+    ["Gotcha Day made inactive", { ...repriced, active: false }, later],
+  ])(
+    "F-11 AC-003 gives the same totals, deposit and due date with %s",
+    (_, service, current) => {
+      expect(bookingTerms(service, current).ok).toBe(service.active);
+      expect(compute()).toEqual(expected);
+    },
+  );
+
+  it("F-11 AC-003 a booking priced under the changed catalog gets the new terms", () => {
+    const changed = bookingTerms(repriced, later);
+    if (!changed.ok) throw new Error("no changed terms");
+    expect(depositDue(changed.value)).toEqual({ ok: true, value: 3000 });
+    expect(deliveryDueDate({ ...booking, terms: changed.value })).toEqual({
+      ok: true,
+      value: "2026-06-20",
+    });
+    const totals = computeOrderTotals({
+      terms: changed.value,
+      referred: true,
+      selectedPhotoCount: 12,
+      depositPaidCents: 3000,
+    });
+    expect(totals.ok && totals.value).toMatchObject({
+      serviceCents: 25000,
+      referralDiscountCents: 5000,
+      extrasCents: 3000,
+      balanceCents: 20000,
+    });
+  });
+
+  it.each([
+    ["a negative deposit", -2000],
+    ["a deposit in dollars", 20.5],
+  ])("F-11 AC-003 depositDue refuses %s", (_, depositCents) => {
+    expect(depositDue({ depositCents })).toEqual(
+      fail("invalid_amount", ["terms", "depositCents"]),
+    );
   });
 });
