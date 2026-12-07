@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 26 criteria (25 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user with Claude's recommendations: 12 screens; usability review (3 findings fixed or recorded) and visual review (5 findings fixed); save error placed above the button on screen 09 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 13 tasks |
-| Build    | ⏳ Pending  |      | 0 of 13 tasks committed |
+| Build    | 🔄 In Progress |      | 1 of 13 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -25,6 +25,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
+| T001 | Record the F-12 decisions (architecture decision 34, §3 HolidayDate storage) | 0 findings | 146 files, 4426 passed |
 
 ---
 

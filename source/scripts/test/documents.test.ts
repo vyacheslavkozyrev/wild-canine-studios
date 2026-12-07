@@ -357,3 +357,45 @@ describe("F-11 AC-001 AC-002 the documents record the booking terms before code 
     ).toEqual([]);
   });
 });
+
+describe("F-12 AC-002 the documents record the holiday date decisions before code depends on them", () => {
+  it("F-12 AC-002 architecture.md §3 stores HolidayDate in the catalog container", () => {
+    const holiday = row(
+      section(architecture, "3. Domain model"),
+      "`HolidayDate`",
+    );
+    expect(
+      missingStatements(holiday, [
+        "published",
+        "`catalog` container, partition `/type`",
+        '`type: "holidayDate"`',
+        "`updatedAt`",
+        "`infra` is unchanged",
+        "F-14",
+      ]),
+    ).toEqual([]);
+  });
+
+  it("F-12 AC-002 architecture.md §6 has decision 34 for F-12 D1–D6", () => {
+    const entry = decision(section(architecture, "6. Decisions"), 34);
+    expect(
+      missingStatements(entry, [
+        "D1:",
+        "D2:",
+        "D3:",
+        "D4:",
+        "D5:",
+        "D6:",
+        "cannot be deleted or unpublished",
+        "every published date not yet past",
+        "20 minutes",
+        "drafts",
+        "`buildHolidayDate`",
+        "`/admin/holidays/<id>`",
+        "`/admin/holidays/new`",
+        "`holidays`",
+        "F-12",
+      ]),
+    ).toEqual([]);
+  });
+});
