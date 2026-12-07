@@ -26,7 +26,17 @@ export interface PricingSettingsDocument extends PricingSettings {
   readonly updatedAt: DocumentTime;
 }
 
-/** The record of a portfolio photo; the image stays a file (F-07 D6). */
+/** The filters of the portfolio page, in their order (F-10 D5). */
+export const PORTFOLIO_FILTERS = [
+  "dogs",
+  "pets-with-people",
+  "holiday",
+  "gotcha-day",
+] as const;
+
+export type PortfolioPhotoFilter = (typeof PORTFOLIO_FILTERS)[number];
+
+/** The record of a portfolio photo; the image stays a file until F-10 T012. */
 export interface PortfolioPhotoDocument {
   readonly id: Id;
   readonly type: "portfolioPhoto";
@@ -37,6 +47,14 @@ export interface PortfolioPhotoDocument {
   /** In pixels. */
   readonly height: number;
   readonly description: LocalizedText;
+  /** Shown under the photo; either language may be empty (F-10). */
+  readonly caption: LocalizedText;
+  /** One or more, no repeats. */
+  readonly filters: readonly PortfolioPhotoFilter[];
+  /** Changes with the image, so a cached copy is never reused. */
+  readonly imageVersion: string;
+  /** The booking the photo came from; none for a direct upload. */
+  readonly sourceBookingId?: Id;
   /** The position among the photos, lowest first. */
   readonly order: number;
   readonly published: boolean;
@@ -49,6 +67,9 @@ export interface PortfolioPhotoDocument {
 const IMAGE_PATH = /^\/portfolio\/[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
 
 const pixels = z.custom<number>(isPositiveWhole, "invalid_count");
+const filter = z.enum(PORTFOLIO_FILTERS, {
+  error: missingOr("invalid_input"),
+});
 const flag = z.boolean({ error: missingOr("invalid_input") });
 
 export const serviceDocumentSchema = serviceSchema.extend({
@@ -73,6 +94,16 @@ export const portfolioPhotoDocumentSchema = z.object(
     width: pixels,
     height: pixels,
     description: z.object({ en: text, es: text }, "required"),
+    caption: z.object(
+      { en: z.string("required"), es: z.string("required") },
+      "required",
+    ),
+    filters: z
+      .array(filter, { error: missingOr("invalid_input") })
+      .min(1, "required")
+      .refine((list) => new Set(list).size === list.length, "invalid_input"),
+    imageVersion: text,
+    sourceBookingId: text.optional(),
     order: z.custom<number>(Number.isSafeInteger, "invalid_count"),
     published: flag,
     bestPhoto: flag,

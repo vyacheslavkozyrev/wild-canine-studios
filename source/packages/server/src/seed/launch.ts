@@ -149,6 +149,8 @@ export function launchDocuments(now: DocumentTime): LaunchDocuments {
     portfolioPhotos: FEATURED_PHOTOS.map((photo, index) => ({
       ...photo,
       type: "portfolioPhoto",
+      filters: ["dogs"],
+      imageVersion: "1",
       order: index + 1,
       published: true,
       bestPhoto: true,

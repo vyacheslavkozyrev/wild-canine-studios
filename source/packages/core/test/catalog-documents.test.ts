@@ -28,6 +28,9 @@ const photo = {
     en: "A husky lies in autumn leaves",
     es: "Un husky echado entre hojas de otoño",
   },
+  caption: { en: "Autumn", es: "" },
+  filters: ["dogs", "holiday"],
+  imageVersion: "1",
   order: 1,
   published: true,
   bestPhoto: true,
@@ -127,6 +130,9 @@ describe("F-07 portfolio photo document", () => {
     [["order"], 0],
     [["published"], false],
     [["bestPhoto"], false],
+    [["caption"], { en: "", es: "" }],
+    [["filters"], ["gotcha-day"]],
+    [["sourceBookingId"], "booking-1"],
   ] as const)("F-07 AC-001 accepts %j = %j", (path, value) => {
     const input = withField(photo, path, value);
     expect(validatePortfolioPhotoDocument(input)).toEqual({
@@ -163,8 +169,17 @@ describe("F-07 portfolio photo document", () => {
     [["bestPhoto"], 1, "invalid_input"],
     [["updatedAt"], undefined, "required"],
     [["updatedAt"], "2026-12-05T10:00:00", "invalid_time"],
+    [["imageVersion"], undefined, "required"],
+    [["imageVersion"], "  ", "required"],
+    [["caption"], undefined, "required"],
+    [["caption", "en"], undefined, "required"],
+    [["filters"], undefined, "required"],
+    [["filters"], [], "required"],
+    [["filters"], "dogs", "invalid_input"],
+    [["filters"], ["dogs", "dogs"], "invalid_input"],
+    [["order"], "1", "invalid_count"],
   ] as const)(
-    "F-07 AC-002 refuses %j = %j with %s and the path",
+    "F-10 AC-001 and F-07 AC-002 refuses %j = %j with %s and the path",
     (path, value, code) => {
       const result = validatePortfolioPhotoDocument(
         withField(photo, path, value),
@@ -172,6 +187,17 @@ describe("F-07 portfolio photo document", () => {
       expect(result).toEqual({ ok: false, error: { code, path } });
     },
   );
+
+  it("F-10 AC-001 refuses an unknown filter with the path of the entry", () => {
+    expect(
+      validatePortfolioPhotoDocument(
+        withField(photo, ["filters"], ["dogs", "cats"]),
+      ),
+    ).toEqual({
+      ok: false,
+      error: { code: "invalid_input", path: ["filters", 1] },
+    });
+  });
 
   it("F-07 AC-002 refuses input that is not an object", () => {
     expect(validatePortfolioPhotoDocument(null)).toEqual({
