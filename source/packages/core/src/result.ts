@@ -5,6 +5,7 @@
 export const ERROR_CODES = [
   "invalid_input",
   "invalid_amount",
+  "below_minimum",
   "invalid_percent",
   "invalid_time",
   "invalid_date",
@@ -13,6 +14,8 @@ export const ERROR_CODES = [
   "invalid_count",
   "invalid_text",
   "price_below_deposit",
+  "last_active_service",
+  "invalid_order",
   "service_inactive",
   "holiday_slot_required",
   "holiday_slot_not_allowed",

@@ -22,6 +22,7 @@ export * from "./content-documents";
 export * from "./policy-versions";
 export * from "./admin";
 export * from "./catalog-documents";
+export * from "./catalog-admin";
 export * from "./schemas/signature";
 export * from "./schemas/booking-request";
 export * from "./schemas/approval";
