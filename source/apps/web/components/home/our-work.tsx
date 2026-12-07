@@ -4,6 +4,7 @@ import { hasLocale, useLocale, useTranslations } from "next-intl";
 import { Link } from "../../i18n/navigation";
 import { routing } from "../../i18n/routing";
 import { pageById } from "../../site/pages";
+import { photoImageUrl } from "../../site/photo-image";
 import styles from "./home.module.css";
 
 /** The photos in pairs: a row of two on a phone; on desktop the pairs give
@@ -64,7 +65,7 @@ export function OurWork({
                   style={{ flexGrow: photo.width / photo.height }}
                 >
                   <Image
-                    src={photo.imagePath}
+                    src={photoImageUrl(photo, "web")}
                     width={photo.width}
                     height={photo.height}
                     alt={photo.description[language]}

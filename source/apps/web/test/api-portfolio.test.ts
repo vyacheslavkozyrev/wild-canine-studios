@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as route from "../app/api/portfolio/featured/route";
+import { photoImageSize, photoImageUrl } from "../site/photo-image";
 import { setContentRepositories } from "../site/content";
 import {
   failingRead,
@@ -14,7 +15,14 @@ afterEach(async () => {
   await setLaunchContent();
 });
 
-const PHOTO_FIELDS = ["description", "height", "id", "imagePath", "width"];
+const PHOTO_FIELDS = [
+  "caption",
+  "description",
+  "filters",
+  "id",
+  "thumb",
+  "web",
+];
 
 interface PortfolioBody {
   photos: Record<string, unknown>[];
@@ -35,10 +43,14 @@ describe("F-06 GET /api/portfolio/featured", () => {
     expect(await body()).toEqual({
       photos: launchPhotos.map((p) => ({
         id: p.id,
-        imagePath: p.imagePath,
-        width: p.width,
-        height: p.height,
         description: p.description,
+        caption: p.caption,
+        filters: p.filters,
+        web: { url: photoImageUrl(p, "web"), ...photoImageSize(p, "web") },
+        thumb: {
+          url: photoImageUrl(p, "thumb"),
+          ...photoImageSize(p, "thumb"),
+        },
       })),
     });
   });
@@ -46,7 +58,7 @@ describe("F-06 GET /api/portfolio/featured", () => {
   it("F-07 AC-021 F-06 AC-004 follows the repositories: other photos give another answer", async () => {
     const photo = {
       id: "sample",
-      imagePath: "/portfolio/sample.jpg",
+      imageVersion: "7",
       width: 800,
       height: 600,
       description: { en: "A sample photo", es: "Una foto de muestra" },
@@ -54,17 +66,37 @@ describe("F-06 GET /api/portfolio/featured", () => {
     const [launch] = launchPhotos;
     if (!launch) throw new Error("the launch content has photos");
     await setCatalogContent({ photos: [{ ...launch, ...photo }] });
-    expect(await body()).toEqual({ photos: [photo] });
+    expect(await body()).toEqual({
+      photos: [
+        {
+          id: "sample",
+          description: photo.description,
+          caption: launch.caption,
+          filters: launch.filters,
+          web: {
+            url: "/api/portfolio/images/sample/web?v=7",
+            width: 800,
+            height: 600,
+          },
+          thumb: {
+            url: "/api/portfolio/images/sample/thumb?v=7",
+            width: 600,
+            height: 450,
+          },
+        },
+      ],
+    });
   });
 
-  it("F-06 AC-005 contains no field other than those of AC-004, even when the repository holds more", async () => {
+  it("F-10 AC-033 F-06 AC-005 contains no field other than those of AC-004, even when the repository holds more", async () => {
     const withStorageData = {
       id: "sample",
-      imagePath: "/portfolio/sample.jpg",
       width: 800,
       height: 600,
       description: { en: "A sample photo", es: "Una foto de muestra" },
       storagePath: "originals/sample.jpg",
+      sourceBookingId: "booking-1",
+      imagePath: "/portfolio/sample.jpg",
     };
     const [launch] = launchPhotos;
     if (!launch) throw new Error("the launch content has photos");

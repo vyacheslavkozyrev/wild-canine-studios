@@ -19,7 +19,11 @@ const nextConfig: NextConfig = {
     dirname(fileURLToPath(import.meta.url)),
     "../..",
   ),
-  images: { unoptimized: true },
+  images: {
+    unoptimized: true,
+    // The portfolio image route, with its version query (F-10 AC-008).
+    localPatterns: [{ pathname: "/api/portfolio/images/**" }],
+  },
   // `app/global-not-found.tsx`: the server-rendered 404 page (F-05 AC-022).
   experimental: { globalNotFound: true },
   // Rendered on demand (F-07 AC-019), the locale and policy segments take any

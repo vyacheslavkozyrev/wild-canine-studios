@@ -7,6 +7,7 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import HomePage from "../app/[locale]/page";
 import { formatUsd } from "../site/format";
+import { photoImageUrl } from "../site/photo-image";
 import {
   launchPhotos,
   setCatalogContent,
@@ -101,7 +102,7 @@ const extra: Service = {
 
 describe("F-06 home page, Our work", () => {
   it.each(locales)(
-    "F-06 AC-007 shows in %s the 6 photos of the portfolio repository in its order, with alt, width and height",
+    "F-10 AC-035 F-06 AC-007 shows in %s the 6 photos (by the image route) of the portfolio repository in its order, with alt, width and height",
     async (locale) => {
       const { container } = await renderHomePage(locale);
       const images = within(region(container, texts[locale].work)).getAllByRole(
@@ -116,7 +117,7 @@ describe("F-06 home page, Our work", () => {
         expect(image.getAttribute("width")).toBe(String(photo?.width));
         expect(image.getAttribute("height")).toBe(String(photo?.height));
         expect(decodeURIComponent(image.getAttribute("src") ?? "")).toContain(
-          photo?.imagePath,
+          photo ? photoImageUrl(photo, "web") : "",
         );
       });
     },
