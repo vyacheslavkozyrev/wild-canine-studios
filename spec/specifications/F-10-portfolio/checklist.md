@@ -2,7 +2,7 @@
 
 One entry per `[device]` criterion in `stories.md`. Fill in the result line after each check.
 
-## AC-017 — The larger view on a phone and a desktop, in both languages, with a screen reader
+## [x] AC-017 — The larger view on a phone and a desktop, in both languages, with a screen reader
 
 **Setup** (`CLAUDE.md` Setup): the local end-to-end setup of AC-036 (emulator, `.env.local` with `PORTFOLIO_IMAGE_DIR`, launch content and photos seeded, web app running), or the deployed develop site. A phone (or a phone-size browser window below 1024 px) and a desktop browser; VoiceOver, TalkBack or NVDA.
 
@@ -18,9 +18,9 @@ One entry per `[device]` criterion in `stories.md`. Fill in the result line afte
 
 **Expected result:** the larger view fits in both orientations, works by touch and keyboard, and the screen reader announces the dialog, the description and the caption, in English and Spanish.
 
-**Result:** Pass / Fail:  Date:  Notes:
+**Result:** Pass  Date: 2026-12-07  Notes: confirmed by the user
 
-## AC-036 — The local end-to-end: add, publish, filter, unpublish and delete without a restart
+## [x] AC-036 — The local end-to-end: add, publish, filter, unpublish and delete without a restart
 
 **Setup** (`CLAUDE.md` Setup): Cosmos DB emulator running in Docker, `source/apps/web/.env.local` filled in (emulator and admin sign-in values, and `PORTFOLIO_IMAGE_DIR` as an absolute path), launch content and photos seeded (`npm run seed -w @wcs/server`), web app running (`npm run dev -w @wcs/web`, http://localhost:3000). A real photo file on the computer.
 
@@ -38,7 +38,7 @@ One entry per `[device]` criterion in `stories.md`. Fill in the result line afte
 
 **Expected result:** steps 4 to 6 show the photo with its description and caption with no restart and no deploy; step 7 removes it; step 8 answers 404.
 
-**Result:** Pass / Fail:  Date:  Notes:
+**Result:** Pass  Date: 2026-12-07  Notes: confirmed by the user (after the add form layout and details-label fixes)
 
 ## AC-037 — The deployed develop site: two files, no storage address
 
@@ -54,4 +54,4 @@ One entry per `[device]` criterion in `stories.md`. Fill in the result line afte
 
 **Expected result:** two files in the container, the page shows the photo, `curl` answers 200 with the immutable header, and no storage address or SAS token appears anywhere.
 
-**Result:** Pass / Fail:  Date:  Notes: blocked until the first Azure deployment
+**Result:** Deferred  Date: 2026-12-07  Notes: deferred by the user until the first Azure deployment blocked until the first Azure deployment

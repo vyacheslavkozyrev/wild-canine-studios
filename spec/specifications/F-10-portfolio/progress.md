@@ -8,8 +8,8 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 38 criteria (35 auto, 3 device); decisions D1–D9; AC-037 (Azure) waits for the first deployment |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user: 19 screens; usability review (2 minor fixed) and visual review (3 major + 3 minor fixed); fixed filter list kept, managed filters become F-31 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 22 tasks; `sharp` approved |
-| Build    | 🔄 In Progress |      | 22 of 22 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Build    | ✅ Complete | 2026-12-07 | 22 of 22 tasks committed |
+| Verify   | ✅ Complete | 2026-12-07 | 35 of 35 auto criteria pass (146 files, 4424 tests); manual AC-017 and AC-036 confirmed by the user; AC-037 deferred by the user until the first Azure deployment |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -59,6 +59,17 @@ _Review suggestions intentionally not applied, with the reason._
 ## Test Results
 
 _Criteria coverage matrix and manual checklist outcome._
+
+Verify run 2026-12-07: `task-check.sh` PASS, 146 files, 4424 tests passed (after the fixes found in the manual run: the add form layout and the edit page's raw labels).
+
+| Criteria | Result |
+| -------- | ------ |
+| AC-001 to AC-016, AC-018 to AC-035, AC-038 `[auto]` | Each is named by at least one passing test (`F-10 AC-0nn`); no gap |
+| AC-017 `[device]` | Passed, confirmed by the user 2026-12-07 |
+| AC-036 `[device]` | Passed, confirmed by the user 2026-12-07 (after fixing the add form layout and the edit page's labels) |
+| AC-037 `[device]` | Deferred by the user until the first Azure deployment (as F-07 AC-030, F-08 AC-048) |
+
+Scope in `features.md` is covered by the criteria (traceability table in `stories.md`).
 
 ---
 
