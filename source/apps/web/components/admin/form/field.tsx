@@ -5,7 +5,8 @@ import type { ReactNode } from "react";
 import styles from "./form.module.css";
 
 // The labelled field of the admin forms (F-08 screens 08–10): label,
-// "(optional)", hint, and a refused value's message the control names (AC-028).
+// "(optional)", hint, and a refused value's message the control names (AC-028);
+// a note below the field (F-11 screens 01 and 03).
 
 /** The element id of a field key (`serviceArea.radiusMiles`). */
 export function fieldId(field: string): string {
@@ -24,6 +25,8 @@ export interface AdminFieldProps {
   readonly field: string;
   readonly label: string;
   readonly hint?: string;
+  /** A note below the field (and its message), read with the field. */
+  readonly note?: string;
   readonly optional?: boolean;
   readonly error?: string | undefined;
   /** Controls at the right end of the label row ("Write" / "Preview"). */
@@ -35,7 +38,11 @@ export function AdminField(props: AdminFieldProps) {
   const t = useTranslations("Admin.Form");
   const id = fieldId(props.field);
   const refused = props.error !== undefined;
-  const described = [props.hint && `${id}-hint`, refused && `${id}-error`];
+  const described = [
+    props.hint && `${id}-hint`,
+    refused && `${id}-error`,
+    props.note && `${id}-note`,
+  ];
   return (
     <div className={styles.field}>
       <div className={styles.labelRow}>
@@ -64,6 +71,11 @@ export function AdminField(props: AdminFieldProps) {
           {props.error}
         </p>
       ) : null}
+      {props.note === undefined ? null : (
+        <p id={`${id}-note`} className={styles.note}>
+          {props.note}
+        </p>
+      )}
     </div>
   );
 }

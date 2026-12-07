@@ -33,6 +33,14 @@ export function useAdminSave<Doc>(options: {
   readonly onSaved?: (document: Doc) => void;
   /** The values of the messages that take some (`version_not_greater`). */
   readonly messageValues?: Readonly<Record<string, string>>;
+  /**
+   * A refusal the form shows its own way: the field and the message to show
+   * by it, `"failed"` for "Couldn't save", or `undefined` for the usual one.
+   */
+  readonly refusal?: (
+    code: string,
+    path: unknown,
+  ) => { field: string; message: string } | "failed" | undefined;
 }) {
   const t = useTranslations("Admin");
   const [state, setState] = useState<
@@ -70,11 +78,19 @@ export function useAdminSave<Doc>(options: {
       setFormError(t("Form.failed"));
       return null;
     }
+    const own = options.refusal?.(String(answer.error), answer.path);
+    if (own === "failed") {
+      setState("failed");
+      setFormError(t("Form.failed"));
+      return null;
+    }
     const code = `Errors.${String(answer.error)}`;
-    const message = t.has(code)
-      ? t(code, options.messageValues)
-      : t("Errors.invalid_input");
-    const field = fieldOfPath(answer.path, options.fields);
+    const message =
+      own?.message ??
+      (t.has(code)
+        ? t(code, options.messageValues)
+        : t("Errors.invalid_input"));
+    const field = own?.field ?? fieldOfPath(answer.path, options.fields);
     setState("refused");
     if (field === undefined) setFormError(message);
     else {

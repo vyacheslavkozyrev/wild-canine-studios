@@ -6,6 +6,7 @@ import {
   MINIMUM_AMOUNT_CENTS,
   checkCatalog,
   parseDollars,
+  priceAfterReferralDiscount,
   reorderServices,
   serviceIdFromName,
 } from "../src/index";
@@ -69,6 +70,34 @@ describe("F-11 parseDollars", () => {
     expect(parseDollars("0.99", ["priceCents"])).toEqual(
       fail("below_minimum", ["priceCents"]),
     );
+  });
+});
+
+describe("F-11 priceAfterReferralDiscount", () => {
+  it.each([
+    ["Holiday mini at 10 %", 10000, 10, 9000],
+    ["Gotcha Day at 10 %", 17500, 10, 15750],
+    ["a price rounded half up", 1995, 10, 1795],
+    ["no discount", 17500, 0, 17500],
+    ["the whole price", 17500, 100, 0],
+  ])("F-11 AC-019 %s", (_, cents, percent, after) => {
+    expect(priceAfterReferralDiscount(cents, percent)).toEqual({
+      ok: true,
+      value: after,
+    });
+  });
+
+  it.each([
+    ["a fraction of a cent", 10.5, 10, "invalid_amount", ["priceCents"]],
+    ["a negative price", -100, 10, "invalid_amount", ["priceCents"]],
+    ["a percent above 100", 10000, 101, "invalid_percent", ["percent"]],
+  ])("F-11 AC-019 refuses %s", (_, cents, percent, code, path) => {
+    expect(
+      priceAfterReferralDiscount(cents, percent, {
+        cents: ["priceCents"],
+        percent: ["percent"],
+      }),
+    ).toEqual(fail(code, path));
   });
 });
 

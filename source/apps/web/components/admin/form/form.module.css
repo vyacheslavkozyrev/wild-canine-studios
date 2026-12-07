@@ -25,6 +25,13 @@
   font-size: var(--text-xs);
 }
 
+/* The 13 px note below a field (F-11 legend "Hints"). */
+.note {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}
+
 /* The 44 px field of the legend, 16 px text. */
 .control {
   min-height: 44px;

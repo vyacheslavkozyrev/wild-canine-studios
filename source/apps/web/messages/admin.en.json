@@ -213,7 +213,21 @@
       "orderSaved": "Order saved. The site shows the change now.",
       "orderFailed": "Couldn't save the order. Please try again.",
       "unavailable": "Couldn't load the services. Please try again.",
-      "reload": "Reload the page to try again."
+      "reload": "Reload the page to try again.",
+      "prices": {
+        "title": "Prices and delivery",
+        "deposit": "Deposit",
+        "depositNote": "Paid when a booking is approved, credited to the order.",
+        "extraPhoto": "Extra photo price",
+        "deliveryDays": "Delivery time",
+        "deliveryDaysNote": "Photos are delivered within this many days of the session. Holiday minis use their own delivery date.",
+        "amountHint": "At least $1.00",
+        "daysHint": "Whole number",
+        "currency": "$",
+        "days": "days",
+        "save": "Save prices and delivery",
+        "depositAboveService": "The deposit can't be more than {name}'s price after the referral discount ({price})."
+      }
     },
     "Markdown": {
       "write": "Write",
@@ -254,7 +268,10 @@
       "unknown_field": "This form sent a value that can't be saved. Please reload the page.",
       "not_found": "This item no longer exists.",
       "not_a_draft": "This version is no longer a draft. Reload the page to see it.",
-      "invalid_legal_review": "Choose whether the attorney has reviewed this version."
+      "invalid_legal_review": "Choose whether the attorney has reviewed this version.",
+      "invalid_amount": "Enter an amount in dollars, like 20.00.",
+      "below_minimum": "Enter at least $1.00.",
+      "invalid_days": "Enter a whole number of days above 0."
     }
   }
 }

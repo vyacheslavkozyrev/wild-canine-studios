@@ -210,7 +210,83 @@
   font-size: 1rem; /* 16 px on screen 04. */
 }
 
+/* The Prices and delivery form below the list (screens 01, 03 and 13): one
+   column on a phone, the two amounts side by side from 1024 px, the delivery
+   time a 220 px field. */
+.prices {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin-top: calc(var(--space) * 5);
+}
+
+.pricesTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem; /* The 22 px section title of screens 01 and 13. */
+  font-weight: 600;
+}
+
+.amounts {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+/* A field with its unit inside: "$" at the left, "days" at the right end
+   (legend "Amount fields"). */
+.unitField {
+  position: relative;
+  display: grid;
+}
+
+.prefix,
+.suffix {
+  position: absolute;
+  top: 50%;
+  color: var(--bark-soft);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.prefix {
+  left: 14px;
+  font-size: 1rem; /* The 16 px "$" of the legend. */
+}
+
+.suffix {
+  right: 14px;
+  font-size: var(--text-sm); /* The 15 px "days" of screen 01. */
+}
+
+.amountInput {
+  padding-left: 30px; /* The amount 16 px after the "$" (screen 01). */
+}
+
+.daysInput {
+  padding-right: 56px; /* Room for "days" at the field's right end. */
+}
+
+/* The footer line, then "Save prices and delivery" the full width on a
+   phone (screen 13). */
+.pricesFooter {
+  display: grid;
+  padding-top: calc(var(--space) * 3);
+  border-top: 1px solid var(--line);
+}
+
 @media (min-width: 1024px) {
+  .amounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .days {
+    width: 220px; /* The delivery time field of screen 01. */
+  }
+
+  /* The button at the right edge (screen 01). */
+  .pricesFooter {
+    justify-items: end;
+  }
+
   .header {
     grid-template-columns: 1fr auto;
     align-items: center;

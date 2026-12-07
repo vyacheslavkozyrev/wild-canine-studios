@@ -84,6 +84,9 @@ const moveButtons = () =>
 
 const button = (name: string) => screen.getByRole("button", { name });
 
+/** The Move buttons; the page's other buttons belong to the prices form. */
+const allMoveButtons = () => screen.getAllByRole("button", { name: /^Move / });
+
 async function press(name: string) {
   await act(async () => {
     fireEvent.click(button(name));
@@ -205,7 +208,7 @@ describe("F-11 AC-015 Move up and Move down", () => {
     const answer = pendingAnswer();
     await renderServices();
     await press("Move Holiday mini down");
-    const all = screen.getAllByRole("button");
+    const all = allMoveButtons();
     expect(all.map((b) => b.getAttribute("aria-disabled"))).toEqual(
       all.map(() => "true"),
     );
@@ -228,8 +231,8 @@ describe("F-11 AC-015 Move up and Move down", () => {
     await answer(Response.json(saved));
     expect(document.activeElement).toBe(button("Move Holiday mini down"));
     expect(
-      screen.getAllByRole("button").map((b) => b.getAttribute("aria-disabled")),
-    ).toEqual(screen.getAllByRole("button").map(() => null));
+      allMoveButtons().map((b) => b.getAttribute("aria-disabled")),
+    ).toEqual(allMoveButtons().map(() => null));
     expect(screen.getByRole("status").textContent).toBe(texts.orderSaved);
   });
 
@@ -280,9 +283,7 @@ describe("F-11 AC-016 saving the order fails", () => {
       expect(screen.queryByRole("status")).toBeNull();
       expect(document.activeElement).toBe(button("Move Standard up"));
       expect(
-        screen
-          .getAllByRole("button")
-          .every((b) => b.getAttribute("aria-disabled") === null),
+        allMoveButtons().every((b) => b.getAttribute("aria-disabled") === null),
       ).toBe(true);
       expect(await storedOrder()).toEqual([
         ["holiday-mini", 1],

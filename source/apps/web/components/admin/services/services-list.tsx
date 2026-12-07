@@ -1,12 +1,13 @@
 import type { ServiceDocument } from "@wcs/core";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 import { formatDollars } from "../../../site/format";
+import { LeaveLink } from "../form/unsaved-changes";
 import styles from "./services.module.css";
 
 // The services, active and inactive, in sort order (F-11 AC-004, AC-015,
 // screens 01, 02 and 13): a table from 1024 px, each row a card below; the
-// name opens the service, the Move buttons move it one place. Rendered by
+// name opens the service (asking first when the prices have unsaved edits,
+// AC-025), the Move buttons move it one place. Rendered by
 // `ServicesOrder`, which holds the order.
 
 export type MoveDirection = "up" | "down";
@@ -68,9 +69,9 @@ export function ServicesList({
         {services.map((service, index) => (
           <tr key={service.id} className={styles.row}>
             <th scope="row" className={styles.name}>
-              <Link href={`/admin/services/${service.id}`}>
+              <LeaveLink href={`/admin/services/${service.id}`}>
                 {service.name.en}
-              </Link>
+              </LeaveLink>
             </th>
             <td className={styles.length}>
               {t("Services.length", { minutes: service.sessionMinutes })}

@@ -27,6 +27,21 @@ export function parseDollars(text: string, path?: FieldPath): Result<Cents> {
   return ok(cents);
 }
 
+/**
+ * A service's price after the referral discount, the amount the deposit must
+ * not exceed (F-11 D4): `priceCents` less its `percent` %, rounded as
+ * `percentOfCents`.
+ */
+export function priceAfterReferralDiscount(
+  priceCents: Cents,
+  percent: number,
+  path: { readonly cents?: FieldPath; readonly percent?: FieldPath } = {},
+): Result<Cents> {
+  const discount = percentOfCents(priceCents, percent, path);
+  if (!discount.ok) return discount;
+  return ok(priceCents - discount.value);
+}
+
 function bySortOrder(services: readonly Service[]): Service[] {
   return [...services].sort((a, b) => a.sortOrder - b.sortOrder);
 }
@@ -45,13 +60,13 @@ export function checkCatalog(
 ): Result<readonly Service[]> {
   for (const service of bySortOrder(services)) {
     const path = ["services", service.id, "priceCents"];
-    const discount = percentOfCents(
+    const discounted = priceAfterReferralDiscount(
       service.priceCents,
       settings.referralDiscountPercent,
       { cents: path, percent: ["referralDiscountPercent"] },
     );
-    if (!discount.ok) return discount;
-    if (service.priceCents - discount.value < settings.depositCents) {
+    if (!discounted.ok) return discounted;
+    if (discounted.value < settings.depositCents) {
       return err("price_below_deposit", path);
     }
   }

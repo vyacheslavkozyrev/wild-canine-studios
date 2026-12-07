@@ -31,3 +31,11 @@ export function formatDollars(cents: number): string {
   const [dollars, rest] = dollarsAndCents(cents, "formatDollars");
   return `$${dollars}.${rest}`;
 }
+
+/** An amount of cents as a field of an admin form holds it (`1250.00`):
+ * two decimals, no "$" and no commas, so it is saved again as typed
+ * (F-11 AC-017, screens 01 and 13). */
+export function dollarsText(cents: number): string {
+  const [dollars, rest] = dollarsAndCents(cents, "dollarsText");
+  return `${dollars.replaceAll(",", "")}.${rest}`;
+}

@@ -1,8 +1,9 @@
-import type { ServiceDocument } from "@wcs/core";
+import type { PricingSettingsDocument, ServiceDocument } from "@wcs/core";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { requireAdminPage } from "../../../../auth/guard";
 import { MessageBand } from "../../../../components/admin/form/message-band";
+import { LeaveLink } from "../../../../components/admin/form/unsaved-changes";
+import { PricesForm } from "../../../../components/admin/services/prices-form";
 import { ServicesOrder } from "../../../../components/admin/services/services-order";
 import styles from "../../../../components/admin/services/services.module.css";
 import { adminTranslator } from "../../../../i18n/admin";
@@ -19,32 +20,38 @@ export const metadata: Metadata = {
   title: t("Metadata.title", { page: t("Sections.services") }),
 };
 
+type Catalog = {
+  readonly services: readonly ServiceDocument[];
+  readonly settings: PricingSettingsDocument;
+};
+
 /**
- * The services in sort order, or `null` when the services or the pricing
- * settings can't be read: both are read, so either failure shows the error in
- * place of the list and the Prices and delivery form (F-11 AC-006). The failed
- * read is logged by document type and code only.
+ * The services in sort order and the pricing settings, or `null` when either
+ * can't be read: either failure shows the error in place of the list and the
+ * Prices and delivery form (F-11 AC-006). The failed read is logged by
+ * document type and code only.
  */
-async function readCatalog(): Promise<readonly ServiceDocument[] | null> {
+async function readCatalog(): Promise<Catalog | null> {
   try {
-    const [services] = await Promise.all([
+    const [services, settings] = await Promise.all([
       storedServices(),
       storedPricingSettings(),
     ]);
-    return services;
+    return { services, settings };
   } catch (error) {
     if (error instanceof ContentReadError) return null;
     throw error;
   }
 }
 
-// The Services section at `/admin/services` (F-11 AC-004 to AC-006, AC-015,
-// AC-016; screens 01, 02, 04, 05 and 13), read fresh.
+// The Services section at `/admin/services` (F-11 AC-004 to AC-006, AC-015 to
+// AC-020, AC-025; screens 01 to 05 and 13), read fresh. Its links ask before
+// leaving unsaved prices (AC-025).
 export default async function ServicesPage() {
   const session = await requireAdminPage("/admin/services");
   if (session.status !== "admin") return null;
-  const services = await readCatalog();
-  if (services === null) {
+  const catalog = await readCatalog();
+  if (catalog === null) {
     return (
       <>
         <h1 className={styles.title}>{t("Sections.services")}</h1>
@@ -62,11 +69,12 @@ export default async function ServicesPage() {
           {t("Sections.services")}
         </h1>
         <p className={styles.lead}>{t("Services.lead")}</p>
-        <Link className={styles.add} href="/admin/services/new">
+        <LeaveLink className={styles.add} href="/admin/services/new">
           {t("Services.add")}
-        </Link>
+        </LeaveLink>
       </div>
-      <ServicesOrder services={services} labelledBy={TITLE_ID} />
+      <ServicesOrder services={catalog.services} labelledBy={TITLE_ID} />
+      <PricesForm settings={catalog.settings} services={catalog.services} />
     </>
   );
 }
