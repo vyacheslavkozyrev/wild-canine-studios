@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { featuredPhotos } from "../site/content";
+import { photoImageUrl } from "../site/photo-image";
 import { homePage, sitePages } from "../site/pages";
 import { addressOf, renderInFrame, routeOf } from "./frame-helpers";
 import { messageAt, messagesFor } from "./intl-helpers";
@@ -132,11 +133,11 @@ describe("F-06 AC-040 the image check", () => {
     if (photo === undefined) throw new Error("no photo");
     const root = document.createElement("div");
     const image = document.createElement("img");
-    image.setAttribute("src", photo.imagePath);
+    image.setAttribute("src", photoImageUrl(photo, "web"));
     image.setAttribute("alt", photo.description.en);
     root.append(image);
     expect(imagesWithoutAlternative(descriptions.es, root)).toEqual([
-      `${photo.imagePath}: "${photo.description.en}" is not a text of the page's language`,
+      `${photoImageUrl(photo, "web")}: "${photo.description.en}" is not a text of the page's language`,
     ]);
   });
 });

@@ -67,7 +67,6 @@ export const portfolioPhotos: readonly PortfolioPhotoDocument[] = [3, 2, 1].map(
   (n, index) => ({
     id: `photo-${String(n)}`,
     type: "portfolioPhoto",
-    imagePath: `/portfolio/photo-${String(n)}.jpg`,
     width: 1000,
     height: 1280,
     description: { en: `Photo ${String(n)}`, es: `Foto ${String(n)}` },

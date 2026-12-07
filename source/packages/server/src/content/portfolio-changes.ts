@@ -90,8 +90,6 @@ export function createPortfolioChanges(
       ...fields,
       id,
       type: "portfolioPhoto",
-      // The field leaves the document in T012; until then it names the image.
-      imagePath: `/portfolio/${id}.jpg`,
       imageVersion: ids.imageVersion,
       width: web.width,
       height: web.height,

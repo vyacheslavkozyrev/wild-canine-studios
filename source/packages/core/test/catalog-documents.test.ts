@@ -21,7 +21,6 @@ const pricing = {
 const photo = {
   id: "dog-09",
   type: "portfolioPhoto",
-  imagePath: "/portfolio/dog-09.jpg",
   width: 1000,
   height: 1280,
   description: {
@@ -126,7 +125,6 @@ describe("F-07 pricing settings document", () => {
 describe("F-07 portfolio photo document", () => {
   it.each([
     [[], undefined],
-    [["imagePath"], "/portfolio/dog_06-final.v2.webp"],
     [["order"], 0],
     [["published"], false],
     [["bestPhoto"], false],
@@ -146,14 +144,6 @@ describe("F-07 portfolio photo document", () => {
     [["id"], "  ", "required"],
     [["type"], undefined, "required"],
     [["type"], "pageText", "invalid_document_type"],
-    [["imagePath"], undefined, "required"],
-    [["imagePath"], "portfolio/dog-09.jpg", "invalid_url"],
-    [["imagePath"], "/images/dog-09.jpg", "invalid_url"],
-    [["imagePath"], "/portfolio/", "invalid_url"],
-    [["imagePath"], "/portfolio/2026/dog-09.jpg", "invalid_url"],
-    [["imagePath"], "/portfolio/..", "invalid_url"],
-    [["imagePath"], "/portfolio/a..jpg", "invalid_url"],
-    [["imagePath"], "https://example.com/portfolio/dog.jpg", "invalid_url"],
     [["width"], 0, "invalid_count"],
     [["width"], 1000.5, "invalid_count"],
     [["width"], undefined, "invalid_count"],
@@ -209,7 +199,7 @@ describe("F-07 portfolio photo document", () => {
   it("F-07 AC-002 never puts the refused value in the error", () => {
     const secret = "/private/a-value-that-must-not-leak.jpg";
     const result = validatePortfolioPhotoDocument(
-      withField(photo, ["imagePath"], secret),
+      withField(photo, ["width"], secret),
     );
     expect(JSON.stringify(result)).not.toContain(secret);
   });

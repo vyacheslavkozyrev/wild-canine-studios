@@ -1,10 +1,25 @@
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { launchPhotos } from "./content-helpers";
 
-const publicDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
+const seedPhotoDir = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "..",
+  "..",
+  "packages",
+  "server",
+  "seed",
+  "photos",
+);
+
+const webPublicDir = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "public",
+);
 
 const maxSide = 1600;
 const maxBytes = 400 * 1024;
@@ -41,6 +56,10 @@ describe("F-06 portfolio photos", () => {
     expect(new Set(launchPhotos.map((photo) => photo.id)).size).toBe(6);
   });
 
+  it("F-10 AC-034 the web app's public folder holds no portfolio photos", () => {
+    expect(existsSync(join(webPublicDir, "portfolio"))).toBe(false);
+  });
+
   for (const photo of launchPhotos) {
     it(`F-06 AC-003 ${photo.id} has a description in both languages, each its own`, () => {
       expect(photo.description.en.trim()).not.toBe("");
@@ -48,8 +67,8 @@ describe("F-06 portfolio photos", () => {
       expect(photo.description.en).not.toBe(photo.description.es);
     });
 
-    it(`F-06 AC-003 ${photo.imagePath} exists, is a JPEG of at most 1600 px and 400 KB, and matches its record's size`, () => {
-      const file = join(publicDir, photo.imagePath);
+    it(`F-06 AC-003 seed asset ${photo.id}.jpg exists, is a JPEG of at most 1600 px and 400 KB, and matches its record's size`, () => {
+      const file = join(seedPhotoDir, `${photo.id}.jpg`);
       expect(statSync(file).size).toBeLessThanOrEqual(maxBytes);
       const size = jpegSize(readFileSync(file));
       expect(Math.max(size.width, size.height)).toBeLessThanOrEqual(maxSide);

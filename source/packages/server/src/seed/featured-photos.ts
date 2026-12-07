@@ -3,14 +3,13 @@ import type { PortfolioPhotoDocument } from "@wcs/core";
 /** A launch photo: the record without its place and state among the photos. */
 type LaunchPhoto = Pick<
   PortfolioPhotoDocument,
-  "id" | "imagePath" | "width" | "height" | "description" | "caption"
+  "id" | "width" | "height" | "description" | "caption"
 >;
 
 /** The photographer's own photos from the F-02 prototype (F-06 D3). */
 export const FEATURED_PHOTOS: readonly LaunchPhoto[] = [
   {
     id: "dog-09",
-    imagePath: "/portfolio/dog-09.jpg",
     width: 1000,
     height: 1280,
     description: {
@@ -24,7 +23,6 @@ export const FEATURED_PHOTOS: readonly LaunchPhoto[] = [
   },
   {
     id: "dog-19",
-    imagePath: "/portfolio/dog-19.jpg",
     width: 811,
     height: 1280,
     description: {
@@ -38,7 +36,6 @@ export const FEATURED_PHOTOS: readonly LaunchPhoto[] = [
   },
   {
     id: "dog-26",
-    imagePath: "/portfolio/dog-26.jpg",
     width: 804,
     height: 1280,
     description: {
@@ -52,7 +49,6 @@ export const FEATURED_PHOTOS: readonly LaunchPhoto[] = [
   },
   {
     id: "dog-15",
-    imagePath: "/portfolio/dog-15.jpg",
     width: 853,
     height: 1280,
     description: {
@@ -66,7 +62,6 @@ export const FEATURED_PHOTOS: readonly LaunchPhoto[] = [
   },
   {
     id: "dog-06",
-    imagePath: "/portfolio/dog-06.jpg",
     width: 1105,
     height: 1280,
     description: {
@@ -80,7 +75,6 @@ export const FEATURED_PHOTOS: readonly LaunchPhoto[] = [
   },
   {
     id: "dog-23",
-    imagePath: "/portfolio/dog-23.jpg",
     width: 853,
     height: 1280,
     description: {

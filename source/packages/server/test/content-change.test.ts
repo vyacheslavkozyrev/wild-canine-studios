@@ -177,10 +177,9 @@ describe("F-07 AC-012 change functions", () => {
       { path: ["depositCents"] },
     ],
     [
-      "a photo outside /portfolio/",
-      (c) =>
-        c.savePortfolioPhoto({ ...strip(photo), imagePath: "/x.jpg" }, now),
-      { path: ["imagePath"] },
+      "a photo with no filter",
+      (c) => c.savePortfolioPhoto({ ...strip(photo), filters: [] }, now),
+      { path: ["filters"] },
     ],
   ];
 

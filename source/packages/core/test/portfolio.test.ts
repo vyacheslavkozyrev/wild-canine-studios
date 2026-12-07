@@ -87,7 +87,6 @@ function photo(
   return {
     id,
     type: "portfolioPhoto",
-    imagePath: `/portfolio/${id}.jpg`,
     width: 1000,
     height: 1000,
     description: { en: "d", es: "d" },

@@ -96,7 +96,6 @@ describe("F-06 GET /api/portfolio/featured", () => {
       description: { en: "A sample photo", es: "Una foto de muestra" },
       storagePath: "originals/sample.jpg",
       sourceBookingId: "booking-1",
-      imagePath: "/portfolio/sample.jpg",
     };
     const [launch] = launchPhotos;
     if (!launch) throw new Error("the launch content has photos");

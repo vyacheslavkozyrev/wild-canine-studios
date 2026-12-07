@@ -40,8 +40,6 @@ export type PortfolioPhotoFilter = (typeof PORTFOLIO_FILTERS)[number];
 export interface PortfolioPhotoDocument {
   readonly id: Id;
   readonly type: "portfolioPhoto";
-  /** The image's path under the web app's public folder: `/portfolio/…`. */
-  readonly imagePath: string;
   /** In pixels. */
   readonly width: number;
   /** In pixels. */
@@ -62,9 +60,6 @@ export interface PortfolioPhotoDocument {
   readonly bestPhoto: boolean;
   readonly updatedAt: DocumentTime;
 }
-
-/** A file name directly under `/portfolio/`, never a folder or `..`. */
-const IMAGE_PATH = /^\/portfolio\/[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
 
 const pixels = z.custom<number>(isPositiveWhole, "invalid_count");
 const filter = z.enum(PORTFOLIO_FILTERS, {
@@ -87,10 +82,6 @@ export const portfolioPhotoDocumentSchema = z.object(
   {
     id: text,
     type: documentType("portfolioPhoto"),
-    imagePath: z
-      .string("required")
-      .regex(IMAGE_PATH, "invalid_url")
-      .refine((value) => !value.includes(".."), "invalid_url"),
     width: pixels,
     height: pixels,
     description: z.object({ en: text, es: text }, "required"),
