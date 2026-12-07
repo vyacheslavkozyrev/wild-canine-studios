@@ -147,9 +147,15 @@ export async function requireAdminPage(
 /** Methods that only read; every other method changes something (AC-011). */
 const READ_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
+/** The one answer that keeps its own value instead of plain `no-store`. */
+export const PRIVATE_NO_STORE = "private, no-store";
+
 function noStore(response: Response): Response {
   const headers = new Headers(response.headers);
-  headers.set("Cache-Control", "no-store");
+  // An admin image keeps the "private" a handler gave it (F-10 AC-018).
+  if (headers.get("Cache-Control") !== PRIVATE_NO_STORE) {
+    headers.set("Cache-Control", "no-store");
+  }
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,

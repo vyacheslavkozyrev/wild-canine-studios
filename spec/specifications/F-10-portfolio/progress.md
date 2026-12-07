@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 38 criteria (35 auto, 3 device); decisions D1–D9; AC-037 (Azure) waits for the first deployment |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user: 19 screens; usability review (2 minor fixed) and visual review (3 major + 3 minor fixed); fixed filter list kept, managed filters become F-31 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 22 tasks; `sharp` approved |
-| Build    | 🔄 In Progress |      | 15 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 16 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -40,6 +40,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T013 | The public Portfolio page | 3 suggestions fixed | 138 files, 4297 passed |
 | T014 | The larger view | 1 suggestion fixed | 139 files, 4304 passed |
 | T015 | Admin portfolio routes | 1 warning fixed | 140 files, 4322 passed |
+| T016 | Admin portfolio list and the admin image route | 0 findings | 142 files, 4353 passed |
 
 ---
 
@@ -56,6 +57,11 @@ _Criteria coverage matrix and manual checklist outcome._
 ---
 
 ## Amendments
+
+### Amendment — 2026-12-07 (admin image route)
+**Changed**: `plan.md` T016 (and T019's preview)
+**Reason**: the public image route answers 404 for an unpublished photo (AC-008), so the admin list's thumbnails and the edit page's preview of a "Not published" photo would not load. T016 gains an admin image route `GET /api/admin/portfolio/<id>/image/<size>?v=<version>` behind `withAdminRoute` (no cache sharing: `Cache-Control: private, no-store`), served by an admin form of the image reader that does not require the photo to be published; the admin list and the edit preview use it.
+**Impact**: T016 grows; T019 uses the same route for its preview; AC-008 unchanged for the public route.
 
 ### Amendment — 2026-12-07
 **Changed**: `plan.md` T008, T009, T010 (file paths and names)

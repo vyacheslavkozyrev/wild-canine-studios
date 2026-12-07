@@ -29,9 +29,10 @@ export type PortfolioImageReader = (
   version: string,
 ) => Promise<PortfolioImageResult>;
 
-export function createPortfolioImageReader(
+function createReader(
   repositories: Repositories,
   store: PortfolioImageStore,
+  publishedOnly: boolean,
 ): PortfolioImageReader {
   return async (id, size, version) => {
     if (!isImageKind(size)) return notFound;
@@ -41,7 +42,7 @@ export function createPortfolioImageReader(
       const photo = found.value;
       if (
         photo === null ||
-        !photo.published ||
+        (publishedOnly && !photo.published) ||
         photo.imageVersion !== version
       ) {
         return notFound;
@@ -56,4 +57,23 @@ export function createPortfolioImageReader(
       return unavailable;
     }
   };
+}
+
+export function createPortfolioImageReader(
+  repositories: Repositories,
+  store: PortfolioImageStore,
+): PortfolioImageReader {
+  return createReader(repositories, store, true);
+}
+
+/**
+ * The admin form of the read (F-10 AC-018, AC-025): the same two sizes for the
+ * photo's current version, published or not, so the admin can see a photo
+ * before the site shows it. The original is still never served.
+ */
+export function createAdminPortfolioImageReader(
+  repositories: Repositories,
+  store: PortfolioImageStore,
+): PortfolioImageReader {
+  return createReader(repositories, store, false);
 }

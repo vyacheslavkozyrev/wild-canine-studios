@@ -2,6 +2,7 @@ import type { PortfolioPhotoDocument } from "@wcs/core";
 import { describe, expect, it } from "vitest";
 import {
   createMemoryImageStore,
+  createAdminPortfolioImageReader,
   createMemoryRepositories,
   createPortfolioImageReader,
   launchDocuments,
@@ -116,5 +117,39 @@ describe("F-10 AC-008 public image read", () => {
         error: { code: "unavailable" },
       });
     }
+  });
+});
+
+describe("F-10 AC-018 admin image read", () => {
+  it("F-10 AC-018 answers both sizes of an unpublished photo that the public read refuses", async () => {
+    const { repositories, store, read } = await setup(false);
+    const admin = createAdminPortfolioImageReader(repositories, store);
+    const version = photo.imageVersion;
+    expect(await admin(photo.id, "web", version)).toEqual({
+      ok: true,
+      value: bytes,
+    });
+    expect(await admin(photo.id, "thumb", version)).toEqual({
+      ok: true,
+      value: thumb,
+    });
+    expect(await read(photo.id, "web", version)).toEqual({
+      ok: false,
+      error: { code: "not_found" },
+    });
+  });
+
+  it.each([
+    ["an unknown id", "nope", "web", photo.imageVersion],
+    ["the original", photo.id, "original", photo.imageVersion],
+    ["an unknown size", photo.id, "huge", photo.imageVersion],
+    ["an old version", photo.id, "web", "old"],
+  ])("F-10 AC-018 answers not_found for %s", async (_n, id, size, version) => {
+    const { repositories, store } = await setup(false);
+    const admin = createAdminPortfolioImageReader(repositories, store);
+    expect(await admin(id, size, version)).toEqual({
+      ok: false,
+      error: { code: "not_found" },
+    });
   });
 });

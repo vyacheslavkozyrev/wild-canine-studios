@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { photoImageSize, photoImageUrl } from "../site/photo-image";
+import {
+  adminPhotoImageUrl,
+  photoImageSize,
+  photoImageUrl,
+} from "../site/photo-image";
 
 describe("F-10 photo image helper", () => {
   it("F-10 AC-035 builds the route address with the size and the version", () => {
@@ -30,5 +34,13 @@ describe("F-10 photo image helper", () => {
       width: 2000,
       height: 1500,
     });
+  });
+});
+
+describe("F-10 admin photo image helper", () => {
+  it("F-10 AC-018 builds the admin route address with the size and the version", () => {
+    expect(adminPhotoImageUrl({ id: "p 1", imageVersion: "3" }, "thumb")).toBe(
+      "/api/admin/portfolio/p%201/image/thumb?v=3",
+    );
   });
 });

@@ -33,3 +33,14 @@ export function photoImageSize(
     height: Math.max(1, Math.round(photo.height * scale)),
   };
 }
+
+/**
+ * The admin image route's address of a photo's size, with its version (F-10
+ * AC-018): it serves unpublished photos too, to the signed-in admin only.
+ */
+export function adminPhotoImageUrl(
+  photo: Pick<PhotoImageFields, "id" | "imageVersion">,
+  size: PhotoImageSize,
+): string {
+  return `/api/admin/portfolio/${encodeURIComponent(photo.id)}/image/${size}?v=${encodeURIComponent(photo.imageVersion)}`;
+}

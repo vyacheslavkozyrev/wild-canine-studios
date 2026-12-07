@@ -22,7 +22,10 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
     // The portfolio image route, with its version query (F-10 AC-008).
-    localPatterns: [{ pathname: "/api/portfolio/images/**" }],
+    localPatterns: [
+      { pathname: "/api/portfolio/images/**" },
+      { pathname: "/api/admin/portfolio/*/image/*" },
+    ],
   },
   // `app/global-not-found.tsx`: the server-rendered 404 page (F-05 AC-022).
   experimental: { globalNotFound: true },

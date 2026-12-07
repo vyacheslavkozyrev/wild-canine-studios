@@ -182,6 +182,44 @@
       "publishConfirm": "Publish",
       "cancel": "Cancel"
     },
+    "Portfolio": {
+      "lead": "The photos on the public portfolio and the home page, in the order the site shows them.",
+      "add": "Add a photo",
+      "columns": {
+        "photo": "Photo",
+        "description": "Description",
+        "filters": "Filters",
+        "status": "Status",
+        "source": "Source"
+      },
+      "caption": "Caption: {caption}",
+      "filters": {
+        "dogs": "Dogs",
+        "pets-with-people": "Pets with People",
+        "holiday": "Holiday",
+        "gotcha-day": "Gotcha Day"
+      },
+      "status": {
+        "published": "Published",
+        "unpublished": "Not published"
+      },
+      "bestPhoto": "Best photo",
+      "source": {
+        "direct": "Uploaded directly",
+        "session": "From a session",
+        "release": "Release: {choice}",
+        "releaseNotFound": "Release not found"
+      },
+      "releaseChoice": {
+        "private": "Private",
+        "pet_only": "Pet only",
+        "portfolio_only": "Portfolio only",
+        "full_promotion": "Full promotion"
+      },
+      "empty": "No photos yet.",
+      "emptyHint": "Add your first photo to start the portfolio.",
+      "unavailable": "Couldn't load the photos. Please try again."
+    },
     "Services": {
       "lead": "What clients can book, in the order the site shows them.",
       "add": "Add a service",

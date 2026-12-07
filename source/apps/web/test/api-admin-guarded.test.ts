@@ -51,6 +51,7 @@ const apiRoot = "app/api/admin";
 const segmentValues: Readonly<Record<string, string>> = {
   id: "home",
   version: "v0.1",
+  size: "web",
 };
 
 const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] as const;

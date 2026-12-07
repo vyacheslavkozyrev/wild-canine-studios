@@ -2,6 +2,7 @@ import type { PageTextId, PolicyId, PolicyVersionDocument } from "@wcs/core";
 import {
   CATALOG_TAG,
   createAdminContentReader,
+  createAdminPortfolioImageReader,
   createContentReader,
   createPortfolioImageReader,
   createPortfolioImageStore,
@@ -113,6 +114,11 @@ export const storedPolicyVersions = (id: PolicyId) =>
 export const storedServices = () =>
   valueOf(createAdminContentReader(contentRepositories()).services());
 
+/** Every portfolio photo with its source, published or not, in order, read
+ * fresh for the admin (F-10 AC-018). */
+export const storedPortfolioPhotos = () =>
+  valueOf(createAdminContentReader(contentRepositories()).portfolioPhotos());
+
 /** The pricing settings as stored now, read fresh for the admin (F-11
  * AC-017). */
 export const storedPricingSettings = () =>
@@ -219,6 +225,28 @@ export async function portfolioImage(
     return { ok: false, error: { code: "unavailable" } };
   }
   return createPortfolioImageReader(contentRepositories(), store)(
+    id,
+    size,
+    version,
+  );
+}
+
+/**
+ * The bytes of any photo's web size or thumbnail, published or not, for the
+ * admin (F-10 AC-018); the same failures as `portfolioImage`.
+ */
+export async function adminPortfolioImage(
+  id: string,
+  size: string,
+  version: string,
+): Promise<PortfolioImageResult> {
+  let store: PortfolioImageStore;
+  try {
+    store = await portfolioImageStoreInUse();
+  } catch {
+    return { ok: false, error: { code: "unavailable" } };
+  }
+  return createAdminPortfolioImageReader(contentRepositories(), store)(
     id,
     size,
     version,
