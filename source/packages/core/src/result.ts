@@ -71,6 +71,9 @@ export const ERROR_CODES = [
   "not_found",
   "multiple_published",
   "invalid_legal_review",
+  "unsupported_type",
+  "too_large",
+  "too_small",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
