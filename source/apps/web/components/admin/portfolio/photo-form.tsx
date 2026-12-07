@@ -233,7 +233,7 @@ export function PhotoForm({
       {(control) => (
         <textarea
           {...control}
-          className={`${control.className} ${styles.description}`}
+          className={`${control.className} ${styles.descriptionInput}`}
           rows={2}
           value={values.texts[field]}
           onChange={(event) => setText(field)(event.target.value)}

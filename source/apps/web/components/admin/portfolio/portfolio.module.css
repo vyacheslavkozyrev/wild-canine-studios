@@ -404,7 +404,7 @@
   gap: calc(var(--space) * 3);
 }
 
-.description {
+.descriptionInput {
   min-height: 72px; /* The two-line description fields of screen 11. */
   padding-top: calc(var(--space) * 1.5);
   padding-bottom: calc(var(--space) * 1.5);

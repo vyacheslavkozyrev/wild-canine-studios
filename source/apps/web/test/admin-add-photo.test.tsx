@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import type { PortfolioPhotoDocument } from "@wcs/core";
 import {
   act,
@@ -291,5 +292,16 @@ describe("F-10 AC-038 the leave prompt", () => {
     const dirty = new Event("beforeunload", { cancelable: true });
     window.dispatchEvent(dirty);
     expect(dirty.defaultPrevented).toBe(true);
+  });
+});
+
+describe("F-10 AC-021 the form's description field has its own style", () => {
+  it("does not reuse the list's `.description` class (a clash broke the layout)", () => {
+    const form = readFileSync(
+      "components/admin/portfolio/photo-form.tsx",
+      "utf8",
+    );
+    expect(form).toContain("styles.descriptionInput");
+    expect(form).not.toMatch(/styles\.description\b(?!Input)/);
   });
 });
