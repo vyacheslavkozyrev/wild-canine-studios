@@ -321,13 +321,27 @@ export function PhotoForm({
             error={messages.file}
           >
             {(control) => (
-              <input
-                {...control}
-                className={`${control.className} ${styles.fileInput}`}
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-              />
+              <div
+                className={`${styles.fileBox} ${
+                  messages.file === undefined ? "" : styles.fileBoxRefused
+                }`}
+              >
+                <input
+                  id={control.id}
+                  aria-invalid={control["aria-invalid"]}
+                  aria-describedby={control["aria-describedby"]}
+                  className={styles.fileNative}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+                />
+                <span className={styles.fileButton} aria-hidden="true">
+                  {t("Portfolio.form.choosePhoto")}
+                </span>
+                <span className={styles.fileName} aria-hidden="true">
+                  {file === null ? t("Portfolio.form.noFile") : file.name}
+                </span>
+              </div>
             )}
           </AdminField>
         ) : null}

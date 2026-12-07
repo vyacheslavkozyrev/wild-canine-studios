@@ -250,6 +250,8 @@
       "breadcrumb": "Breadcrumb",
       "form": {
         "file": "Photo",
+        "choosePhoto": "Choose photo",
+        "noFile": "No file chosen",
         "fileRules": "JPEG, PNG or WebP · up to 15 MB · at least 1000 px on the long side",
         "fileNote": "The site keeps a web-size copy only; your original is not stored.",
         "descriptionEn": "Description — English",

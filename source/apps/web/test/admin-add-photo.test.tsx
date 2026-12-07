@@ -136,6 +136,17 @@ describe("F-10 AC-021 the add form", () => {
   });
 });
 
+describe("F-10 AC-021 the file field", () => {
+  it("F-10 AC-021 shows our own Choose photo button and the chosen file's name", async () => {
+    await renderNew();
+    expect(screen.getByText(form.choosePhoto)).toBeTruthy();
+    expect(screen.getByText(form.noFile)).toBeTruthy();
+    chooseFile();
+    expect(screen.getByText("beagle.jpg")).toBeTruthy();
+    expect(screen.queryByText(form.noFile)).toBeNull();
+  });
+});
+
 describe("F-10 AC-022 adding", () => {
   it("F-10 AC-022 posts the file and the fields as multipart, shows Uploading… while it runs and opens the photo's page", async () => {
     await renderNew();
