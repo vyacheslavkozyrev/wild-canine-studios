@@ -64,7 +64,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
     pageTexts: collection,
     services: { ...collection, replaceAll: answer },
     pricingSettings: singleton,
-    portfolioPhotos: collection,
+    portfolioPhotos: { ...collection, delete: answer },
     policyVersions: {
       list: answer,
       get: answer,

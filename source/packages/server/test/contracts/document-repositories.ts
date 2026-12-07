@@ -184,7 +184,9 @@ export const serviceContract = (make: Make<ServiceRepository>) => {
   });
 };
 
-export const portfolioPhotoContract = (make: Make<PortfolioPhotoRepository>) =>
+export const portfolioPhotoContract = (
+  make: Make<PortfolioPhotoRepository>,
+) => {
   collectionContract(
     "portfolio photo",
     make,
@@ -192,3 +194,27 @@ export const portfolioPhotoContract = (make: Make<PortfolioPhotoRepository>) =>
     "photo-missing",
     samples.tiedPortfolioPhotos,
   );
+
+  describe("F-10 portfolio photo repository contract: delete", () => {
+    it("F-10 AC-029 deletes one photo and keeps the others", async () => {
+      const repository = await make();
+      for (const photo of samples.portfolioPhotos) await repository.put(photo);
+      const [first, ...rest] = samples.portfolioPhotos;
+      if (first === undefined) throw new Error("no sample documents");
+      expect(await repository.delete(first.id)).toEqual({
+        ok: true,
+        value: null,
+      });
+      expect(await repository.get(first.id)).toEqual({ ok: true, value: null });
+      expect(await repository.list()).toEqual({ ok: true, value: rest });
+    });
+
+    it("F-10 AC-029 deleting a photo that is not stored is not an error", async () => {
+      const repository = await make();
+      expect(await repository.delete("photo-missing")).toEqual({
+        ok: true,
+        value: null,
+      });
+    });
+  });
+};

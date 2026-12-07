@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 38 criteria (35 auto, 3 device); decisions D1–D9; AC-037 (Azure) waits for the first deployment |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user: 19 screens; usability review (2 minor fixed) and visual review (3 major + 3 minor fixed); fixed filter list kept, managed filters become F-31 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 22 tasks; `sharp` approved |
-| Build    | 🔄 In Progress |      | 7 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 8 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -32,6 +32,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T005 | Image store: memory and folder implementations, factory | 1 suggestion fixed | 130 files, 4207 passed |
 | T006 | Blob implementation of the image store | 1 warning fixed | 131 files, 4220 passed |
 | T007 | Reads and changes of the portfolio records | 1 warning fixed | 132 files, 4246 passed |
+| T008 | Add and delete a portfolio photo, with repository delete | 2 warnings, 1 suggestion fixed | 133 files, 4263 passed |
 
 ---
 

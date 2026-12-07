@@ -50,7 +50,7 @@ const stored = async (repositories: Repositories) => {
 const down = () => Promise.reject(new Error("down"));
 const brokenRepositories = (): Repositories => ({
   ...createMemoryRepositories(),
-  portfolioPhotos: { get: down, list: down, put: down },
+  portfolioPhotos: { get: down, list: down, put: down, delete: down },
 });
 
 describe("F-10 the public reader", () => {

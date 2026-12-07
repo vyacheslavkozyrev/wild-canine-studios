@@ -113,6 +113,17 @@ export function stored<Doc extends object>(
         return fail("unavailable");
       }
     },
+    /** A point delete; a document already gone is not an error. */
+    async delete(id: string): Promise<RepositoryResult<null>> {
+      try {
+        await container.item(id, byType ? documentType : id).delete();
+        return { ok: true, value: null };
+      } catch (error) {
+        return isNotFound(error)
+          ? { ok: true, value: null }
+          : fail("unavailable");
+      }
+    },
   };
 }
 
@@ -206,8 +217,15 @@ export function createCosmosServiceRepository(
 
 export const createCosmosPortfolioPhotoRepository = (
   db: CosmosDatabase,
-): PortfolioPhotoRepository =>
-  collection(
-    stored(db, "portfolio", "portfolioPhoto", validatePortfolioPhotoDocument),
-    (a, b) => a.order - b.order || byId(a, b),
+): PortfolioPhotoRepository => {
+  const documents = stored(
+    db,
+    "portfolio",
+    "portfolioPhoto",
+    validatePortfolioPhotoDocument,
   );
+  return {
+    ...collection(documents, (a, b) => a.order - b.order || byId(a, b)),
+    delete: documents.delete,
+  };
+};

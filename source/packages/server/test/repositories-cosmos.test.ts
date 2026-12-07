@@ -35,7 +35,11 @@ function fakeDatabase(failWith?: unknown) {
           return { resource: document && returned(document) };
         },
         delete: async () => {
-          throw new Error("the simple types delete nothing");
+          calls.push({ delete: [container, id, partitionKey] });
+          await fail();
+          if (!stored.delete(`${container}/${id}`)) {
+            throw Object.assign(new Error("gone"), { code: 404 });
+          }
         },
       }),
       items: {
@@ -90,6 +94,22 @@ describe("F-07 AC-005 Cosmos DB repositories pass the contract suites on a fake 
   contracts.serviceContract(on(services));
   contracts.pricingSettingsContract(on(pricingSettings));
   contracts.portfolioPhotoContract(on(photos));
+});
+
+describe("F-10 AC-029 the Cosmos DB photo delete", () => {
+  it("F-10 AC-029 sends a point delete by id in the portfolio container", async () => {
+    const { database, calls } = fakeDatabase();
+    await photos(database).delete("p");
+    expect(calls).toEqual([{ delete: ["portfolio", "p", "p"] }]);
+  });
+
+  it("F-10 AC-029 reports a failed delete as unavailable without its detail", async () => {
+    const { database } = fakeDatabase(new Error("secret detail"));
+    expect(await photos(database).delete("p")).toEqual({
+      ok: false,
+      error: { code: "unavailable", documentType: "portfolioPhoto" },
+    });
+  });
 });
 
 const [service] = samples.services;

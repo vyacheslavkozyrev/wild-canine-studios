@@ -83,8 +83,10 @@ export type PricingSettingsRepository =
   SingletonRepository<PricingSettingsDocument>;
 
 /** Lists by order, then by id. */
-export type PortfolioPhotoRepository =
-  CollectionRepository<PortfolioPhotoDocument>;
+export interface PortfolioPhotoRepository extends CollectionRepository<PortfolioPhotoDocument> {
+  /** Deletes the photo; one that is not stored is not an error (F-10 AC-029). */
+  delete(id: string): Promise<RepositoryResult<null>>;
+}
 
 /**
  * The result of a policy version change: a repository error, or the `core`

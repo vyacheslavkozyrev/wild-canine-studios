@@ -130,5 +130,5 @@ export function failingRead(
     return { services: { ...repository, replaceAll: failed } };
   }
   if (name === "pricingSettings") return { pricingSettings: repository };
-  return { portfolioPhotos: repository };
+  return { portfolioPhotos: { ...repository, delete: failed } };
 }

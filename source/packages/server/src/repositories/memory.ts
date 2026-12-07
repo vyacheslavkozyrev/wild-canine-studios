@@ -35,9 +35,15 @@ function memorySingleton<Doc>(): SingletonRepository<Doc> {
 
 function memoryCollection<Doc extends { readonly id: Id }, Id extends string>(
   compare: (a: Doc, b: Doc) => number,
-): CollectionRepository<Doc, Id> {
+): CollectionRepository<Doc, Id> & {
+  delete(id: Id): Promise<{ ok: true; value: null }>;
+} {
   const stored = new Map<Id, Doc>();
   return {
+    delete: (id) => {
+      stored.delete(id);
+      return succeed(null);
+    },
     get: (id) => succeed(structuredClone(stored.get(id) ?? null)),
     list: () => succeed(structuredClone([...stored.values()].sort(compare))),
     put: (document) => {
