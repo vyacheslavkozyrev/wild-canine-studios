@@ -402,6 +402,7 @@
 .pair {
   display: grid;
   gap: calc(var(--space) * 3);
+  align-items: start; /* Fields keep their own height and line up at the top. */
 }
 
 .descriptionInput {
@@ -413,14 +414,14 @@
 
 /* The native file field: its "Choose file" button is the pill of the legend. */
 .fileInput {
-  padding: 0 calc(var(--space) * 1.5) 0 6px;
-  line-height: 42px;
+  padding: 0 6px; /* The 6 px frame round the 32 px button of screen 11. */
 }
 
 .fileInput::file-selector-button {
   min-height: 32px;
-  margin-right: calc(var(--space) * 1.5);
+  margin: 0 calc(var(--space) * 1.5) 0 0;
   padding: 0 calc(var(--space) * 2);
+  line-height: 1.2;
   border: 1.5px solid var(--bark);
   border-radius: var(--radius-lg);
   background: var(--paper);
