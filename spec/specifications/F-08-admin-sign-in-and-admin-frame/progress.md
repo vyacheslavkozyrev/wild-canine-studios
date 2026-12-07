@@ -9,7 +9,7 @@
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
 | Build    | ✅ Complete | 2026-12-06 | 26 of 26 tasks committed |
-| Verify   | 🔄 In Progress | 2026-12-06 | 46 of 46 auto criteria pass (3785 tests); awaiting the manual checklist (AC-007, AC-022, AC-039; AC-048 blocked on Azure) |
+| Verify   | ✅ Complete | 2026-12-06 | 46 of 46 auto criteria pass (118 files, 3788 tests); manual AC-007, AC-022 (after T026) and AC-039 confirmed by the user; AC-048 deferred by the user until the first Azure deployment |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 

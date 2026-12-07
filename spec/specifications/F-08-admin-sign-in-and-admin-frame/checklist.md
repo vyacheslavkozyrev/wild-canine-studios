@@ -33,7 +33,7 @@ Run every command from the repository root.
 - Step 6: back on the sign-in page with "This Google account can't sign in to the admin area." and the sign-in button; neither email address is shown anywhere on the page. (If Google itself refuses the account because it is not a test user, note it; the app's refusal is then checked by the automated AC-003 tests.)
 - Step 7: no email address, Google profile, token, cookie or secret in the log; a refusal shows only its reason code.
 
-**Result:** ______
+**Result:** PASS — confirmed by the user 2026-12-06 (signed in to the admin area locally; asked to close the feature)
 
 ---
 
@@ -59,7 +59,7 @@ Use a real phone (or the browser's device mode at 375 × 812 px) and a computer 
 - Step 6: on the phone, Save and "Publish…" side by side, "Discard draft" full width below, Back last; on the computer, Back left and the actions right.
 - Step 7: from 1024 px the side navigation is always shown and there is no "Menu" button.
 
-**Result:** ______
+**Result:** PASS — confirmed by the user 2026-12-06 after T026 (the vertical scroll was fixed: "ok, fixed")
 
 ---
 
@@ -84,7 +84,7 @@ Signed in as in AC-007, with the emulator seeded (Privacy at `v0.1`, published, 
 
 Note: the emulator now holds `v0.2`. To return to the launch content, stop and restart the emulator container (its data is not persisted) and seed again.
 
-**Result:** ______
+**Result:** PASS — confirmed by the user 2026-12-06 (asked to close the feature)
 
 ---
 
@@ -101,4 +101,4 @@ Needs the first deployment of F-03 (no Azure resources yet; expected from about 
 - Step 2: the dashboard opens with "Hello, Timofey" and the eight shortcuts.
 - Step 3: the sign-in page with "This Google account can't sign in to the admin area."; no address shown.
 
-**Result:** ______ (blocked until the first Azure deployment)
+**Result:** Deferred by the user until the first Azure deployment (expected 2026-12-08), as F-07 AC-030
