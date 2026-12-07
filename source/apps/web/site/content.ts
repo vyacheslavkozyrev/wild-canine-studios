@@ -3,12 +3,16 @@ import {
   CATALOG_TAG,
   createAdminContentReader,
   createContentReader,
+  createPortfolioImageReader,
+  createPortfolioImageStore,
   pageTag,
   policyTag,
   PORTFOLIO_TAG,
   repositoriesFromEnv,
   STUDIO_TAG,
   type ContentReader,
+  type PortfolioImageResult,
+  type PortfolioImageStore,
   type ReadError,
   type ReadResult,
   type Repositories,
@@ -174,3 +178,32 @@ export const featuredPhotos = cached(
   () => [PORTFOLIO_TAG],
   (r) => r.featuredPhotos(),
 );
+
+let imageStore: PortfolioImageStore | undefined;
+
+/** Reads the photo files from `store` from now on (the tests' in-memory one). */
+export function setPortfolioImageStore(store: PortfolioImageStore): void {
+  imageStore = store;
+}
+
+/**
+ * The bytes of a published photo's web size or thumbnail for its current image
+ * version (F-10 AC-008). The store is built from the environment on the first
+ * read, never at import; a store that cannot be built is `unavailable`.
+ */
+export async function portfolioImage(
+  id: string,
+  size: string,
+  version: string,
+): Promise<PortfolioImageResult> {
+  try {
+    imageStore ??= await createPortfolioImageStore(process.env);
+  } catch {
+    return { ok: false, error: { code: "unavailable" } };
+  }
+  return createPortfolioImageReader(contentRepositories(), imageStore)(
+    id,
+    size,
+    version,
+  );
+}
