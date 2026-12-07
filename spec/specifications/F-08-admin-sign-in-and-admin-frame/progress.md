@@ -9,7 +9,7 @@
 | UX       | ✅ Complete | 2026-12-06 | Approved by the user with Claude's recommendations: 21 screens; usability review (2 major + 4 minor fixed) and visual review (1 major + 9 minor fixed); stories amended (AC-037, AC-050 added) |
 | Plan     | ✅ Complete | 2026-12-06 | Approved by the user; 24 tasks; `next-auth` v4 approved |
 | Build    | ✅ Complete | 2026-12-06 | 25 of 25 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | 🔄 In Progress | 2026-12-06 | 46 of 46 auto criteria pass (3785 tests); awaiting the manual checklist (AC-007, AC-022, AC-039; AC-048 blocked on Azure) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -85,6 +85,65 @@ _Review suggestions intentionally not applied, with the reason._
 
 _Criteria coverage matrix and manual checklist outcome._
 
+Verify run 2026-12-06, `main` at `7bce6e5`: `source/scripts/task-check.sh` exit 0, `PASS — tests: 118 files, 3785 passed` (0 failed, 0 skipped). Test counts below are the passing tests whose name carries `F-08` and the criterion. Paths are relative to `source/`.
+
+| Criterion | Tag | Covering tests (all passed) |
+| --------- | --- | --------------------------- |
+| AC-001 | auto | 11 — `apps/web/test/admin-sign-in.test.tsx` |
+| AC-002 | auto | 22 — `packages/core/test/admin.test.ts`, `apps/web/test/admin-auth-config.test.ts` |
+| AC-003 | auto | 27 — `apps/web/test/admin-auth-config.test.ts`, `admin-sign-in.test.tsx` |
+| AC-004 | auto | 50 — `apps/web/test/admin-guard.test.ts`, `admin-frame.test.tsx`, `admin-sign-in.test.tsx`, `routing.test.ts` |
+| AC-005 | auto | 38 — `apps/web/test/admin-auth-config.test.ts`, `admin-guard.test.ts`, `admin-frame.test.tsx`, `admin-sign-in.test.tsx` |
+| AC-006 | auto | 14 — `apps/web/test/admin-auth-config.test.ts`, `admin-guard.test.ts` |
+| AC-007 | device | checklist |
+| AC-008 | auto | 51 — `apps/web/test/admin-pages-guarded.test.ts`, `admin-guard.test.ts`, `admin-frame.test.tsx` |
+| AC-009 | auto | 14 — `apps/web/test/admin-guard.test.ts`, `api-admin-guarded.test.ts` |
+| AC-010 | auto | 8 — `apps/web/test/admin-guard.test.ts`, `admin-frame.test.tsx` |
+| AC-011 | auto | 7 — `apps/web/test/admin-auth-config.test.ts`, `admin-guard.test.ts`, `scripts/test/infra/base.test.ts` |
+| AC-012 | auto | 26 — `apps/web/test/admin-guard.test.ts`, `admin-messages.test.tsx`, `admin-sign-in.test.tsx`, `sitemap-robots.test.ts` |
+| AC-013 | auto | 26 — `apps/web/test/routing.test.ts`, `next-config.test.ts` |
+| AC-014 | auto | 5 — `apps/web/test/admin-auth-config.test.ts` |
+| AC-015 | auto | 15 — `apps/web/test/admin-frame.test.tsx`, `admin-menu.test.tsx`, `admin-sign-in.test.tsx` |
+| AC-016 | auto | 15 — `apps/web/test/admin-frame.test.tsx`, `admin-menu.test.tsx` |
+| AC-017 | auto | 12 — `apps/web/test/admin-menu.test.tsx` |
+| AC-018 | auto | 11 — `apps/web/test/admin-dashboard.test.tsx` |
+| AC-019 | auto | 20 — `apps/web/test/admin-dashboard.test.tsx`, `admin-frame.test.tsx` |
+| AC-020 | auto | 117 — `apps/web/test/admin-messages.test.tsx`, `admin-frame.test.tsx`, `admin-sign-in.test.tsx` |
+| AC-021 | auto | 14 — `apps/web/test/admin-messages.test.tsx`, `brand.test.ts` |
+| AC-022 | device | checklist (3 supporting tests in `apps/web/test/admin-menu.test.tsx`) |
+| AC-023 | auto | 5 — `apps/web/test/admin-dashboard.test.tsx` |
+| AC-024 | auto | 3 — `apps/web/test/admin-dashboard.test.tsx` |
+| AC-025 | auto | 4 — `apps/web/test/admin-studio.test.tsx` |
+| AC-026 | auto | 1 — `apps/web/test/admin-studio.test.tsx` |
+| AC-027 | auto | 3 — `apps/web/test/admin-studio.test.tsx`, `admin-form.test.tsx`, `api-admin-content.test.ts` |
+| AC-028 | auto | 18 — `apps/web/test/admin-form.test.tsx`, `admin-studio.test.tsx` |
+| AC-029 | auto | 7 — `apps/web/test/admin-form.test.tsx`, `admin-studio.test.tsx`, `admin-page-texts.test.tsx` (band above the save button confirmed in `studio-form.tsx`, T018 deferred note) |
+| AC-030 | auto | 4 — `apps/web/test/admin-page-texts.test.tsx` |
+| AC-031 | auto | 3 — `apps/web/test/admin-page-texts.test.tsx` |
+| AC-032 | auto | 8 — `apps/web/test/admin-page-texts.test.tsx`, `api-admin-content.test.ts` |
+| AC-033 | auto | 6 — `apps/web/test/admin-policies.test.tsx` |
+| AC-034 | auto | 30 — `packages/core/test/policy-versions.test.ts`, `apps/web/test/admin-policies.test.tsx`, `api-admin-policies.test.ts` |
+| AC-035 | auto | 9 — `apps/web/test/admin-draft-editor.test.tsx` |
+| AC-036 | auto | 52 — `packages/core/test/policy-versions.test.ts`, `packages/server/test/repositories-memory.test.ts`, `repositories-cosmos-policies.test.ts`, `content-change.test.ts`, `apps/web/test/admin-publish.test.tsx`, `api-admin-policies.test.ts` |
+| AC-037 | auto | 24 — `packages/server/test/content-change.test.ts`, `apps/web/test/admin-publish.test.tsx`, `api-admin-policies.test.ts` |
+| AC-050 | auto | 20 — `apps/web/test/admin-unsaved.test.tsx`, `admin-studio.test.tsx`, `admin-page-texts.test.tsx`, `admin-draft-editor.test.tsx` |
+| AC-038 | auto | 15 — `apps/web/test/admin-policies.test.tsx`, `admin-publish.test.tsx`, `api-admin-policies.test.ts` |
+| AC-039 | device | checklist |
+| AC-040 | auto | 18 — `packages/server/test/content-admin-read.test.ts` |
+| AC-041 | auto | 43 — `packages/core/test/policy-versions.test.ts`, `packages/server/test/content-change.test.ts`, `repositories-memory.test.ts`, `repositories-cosmos-policies.test.ts` |
+| AC-042 | auto | 13 — `apps/web/test/api-admin-content.test.ts`, `api-admin-policies.test.ts` |
+| AC-043 | auto | 30 — `apps/web/test/api-admin-content.test.ts`, `api-admin-policies.test.ts` |
+| AC-044 | auto | 6 — `apps/web/test/admin-boundaries.test.ts` |
+| AC-045 | auto | 23 — `scripts/test/env-example.test.ts` |
+| AC-046 | auto | 8 — `scripts/test/infra/web.test.ts`, `base.test.ts`, `deploy-workflow.test.ts` |
+| AC-047 | auto | 9 — `scripts/test/infra/runbook.test.ts` |
+| AC-048 | device | checklist (blocked until the first Azure deployment) |
+| AC-049 | auto | 10 — `scripts/test/documents.test.ts` |
+
+Gaps: none. 46 of 46 `[auto]` criteria pass. Scope of `features.md` F-08 is covered (Requirement Coverage table in `stories.md`; every scope item maps to at least one criterion).
+
+Manual checklist (`checklist.md`): AC-007, AC-022, AC-039 pending the user's local run; AC-048 blocked until the first Azure deployment.
+
 ---
 
 ## Amendments
@@ -115,3 +174,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: `plan.md` T020, T021, new T025
 **Reason**: T020 reached the size guard (620 lines, 398 code) with the screen 07 card notes (carried from T018) unbuilt. Its dynamic folder is `[policyId]` (not `[id]`), and the version numbers in its table are not yet links because their pages come in T021.
 **Impact**: new task T025 (Content card notes, about 45 lines) runs after T022, before the `infra` tasks; T021's path uses `[policyId]` and it adds the version links. Build now counts 25 tasks.
+
+### Amendment — 2026-12-06 (Verify)
+**Changed**: `plan.md` new T026
+**Reason**: at the manual checklist the user reported that each admin section's content area takes more vertical space than the window, so the page scrolls vertically even when the content is short; it should take the available space only (AC-022).
+**Impact**: T026 fixes the frame's height; Verify re-runs the AC-022 check afterwards.
