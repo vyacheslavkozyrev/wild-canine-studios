@@ -110,10 +110,8 @@ Every automated test names the feature and criterion it covers (`F-11 AC-003`).
 
 #### Acceptance Criteria
 
-- [ ] AC-015 `[auto]`: Each row of the list has "Move up" and "Move down" buttons with accessible names that include the service's name ("Move Gotcha Day up"); the first row has no "Move up" and the last no "Move down". Pressing one swaps the service with its neighbour, saves the new order through the admin route (sort orders 1, 2, 3… for all services at once), shows "Order saved. The site shows the change now.", and keeps focus on the moved row's button in its new place. The home and services pages list the active services in the new order on their next request.
+- [ ] AC-015 `[auto]`: Each row of the list has "Move up" and "Move down" buttons with accessible names that include the service's name ("Move Gotcha Day up"); the first row has no "Move up" and the last no "Move down". Pressing one swaps the service with its neighbour, saves the new order through the admin route (sort orders 1, 2, 3… for all services at once), shows "Order saved. The site shows the change now.", and keeps focus on the moved row's button in its new place. Saving the order updates only the list: values typed in the Prices and delivery form stay. While the order is saving, every Move button is inactive (`aria-disabled="true"`, focus kept) until the save answers. The home and services pages list the active services in the new order on their next request.
 - [ ] AC-016 `[auto]`: When saving the order fails, the list goes back to the stored order and shows "Couldn't save the order. Please try again."; the order change function refuses a list that is not exactly the stored service ids (`invalid_order`) and stores nothing.
-
----
 
 ### US-006: Deposit, extra photo price and delivery time
 
@@ -162,6 +160,20 @@ Every automated test names the feature and criterion it covers (`F-11 AC-003`).
 
 ---
 
+### US-009: Not losing typed changes
+
+**As a** photographer
+**I want to** be warned before I leave a form with changes I haven't saved
+**So that** I don't lose a price or a description by accident
+
+**Requirements:** F-11 services, deposit, extra photo price, delivery time; D7 (as F-08 AC-050)
+
+#### Acceptance Criteria
+
+- [ ] AC-025 `[auto]`: In the service form, the add form and the Prices and delivery form, leaving with unsaved edits — through "← Services", a navigation entry, "View site", "Sign out", or a service's name link in the list — first asks "Leave without saving? Your changes will be lost." with "Leave" and "Stay"; "Stay" keeps the page and the typed values, "Leave" goes on; with no unsaved edits nothing is asked; closing or reloading the tab with unsaved edits triggers the browser's own leave prompt (`beforeunload`). (Added at UX approval.)
+
+---
+
 ## Requirement Coverage
 
 | Requirement | Covered by |
@@ -178,4 +190,5 @@ Every automated test names the feature and criterion it covers (`F-11 AC-003`).
 | F-11 a change never alters a booking or order already priced | AC-001, AC-002, AC-003 |
 | F-11 changes through server change functions and admin routes | AC-006, AC-011, AC-020, AC-021, AC-022, AC-023 |
 | F-11 changes live without a deploy | AC-008, AC-015, AC-018, AC-024 |
+| F-11 forms keep typed changes (UX approval) | AC-015, AC-025 |
 | F-07 T012 deferred `saveService` error path | AC-011 |
