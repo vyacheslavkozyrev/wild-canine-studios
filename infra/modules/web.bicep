@@ -28,6 +28,9 @@ param cosmosEndpoint string
 @description('Name of the Cosmos DB database.')
 param cosmosDatabase string
 
+@description('Blob endpoint of the photo storage account (F-10): the portfolio container, read and written with the web identity.')
+param portfolioBlobEndpoint string
+
 @description('Apex domain of the site; www is bound beside it.')
 param domain string
 
@@ -155,6 +158,8 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployed) {
             { name: 'AUTH_SECRET', secretRef: 'auth-secret' }
             { name: 'AUTH_GOOGLE_SECRET', secretRef: 'auth-google-secret' }
             { name: 'AUTH_URL', value: siteUrl }
+            // Portfolio images (F-10 AC-037): Blob Storage with the managed identity, no key.
+            { name: 'PORTFOLIO_BLOB_ENDPOINT', value: portfolioBlobEndpoint }
           ]
           probes: [
             for type in ['Liveness', 'Readiness']: {

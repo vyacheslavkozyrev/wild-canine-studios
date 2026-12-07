@@ -50,6 +50,10 @@ The templates need things done in this order. A resource that is missing a step 
    (cd source && COSMOS_AUTH=azure-cli COSMOS_KEY= COSMOS_ENDPOINT="$endpoint" \
      COSMOS_DATABASE="$database" npm run seed -w @wcs/server)
    ```
+   The seed also stores the six launch photos (F-10) in the `portfolio` blob container of the photo storage account, so it needs `PORTFOLIO_BLOB_ENDPOINT` (or, for a local run, `PORTFOLIO_IMAGE_DIR`) beside the Cosmos settings, and your account needs the role Storage Blob Data Contributor on the storage account for the length of the run (remove it afterwards). The image store follows the same sign-in as the database: with `COSMOS_AUTH=azure-cli` it uses your Azure CLI account (no `AZURE_CLIENT_ID` needed); without it, the app's managed identity. Add to the command above:
+   ```
+   PORTFOLIO_BLOB_ENDPOINT=$(az deployment group show -g <rg> -n main --query properties.outputs.storageBlobEndpoint.value -o tsv)
+   ```
    A new role can take a few minutes to apply. `COSMOS_KEY=` blanks an emulator key in `source/apps/web/.env.local`, which the script refuses beside `COSMOS_AUTH`. The script prints the counts per document type. Then open the home, contact and one policy page of the live site and check they show the content. Remove your role when you are done:
    ```
    for id in $(az cosmosdb sql role assignment list -g <rg> -a "$account" \
@@ -57,6 +61,8 @@ The templates need things done in this order. A resource that is missing a step 
      az cosmosdb sql role assignment delete -g <rg> -a "$account" --yes --role-assignment-id "$id"
    done
    ```
+
+**Portfolio images (F-10).** The `portfolio` blob container of the photo storage account is private and holds the processed portfolio photos (`<id>/<version>/web.jpg` and `thumb.jpg`). The web app reads and writes it with its own identity (Storage Blob Data Contributor), and serves the photos through the site's image route, so no storage address reaches a page. The web Container App gets the account's blob endpoint (the `storageBlobEndpoint` output) as the setting `PORTFOLIO_BLOB_ENDPOINT`; without it the portfolio has no image store and the app reports the missing variable. Locally, `PORTFOLIO_IMAGE_DIR` (a folder) is used instead.
 
 **Recreating the resource group.** The Key Vault name is derived from the resource group, so it is the same for every group with the same name. Purge protection is on. After you delete the group, the vault stays soft-deleted for 90 days, and its name cannot be used. After you create the group again (step 1) and before you deploy into it, recover the vault, which keeps its secrets:
 ```

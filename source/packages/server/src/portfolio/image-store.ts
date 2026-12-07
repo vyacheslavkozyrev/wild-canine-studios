@@ -85,8 +85,11 @@ export async function createPortfolioImageStore(
     return text === undefined || text === "" ? undefined : text;
   };
   if (value("PORTFOLIO_BLOB_ENDPOINT") !== undefined) {
-    const clientId = value("AZURE_CLIENT_ID");
-    if (clientId === undefined) {
+    // The same opt-in as the Cosmos DB sign-in: a laptop seeds with the Azure
+    // CLI account; the app in Azure uses its managed identity.
+    const cli = value("COSMOS_AUTH") === "azure-cli";
+    const clientId = cli ? undefined : value("AZURE_CLIENT_ID");
+    if (!cli && clientId === undefined) {
       throw new Error("AZURE_CLIENT_ID is not set");
     }
     const endpoint = value("PORTFOLIO_BLOB_ENDPOINT") as string;

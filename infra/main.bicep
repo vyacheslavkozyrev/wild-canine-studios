@@ -118,6 +118,7 @@ module web 'modules/web.bicep' = {
     identityClientId: identities.outputs.webClientId
     cosmosEndpoint: cosmos.outputs.endpoint
     cosmosDatabase: cosmos.outputs.databaseName
+    portfolioBlobEndpoint: storage.outputs.blobEndpoint
     registryLoginServer: registry.outputs.registryLoginServer
     vaultUri: keyVault.outputs.vaultUri
     domain: domain

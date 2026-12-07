@@ -308,6 +308,20 @@ describe("F-08 admin sign-in settings", () => {
       { name: "AUTH_SECRET", secretRef: "auth-secret" },
       { name: "AUTH_GOOGLE_SECRET", secretRef: "auth-google-secret" },
       { name: "AUTH_URL", value: siteUrl },
+      {
+        name: "PORTFOLIO_BLOB_ENDPOINT",
+        value: "[parameters('portfolioBlobEndpoint')]",
+      },
     ]);
+  });
+
+  it("F-10 AC-037 the app gets the storage account's blob endpoint, no key or connection string", () => {
+    expect(passed["portfolioBlobEndpoint"]?.value).toBe(
+      "[reference(resourceId('Microsoft.Resources/deployments', 'storage'), '2025-04-01').outputs.blobEndpoint.value]",
+    );
+    expect(JSON.stringify(nested)).not.toContain("AccountKey");
+    expect(JSON.stringify(nested)).not.toContain(
+      "listKeys(resourceId('Microsoft.Storage",
+    );
   });
 });

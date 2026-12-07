@@ -100,6 +100,14 @@ describe("F-10 AC-037 blob image store factory", () => {
     expect(typeof store.save).toBe("function");
   });
 
+  it("F-10 AC-037 builds the Blob store with the Azure CLI sign-in when COSMOS_AUTH opts in, no client id needed", async () => {
+    const store = await createPortfolioImageStore({
+      PORTFOLIO_BLOB_ENDPOINT: ADDRESS,
+      COSMOS_AUTH: "azure-cli",
+    });
+    expect(typeof store.save).toBe("function");
+  });
+
   it("F-10 AC-037 names the variable that is missing or invalid", async () => {
     await expect(
       createPortfolioImageStore({ PORTFOLIO_BLOB_ENDPOINT: ADDRESS }),

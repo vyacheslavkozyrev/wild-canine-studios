@@ -1,5 +1,5 @@
 import { BlobServiceClient } from "@azure/storage-blob";
-import { ManagedIdentityCredential } from "@azure/identity";
+import { AzureCliCredential, ManagedIdentityCredential } from "@azure/identity";
 import {
   failed,
   IMAGE_KINDS,
@@ -72,14 +72,20 @@ export function createBlobImageStore(
   };
 }
 
-/** Connects to the account at `endpoint` with the web app's managed identity. */
+/**
+ * Connects to the account at `endpoint` with the web app's managed identity
+ * (`clientId`), or, when `clientId` is undefined, with the Azure CLI sign-in
+ * (the seed run from a laptop, `COSMOS_AUTH=azure-cli`).
+ */
 export function createBlobImageStoreFromEndpoint(
   endpoint: string,
-  clientId: string,
+  clientId: string | undefined,
 ): PortfolioImageStore {
   const service = new BlobServiceClient(
     endpoint,
-    new ManagedIdentityCredential({ clientId }),
+    clientId === undefined
+      ? new AzureCliCredential()
+      : new ManagedIdentityCredential({ clientId }),
   );
   const client = service.getContainerClient(PORTFOLIO_CONTAINER);
   return createBlobImageStore({
