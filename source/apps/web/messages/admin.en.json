@@ -190,7 +190,8 @@
         "description": "Description",
         "filters": "Filters",
         "status": "Status",
-        "source": "Source"
+        "source": "Source",
+        "order": "Order"
       },
       "caption": "Caption: {caption}",
       "filters": {
@@ -204,6 +205,14 @@
         "unpublished": "Not published"
       },
       "bestPhoto": "Best photo",
+      "move": {
+        "up": "Move up",
+        "down": "Move down",
+        "upLabel": "Move photo {name} up",
+        "downLabel": "Move photo {name} down"
+      },
+      "orderSaved": "Order saved. The site shows the change now.",
+      "orderFailed": "Couldn't save the order. Please try again.",
       "source": {
         "direct": "Uploaded directly",
         "session": "From a session",

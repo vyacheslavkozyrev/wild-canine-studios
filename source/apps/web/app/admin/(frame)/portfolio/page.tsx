@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdminPage } from "../../../../auth/guard";
 import { MessageBand } from "../../../../components/admin/form/message-band";
-import { PortfolioList } from "../../../../components/admin/portfolio/portfolio-list";
+import { PortfolioOrder } from "../../../../components/admin/portfolio/portfolio-order";
 import styles from "../../../../components/admin/portfolio/portfolio.module.css";
 import { adminTranslator } from "../../../../i18n/admin";
 import {
@@ -73,7 +73,7 @@ export default async function PortfolioPage() {
   return (
     <>
       {header}
-      <PortfolioList photos={photos} labelledBy={TITLE_ID} />
+      <PortfolioOrder photos={photos} labelledBy={TITLE_ID} />
     </>
   );
 }

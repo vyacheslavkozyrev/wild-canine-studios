@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { adminSections } from "../admin/sections";
 import PortfolioPage, * as portfolioPage from "../app/admin/(frame)/portfolio/page";
-import { PortfolioList } from "../components/admin/portfolio/portfolio-list";
+import { PortfolioOrder } from "../components/admin/portfolio/portfolio-order";
 import { ADMIN_LOCALE, adminMessages, adminTranslator } from "../i18n/admin";
 import { setContentRepositories } from "../site/content";
 import {
@@ -119,8 +119,8 @@ describe("F-10 AC-018 the photos list", () => {
       [...table.querySelectorAll("thead th")].map((cell) => cell.textContent),
     ).toEqual(Object.values(texts.Portfolio.columns));
     expect(rows()).toEqual([
-      " | Photo aCaption: Autumn light | Dogs, Gotcha Day | PublishedBest photo | Uploaded directly /admin/portfolio/a",
-      " | Photo b | Pets with People, Holiday | Not published | From a sessionRelease not found /admin/portfolio/b",
+      " | Photo aCaption: Autumn light | Dogs, Gotcha Day | PublishedBest photo | Uploaded directly | Move down /admin/portfolio/a",
+      " | Photo b | Pets with People, Holiday | Not published | From a sessionRelease not found | Move up /admin/portfolio/b",
     ]);
     expect(portfolioPage.metadata.title).toBe(
       t("Metadata.title", { page: texts.Sections.portfolio }),
@@ -143,7 +143,7 @@ describe("F-10 AC-018 the photos list", () => {
     (choice, shown) => {
       render(
         wrap(
-          <PortfolioList
+          <PortfolioOrder
             labelledBy="x"
             photos={[
               {

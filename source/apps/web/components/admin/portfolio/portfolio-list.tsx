@@ -8,17 +8,47 @@ import styles from "./portfolio.module.css";
 
 // The photos, published or not, in order (F-10 AC-018, screens 07 and 18): a
 // table from 1024 px, each row a card below; the description opens the
-// photo's page. The Move buttons are added by `portfolio-order.tsx`.
+// photo's page; the Move buttons move it one place (AC-019). Rendered by
+// `PortfolioOrder`, which holds the order.
+
+export type MoveDirection = "up" | "down";
+
+/** The id of a photo's Move button, for the focus after a move. */
+export const moveButtonId = (id: string, direction: MoveDirection) =>
+  `move-${id}-${direction}`;
 
 export function PortfolioList({
   photos,
   labelledBy,
+  saving,
+  onMove,
 }: {
   photos: readonly AdminPortfolioPhoto[];
   /** The id of the heading that names the list. */
   labelledBy: string;
+  /** While the order is saving, every Move button is inactive. */
+  saving: boolean;
+  onMove: (index: number, direction: MoveDirection) => void;
 }) {
   const t = useTranslations("Admin.Portfolio");
+  const moveButton = (
+    { photo }: AdminPortfolioPhoto,
+    index: number,
+    direction: MoveDirection,
+  ) => (
+    <button
+      type="button"
+      id={moveButtonId(photo.id, direction)}
+      className={`${styles.move} ${direction === "up" ? styles.moveUp : styles.moveDown}`}
+      aria-label={t(`move.${direction}Label`, { name: photo.description.en })}
+      aria-disabled={saving ? "true" : undefined}
+      onClick={() => {
+        if (!saving) onMove(index, direction);
+      }}
+    >
+      {t(`move.${direction}`)}
+    </button>
+  );
   return (
     <table className={styles.table} aria-labelledby={labelledBy}>
       <thead>
@@ -28,10 +58,12 @@ export function PortfolioList({
           <th scope="col">{t("columns.filters")}</th>
           <th scope="col">{t("columns.status")}</th>
           <th scope="col">{t("columns.source")}</th>
+          <th scope="col">{t("columns.order")}</th>
         </tr>
       </thead>
       <tbody>
-        {photos.map(({ photo, source }) => {
+        {photos.map((entry, index) => {
+          const { photo, source } = entry;
           const { width, height } = photoImageSize(photo, "thumb");
           const caption = photo.caption.en.trim();
           return (
@@ -89,6 +121,12 @@ export function PortfolioList({
                     </span>
                   </>
                 )}
+              </td>
+              <td className={styles.order}>
+                {index > 0 ? moveButton(entry, index, "up") : null}
+                {index < photos.length - 1
+                  ? moveButton(entry, index, "down")
+                  : null}
               </td>
             </tr>
           );

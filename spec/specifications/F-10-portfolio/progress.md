@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 38 criteria (35 auto, 3 device); decisions D1–D9; AC-037 (Azure) waits for the first deployment |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user: 19 screens; usability review (2 minor fixed) and visual review (3 major + 3 minor fixed); fixed filter list kept, managed filters become F-31 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 22 tasks; `sharp` approved |
-| Build    | 🔄 In Progress |      | 16 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 17 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -41,6 +41,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T014 | The larger view | 1 suggestion fixed | 139 files, 4304 passed |
 | T015 | Admin portfolio routes | 1 warning fixed | 140 files, 4322 passed |
 | T016 | Admin portfolio list and the admin image route | 0 findings | 142 files, 4353 passed |
+| T017 | Move up and Move down in the admin list | 0 findings | 143 files, 4362 passed |
 
 ---
 
