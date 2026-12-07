@@ -6,9 +6,15 @@ import {
   type PageTextId,
   type PolicyId,
   type PolicyVersionDocument,
+  type PortfolioPhotoDocument,
   type PricingSettingsDocument,
+  type ReleaseChoices,
   type ServiceDocument,
 } from "@wcs/core";
+import {
+  noReleaseReader,
+  type ReleaseChoiceReader,
+} from "../portfolio/release-reader";
 import type { Repositories } from "../repositories/types";
 import { fail, guarded, required, type ReadResult } from "./read-result";
 
@@ -32,6 +38,17 @@ export interface PageTextOverview {
   readonly updatedAt: DocumentTime;
 }
 
+/** Where a portfolio photo came from (F-10 AC-018). */
+export type PortfolioPhotoSource =
+  | { readonly kind: "direct" }
+  | { readonly kind: "session"; readonly release: ReleaseChoices | null };
+
+/** A portfolio photo as the admin list shows it. */
+export interface AdminPortfolioPhoto {
+  readonly photo: PortfolioPhotoDocument;
+  readonly source: PortfolioPhotoSource;
+}
+
 export interface AdminContentReader {
   /** Every version of one policy, drafts included, newest first. */
   policyVersions(
@@ -45,6 +62,8 @@ export interface AdminContentReader {
   services(): Promise<ReadResult<readonly ServiceDocument[]>>;
   /** The pricing settings as stored now (F-11 AC-017). */
   pricingSettings(): Promise<ReadResult<PricingSettingsDocument>>;
+  /** Every photo, published or not, in order, with its source (F-10 AC-018). */
+  portfolioPhotos(): Promise<ReadResult<readonly AdminPortfolioPhoto[]>>;
 }
 
 /** The published and the draft version of one policy's versions. */
@@ -71,6 +90,7 @@ function overview(
 
 export function createAdminContentReader(
   repositories: Repositories,
+  releaseReader: ReleaseChoiceReader = noReleaseReader,
 ): AdminContentReader {
   const { policyVersions, pageTexts, services, pricingSettings } = repositories;
 
@@ -114,5 +134,31 @@ export function createAdminContentReader(
     services: () => guarded("service", () => services.list()),
     pricingSettings: () =>
       required("pricingSettings", () => pricingSettings.get()),
+    // The repository lists by order, then by id.
+    portfolioPhotos: async () => {
+      const stored = await guarded("portfolioPhoto", () =>
+        repositories.portfolioPhotos.list(),
+      );
+      if (!stored.ok) return stored;
+      try {
+        const photos: AdminPortfolioPhoto[] = [];
+        for (const photo of stored.value) {
+          if (photo.sourceBookingId === undefined) {
+            photos.push({ photo, source: { kind: "direct" } });
+            continue;
+          }
+          const release = await releaseReader.releaseChoices(
+            photo.sourceBookingId,
+          );
+          photos.push({
+            photo,
+            source: { kind: "session", release: release ?? null },
+          });
+        }
+        return { ok: true, value: photos };
+      } catch {
+        return fail("unavailable", "portfolioPhoto");
+      }
+    },
   };
 }

@@ -17,6 +17,7 @@ export const ERROR_CODES = [
   "last_active_service",
   "invalid_order",
   "availability_fixed",
+  "field_fixed",
   "service_id_taken",
   "service_inactive",
   "holiday_slot_required",

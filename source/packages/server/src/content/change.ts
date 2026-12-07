@@ -2,6 +2,7 @@ import {
   PRICING_SETTINGS_ID,
   STUDIO_SETTINGS_ID,
   checkCatalog,
+  checkPortfolioOrder,
   err,
   reorderServices,
   serviceIdFromName,
@@ -71,6 +72,15 @@ export type PricesAndDeliveryInput = Pick<
   PricingSettingsDocument,
   "depositCents" | "extraPhotoCents" | "deliveryDays"
 >;
+
+/** What a stored photo's save cannot change (F-10 AC-031). */
+const FIXED_PHOTO_FIELDS = [
+  "imageVersion",
+  "width",
+  "height",
+  "sourceBookingId",
+  "order",
+] as const;
 
 /** Writes the document only when `core` accepted it. */
 const put = async <Doc>(
@@ -335,19 +345,96 @@ export function createContentChanges(
           now,
         );
       }),
+    /**
+     * Saves a photo's texts, filters and flags (F-10 AC-031). A stored photo's
+     * image version, size, source and order are fixed (`field_fixed`): the
+     * image changes only by a new upload, the order by `savePortfolioOrder`.
+     * An id not stored yet creates the photo, as the seed does.
+     */
     savePortfolioPhoto: (
       input: ChangeInput<PortfolioPhotoDocument>,
       now: DocumentTime,
     ) =>
-      change("portfolioPhoto", [PORTFOLIO_TAG], () =>
-        put(
-          validatePortfolioPhotoDocument({
+      change<PortfolioPhotoDocument>(
+        "portfolioPhoto",
+        [PORTFOLIO_TAG],
+        async () => {
+          const checked = validatePortfolioPhotoDocument({
             ...input,
             type: "portfolioPhoto",
             updatedAt: now,
-          }),
-          repositories.portfolioPhotos,
-        ),
+          });
+          if (!checked.ok) return checked;
+          const previous = await repositories.portfolioPhotos.get(input.id);
+          if (!previous.ok) return previous;
+          const fixed =
+            previous.value &&
+            FIXED_PHOTO_FIELDS.find(
+              (field) => previous.value?.[field] !== checked.value[field],
+            );
+          if (fixed) return err("field_fixed", [fixed]);
+          return repositories.portfolioPhotos.put(checked.value);
+        },
+      ),
+    /**
+     * Saves the order of the photos (F-10 AC-019, AC-031): `ids` must be
+     * exactly the stored ids, each once (`invalid_order`); the orders become
+     * 1, 2, 3… and the photos whose order changed are written. When a write
+     * fails the ones already written are put back. Answers the photos in
+     * their new order.
+     */
+    savePortfolioOrder: (ids: readonly Id[], now: DocumentTime) =>
+      change<readonly PortfolioPhotoDocument[]>(
+        "portfolioPhoto",
+        [PORTFOLIO_TAG],
+        async () => {
+          const stored = await repositories.portfolioPhotos.list();
+          if (!stored.ok) return stored;
+          const orders = checkPortfolioOrder(
+            ids,
+            stored.value.map((photo) => photo.id),
+          );
+          if (!orders.ok) return orders;
+          const byId = new Map(stored.value.map((photo) => [photo.id, photo]));
+          const ordered: PortfolioPhotoDocument[] = [];
+          const written: PortfolioPhotoDocument[] = [];
+          // Best effort: a put that fails does not stop the others.
+          const putBack = async () => {
+            for (const moved of written) {
+              const before = byId.get(moved.id);
+              if (!before) continue;
+              try {
+                await repositories.portfolioPhotos.put(before);
+              } catch {
+                // The save already reports its own failure.
+              }
+            }
+          };
+          for (const { id, order } of orders.value) {
+            const photo = byId.get(id);
+            // `checkPortfolioOrder` accepted only the stored ids.
+            if (photo === undefined) return err("invalid_order", ["ids"]);
+            if (photo.order === order) {
+              ordered.push(photo);
+              continue;
+            }
+            const moved = { ...photo, order, updatedAt: now };
+            let result: ChangeResult<PortfolioPhotoDocument>;
+            try {
+              result = await repositories.portfolioPhotos.put(moved);
+            } catch (thrown) {
+              await putBack();
+              throw thrown;
+            }
+            if (!result.ok) {
+              await putBack();
+              return result;
+            }
+            ordered.push(moved);
+            written.push(moved);
+          }
+          return { ok: true, value: ordered };
+        },
       ),
   };
 }

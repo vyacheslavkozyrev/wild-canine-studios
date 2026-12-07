@@ -1,5 +1,7 @@
 import {
   currentPolicyVersion,
+  publishedPhotos,
+  type PortfolioFilterChoice,
   type PageTextDocument,
   type PageTextId,
   type PolicyId,
@@ -43,6 +45,10 @@ export interface ContentReader {
   pricingSettings(): Promise<ReadResult<PricingSettingsDocument>>;
   /** The published best photos, in their order (the home page's). */
   featuredPhotos(): Promise<ReadResult<readonly PortfolioPhotoDocument[]>>;
+  /** The published photos in order, of one filter or all (F-10 AC-010). */
+  portfolioPhotos(
+    filter?: PortfolioFilterChoice,
+  ): Promise<ReadResult<readonly PortfolioPhotoDocument[]>>;
   /**
    * The version a signature records (F-15): the current published version of
    * the policy, one for both languages.
@@ -100,6 +106,13 @@ export function createContentReader(repositories: Repositories): ContentReader {
         ok: true,
         value: result.value.filter((p) => p.published && p.bestPhoto),
       };
+    },
+    portfolioPhotos: async (filter = "all") => {
+      const result = await guarded("portfolioPhoto", () =>
+        repositories.portfolioPhotos.list(),
+      );
+      if (!result.ok) return result;
+      return { ok: true, value: publishedPhotos(result.value, filter) };
     },
     policyVersionForSignature: async (id) => {
       const result = await currentPolicy(id);

@@ -11,3 +11,4 @@ export { seedContent } from "./seed/seed";
 export * from "./portfolio/image-store";
 export * from "./portfolio/image-store-folder";
 export * from "./portfolio/image-store-blob";
+export * from "./portfolio/release-reader";
