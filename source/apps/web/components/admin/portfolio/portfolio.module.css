@@ -508,3 +508,42 @@
     order: 0;
   }
 }
+
+/* The edit page's details (F-10 screens 15 and 16): preview, source, size. */
+.details {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.detailLabel {
+  margin: 0 0 var(--space);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.preview {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 320px; /* The preview of screens 15 and 16. */
+  width: auto;
+  border-radius: var(--radius);
+}
+
+.detailText {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.detailNote {
+  margin: var(--space) 0 0;
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}
+
+.bestNote {
+  margin: 0 0 var(--space) calc(22px + var(--space) * 1.5);
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}

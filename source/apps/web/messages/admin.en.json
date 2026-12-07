@@ -185,6 +185,16 @@
     "Portfolio": {
       "lead": "The photos on the public portfolio and the home page, in the order the site shows them.",
       "add": "Add a photo",
+      "edit": "Edit photo",
+      "addedPublished": "Photo added. The site shows the change now.",
+      "addedUnpublished": "Photo added. It is not published yet.",
+      "details": {
+        "photo": "Photo",
+        "source": "Source",
+        "image": "Image",
+        "size": "Web size {width} × {height} px. Only this copy is stored.",
+        "replace": "To use a different image, delete this photo and add a new one."
+      },
       "columns": {
         "photo": "Photo",
         "description": "Description",
@@ -246,6 +256,7 @@
         "create": "Add photo",
         "uploading": "Uploading…",
         "back": "← Portfolio",
+        "bestNote": "Shown on the home page once it is published.",
         "missing": {
           "file": "Choose a photo.",
           "descriptionEn": "Enter the English description.",

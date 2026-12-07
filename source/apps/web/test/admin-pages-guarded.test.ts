@@ -39,7 +39,8 @@ const segmentValues: Readonly<Record<string, readonly string[]>> = {
   "[pageId]": PAGE_TEXT_IDS,
   "[policyId]": POLICY_IDS,
   "[version]": ["v0.1"],
-  "[id]": LAUNCH_SERVICES.map((service) => service.id),
+  // The services' ids and a portfolio photo's.
+  "[id]": [...LAUNCH_SERVICES.map((service) => service.id), "a-photo-id"],
 };
 
 /** Each address of a page file with its `params`; a route group `(name)`

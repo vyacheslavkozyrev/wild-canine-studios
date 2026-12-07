@@ -4,6 +4,7 @@ import type { PortfolioPhotoDocument, PortfolioPhotoFilter } from "@wcs/core";
 import { PORTFOLIO_FILTERS } from "@wcs/core";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { ErrorSummary } from "../form/error-summary";
 import { AdminField, fieldId } from "../form/field";
@@ -114,11 +115,17 @@ const isDirty = (values: Values, saved: Values, file: File | null) =>
 export function PhotoForm({
   photo,
   onSaved,
+  added = false,
+  details,
 }: {
   /** The stored photo to edit; none adds a photo. */
   photo?: PortfolioPhotoDocument;
   /** Called with the saved photo; the add form opens its page. */
   onSaved?: (photo: PortfolioPhotoDocument) => void;
+  /** The photo's page was opened right after adding it (`?added=1`). */
+  added?: boolean;
+  /** What the edit page shows above the fields: preview, source, size. */
+  details?: ReactNode;
 }) {
   const t = useTranslations("Admin");
   const router = useRouter();
@@ -272,6 +279,18 @@ export function PhotoForm({
   };
 
   const name = adding ? t("Portfolio.add") : (photo?.description.en ?? "");
+  const title = adding ? name : t("Portfolio.edit");
+  // The band of the last thing done: a save, else the add that opened the page.
+  const band =
+    saving.state === "saved" && !adding
+      ? t("Form.saved")
+      : added && !adding && saving.state === "idle"
+        ? t(
+            photo?.published === true
+              ? "Portfolio.addedPublished"
+              : "Portfolio.addedUnpublished",
+          )
+        : null;
   return (
     <>
       <nav aria-label={t("Portfolio.breadcrumb")} className={styles.breadcrumb}>
@@ -279,7 +298,7 @@ export function PhotoForm({
         <span aria-hidden="true">›</span>
         <span aria-current="page">{name}</span>
       </nav>
-      <h1 className={styles.title}>{name}</h1>
+      <h1 className={styles.title}>{title}</h1>
       <form
         className={styles.photoForm}
         aria-label={name}
@@ -289,6 +308,10 @@ export function PhotoForm({
           submit();
         }}
       >
+        {band === null ? null : (
+          <MessageBand tone="success">{band}</MessageBand>
+        )}
+        {details}
         <ErrorSummary
           labels={FIELDS.filter((field) => messages[field] !== undefined).map(
             label,
@@ -365,6 +388,9 @@ export function PhotoForm({
         <div className={styles.flags}>
           {flag("published")}
           {flag("bestPhoto")}
+          {values.bestPhoto && !values.published ? (
+            <p className={styles.bestNote}>{t("Portfolio.form.bestNote")}</p>
+          ) : null}
         </div>
         {saving.formError === null ? null : (
           <MessageBand tone="error">{saving.formError}</MessageBand>
