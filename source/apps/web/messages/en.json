@@ -125,6 +125,21 @@
     "printsQuote": "Ask for a prints quote",
     "printsSubject": "Prints quote"
   },
+  "Portfolio": {
+    "eyebrow": "Portfolio",
+    "title": "Portfolio",
+    "lead": "Real sessions with dogs and their people, around Buffalo Grove.",
+    "filtersLabel": "Filter photos",
+    "filterAll": "All",
+    "filterDogs": "Dogs",
+    "filterPetsWithPeople": "Pets with People",
+    "filterHoliday": "Holiday",
+    "filterGotchaDay": "Gotcha Day",
+    "noMatch": "No photos here yet.",
+    "seeAll": "See all photos",
+    "comingSoon": "Photos are coming soon.",
+    "book": "Book a session"
+  },
   "Prose": {
     "placeholderTag": "Placeholder"
   },

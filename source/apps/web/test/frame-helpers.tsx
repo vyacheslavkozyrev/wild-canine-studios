@@ -41,7 +41,11 @@ type RouteMetadata = (props: { params: Params }) => Promise<Metadata>;
 
 const routes: Record<string, [Route, RouteMetadata]> = {
   home: [HomePage, homeMetadata],
-  portfolio: [PortfolioPage, portfolioMetadata],
+  portfolio: [
+    ({ params }) =>
+      PortfolioPage({ params, searchParams: Promise.resolve({}) }),
+    portfolioMetadata,
+  ],
   services: [ServicesPage, servicesMetadata],
   about: [AboutPage, aboutMetadata],
   reviews: [ReviewsPage, reviewsMetadata],

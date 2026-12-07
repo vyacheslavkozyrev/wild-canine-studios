@@ -1,25 +1,45 @@
+import { parseFilter } from "@wcs/core";
 import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import { StubPage } from "../../../components/stub-page";
+import { Portfolio } from "../../../components/portfolio/portfolio";
+import { routing } from "../../../i18n/routing";
+import { portfolioPhotos } from "../../../site/content";
 import { pageMetadata } from "../../../site/metadata";
 import { pageById } from "../../../site/pages";
 
-// The Portfolio page: a stub until F-10 builds it (F-05 D1).
 const page = pageById("portfolio");
 
 interface PortfolioProps {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ filter?: string | string[] }>;
 }
 
 export async function generateMetadata({
   params,
-}: PortfolioProps): Promise<Metadata> {
+}: Pick<PortfolioProps, "params">): Promise<Metadata> {
   const { locale } = await params;
   return pageMetadata(page, locale);
 }
 
-export default async function PortfolioPage({ params }: PortfolioProps) {
-  const { locale } = await params;
+// The Portfolio page (F-10 AC-010 to AC-014): the published photos read from
+// the database in their order, narrowed by `?filter=`; a failed read throws
+// and the site's error page answers (500).
+export default async function PortfolioPage({
+  params,
+  searchParams,
+}: PortfolioProps) {
+  const [{ locale }, { filter }] = await Promise.all([params, searchParams]);
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
   setRequestLocale(locale);
-  return <StubPage page={page} />;
+  const photos = await portfolioPhotos();
+  return (
+    <Portfolio
+      photos={photos}
+      filter={parseFilter(Array.isArray(filter) ? filter[0] : filter)}
+    />
+  );
 }

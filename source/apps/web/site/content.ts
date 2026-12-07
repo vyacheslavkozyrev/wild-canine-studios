@@ -179,6 +179,13 @@ export const featuredPhotos = cached(
   (r) => r.featuredPhotos(),
 );
 
+/** The published photos in order (F-10 AC-010); the page filters them. */
+export const portfolioPhotos = cached(
+  "portfolioPhotos",
+  () => [PORTFOLIO_TAG],
+  (r) => r.portfolioPhotos(),
+);
+
 let imageStore: PortfolioImageStore | undefined;
 
 /** Reads the photo files from `store` from now on (the tests' in-memory one). */

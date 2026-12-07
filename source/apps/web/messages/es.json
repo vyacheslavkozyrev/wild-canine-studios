@@ -125,6 +125,21 @@
     "printsQuote": "Pedir cotización de impresiones",
     "printsSubject": "Cotización de impresiones"
   },
+  "Portfolio": {
+    "eyebrow": "Portafolio",
+    "title": "Portafolio",
+    "lead": "Sesiones reales con perros y sus personas, en los alrededores de Buffalo Grove.",
+    "filtersLabel": "Filtrar fotos",
+    "filterAll": "Todas",
+    "filterDogs": "Perros",
+    "filterPetsWithPeople": "Mascotas con sus personas",
+    "filterHoliday": "Fiestas",
+    "filterGotchaDay": "Gotcha Day",
+    "noMatch": "Aún no hay fotos aquí.",
+    "seeAll": "Ver todas las fotos",
+    "comingSoon": "Las fotos llegarán pronto.",
+    "book": "Reservar sesión"
+  },
   "Prose": {
     "placeholderTag": "Pendiente"
   },

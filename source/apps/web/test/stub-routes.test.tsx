@@ -18,9 +18,6 @@ import PolicyPage, {
   generateMetadata as policyMetadata,
   generateStaticParams as policyStaticParams,
 } from "../app/[locale]/policies/[policy]/page";
-import PortfolioPage, {
-  generateMetadata as portfolioMetadata,
-} from "../app/[locale]/portfolio/page";
 import ReviewsPage, {
   generateMetadata as reviewsMetadata,
 } from "../app/[locale]/reviews/page";
@@ -44,7 +41,6 @@ type SimpleRoute = (props: { params: Params }) => Promise<ReactNode>;
 type SimpleMetadata = (props: { params: Params }) => Promise<Metadata>;
 
 const simpleRoutes: Record<string, [SimpleRoute, SimpleMetadata]> = {
-  portfolio: [PortfolioPage, portfolioMetadata],
   about: [AboutPage, aboutMetadata],
   reviews: [ReviewsPage, reviewsMetadata],
   faq: [FaqPage, faqMetadata],
@@ -88,6 +84,7 @@ const written: readonly PageId[] = [
   "about",
   "faq",
   "contact",
+  "portfolio",
   ...policyIds.map((id) => `policies/${id}` as const),
 ];
 
@@ -99,11 +96,7 @@ const cases = (["en", "es"] as const).flatMap((locale) =>
 
 describe("F-05 stub routes", () => {
   it("F-05 AC-016 covers every page of the D1 list not yet written", () => {
-    expect(stubPages.map((page) => page.id)).toEqual([
-      "portfolio",
-      "reviews",
-      "book",
-    ]);
+    expect(stubPages.map((page) => page.id)).toEqual(["reviews", "book"]);
   });
 
   it.each(cases)(
