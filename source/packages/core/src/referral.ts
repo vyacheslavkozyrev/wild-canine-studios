@@ -5,8 +5,10 @@ import type {
   PricingSettings,
   ReferralShare,
   Referrer,
+  Service,
 } from "./entities";
-import { isWholeCents, percentOfCents } from "./money";
+import { priceAfterReferralDiscount } from "./catalog-admin";
+import { isWholeCents, isWholePercent, percentOfCents } from "./money";
 import { err, ok, type Result } from "./result";
 import { isPositiveWhole } from "./validate";
 
@@ -160,4 +162,37 @@ export function validatePayoutAmount(
     return err("payout_exceeds_owed", ["amountCents"]);
   }
   return ok(amountCents);
+}
+
+/** The highest discount rate the photographer can set (F-13 D2). */
+export const MAX_DISCOUNT_PERCENT = 50;
+
+/**
+ * Checks a new referral discount rate (F-13 D2): a whole percent from 0 to 50
+ * (`invalid_percent`), and every service, active or not, keeps its price after
+ * the discount at or above the deposit, else `price_below_deposit` with the
+ * path `["services", <id>, "priceCents"]` of the first such service in sort
+ * order.
+ */
+export function validateDiscountRate(
+  percent: unknown,
+  services: readonly Pick<Service, "id" | "priceCents" | "sortOrder">[],
+  settings: Pick<PricingSettings, "depositCents">,
+): Result<number> {
+  if (!isWholePercent(percent) || percent > MAX_DISCOUNT_PERCENT) {
+    return err("invalid_percent", ["referralDiscountPercent"]);
+  }
+  const ordered = [...services].sort((a, b) => a.sortOrder - b.sortOrder);
+  for (const service of ordered) {
+    const path = ["services", service.id, "priceCents"];
+    const discounted = priceAfterReferralDiscount(service.priceCents, percent, {
+      cents: path,
+      percent: ["referralDiscountPercent"],
+    });
+    if (!discounted.ok) return discounted;
+    if (discounted.value < settings.depositCents) {
+      return err("price_below_deposit", path);
+    }
+  }
+  return ok(percent);
 }
