@@ -18,64 +18,79 @@ import { addedHolidayPath } from "./holiday-paths";
 import styles from "./holidays.module.css";
 import { SlotList } from "./slot-list";
 
-// The date form of a holiday date (F-12 AC-010 to AC-012, AC-014, AC-015;
-// screens 04, 05 and 09): the date, the delivery date, the start and end time
-// and Published; the slot length is text and the number of slots a preview
-// `core` computes. Every rule is `core`'s, through the admin route; the form
-// shows what it answers and keeps the typed values.
+// The date form of a holiday date (F-12 AC-010 to AC-015; screens 04 to 07 and
+// 09): the date, the delivery date, a list of time windows (each one session)
+// and Published. A window shows its length as text; the number of sessions is
+// a preview `core` computes. A window whose session is held or booked is
+// read-only. Every rule is `core`'s, through the admin route; the form shows
+// what it answers and keeps the typed values.
 
 export const HOLIDAYS_URL = "/api/admin/holidays";
 
-const TEXTS = ["date", "deliveryDate", "startTime", "endTime"] as const;
-const FIELDS = [...TEXTS, "published"] as const;
+const TEXTS = ["date", "deliveryDate"] as const;
 type TextField = (typeof TEXTS)[number];
-type Values = Readonly<Record<TextField, string>> & {
-  readonly published: boolean;
-};
+type WindowField = "startTime" | "endTime";
 
-/** The add form: empty, Published unticked (AC-010). */
-const EMPTY: Values = {
+interface Row {
+  /** A stable React key; the position in the list is the window's number. */
+  readonly key: number;
+  readonly startTime: string;
+  readonly endTime: string;
+  /** The window's session is held or booked: read-only, no Remove. */
+  readonly locked: boolean;
+}
+
+interface Values {
+  readonly date: string;
+  readonly deliveryDate: string;
+  readonly published: boolean;
+  readonly rows: readonly Row[];
+}
+
+let lastRowKey = 0;
+const newRow = (startTime = "", endTime = "", locked = false): Row => ({
+  key: ++lastRowKey,
+  startTime,
+  endTime,
+  locked,
+});
+
+/** The add form: empty with one empty window, Published unticked (AC-010). */
+const empty = (): Values => ({
   date: "",
   deliveryDate: "",
-  startTime: "",
-  endTime: "",
   published: false,
-};
+  rows: [newRow()],
+});
 
 const valuesOf = (date: HolidayDateDocument): Values => ({
   date: date.date,
   deliveryDate: date.deliveryDate,
-  startTime: date.slots[0]?.startTime ?? "",
-  endTime: date.slots[date.slots.length - 1]?.endTime ?? "",
   published: date.published,
+  rows: date.slots.map((slot) =>
+    newRow(
+      slot.startTime,
+      slot.endTime,
+      slot.status === "held" || slot.status === "booked",
+    ),
+  ),
 });
 
-/** The body of a save: until the form edits several windows (F-12 T020), the
- * two time fields are one window, and a date whose times were not touched
- * keeps the windows it has. */
-const bodyOf = (
-  values: Values,
-  saved: Values,
-  stored: HolidayDateDocument | null,
-) => ({
+/** The body of a save: the windows as typed, so an unchanged one is sent
+ * exactly as stored and keeps its session (D1). */
+const bodyOf = (values: Values) => ({
   date: values.date,
   deliveryDate: values.deliveryDate,
   published: values.published,
-  windows:
-    stored !== null &&
-    values.startTime === saved.startTime &&
-    values.endTime === saved.endTime
-      ? stored.slots.map(({ startTime, endTime }) => ({ startTime, endTime }))
-      : [{ startTime: values.startTime, endTime: values.endTime }],
+  windows: values.rows.map(({ startTime, endTime }) => ({
+    startTime,
+    endTime,
+  })),
 });
 
-/** The form field a refused path names; a window's field is the time field. */
-function fieldOfRefusal(path: unknown): string | undefined {
-  if (Array.isArray(path) && path[0] === "windows") {
-    return fieldOfPath([path[2] ?? "startTime"], FIELDS);
-  }
-  return fieldOfPath(path, FIELDS);
-}
+const windowKey = (index: number, field: WindowField) =>
+  `windows.${index}.${field}`;
+const WINDOW_PATH = /^windows\.(\d+)\.(startTime|endTime)$/;
 
 const isHeldOrBooked = (date: HolidayDateDocument) =>
   date.slots.some((slot) => slot.status === "held" || slot.status === "booked");
@@ -83,33 +98,78 @@ const isHeldOrBooked = (date: HolidayDateDocument) =>
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^\d{2}:\d{2}$/;
 
+const windowsOf = (rows: readonly Row[]) =>
+  rows.map((row) => `${row.startTime}-${row.endTime}`).join(",");
+
+const windowsChanged = (values: Values, saved: Values) =>
+  windowsOf(values.rows) !== windowsOf(saved.rows);
+
 const isDirty = (values: Values, saved: Values) =>
-  FIELDS.some((field) => values[field] !== saved[field]);
+  TEXTS.some((field) => values[field] !== saved[field]) ||
+  values.published !== saved.published ||
+  windowsChanged(values, saved);
 
 const timeToMinutes = (time: string) =>
   Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 
-/** The first and last slot the typed times give, built by `core`, or `null`
- * while the times are not valid or hold no slot (AC-010). */
-function previewOf(startTime: string, endTime: string) {
+/** The session `core` builds from one typed window, or `null` while its times
+ * are not valid. */
+function sessionOf(row: Row) {
   const day = "2000-01-01";
   const built = buildHolidayDate({
     id: "preview",
     date: day,
     deliveryDate: day,
-    windows: [{ startTime: startTime.trim(), endTime: endTime.trim() }],
+    windows: [{ startTime: row.startTime.trim(), endTime: row.endTime.trim() }],
     published: false,
   });
-  if (!built.ok) return null;
-  const first = built.value.slots[0];
-  const last = built.value.slots[built.value.slots.length - 1];
-  if (first === undefined || last === undefined) return null;
+  return built.ok ? (built.value.slots[0] ?? null) : null;
+}
+
+const lengthOf = (row: Row) => {
+  const session = sessionOf(row);
+  return session === null
+    ? null
+    : timeToMinutes(session.endTime) - timeToMinutes(session.startTime);
+};
+
+/** The sessions the valid windows give, in time order, built by `core`, or
+ * `null` while there are none (AC-010). */
+function previewOf(rows: readonly Row[]) {
+  const day = "2000-01-01";
+  const built = buildHolidayDate({
+    id: "preview",
+    date: day,
+    deliveryDate: day,
+    windows: rows
+      .filter((row) => sessionOf(row) !== null)
+      .map((row) => ({
+        startTime: row.startTime.trim(),
+        endTime: row.endTime.trim(),
+      })),
+    published: false,
+  });
+  if (!built.ok || built.value.slots.length === 0) return null;
   return {
     count: built.value.slots.length,
-    first: first.startTime,
-    last: last.startTime,
-    minutes: timeToMinutes(last.endTime) - timeToMinutes(first.startTime),
+    windows: built.value.slots
+      .map((slot) => `${slot.startTime}–${slot.endTime}`)
+      .join(", "),
   };
+}
+
+/** The window (number from 1) another valid window overlaps, if any. */
+function overlapOf(rows: readonly Row[], index: number): number | null {
+  const row = rows[index];
+  if (row === undefined || sessionOf(row) === null) return null;
+  const other = rows.findIndex(
+    (candidate, i) =>
+      i !== index &&
+      sessionOf(candidate) !== null &&
+      row.startTime.trim() < candidate.endTime.trim() &&
+      candidate.startTime.trim() < row.endTime.trim(),
+  );
+  return other < 0 ? null : other + 1;
 }
 
 type Mode =
@@ -141,6 +201,8 @@ export function HolidayDateForm({
   return <HolidayEditor mode={{ kind: "edit", date, added }} />;
 }
 
+const ADD_WINDOW_ID = "holiday-add-window";
+
 function HolidayEditor({ mode }: { mode: Mode }) {
   const router = useRouter();
   const t = useTranslations("Admin");
@@ -148,18 +210,29 @@ function HolidayEditor({ mode }: { mode: Mode }) {
   const [stored, setStored] = useState<HolidayDateDocument | null>(
     mode.kind === "edit" ? mode.date : null,
   );
-  const [saved, setSaved] = useState<Values>(
-    mode.kind === "edit" ? valuesOf(mode.date) : EMPTY,
+  const [saved, setSaved] = useState<Values>(() =>
+    mode.kind === "edit" ? valuesOf(mode.date) : empty(),
   );
   const [values, setValues] = useState(saved);
   const [slotMessage, setSlotMessage] = useState<"closed" | "reopened" | null>(
     null,
   );
+  // A new object each time, so the same element can be focused again.
+  const [focus, setFocus] = useState<{ id: string } | null>(null);
+  useEffect(() => {
+    if (focus !== null) document.getElementById(focus.id)?.focus();
+  }, [focus]);
   const locked = stored !== null && isHeldOrBooked(stored);
+  const windowFields = values.rows.flatMap((_, i) => [
+    windowKey(i, "startTime"),
+    windowKey(i, "endTime"),
+  ]);
+  // The form's fields in the order it shows them.
+  const fields = [...TEXTS, ...windowFields, "published"];
   const saving = useAdminSave<HolidayDateDocument>({
     url: stored === null ? HOLIDAYS_URL : `${HOLIDAYS_URL}/${stored.id}`,
     method: stored === null ? "POST" : "PUT",
-    fields: FIELDS,
+    fields,
     onSaved: (document) => {
       if (stored === null) {
         router.push(addedHolidayPath(document.id));
@@ -172,11 +245,32 @@ function HolidayEditor({ mode }: { mode: Mode }) {
       setValues(kept);
     },
     refusal: (code, path) => {
-      const field = fieldOfRefusal(path);
-      const message = (key: string) => ({
+      const field = fieldOfPath(path, fields);
+      const message = (
+        key: string,
+        messageValues?: Record<string, number>,
+      ) => ({
         field: field ?? "date",
-        message: t(`Holidays.form.errors.${key}`),
+        message: t(`Holidays.form.errors.${key}`, messageValues),
       });
+      const inWindow = WINDOW_PATH.exec(field ?? "");
+      if (inWindow !== null) {
+        if (code === "schedule_locked") return undefined;
+        const index = Number(inWindow[1]);
+        const row = values.rows[index];
+        if (inWindow[2] === "startTime") {
+          const overlaps = overlapOf(values.rows, index);
+          return overlaps === null
+            ? message("time")
+            : message("overlap", { n: overlaps });
+        }
+        const after =
+          row !== undefined &&
+          TIME.test(row.startTime) &&
+          TIME.test(row.endTime) &&
+          row.endTime <= row.startTime;
+        return message(after ? "endBeforeStart" : "time");
+      }
       switch (field) {
         case "date":
           return code === "date_taken" ? message("dateTaken") : message("date");
@@ -186,15 +280,6 @@ function HolidayEditor({ mode }: { mode: Mode }) {
             DAY.test(values.deliveryDate) &&
             values.deliveryDate < values.date;
           return message(before ? "deliveryBeforeDate" : "deliveryDate");
-        }
-        case "startTime":
-          return message("time");
-        case "endTime": {
-          const after =
-            TIME.test(values.startTime) &&
-            TIME.test(values.endTime) &&
-            values.endTime <= values.startTime;
-          return message(after ? "endBeforeStart" : "time");
         }
         case "published":
           return code === "has_held_or_booked_slots"
@@ -210,15 +295,19 @@ function HolidayEditor({ mode }: { mode: Mode }) {
 
   const title =
     stored === null ? t("Holidays.addTitle") : formatAdminLongDate(stored.date);
-  const label = (field: string) => t(`Holidays.form.${field}`);
-  const preview = previewOf(values.startTime, values.endTime);
+  const label = (field: string, n?: number) =>
+    t(`Holidays.form.${field}`, n === undefined ? undefined : { n });
+  const preview = previewOf(values.rows);
   const publishedId = fieldId("published");
 
-  const timesChanged =
-    values.startTime !== saved.startTime || values.endTime !== saved.endTime;
+  const changeRow = (index: number, change: Partial<Row>) =>
+    setValues((v) => ({
+      ...v,
+      rows: v.rows.map((row, i) => (i === index ? { ...row, ...change } : row)),
+    }));
 
   const text = (field: TextField) =>
-    locked && field !== "deliveryDate" ? (
+    locked && field === "date" ? (
       <div className={styles.readOnly}>
         <p className={styles.readOnlyLabel}>{label(field)}</p>
         <p className={styles.readOnlyValue}>{saved[field]}</p>
@@ -227,16 +316,40 @@ function HolidayEditor({ mode }: { mode: Mode }) {
       <AdminTextInput
         field={field}
         label={label(field)}
-        hint={t(
-          field === "date" || field === "deliveryDate"
-            ? "Holidays.form.dateHint"
-            : "Holidays.form.timeHint",
-        )}
+        hint={t("Holidays.form.dateHint")}
         error={saving.fieldErrors[field]}
         value={values[field]}
         onChange={(value) => setValues((v) => ({ ...v, [field]: value }))}
       />
     );
+
+  const timeField = (row: Row, index: number, field: WindowField) =>
+    row.locked ? (
+      <div className={styles.readOnly}>
+        <p className={styles.readOnlyLabel}>{label(field)}</p>
+        <p className={styles.readOnlyValue}>{row[field]}</p>
+      </div>
+    ) : (
+      <AdminTextInput
+        field={windowKey(index, field)}
+        label={label(field)}
+        hint={t("Holidays.form.timeHint")}
+        error={saving.fieldErrors[windowKey(index, field)]}
+        value={row[field]}
+        onChange={(value) => changeRow(index, { [field]: value })}
+      />
+    );
+
+  const errorLabels = fields
+    .filter((field) => saving.fieldErrors[field] !== undefined)
+    .map((field) => {
+      const inWindow = WINDOW_PATH.exec(field);
+      if (inWindow === null) return label(field);
+      return label(
+        inWindow[2] === "startTime" ? "windowStart" : "windowEnd",
+        Number(inWindow[1]) + 1,
+      );
+    });
 
   return (
     <>
@@ -258,7 +371,7 @@ function HolidayEditor({ mode }: { mode: Mode }) {
           // Added: the date's page is opening; a second post would be
           // refused as a taken day.
           if (!edit && saving.state === "saved") return;
-          void saving.save(bodyOf(values, saved, stored));
+          void saving.save(bodyOf(values));
         }}
       >
         {slotMessage === null ? null : (
@@ -279,39 +392,77 @@ function HolidayEditor({ mode }: { mode: Mode }) {
         {saving.fieldErrors.published === undefined ? null : (
           <MessageBand tone="error">{saving.fieldErrors.published}</MessageBand>
         )}
-        <ErrorSummary
-          labels={FIELDS.filter(
-            (field) => saving.fieldErrors[field] !== undefined,
-          ).map(label)}
-        />
+        <ErrorSummary labels={errorLabels} />
         <div className={styles.pair}>
           {text("date")}
           {text("deliveryDate")}
         </div>
-        <div className={styles.pair}>
-          {text("startTime")}
-          {text("endTime")}
+        {locked ? (
+          <p className={formStyles.note}>{label("dateLockedNote")}</p>
+        ) : null}
+        <div className={styles.windowList}>
+          {values.rows.map((row, index) => {
+            const minutes = lengthOf(row);
+            return (
+              <fieldset key={row.key} className={styles.window}>
+                <legend className={styles.windowTitle}>
+                  {label("window", index + 1)}
+                </legend>
+                {row.locked ? (
+                  <p className={styles.windowLocked}>{label("lockedNote")}</p>
+                ) : null}
+                <div className={styles.pair}>
+                  {timeField(row, index, "startTime")}
+                  {timeField(row, index, "endTime")}
+                </div>
+                <div className={styles.windowFoot}>
+                  <p className={styles.windowLength}>
+                    {minutes === null
+                      ? null
+                      : t("Holidays.form.windowLength", { minutes })}
+                  </p>
+                  {values.rows.length > 1 && !row.locked ? (
+                    <button
+                      type="button"
+                      className={`${formStyles.secondary} ${styles.windowButton}`}
+                      aria-label={label("removeLabel", index + 1)}
+                      onClick={() => {
+                        setValues((v) => ({
+                          ...v,
+                          rows: v.rows.filter((_, i) => i !== index),
+                        }));
+                        setFocus({ id: ADD_WINDOW_ID });
+                      }}
+                    >
+                      {label("remove")}
+                    </button>
+                  ) : null}
+                </div>
+              </fieldset>
+            );
+          })}
+          <button
+            type="button"
+            id={ADD_WINDOW_ID}
+            className={`${formStyles.secondary} ${styles.addWindow}`}
+            onClick={() => {
+              setValues((v) => ({ ...v, rows: [...v.rows, newRow()] }));
+              setFocus({
+                id: fieldId(windowKey(values.rows.length, "startTime")),
+              });
+            }}
+          >
+            {label("addWindow")}
+          </button>
         </div>
-        <div className={styles.slotLength}>
-          <p className={styles.slotLengthLabel}>{label("slotLength")}</p>
-          {preview === null ? null : (
-            <p className={styles.slotLengthValue}>
-              {t("Holidays.form.slotLengthValue", { minutes: preview.minutes })}
-            </p>
-          )}
-          {locked ? (
-            <p className={formStyles.note}>{label("lockedNote")}</p>
-          ) : null}
-          {preview === null ? null : (
-            <p className={styles.preview}>
-              {t("Holidays.form.preview", {
-                count: preview.count,
-                first: preview.first,
-                last: preview.last,
-              })}
-            </p>
-          )}
-        </div>
+        {preview === null ? null : (
+          <p className={styles.preview}>
+            {t("Holidays.form.preview", {
+              count: preview.count,
+              windows: preview.windows,
+            })}
+          </p>
+        )}
         <label className={styles.publishedChoice} htmlFor={publishedId}>
           <input
             id={publishedId}
@@ -323,8 +474,8 @@ function HolidayEditor({ mode }: { mode: Mode }) {
           />
           {label("published")}
         </label>
-        {!locked && timesChanged ? (
-          <MessageBand tone="info">{label("timesWarning")}</MessageBand>
+        {edit && windowsChanged(values, saved) ? (
+          <MessageBand tone="info">{label("windowWarning")}</MessageBand>
         ) : null}
         {saving.formError === null ? null : (
           <MessageBand tone="error">{saving.formError}</MessageBand>

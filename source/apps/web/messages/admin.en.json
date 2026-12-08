@@ -314,17 +314,22 @@
         "endTime": "End time",
         "dateHint": "YYYY-MM-DD",
         "timeHint": "HH:MM, 24-hour",
-        "slotLength": "Slot length",
-        "slotLengthValue": "{minutes} minutes per slot",
-        "slotLengthNote": "Fixed for every holiday date.",
-        "preview": "{count, plural, one {# slot} other {# slots}}, {first} to {last}",
+        "window": "Window {n}",
+        "windowStart": "Window {n} start time",
+        "windowEnd": "Window {n} end time",
+        "windowLength": "{minutes, plural, one {# minute} other {# minutes}}",
+        "addWindow": "Add a window",
+        "remove": "Remove",
+        "removeLabel": "Remove window {n}",
+        "preview": "{count, plural, one {# session} other {# sessions}}: {windows}",
         "published": "Published (shown on the home and services pages)",
         "back": "← Holiday dates",
         "create": "Add the date",
         "added": "Holiday date added.",
         "saved": "Saved.",
-        "lockedNote": "Locked while a request depends on a slot.",
-        "timesWarning": "Changing the times makes every slot free again.",
+        "lockedNote": "Locked while a request depends on it.",
+        "dateLockedNote": "Locked while a session is held or booked.",
+        "windowWarning": "Changing a window makes its session free again.",
         "errors": {
           "date": "Enter a date as YYYY-MM-DD, like 2026-12-12.",
           "dateTaken": "Another holiday date already uses this day.",
@@ -332,25 +337,25 @@
           "deliveryBeforeDate": "The delivery date can't be before the date.",
           "time": "Enter a time as HH:MM, 24-hour, like 10:00.",
           "endBeforeStart": "The end time must be after the start time.",
-          "rangeTooShort": "The times must be at least {minutes} minutes apart.",
-          "unpublishLocked": "Unpublish is not possible while a slot is held or booked."
+          "overlap": "This window overlaps window {n}.",
+          "unpublishLocked": "Unpublish is not possible while a session is held or booked."
         }
       },
       "delete": {
         "button": "Delete this date",
         "title": "Delete this holiday date?",
         "text": "Delete this holiday date? This can't be undone.",
-        "summary": "{date} · {count, plural, one {# free slot} other {# free slots}}.",
+        "summary": "{date} · {count, plural, one {# free session} other {# free sessions}}.",
         "cancel": "Cancel",
         "confirm": "Delete",
         "done": "Holiday date deleted.",
         "failed": "Couldn't delete the date. Please try again.",
-        "locked": "Can't be deleted while a slot is held or booked."
+        "locked": "Can't be deleted while a session is held or booked."
       },
       "slots": {
-        "title": "Slots",
+        "title": "Sessions",
         "columns": {
-          "slot": "Slot",
+          "slot": "Session",
           "state": "State",
           "action": "Action"
         },

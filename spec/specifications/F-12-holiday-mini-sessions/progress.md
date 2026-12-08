@@ -44,6 +44,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T017 | Server tests for the per-window lock and sessions with end times (code already done in T016) | 0 findings | 158 files, 4643 passed |
 | T018 | Route tests for windows (code already done in T016) | 0 findings | 158 files, 4651 passed |
 | T019 | List page with windows | 0 findings | 158 files, 4652 passed |
+| T020 | Windows editor in the add and edit forms; no test asserts focus after Remove | 0 findings | 158 files, 4664 passed |
 
 ---
 
@@ -56,7 +57,7 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-Run 2026-12-07: `source/scripts/task-check.sh` PASS, 158 files, 4632 tests passed. Branch main, tree clean, 19 of 13 tasks committed.
+Run 2026-12-07: `source/scripts/task-check.sh` PASS, 158 files, 4632 tests passed. Branch main, tree clean, 20 of 13 tasks committed.
 
 | Criterion | Covered by | Result |
 | --- | --- | --- |

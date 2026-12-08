@@ -289,23 +289,57 @@
   gap: calc(var(--space) * 3);
 }
 
-.slotLength {
+/* The windows of a date (F-12 screens 04 to 07 and 09): a row each, stacked
+   on a phone with the 44 px Remove under the times. */
+.windowList {
   display: grid;
-  gap: var(--space);
+  gap: calc(var(--space) * 2);
 }
 
-.slotLength > p {
+.window {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  min-width: 0;
   margin: 0;
+  padding: calc(var(--space) * 2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
 }
 
-.slotLengthLabel {
+.windowTitle {
+  padding: 0 var(--space);
   font-size: var(--text-sm);
   font-weight: 800;
 }
 
-.slotLengthValue {
+.windowLocked {
+  margin: 0;
+  color: var(--warning);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.windowFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+.windowLength {
+  margin: 0;
   font-size: 1rem;
   font-weight: 600;
+}
+
+.windowButton,
+.addWindow {
+  min-height: 44px;
+}
+
+.addWindow {
+  justify-self: start;
 }
 
 .preview {

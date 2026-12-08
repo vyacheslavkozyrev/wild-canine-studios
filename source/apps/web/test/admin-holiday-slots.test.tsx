@@ -26,7 +26,6 @@ import * as slotsRoute from "../app/api/admin/holidays/[id]/slots/route";
 import { UnsavedChangesProvider } from "../components/admin/form/unsaved-changes";
 import { ADMIN_LOCALE, adminMessages } from "../i18n/admin";
 import { setContentRepositories } from "../site/content";
-import { twentyMinuteWindows } from "./content-helpers";
 
 // A holiday date's page at `/admin/holidays/<id>` (F-12 screens 06 and 07).
 
@@ -78,6 +77,11 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const WINDOWS = [
+  { startTime: "10:00", endTime: "10:30" },
+  { startTime: "11:00", endTime: "11:45" },
+];
+
 async function store(
   statuses: Record<string, "held" | "booked" | "closed"> = {},
   published = true,
@@ -86,7 +90,7 @@ async function store(
     id: "hd-1",
     date: "2026-12-05",
     deliveryDate: "2026-12-19",
-    windows: twentyMinuteWindows("10:00", "14:00"),
+    windows: WINDOWS,
     published,
   });
   if (!built.ok) throw new Error("no holiday date");
@@ -155,7 +159,7 @@ const del = texts.Holidays.delete;
 
 describe("F-12 AC-016 closing and reopening a slot", () => {
   it("F-12 AC-016 shows the header row, Close on free and Reopen on closed slots named with the time, none on held and booked", async () => {
-    await store({ "10:20": "closed", "10:40": "held", "11:00": "booked" });
+    await store({ "10:00": "held", "11:00": "closed" });
     await renderPage();
     for (const column of [
       slots.columns.slot,
@@ -164,20 +168,26 @@ describe("F-12 AC-016 closing and reopening a slot", () => {
     ]) {
       expect(screen.getByText(column)).toBeTruthy();
     }
-    expect(button("Close 10:00 AM").textContent).toBe(slots.close);
-    expect(button("Reopen 10:20 AM").textContent).toBe(slots.reopen);
-    expect(screen.queryByRole("button", { name: /10:40 AM/ })).toBeNull();
-    expect(screen.queryByRole("button", { name: /11:00 AM/ })).toBeNull();
+    expect(screen.getByText("Sessions")).toBeTruthy();
+    expect(button("Reopen 11:00 AM").textContent).toBe(slots.reopen);
+    expect(screen.queryByRole("button", { name: /10:00 AM/ })).toBeNull();
+  });
+
+  it("F-12 AC-016 names Close with the session's own start time and none on a booked session", async () => {
+    await store({ "10:00": "booked" });
+    await renderPage();
+    expect(button("Close 11:00 AM").textContent).toBe(slots.close);
+    expect(screen.queryByRole("button", { name: /10:00 AM/ })).toBeNull();
   });
 
   it("F-12 AC-016 Close saves the slot, says Slot closed. and keeps focus on the same slot's button, now Reopen", async () => {
     await store();
     forwardToRoutes();
     await renderPage();
-    button("Close 10:20 AM").focus();
-    await press("Close 10:20 AM");
+    button("Close 11:00 AM").focus();
+    await press("Close 11:00 AM");
     expect(screen.getByText(slots.closed)).toBeTruthy();
-    const reopen = button("Reopen 10:20 AM");
+    const reopen = button("Reopen 11:00 AM");
     expect(document.activeElement).toBe(reopen);
     expect((await stored()).slots[1]?.status).toBe("closed");
     expect(vi.mocked(revalidateTag)).toHaveBeenCalledWith(HOLIDAY_TAG, {
@@ -186,12 +196,12 @@ describe("F-12 AC-016 closing and reopening a slot", () => {
   });
 
   it("F-12 AC-016 Reopen frees a closed slot and says Slot reopened.", async () => {
-    await store({ "10:20": "closed" });
+    await store({ "11:00": "closed" });
     forwardToRoutes();
     await renderPage();
-    await press("Reopen 10:20 AM");
+    await press("Reopen 11:00 AM");
     expect(screen.getByText(slots.reopened)).toBeTruthy();
-    expect(button("Close 10:20 AM")).toBeTruthy();
+    expect(button("Close 11:00 AM")).toBeTruthy();
     expect((await stored()).slots[1]?.status).toBe("free");
   });
 
@@ -200,10 +210,10 @@ describe("F-12 AC-016 closing and reopening a slot", () => {
     let finish: (response: Response) => void = () => undefined;
     fetchMock.mockReturnValue(new Promise((resolve) => (finish = resolve)));
     await renderPage();
-    await press("Close 10:20 AM");
-    expect(button("Close 10:20 AM").getAttribute("aria-disabled")).toBe("true");
+    await press("Close 11:00 AM");
+    expect(button("Close 11:00 AM").getAttribute("aria-disabled")).toBe("true");
     await act(async () => {
-      fireEvent.click(button("Close 10:20 AM"));
+      fireEvent.click(button("Close 11:00 AM"));
     });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     await act(async () => finish(Response.error()));
@@ -215,10 +225,10 @@ describe("F-12 AC-017 a slot change that fails", () => {
     await store();
     fetchMock.mockResolvedValue(new Response("{}", { status: 500 }));
     await renderPage();
-    await press("Close 10:20 AM");
+    await press("Close 11:00 AM");
     expect(screen.getByText(slots.failed)).toBeTruthy();
     expect(screen.queryByText(slots.closed)).toBeNull();
-    expect(button("Close 10:20 AM")).toBeTruthy();
+    expect(button("Close 11:00 AM")).toBeTruthy();
     expect((await stored()).slots[1]?.status).toBe("free");
   });
 
@@ -226,7 +236,7 @@ describe("F-12 AC-017 a slot change that fails", () => {
     await store();
     fetchMock.mockRejectedValue(new TypeError("offline"));
     await renderPage();
-    await press("Close 10:20 AM");
+    await press("Close 11:00 AM");
     expect(screen.getByText(slots.failed)).toBeTruthy();
   });
 });
@@ -242,7 +252,7 @@ describe("F-12 AC-018 deleting a date", () => {
     });
     expect(screen.getByRole("alertdialog").textContent).toContain(del.text);
     expect(screen.getByRole("alertdialog").textContent).toContain(
-      "Saturday, Dec 5, 2026 · 12 free slots.",
+      "Saturday, Dec 5, 2026 · 2 free sessions.",
     );
     await act(async () => {
       fireEvent.click(button(del.cancel));
@@ -281,7 +291,7 @@ describe("F-12 AC-018 deleting a date", () => {
   });
 
   it("F-12 AC-018 a date with a held or booked slot has no button and says why", async () => {
-    await store({ "10:20": "held" });
+    await store({ "10:00": "held" });
     await renderPage();
     expect(screen.queryByRole("button", { name: del.button })).toBeNull();
     expect(screen.getByText(del.locked)).toBeTruthy();
