@@ -8,6 +8,7 @@ export * from "./booking-terms";
 export * from "./order-total";
 export * from "./referral";
 export * from "./holiday";
+export * from "./holiday-documents";
 export * from "./release";
 export * from "./booking-state";
 export * from "./booking-transitions";

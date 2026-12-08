@@ -76,6 +76,10 @@ export const ERROR_CODES = [
   "too_large",
   "too_small",
   "invalid_image",
+  "schedule_locked",
+  "date_taken",
+  "has_held_or_booked_slots",
+  "slot_not_closable",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
