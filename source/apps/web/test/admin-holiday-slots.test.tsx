@@ -26,6 +26,7 @@ import * as slotsRoute from "../app/api/admin/holidays/[id]/slots/route";
 import { UnsavedChangesProvider } from "../components/admin/form/unsaved-changes";
 import { ADMIN_LOCALE, adminMessages } from "../i18n/admin";
 import { setContentRepositories } from "../site/content";
+import { twentyMinuteWindows } from "./content-helpers";
 
 // A holiday date's page at `/admin/holidays/<id>` (F-12 screens 06 and 07).
 
@@ -85,8 +86,7 @@ async function store(
     id: "hd-1",
     date: "2026-12-05",
     deliveryDate: "2026-12-19",
-    startTime: "10:00",
-    endTime: "14:00",
+    windows: twentyMinuteWindows("10:00", "14:00"),
     published,
   });
   if (!built.ok) throw new Error("no holiday date");

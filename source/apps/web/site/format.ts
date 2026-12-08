@@ -101,12 +101,3 @@ export function formatSlotTime(time: string): string {
   const hour = hours % 12 === 0 ? 12 : hours % 12;
   return `${hour}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
 }
-
-/** The time `minutes` after a 24-hour time, in the same form (`23:50` and 20
- * give `00:10`). */
-export function addMinutesToTime(time: string, minutes: number): string {
-  const [hours = 0, mins = 0] = time.split(":").map(Number);
-  const total = (hours * 60 + mins + minutes) % (24 * 60);
-  const h = String(Math.floor(total / 60)).padStart(2, "0");
-  return `${h}:${String(total % 60).padStart(2, "0")}`;
-}

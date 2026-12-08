@@ -25,6 +25,7 @@ import * as dateRoute from "../app/api/admin/holidays/[id]/route";
 import { UnsavedChangesProvider } from "../components/admin/form/unsaved-changes";
 import { ADMIN_LOCALE, adminMessages } from "../i18n/admin";
 import { setContentRepositories } from "../site/content";
+import { twentyMinuteWindows } from "./content-helpers";
 
 // A holiday date's page at `/admin/holidays/<id>` (F-12 screens 06 and 07).
 
@@ -85,8 +86,7 @@ async function store(
     id: "hd-1",
     date: "2026-12-05",
     deliveryDate: "2026-12-19",
-    startTime: "10:00",
-    endTime: "14:00",
+    windows: twentyMinuteWindows("10:00", "14:00"),
     published,
   });
   if (!built.ok) throw new Error("no holiday date");
@@ -237,10 +237,10 @@ describe("F-12 AC-013 a date with no held or booked slot", () => {
     type(form.endTime, "13:00");
     await save();
     expect(screen.getByText(form.saved)).toBeTruthy();
-    expect(slotTexts()).toHaveLength(9);
+    expect(slotTexts()).toEqual(["10:00 AM – 1:00 PMFree"]);
     expect(slotTexts().every((text) => text.endsWith("Free"))).toBe(true);
     const saved = await stored();
-    expect(saved.endTime).toBe("13:00");
+    expect(saved.slots.at(-1)?.endTime).toBe("13:00");
     expect(saved.slots.every((slot) => slot.status === "free")).toBe(true);
     expect(vi.mocked(revalidateTag)).toHaveBeenCalledWith(HOLIDAY_TAG, {
       expire: 0,

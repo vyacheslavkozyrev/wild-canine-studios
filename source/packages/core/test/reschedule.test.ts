@@ -111,9 +111,9 @@ describe("F-04 AC-026 rescheduling a holiday booking", () => {
       deliveryDate: "2026-12-21",
       published: true,
       slots: [
-        { startTime: "10:00", status: "booked" },
-        { startTime: "10:20", status: "free" },
-        { startTime: "10:40", status: "closed" },
+        { startTime: "10:00", endTime: "10:20", status: "booked" },
+        { startTime: "10:20", endTime: "10:40", status: "free" },
+        { startTime: "10:40", endTime: "11:00", status: "closed" },
       ],
       ...more,
     }) as HolidayDate;

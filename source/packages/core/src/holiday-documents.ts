@@ -5,11 +5,12 @@ import { documentTime, documentType, missingOr, text } from "./document-schema";
 import type { HolidayDate } from "./entities";
 import {
   buildHolidayDate,
-  DEFAULT_SLOT_MINUTES,
+  checkWindows,
   setSlotStatus,
+  type HolidayWindow,
 } from "./holiday";
 import { err, ok, type Result } from "./result";
-import { isPositiveWhole, parseWith } from "./validate";
+import { parseWith } from "./validate";
 
 // The holiday date document of F-12 (architecture decision 30): the F-04
 // `HolidayDate` with the document's `type` and `updatedAt`, and the rules that
@@ -20,70 +21,75 @@ export interface HolidayDateDocument extends HolidayDate {
   readonly updatedAt: DocumentTime;
 }
 
-/** What the photographer enters; the id, the slots and the slot length are not. */
+/** What the photographer enters; the id and the sessions are not. */
 export interface HolidayDateEntry {
   readonly date: string;
-  readonly startTime: string;
-  readonly endTime: string;
   readonly deliveryDate: string;
   readonly published: boolean;
+  readonly windows: readonly HolidayWindow[];
 }
 
 const flag = z.boolean({ error: missingOr("invalid_input") });
 const raw = z.string("required");
 
-function checkSchedule(
-  value: {
-    readonly date: string;
-    readonly startTime: string;
-    readonly endTime: string;
-    readonly deliveryDate: string;
-  },
+function checkDates(
+  value: { readonly date: string; readonly deliveryDate: string },
   ctx: z.RefinementCtx,
-  slotMinutes: number,
 ): void {
   const fail = (message: string, path: string) =>
     ctx.addIssue({ code: "custom", message, path: [path] });
   const date = addDays(value.date, 0);
   if (!date.ok) fail("invalid_date", "date");
-  const start = minutesOfDay(value.startTime);
-  if (!start.ok) fail("invalid_time", "startTime");
-  const end = minutesOfDay(value.endTime);
-  if (!end.ok) fail("invalid_time", "endTime");
   const delivery = addDays(value.deliveryDate, 0);
   if (!delivery.ok) fail("invalid_date", "deliveryDate");
-  if (start.ok && end.ok) {
-    if (end.value <= start.value) fail("invalid_time", "endTime");
-    else if (end.value - start.value < slotMinutes)
-      fail("too_small", "endTime");
-  }
   if (date.ok && delivery.ok && delivery.value < date.value) {
     fail("invalid_date", "deliveryDate");
   }
 }
 
+const windowSchema = z.object({ startTime: raw, endTime: raw }, "required");
+
 export const holidayDateInputSchema = z
   .object(
     {
       date: raw,
-      startTime: raw,
-      endTime: raw,
       deliveryDate: raw,
       published: flag,
+      windows: z.array(windowSchema, { error: missingOr("invalid_input") }),
     },
     "required",
   )
-  .superRefine((value, ctx) => checkSchedule(value, ctx, DEFAULT_SLOT_MINUTES));
+  .superRefine((value, ctx) => {
+    const windows = checkWindows(value.windows);
+    if (!windows.ok) {
+      ctx.addIssue({
+        code: "custom",
+        message: windows.error.code,
+        path: [...(windows.error.path ?? [])],
+      });
+    }
+    checkDates(value, ctx);
+  });
 
-const slotSchema = z.object(
-  {
-    startTime: raw.refine((t) => minutesOfDay(t).ok, "invalid_time"),
-    status: z.enum(["free", "held", "booked", "closed"], {
-      error: missingOr("invalid_status"),
-    }),
-  },
-  "required",
-);
+const slotSchema = z
+  .object(
+    {
+      startTime: raw.refine((t) => minutesOfDay(t).ok, "invalid_time"),
+      endTime: raw.refine((t) => minutesOfDay(t).ok, "invalid_time"),
+      status: z.enum(["free", "held", "booked", "closed"], {
+        error: missingOr("invalid_status"),
+      }),
+    },
+    "required",
+  )
+  .refine(
+    (s) => {
+      const start = minutesOfDay(s.startTime);
+      const end = minutesOfDay(s.endTime);
+      return start.ok && end.ok && end.value > start.value;
+    },
+    { message: "invalid_time", path: ["endTime"] },
+  );
 
 export const holidayDateDocumentSchema = z
   .object(
@@ -91,9 +97,6 @@ export const holidayDateDocumentSchema = z
       id: text,
       type: documentType("holidayDate"),
       date: raw,
-      startTime: raw,
-      endTime: raw,
-      slotMinutes: z.custom<number>(isPositiveWhole, "invalid_count"),
       deliveryDate: raw,
       published: flag,
       slots: z.array(slotSchema, { error: missingOr("invalid_input") }),
@@ -101,11 +104,7 @@ export const holidayDateDocumentSchema = z
     },
     "required",
   )
-  .superRefine((value, ctx) => {
-    if (isPositiveWhole(value.slotMinutes)) {
-      checkSchedule(value, ctx, value.slotMinutes);
-    }
-  });
+  .superRefine((value, ctx) => checkDates(value, ctx));
 
 /** Checks the schedule fields of a holiday date as the photographer enters them. */
 export function validateHolidayDateInput(
@@ -138,11 +137,12 @@ export function canUnpublishOrDelete(
 
 /**
  * The document to write for a save. `stored` is `null` for a new date, which
- * gets `meta.id` and all its slots free; `others` are the other stored dates,
- * for the one-date-per-day rule. While a slot is held or booked the date, start
- * and end cannot change (`schedule_locked`) and the date cannot be unpublished;
- * the delivery date can. With none, a change of the times rebuilds the slots,
- * all free; otherwise the slots stay as they are.
+ * gets `meta.id` and one free session per window; `others` are the other stored
+ * dates, for the one-date-per-day rule. A window whose session is held or
+ * booked cannot change or be removed, and while one exists the day cannot
+ * change (`schedule_locked`) and the date cannot be unpublished; the delivery
+ * date can change. A window saved unchanged keeps its session's status; a new
+ * or changed window gets a free session.
  */
 export function planHolidayDateSave(
   stored: HolidayDateDocument | null,
@@ -166,27 +166,41 @@ export function planHolidayDateSave(
     if (!built.ok) return built;
     return ok({ ...built.value, type: "holidayDate", updatedAt });
   }
-  const timesChanged =
-    entry.startTime !== stored.startTime ||
-    entry.endTime !== stored.endTime ||
-    stored.slotMinutes !== DEFAULT_SLOT_MINUTES;
+  const sameWindow = (
+    slot: { readonly startTime: string; readonly endTime: string },
+    window: HolidayWindow,
+  ) => slot.startTime === window.startTime && slot.endTime === window.endTime;
   if (isLocked(stored)) {
-    const changed = (["date", "startTime", "endTime"] as const).find(
-      (field) => entry[field] !== stored[field],
-    );
-    if (changed !== undefined || timesChanged) {
-      return err("schedule_locked", [changed ?? "startTime"]);
+    if (entry.date !== stored.date) return err("schedule_locked", ["date"]);
+    for (const slot of stored.slots) {
+      if (slot.status !== "held" && slot.status !== "booked") continue;
+      if (entry.windows.some((w) => sameWindow(slot, w))) continue;
+      const index = entry.windows.findIndex(
+        (w) => w.startTime === slot.startTime,
+      );
+      return err(
+        "schedule_locked",
+        index < 0 ? ["windows"] : ["windows", index, "endTime"],
+      );
     }
     if (stored.published && !entry.published) {
       return err("has_held_or_booked_slots", ["published"]);
     }
   }
-  if (!timesChanged) {
-    return ok({ ...stored, ...entry, updatedAt });
-  }
-  const built = buildHolidayDate({ ...entry, id });
-  if (!built.ok) return built;
-  return ok({ ...built.value, type: "holidayDate", updatedAt });
+  const windows = checkWindows(entry.windows);
+  if (!windows.ok) return windows;
+  const slots = windows.value.map((window) => {
+    const kept = stored.slots.find((s) => sameWindow(s, window));
+    return kept ?? { ...window, status: "free" as const };
+  });
+  return ok({
+    ...stored,
+    date: entry.date,
+    deliveryDate: entry.deliveryDate,
+    published: entry.published,
+    slots,
+    updatedAt,
+  });
 }
 
 function withSlot(

@@ -56,15 +56,12 @@ const holiday = (
   type: "holidayDate",
   id,
   date,
-  startTime: "10:00",
-  endTime: "11:00",
-  slotMinutes: 20,
   deliveryDate: "2026-12-19",
   published: true,
   slots: [
-    { startTime: "10:00", status: "free" },
-    { startTime: "10:20", status: "free" },
-    { startTime: "10:40", status: "free" },
+    { startTime: "10:00", endTime: "10:20", status: "free" },
+    { startTime: "10:20", endTime: "10:40", status: "free" },
+    { startTime: "10:40", endTime: "11:00", status: "free" },
   ],
   updatedAt,
   ...values,
@@ -115,10 +112,10 @@ describe("F-12 AC-007 the holiday dates list", () => {
       holiday("c", "2026-12-13", {
         published: false,
         slots: [
-          { startTime: "10:00", status: "held" },
-          { startTime: "10:20", status: "booked" },
-          { startTime: "10:40", status: "closed" },
-          { startTime: "11:00", status: "free" },
+          { startTime: "10:00", endTime: "10:20", status: "held" },
+          { startTime: "10:20", endTime: "10:40", status: "booked" },
+          { startTime: "10:40", endTime: "11:00", status: "closed" },
+          { startTime: "11:00", endTime: "11:20", status: "free" },
         ],
       }),
       holiday("a", "2026-12-05"),
@@ -134,9 +131,9 @@ describe("F-12 AC-007 the holiday dates list", () => {
       [...table.querySelectorAll("thead th")].map((cell) => cell.textContent),
     ).toEqual(Object.values(texts.Holidays.columns));
     expect(rows()).toEqual([
-      "Sat, Dec 5, 2026 | 10:00–11:00 | Dec 19, 2026 | Published | 3 | 0 | 0 | 0 /admin/holidays/a",
-      "Sun, Dec 6, 2026 | 10:00–11:00 | Dec 19, 2026 | Published | 3 | 0 | 0 | 0 /admin/holidays/b",
-      "Sun, Dec 13, 2026 | 10:00–11:00 | Dec 19, 2026 | Draft | 1 | 1 | 1 | 1 /admin/holidays/c",
+      "Sat, Dec 5, 2026 | 10:00–10:20, 10:20–10:40, 10:40–11:00 | Dec 19, 2026 | Published | 3 | 0 | 0 | 0 /admin/holidays/a",
+      "Sun, Dec 6, 2026 | 10:00–10:20, 10:20–10:40, 10:40–11:00 | Dec 19, 2026 | Published | 3 | 0 | 0 | 0 /admin/holidays/b",
+      "Sun, Dec 13, 2026 | 10:00–10:20, 10:20–10:40, 10:40–11:00, 11:00–11:20 | Dec 19, 2026 | Draft | 1 | 1 | 1 | 1 /admin/holidays/c",
     ]);
     expect(screen.getByText(texts.Holidays.note)).toBeDefined();
     expect(holidaysPage.metadata.title).toBe(

@@ -324,9 +324,8 @@ export function holidayChanges() {
 export function holidayFields(body: Readonly<Record<string, unknown>>) {
   return {
     date: body.date,
-    startTime: body.startTime,
-    endTime: body.endTime,
     deliveryDate: body.deliveryDate,
     published: body.published,
+    windows: body.windows,
   };
 }

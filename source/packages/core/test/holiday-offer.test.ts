@@ -15,13 +15,11 @@ function day(
   return {
     id,
     date,
-    startTime: "10:00",
-    endTime: "11:00",
-    slotMinutes: 20,
     deliveryDate: "2026-12-30",
     published: true,
     slots: statuses.map((status, i) => ({
       startTime: `10:${String(i * 20).padStart(2, "0")}`,
+      endTime: ["10:20", "10:40", "11:00"][i] ?? "11:00",
       status,
     })),
     ...over,

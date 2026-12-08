@@ -12,13 +12,11 @@ import { fail, guarded, required, type ReadResult } from "./read-result";
 // caller passes the time; nothing here reads a clock. The public readers
 // return no slot status and no client data.
 
-/** A date of the public offer: the day, its hours and its slot length. */
+/** A date of the public offer: the day and the time windows of its sessions. */
 export interface OfferedHolidayDate {
   readonly id: string;
   readonly date: CalendarDate;
-  readonly startTime: string;
-  readonly endTime: string;
-  readonly slotMinutes: number;
+  readonly windows: readonly { startTime: string; endTime: string }[];
   readonly deliveryDate: CalendarDate;
 }
 
@@ -80,9 +78,10 @@ export function createPublicHolidayReader(
           dates: current.value.dates.map((d) => ({
             id: d.id,
             date: d.date,
-            startTime: d.startTime,
-            endTime: d.endTime,
-            slotMinutes: d.slotMinutes,
+            windows: d.slots.map(({ startTime, endTime }) => ({
+              startTime,
+              endTime,
+            })),
             deliveryDate: d.deliveryDate,
           })),
         },

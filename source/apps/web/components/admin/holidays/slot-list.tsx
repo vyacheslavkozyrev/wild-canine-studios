@@ -3,7 +3,7 @@
 import type { HolidayDateDocument } from "@wcs/core";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
-import { addMinutesToTime, formatSlotTime } from "../../../site/format";
+import { formatSlotTime } from "../../../site/format";
 import { MessageBand } from "../form/message-band";
 import { useAdminSave } from "../form/use-admin-save";
 import styles from "./holidays.module.css";
@@ -68,9 +68,7 @@ export function SlotList({
           return (
             <li key={slot.startTime} className={styles.slot}>
               <span className={styles.slotTime}>
-                {`${start} – ${formatSlotTime(
-                  addMinutesToTime(slot.startTime, date.slotMinutes),
-                )}`}
+                {`${start} – ${formatSlotTime(slot.endTime)}`}
               </span>
               <span
                 className={`${styles.slotState} ${styles[`slot_${slot.status}`]}`}

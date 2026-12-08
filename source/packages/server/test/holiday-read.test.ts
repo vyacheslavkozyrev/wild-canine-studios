@@ -10,13 +10,32 @@ import {
 // 2026-12-07 09:00 in Chicago.
 const now = new Date("2026-12-07T15:00:00.000Z");
 
+const minutes = (time: string) =>
+  Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+const clock = (total: number) =>
+  `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+
+/** One 20-minute window per slot from `startTime` up to `endTime`. */
+const windowsBetween = (startTime: string, endTime: string) => {
+  const windows: { startTime: string; endTime: string }[] = [];
+  for (let at = minutes(startTime); at + 20 <= minutes(endTime); at += 20) {
+    windows.push({ startTime: clock(at), endTime: clock(at + 20) });
+  }
+  return windows;
+};
+
 const entry = (
   date: string,
   deliveryDate: string,
   published: boolean,
   startTime = "10:00",
   endTime = "11:00",
-) => ({ date, startTime, endTime, deliveryDate, published });
+) => ({
+  date,
+  windows: windowsBetween(startTime, endTime),
+  deliveryDate,
+  published,
+});
 
 async function setup() {
   const repositories = createMemoryRepositories();
@@ -129,14 +148,7 @@ describe("F-12 public holiday reader", () => {
     const offer = await s.pub.currentHolidayOffer(now);
     expect(
       offer.ok && offer.value && Object.keys(offer.value.dates[0] ?? {}).sort(),
-    ).toEqual([
-      "date",
-      "deliveryDate",
-      "endTime",
-      "id",
-      "slotMinutes",
-      "startTime",
-    ]);
+    ).toEqual(["date", "deliveryDate", "id", "windows"]);
   });
 
   it("F-12 AC-024 returns each date's free slots with start and end, leaving out held, booked, closed and started slots", async () => {

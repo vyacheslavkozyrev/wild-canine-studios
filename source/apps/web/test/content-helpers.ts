@@ -149,8 +149,7 @@ export async function setHolidayContent(
     const built = buildHolidayDate({
       ...input,
       deliveryDate: "2026-12-19",
-      startTime: "10:00",
-      endTime: "14:00",
+      windows: twentyMinuteWindows("10:00", "14:00"),
     });
     if (!built.ok) throw new Error("no holiday date");
     await launch.holidayDates.put({
@@ -174,4 +173,20 @@ export function failingHolidayDates(): Pick<Repositories, "holidayDates"> {
   return {
     holidayDates: { get: failed, list: failed, put: failed, delete: failed },
   };
+}
+
+/** Back-to-back 20-minute windows from `startTime` up to `endTime`. */
+export function twentyMinuteWindows(
+  startTime: string,
+  endTime: string,
+): { startTime: string; endTime: string }[] {
+  const minutes = (time: string) =>
+    Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+  const clock = (total: number) =>
+    `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+  const windows: { startTime: string; endTime: string }[] = [];
+  for (let at = minutes(startTime); at + 20 <= minutes(endTime); at += 20) {
+    windows.push({ startTime: clock(at), endTime: clock(at + 20) });
+  }
+  return windows;
 }

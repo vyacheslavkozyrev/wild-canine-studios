@@ -153,9 +153,8 @@ describe("F-12 AC-010 the add form", () => {
     expect(values()).toEqual(["", "", "", ""]);
     expect(field(form.published).type).toBe("checkbox");
     expect(field(form.published).checked).toBe(false);
-    expect(screen.getByText("20 minutes per slot")).toBeTruthy();
+    expect(screen.queryByText(/minutes per slot/)).toBeNull();
     expect(screen.queryByLabelText(form.slotLength)).toBeNull();
-    expect(screen.getByText(form.slotLengthNote)).toBeTruthy();
     expect(description(field(form.date))).toEqual([form.dateHint]);
     expect(description(field(form.startTime))).toEqual([form.timeHint]);
     expect(screen.getByRole("button", { name: form.create })).toBeTruthy();
@@ -167,11 +166,10 @@ describe("F-12 AC-010 the add form", () => {
     type(form.startTime, "10:00");
     expect(screen.queryByText(/slots?,/)).toBeNull();
     type(form.endTime, "14:00");
-    expect(screen.getByText("12 slots, 10:00 to 13:40")).toBeTruthy();
-    type(form.endTime, "10:20");
     expect(screen.getByText("1 slot, 10:00 to 10:00")).toBeTruthy();
-    type(form.endTime, "10:10");
-    expect(screen.queryByText(/slots?,/)).toBeNull();
+    expect(screen.getByText("240 minutes per slot")).toBeTruthy();
+    type(form.endTime, "10:20");
+    expect(screen.getByText("20 minutes per slot")).toBeTruthy();
     type(form.endTime, "09:00");
     expect(screen.queryByText(/slots?,/)).toBeNull();
     type(form.endTime, "25:00");
@@ -180,7 +178,7 @@ describe("F-12 AC-010 the add form", () => {
 });
 
 describe("F-12 AC-011 adding a holiday date", () => {
-  it("F-12 AC-011 posts the form, stores the date with its 12 free slots and opens its page", async () => {
+  it("F-12 AC-011 posts the form, stores the date with its free session and opens its page", async () => {
     forwardToRoute();
     await renderNew();
     typeLaunch();
@@ -191,17 +189,16 @@ describe("F-12 AC-011 adding a holiday date", () => {
     expect(JSON.parse(String(init?.body))).toEqual({
       date: "2026-12-05",
       deliveryDate: "2026-12-19",
-      startTime: "10:00",
-      endTime: "14:00",
+      windows: [{ startTime: "10:00", endTime: "14:00" }],
       published: false,
     });
     const stored = await storedDates();
     expect(stored).toHaveLength(1);
     const [saved] = stored;
-    expect(saved?.slots).toHaveLength(12);
+    expect(saved?.slots).toHaveLength(1);
     expect(saved?.slots.every((slot) => slot.status === "free")).toBe(true);
     expect(saved?.slots[0]?.startTime).toBe("10:00");
-    expect(saved?.slots[11]?.startTime).toBe("13:40");
+    expect(saved?.slots[0]?.endTime).toBe("14:00");
     expect(saved?.published).toBe(false);
     expect(vi.mocked(revalidateTag)).toHaveBeenCalledWith(HOLIDAY_TAG, {
       expire: 0,
@@ -263,7 +260,6 @@ describe("F-12 AC-012 a refused holiday date", () => {
     [form.startTime, "25:00", errors.time],
     [form.endTime, "", errors.time],
     [form.endTime, "10:00", errors.endBeforeStart],
-    [form.endTime, "10:10", errors.rangeTooShort.replace("{minutes}", "20")],
   ])(
     'F-12 AC-012 %s "%s" is refused next to its field and nothing is saved',
     async (label, typed, message) => {

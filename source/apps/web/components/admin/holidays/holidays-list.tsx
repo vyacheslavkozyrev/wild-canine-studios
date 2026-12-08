@@ -46,7 +46,9 @@ export function HolidaysList({
                 </Link>
               </th>
               <td className={styles.time}>
-                {`${date.startTime}–${date.endTime}`}
+                {date.slots
+                  .map((slot) => `${slot.startTime}–${slot.endTime}`)
+                  .join(", ")}
               </td>
               <td className={styles.delivery}>
                 <span className={styles.label}>{t("columns.delivery")}</span>

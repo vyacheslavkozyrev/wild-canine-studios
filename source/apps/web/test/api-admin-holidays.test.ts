@@ -52,8 +52,11 @@ afterEach(() => {
 
 const entry = {
   date: "2026-12-20",
-  startTime: "10:00",
-  endTime: "11:00",
+  windows: [
+    { startTime: "10:00", endTime: "10:20" },
+    { startTime: "10:20", endTime: "10:40" },
+    { startTime: "10:40", endTime: "11:00" },
+  ],
   deliveryDate: "2026-12-23",
   published: false,
 };
@@ -93,7 +96,10 @@ describe("F-12 AC-026 adding a holiday date", () => {
 
   it("F-12 AC-026 answers 400 with the path and code, never the value, and writes nothing", async () => {
     const response = await collectionRoute.POST(
-      request("POST", { ...entry, endTime: "09:00" }),
+      request("POST", {
+        ...entry,
+        windows: [{ startTime: "10:00", endTime: "09:00" }],
+      }),
       {},
     );
     expect(response.status).toBe(400);
@@ -161,7 +167,13 @@ describe("F-12 AC-026 editing a holiday date", () => {
       slots: doc.slots.map((s, i) => (i === 0 ? { ...s, status: "held" } : s)),
     });
     const response = await itemRoute.PUT(
-      request("PUT", { ...entry, endTime: "10:40" }),
+      request("PUT", {
+        ...entry,
+        windows: [
+          { startTime: "10:00", endTime: "10:10" },
+          ...entry.windows.slice(1),
+        ],
+      }),
       context(id),
     );
     expect(response.status).toBe(400);

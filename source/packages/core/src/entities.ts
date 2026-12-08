@@ -91,15 +91,13 @@ export type HolidaySlotStatus = "free" | "held" | "booked" | "closed";
 
 export interface HolidaySlot {
   readonly startTime: TimeOfDay;
+  readonly endTime: TimeOfDay;
   readonly status: HolidaySlotStatus;
 }
 
 export interface HolidayDate {
   readonly id: Id;
   readonly date: CalendarDate;
-  readonly startTime: TimeOfDay;
-  readonly endTime: TimeOfDay;
-  readonly slotMinutes: number;
   readonly deliveryDate: CalendarDate;
   readonly published: boolean;
   readonly slots: readonly HolidaySlot[];

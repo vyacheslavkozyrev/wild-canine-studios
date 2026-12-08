@@ -9,8 +9,11 @@ import {
 const now = new Date("2026-12-07T15:00:00.000Z");
 const entry = {
   date: "2026-12-20",
-  startTime: "10:00",
-  endTime: "11:00",
+  windows: [
+    { startTime: "10:00", endTime: "10:20" },
+    { startTime: "10:20", endTime: "10:40" },
+    { startTime: "10:40", endTime: "11:00" },
+  ],
   deliveryDate: "2026-12-23",
   published: false,
 };
@@ -65,7 +68,7 @@ describe("F-12 AC-003 saving a holiday date", () => {
   it("F-12 AC-003 refuses invalid input and writes nothing", async () => {
     const { changes, tags, stored } = await setup();
     const result = await changes.saveHolidayDate(
-      { ...entry, endTime: "09:00" },
+      { ...entry, windows: [{ startTime: "10:00", endTime: "09:00" }] },
       now,
     );
     expect(result).toMatchObject({
@@ -117,21 +120,32 @@ describe("F-12 AC-003 saving a holiday date", () => {
 });
 
 describe("F-12 AC-004 editing a holiday date", () => {
-  it("F-12 AC-004 rebuilds the slots when the times change and none is held", async () => {
+  it("F-12 AC-004 builds a session for a window added when none is held", async () => {
     const { changes, doc, stored } = await added();
     const result = await changes.saveHolidayDate(
-      { ...entry, id: doc.id, endTime: "11:20" },
+      {
+        ...entry,
+        id: doc.id,
+        windows: [...entry.windows, { startTime: "11:00", endTime: "11:20" }],
+      },
       now,
     );
     expect(result.ok).toBe(true);
     expect((await stored(doc.id))?.slots).toHaveLength(4);
   });
 
-  it("F-12 AC-004 refuses a time change while a slot is held and writes nothing", async () => {
+  it("F-12 AC-004 refuses to change a held window and writes nothing", async () => {
     const { base, changes, doc, tags, stored } = await added();
     await base.holidayDates.put(withStatus(doc, "held"));
     const result = await changes.saveHolidayDate(
-      { ...entry, id: doc.id, endTime: "11:20" },
+      {
+        ...entry,
+        id: doc.id,
+        windows: [
+          { startTime: "10:00", endTime: "10:15" },
+          ...entry.windows.slice(1),
+        ],
+      },
       now,
     );
     expect(result).toMatchObject({

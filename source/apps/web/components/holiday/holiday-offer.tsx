@@ -40,8 +40,8 @@ export function HolidayOffer({ offer }: { offer: PublicHolidayOffer }) {
                   day: "numeric",
                   timeZone: "UTC",
                 }),
-                start: time(d.startTime),
-                end: time(d.endTime),
+                start: time(d.windows[0]?.startTime ?? "00:00"),
+                end: time(d.windows[d.windows.length - 1]?.endTime ?? "00:00"),
               })}
             </li>
           ))}

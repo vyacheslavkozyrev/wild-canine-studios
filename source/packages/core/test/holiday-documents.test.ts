@@ -11,10 +11,10 @@ import {
 } from "../src/holiday-documents";
 
 const NOW = new Date("2026-12-07T15:00:00Z");
+const w = (startTime: string, endTime: string) => ({ startTime, endTime });
 const entry = {
   date: "2026-12-12",
-  startTime: "10:00",
-  endTime: "11:10",
+  windows: [w("10:00", "10:30"), w("11:00", "11:45"), w("13:00", "13:20")],
   deliveryDate: "2026-12-19",
   published: false,
 };
@@ -54,11 +54,39 @@ describe("holiday date input", () => {
   it.each([
     ["impossible date", { date: "2026-02-30" }, ["invalid_date", "date"]],
     ["bad date text", { date: "12/12/2026" }, ["invalid_date", "date"]],
-    ["bad start", { startTime: "25:00" }, ["invalid_time", "startTime"]],
-    ["bad end", { endTime: "9:5" }, ["invalid_time", "endTime"]],
-    ["end equals start", { endTime: "10:00" }, ["invalid_time", "endTime"]],
-    ["end before start", { endTime: "09:00" }, ["invalid_time", "endTime"]],
-    ["shorter than a slot", { endTime: "10:19" }, ["too_small", "endTime"]],
+    [
+      "bad start",
+      { windows: [w("25:00", "11:00")] },
+      ["invalid_time", "windows", 0, "startTime"],
+    ],
+    [
+      "bad end of the second window",
+      { windows: [w("10:00", "10:30"), w("11:00", "9:5")] },
+      ["invalid_time", "windows", 1, "endTime"],
+    ],
+    [
+      "end equals start",
+      { windows: [w("10:00", "10:00")] },
+      ["invalid_time", "windows", 0, "endTime"],
+    ],
+    [
+      "end before start",
+      { windows: [w("10:00", "09:00")] },
+      ["invalid_time", "windows", 0, "endTime"],
+    ],
+    [
+      "overlapping windows",
+      { windows: [w("10:00", "11:00"), w("10:30", "11:30")] },
+      ["invalid_time", "windows", 1, "startTime"],
+    ],
+    ["no window", { windows: [] }, ["required", "windows"]],
+    ["windows missing", { windows: undefined }, ["required", "windows"]],
+    ["windows not a list", { windows: "10:00" }, ["invalid_input", "windows"]],
+    [
+      "window without end",
+      { windows: [{ startTime: "10:00" }] },
+      ["required", "windows", 0, "endTime"],
+    ],
     [
       "delivery before date",
       { deliveryDate: "2026-12-11" },
@@ -90,13 +118,16 @@ describe("holiday date input", () => {
     expect(JSON.stringify(result)).not.toContain("secret-value");
   });
 
-  it("F-12 AC-001 accepts a range of exactly one slot and a delivery on the day", () => {
+  it("F-12 AC-001 accepts touching windows, one short window and a delivery on the day", () => {
     expect(
       validateHolidayDateInput({
         ...entry,
-        endTime: "10:20",
+        windows: [w("10:00", "10:05"), w("10:05", "10:10")],
         deliveryDate: entry.date,
       }).ok,
+    ).toBe(true);
+    expect(
+      validateHolidayDateInput({ ...entry, windows: [w("10:00", "10:01")] }).ok,
     ).toBe(true);
   });
 
@@ -105,10 +136,17 @@ describe("holiday date input", () => {
     expect(validateHolidayDateDocument(doc).ok).toBe(true);
     for (const bad of [
       { ...doc, type: "service" },
-      { ...doc, slotMinutes: 0 },
       { ...doc, updatedAt: "yesterday" },
-      { ...doc, slots: [{ startTime: "10:00", status: "lost" }] },
-      { ...doc, endTime: "09:00" },
+      {
+        ...doc,
+        slots: [{ startTime: "10:00", endTime: "10:30", status: "lost" }],
+      },
+      {
+        ...doc,
+        slots: [{ startTime: "10:00", endTime: "09:00", status: "free" }],
+      },
+      { ...doc, slots: [{ startTime: "10:00", status: "free" }] },
+      { ...doc, deliveryDate: "2026-12-01" },
     ]) {
       expect(validateHolidayDateDocument(bad).ok).toBe(false);
     }
@@ -116,72 +154,120 @@ describe("holiday date input", () => {
 });
 
 describe("saving a holiday date", () => {
-  it("F-12 AC-003 builds a new date with free slots, unpublished unless given", () => {
+  it("F-12 AC-003 builds a new date with one free session per window, unpublished unless given", () => {
     const doc = planned(null);
     expect(doc).toMatchObject({
       id: "h1",
       type: "holidayDate",
       published: false,
-      slotMinutes: 20,
       updatedAt: NOW.toISOString(),
     });
-    expect(doc.slots.map((s) => s.startTime)).toEqual([
-      "10:00",
-      "10:20",
-      "10:40",
+    expect(doc).not.toHaveProperty("startTime");
+    expect(doc).not.toHaveProperty("slotMinutes");
+    expect(doc.slots.map((s) => [s.startTime, s.endTime])).toEqual([
+      ["10:00", "10:30"],
+      ["11:00", "11:45"],
+      ["13:00", "13:20"],
     ]);
     expect(doc.slots.every((s) => s.status === "free")).toBe(true);
     expect(planned(null, { published: true }).published).toBe(true);
   });
 
-  it.each([
-    ["date", { date: "2026-12-13", deliveryDate: "2026-12-20" }, "date"],
-    ["start", { startTime: "10:20" }, "startTime"],
-    ["end", { endTime: "11:30" }, "endTime"],
-  ])(
-    "F-12 AC-003 refuses a changed %s while a slot is held",
-    (_n, changes, field) => {
+  it("F-12 AC-003 puts the sessions in time order", () => {
+    const doc = planned(null, {
+      windows: [w("13:00", "13:20"), w("10:00", "10:30")],
+    });
+    expect(doc.slots.map((s) => s.startTime)).toEqual(["10:00", "13:00"]);
+  });
+
+  it("F-12 AC-003 refuses a changed date while a session is held or booked", () => {
+    for (const statuses of [["held"], ["free", "booked"]]) {
       const result = planHolidayDateSave(
-        withStatuses("held"),
+        withStatuses(...statuses),
+        { ...entry, date: "2026-12-13", deliveryDate: "2026-12-20" },
+        [],
+        meta,
+      );
+      expect(code(result)).toEqual(["schedule_locked", "date"]);
+    }
+  });
+
+  it.each([
+    [
+      "held",
+      ["held"],
+      { windows: [w("10:00", "10:45"), ...entry.windows.slice(1)] },
+      ["windows", 0, "endTime"],
+    ],
+    [
+      "booked",
+      ["free", "booked"],
+      { windows: [entry.windows[0], w("11:00", "12:00"), entry.windows[2]] },
+      ["windows", 1, "endTime"],
+    ],
+    [
+      "held, removed",
+      ["held"],
+      { windows: entry.windows.slice(1) },
+      ["windows"],
+    ],
+    [
+      "booked, start moved",
+      ["free", "booked"],
+      { windows: [entry.windows[0], w("11:05", "11:45"), entry.windows[2]] },
+      ["windows"],
+    ],
+  ])(
+    "F-12 AC-003 refuses to change or remove a window whose session is %s",
+    (_n, statuses, changes, path) => {
+      const result = planHolidayDateSave(
+        withStatuses(...statuses),
         { ...entry, ...changes },
         [],
         meta,
       );
-      expect(code(result)).toEqual(["schedule_locked", field]);
+      expect(code(result)).toEqual(["schedule_locked", ...path]);
     },
   );
 
-  it("F-12 AC-003 refuses a changed time while a slot is booked", () => {
-    const result = planHolidayDateSave(
-      withStatuses("free", "booked"),
-      { ...entry, endTime: "11:30" },
-      [],
-      meta,
-    );
-    expect(code(result)).toEqual(["schedule_locked", "endTime"]);
-  });
-
-  it("F-12 AC-003 keeps a changed delivery date while a slot is held", () => {
+  it("F-12 AC-003 keeps a changed delivery date and edits the other windows while a session is held", () => {
     const stored = withStatuses("held", "closed");
     const doc = planned(stored, {
       deliveryDate: "2026-12-22",
       published: true,
+      windows: [w("10:00", "10:30"), w("14:00", "14:30")],
     });
     expect(doc.deliveryDate).toBe("2026-12-22");
-    expect(doc.slots).toEqual(stored.slots);
-  });
-
-  it("F-12 AC-003 rebuilds the slots free when times change and none is held or booked", () => {
-    const doc = planned(withStatuses("closed"), { endTime: "11:30" });
-    expect(doc.slots.map((s) => [s.startTime, s.status])).toEqual([
-      ["10:00", "free"],
-      ["10:20", "free"],
-      ["10:40", "free"],
-      ["11:00", "free"],
+    expect(doc.slots).toEqual([
+      stored.slots[0],
+      { startTime: "14:00", endTime: "14:30", status: "free" },
     ]);
   });
 
-  it("F-12 AC-003 keeps closed slots when only the delivery date or the day changes", () => {
+  it("F-12 AC-003 rebuilds only the changed window, free, and keeps the others as they are", () => {
+    const stored = withStatuses("closed", "closed", "closed");
+    const doc = planned(stored, {
+      windows: [entry.windows[0], w("11:00", "12:00"), entry.windows[2]],
+    });
+    expect(doc.slots.map((s) => [s.startTime, s.endTime, s.status])).toEqual([
+      ["10:00", "10:30", "closed"],
+      ["11:00", "12:00", "free"],
+      ["13:00", "13:20", "closed"],
+    ]);
+  });
+
+  it("F-12 AC-003 adds a new window free and removes an unlocked one", () => {
+    const stored = withStatuses("closed");
+    const doc = planned(stored, {
+      windows: [entry.windows[0], w("15:00", "15:30")],
+    });
+    expect(doc.slots.map((s) => [s.startTime, s.status])).toEqual([
+      ["10:00", "closed"],
+      ["15:00", "free"],
+    ]);
+  });
+
+  it("F-12 AC-003 keeps closed sessions when only the delivery date or the day changes", () => {
     const stored = withStatuses("closed");
     expect(planned(stored, { deliveryDate: "2026-12-21" }).slots).toEqual(
       stored.slots,
@@ -193,8 +279,15 @@ describe("saving a holiday date", () => {
 
   it("F-12 AC-003 refuses an invalid input and writes no document", () => {
     expect(
-      code(planHolidayDateSave(null, { ...entry, endTime: "10:00" }, [], meta)),
-    ).toEqual(["invalid_time", "endTime"]);
+      code(
+        planHolidayDateSave(
+          null,
+          { ...entry, windows: [w("10:00", "10:00")] },
+          [],
+          meta,
+        ),
+      ),
+    ).toEqual(["invalid_time", "windows", 0, "endTime"]);
   });
 
   it("F-12 AC-005 refuses another date on the same day", () => {
@@ -246,6 +339,7 @@ describe("unpublishing and deleting", () => {
 
 describe("closing and reopening a slot", () => {
   const doc = withStatuses("free", "held", "booked");
+  const starts = ["10:00", "11:00", "13:00"];
 
   it("F-12 AC-006 closes a free slot and reopens a closed one", () => {
     const closed = closeSlot(doc, "10:00", NOW);
@@ -256,7 +350,7 @@ describe("closing and reopening a slot", () => {
     expect(reopened.ok && reopened.value.slots[0]?.status).toBe("free");
   });
 
-  it.each([["10:20"], ["10:40"]])(
+  it.each([["11:00"], ["13:00"]])(
     "F-12 AC-006 refuses to close the held or booked slot %s",
     (start) => {
       const result = closeSlot(doc, start, NOW);
@@ -269,7 +363,7 @@ describe("closing and reopening a slot", () => {
     expect(code(closeSlot(closedDoc, "10:00", NOW))[0]).toBe(
       "slot_change_invalid",
     );
-    for (const start of ["10:00", "10:20", "10:40"]) {
+    for (const start of starts) {
       expect(code(reopenSlot(doc, start, NOW))[0]).toBe("slot_change_invalid");
     }
   });

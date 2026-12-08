@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  buildHolidayDate,
-  DEFAULT_SLOT_MINUTES,
-  type HolidayDateDocument,
-} from "@wcs/core";
+import { buildHolidayDate, type HolidayDateDocument } from "@wcs/core";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -49,10 +45,37 @@ const EMPTY: Values = {
 const valuesOf = (date: HolidayDateDocument): Values => ({
   date: date.date,
   deliveryDate: date.deliveryDate,
-  startTime: date.startTime,
-  endTime: date.endTime,
+  startTime: date.slots[0]?.startTime ?? "",
+  endTime: date.slots[date.slots.length - 1]?.endTime ?? "",
   published: date.published,
 });
+
+/** The body of a save: until the form edits several windows (F-12 T020), the
+ * two time fields are one window, and a date whose times were not touched
+ * keeps the windows it has. */
+const bodyOf = (
+  values: Values,
+  saved: Values,
+  stored: HolidayDateDocument | null,
+) => ({
+  date: values.date,
+  deliveryDate: values.deliveryDate,
+  published: values.published,
+  windows:
+    stored !== null &&
+    values.startTime === saved.startTime &&
+    values.endTime === saved.endTime
+      ? stored.slots.map(({ startTime, endTime }) => ({ startTime, endTime }))
+      : [{ startTime: values.startTime, endTime: values.endTime }],
+});
+
+/** The form field a refused path names; a window's field is the time field. */
+function fieldOfRefusal(path: unknown): string | undefined {
+  if (Array.isArray(path) && path[0] === "windows") {
+    return fieldOfPath([path[2] ?? "startTime"], FIELDS);
+  }
+  return fieldOfPath(path, FIELDS);
+}
 
 const isHeldOrBooked = (date: HolidayDateDocument) =>
   date.slots.some((slot) => slot.status === "held" || slot.status === "booked");
@@ -63,6 +86,9 @@ const TIME = /^\d{2}:\d{2}$/;
 const isDirty = (values: Values, saved: Values) =>
   FIELDS.some((field) => values[field] !== saved[field]);
 
+const timeToMinutes = (time: string) =>
+  Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+
 /** The first and last slot the typed times give, built by `core`, or `null`
  * while the times are not valid or hold no slot (AC-010). */
 function previewOf(startTime: string, endTime: string) {
@@ -71,8 +97,7 @@ function previewOf(startTime: string, endTime: string) {
     id: "preview",
     date: day,
     deliveryDate: day,
-    startTime: startTime.trim(),
-    endTime: endTime.trim(),
+    windows: [{ startTime: startTime.trim(), endTime: endTime.trim() }],
     published: false,
   });
   if (!built.ok) return null;
@@ -83,6 +108,7 @@ function previewOf(startTime: string, endTime: string) {
     count: built.value.slots.length,
     first: first.startTime,
     last: last.startTime,
+    minutes: timeToMinutes(last.endTime) - timeToMinutes(first.startTime),
   };
 }
 
@@ -146,12 +172,10 @@ function HolidayEditor({ mode }: { mode: Mode }) {
       setValues(kept);
     },
     refusal: (code, path) => {
-      const field = fieldOfPath(path, FIELDS);
+      const field = fieldOfRefusal(path);
       const message = (key: string) => ({
         field: field ?? "date",
-        message: t(`Holidays.form.errors.${key}`, {
-          minutes: DEFAULT_SLOT_MINUTES,
-        }),
+        message: t(`Holidays.form.errors.${key}`),
       });
       switch (field) {
         case "date":
@@ -166,7 +190,6 @@ function HolidayEditor({ mode }: { mode: Mode }) {
         case "startTime":
           return message("time");
         case "endTime": {
-          if (code === "too_small") return message("rangeTooShort");
           const after =
             TIME.test(values.startTime) &&
             TIME.test(values.endTime) &&
@@ -235,7 +258,7 @@ function HolidayEditor({ mode }: { mode: Mode }) {
           // Added: the date's page is opening; a second post would be
           // refused as a taken day.
           if (!edit && saving.state === "saved") return;
-          void saving.save(values);
+          void saving.save(bodyOf(values, saved, stored));
         }}
       >
         {slotMessage === null ? null : (
@@ -271,18 +294,21 @@ function HolidayEditor({ mode }: { mode: Mode }) {
         </div>
         <div className={styles.slotLength}>
           <p className={styles.slotLengthLabel}>{label("slotLength")}</p>
-          <p className={styles.slotLengthValue}>
-            {t("Holidays.form.slotLengthValue", {
-              minutes: DEFAULT_SLOT_MINUTES,
-            })}
-          </p>
-          <p className={formStyles.note}>{label("slotLengthNote")}</p>
+          {preview === null ? null : (
+            <p className={styles.slotLengthValue}>
+              {t("Holidays.form.slotLengthValue", { minutes: preview.minutes })}
+            </p>
+          )}
           {locked ? (
             <p className={formStyles.note}>{label("lockedNote")}</p>
           ) : null}
           {preview === null ? null : (
             <p className={styles.preview}>
-              {t("Holidays.form.preview", preview)}
+              {t("Holidays.form.preview", {
+                count: preview.count,
+                first: preview.first,
+                last: preview.last,
+              })}
             </p>
           )}
         </div>

@@ -1,43 +1,76 @@
 import { addDays, minutesOfDay, studioInstant } from "./calendar";
-import type { HolidayDate, HolidaySlot, HolidaySlotStatus } from "./entities";
+import type { HolidayDate, HolidaySlotStatus } from "./entities";
 import { err, ok, type Result } from "./result";
-import { isPositiveWhole } from "./validate";
 
-export const DEFAULT_SLOT_MINUTES = 20;
-
-export type HolidayDateInput = Omit<HolidayDate, "slots" | "slotMinutes"> & {
-  readonly slotMinutes?: number;
-};
-
-function timeOf(minutes: number): string {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+/** One time window of a holiday date; each window is one session. */
+export interface HolidayWindow {
+  readonly startTime: string;
+  readonly endTime: string;
 }
 
+export type HolidayDateInput = Omit<HolidayDate, "slots"> & {
+  readonly windows: readonly HolidayWindow[];
+};
+
 /**
- * A holiday date with its slots, all free: back to back from the start time,
- * without a final slot that would run past the end time.
+ * Checks the windows of one date: at least one, each with valid times and an
+ * end after its start, none overlapping (touching is allowed). Returns them in
+ * time order. An error names the window's index in the given list and field.
  */
+export function checkWindows(
+  windows: readonly HolidayWindow[],
+): Result<readonly HolidayWindow[]> {
+  if (windows.length === 0) return err("required", ["windows"]);
+  const timed: { index: number; start: number; end: number }[] = [];
+  for (const [index, window] of windows.entries()) {
+    const start = minutesOfDay(window.startTime, [
+      "windows",
+      index,
+      "startTime",
+    ]);
+    if (!start.ok) return start;
+    const end = minutesOfDay(window.endTime, ["windows", index, "endTime"]);
+    if (!end.ok) return end;
+    if (end.value <= start.value) {
+      return err("invalid_time", ["windows", index, "endTime"]);
+    }
+    timed.push({ index, start: start.value, end: end.value });
+  }
+  timed.sort((a, b) => a.start - b.start || a.index - b.index);
+  for (const [i, current] of timed.entries()) {
+    const previous = timed[i - 1];
+    if (previous && current.start < previous.end) {
+      return err("invalid_time", ["windows", current.index, "startTime"]);
+    }
+  }
+  return ok(
+    timed.flatMap(({ index }) => {
+      const window = windows[index];
+      return window ? [window] : [];
+    }),
+  );
+}
+
+/** A holiday date with one session per window, all free, in time order. */
 export function buildHolidayDate(input: HolidayDateInput): Result<HolidayDate> {
-  const { slotMinutes = DEFAULT_SLOT_MINUTES } = input;
   const date = addDays(input.date, 0, { date: ["date"] });
   if (!date.ok) return date;
-  const start = minutesOfDay(input.startTime, ["startTime"]);
-  if (!start.ok) return start;
-  const end = minutesOfDay(input.endTime, ["endTime"]);
-  if (!end.ok) return end;
-  if (end.value <= start.value) return err("invalid_time", ["endTime"]);
-  if (!isPositiveWhole(slotMinutes)) {
-    return err("invalid_count", ["slotMinutes"]);
-  }
+  const windows = checkWindows(input.windows);
+  if (!windows.ok) return windows;
   const delivery = addDays(input.deliveryDate, 0, { date: ["deliveryDate"] });
   if (!delivery.ok) return delivery;
   if (delivery.value < date.value) return err("invalid_date", ["deliveryDate"]);
-  const slots: HolidaySlot[] = [];
-  for (let at = start.value; at + slotMinutes <= end.value; at += slotMinutes) {
-    slots.push({ startTime: timeOf(at), status: "free" });
-  }
-  return ok({ ...input, slotMinutes, slots });
+  return ok({
+    id: input.id,
+    date: input.date,
+    deliveryDate: input.deliveryDate,
+    published: input.published,
+    slots: windows.value.map((w) => ({
+      startTime: w.startTime,
+      endTime: w.endTime,
+      status: "free",
+    })),
+  });
 }
 
 const SLOT_CHANGES: Readonly<

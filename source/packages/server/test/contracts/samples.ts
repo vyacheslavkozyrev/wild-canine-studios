@@ -102,14 +102,11 @@ const holidayDate = (id: string, date: string): HolidayDateDocument => ({
   id,
   type: "holidayDate",
   date,
-  startTime: "10:00",
-  endTime: "11:00",
-  slotMinutes: 30,
   deliveryDate: "2026-12-20",
   published: true,
   slots: [
-    { startTime: "10:00", status: "free" },
-    { startTime: "10:30", status: "closed" },
+    { startTime: "10:00", endTime: "10:30", status: "free" },
+    { startTime: "10:30", endTime: "11:00", status: "closed" },
   ],
   updatedAt,
 });

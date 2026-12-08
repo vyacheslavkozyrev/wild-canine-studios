@@ -1,9 +1,4 @@
-import {
-  minutesOfDay,
-  studioDateOf,
-  studioInstant,
-  type CalendarDate,
-} from "./calendar";
+import { studioDateOf, studioInstant, type CalendarDate } from "./calendar";
 import type { HolidayDate } from "./entities";
 import { ok, type Result } from "./result";
 
@@ -52,12 +47,6 @@ export function currentHolidayOffer(
   return ok({ dates: offered, deliveryDate: latest });
 }
 
-function formatTime(minutes: number): string {
-  const h = String(Math.floor(minutes / 60)).padStart(2, "0");
-  const m = String(minutes % 60).padStart(2, "0");
-  return `${h}:${m}`;
-}
-
 /** Per offered date its free slots that have not started; a date with none is left out. */
 export function freeSlotsOfOffer(
   offer: HolidayOffer,
@@ -71,12 +60,7 @@ export function freeSlotsOfOffer(
       const start = studioInstant(d.date, slot.startTime);
       if (!start.ok) return start;
       if (start.value.getTime() <= now.getTime()) continue;
-      const minutes = minutesOfDay(slot.startTime);
-      if (!minutes.ok) return minutes;
-      slots.push({
-        startTime: slot.startTime,
-        endTime: formatTime(minutes.value + d.slotMinutes),
-      });
+      slots.push({ startTime: slot.startTime, endTime: slot.endTime });
     }
     if (slots.length > 0) result.push({ id: d.id, date: d.date, slots });
   }

@@ -40,6 +40,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T013 | Holiday band on the home and services pages; size guard waived for F-12 | 0 findings | 158 files, 4632 passed |
 | T014 | AC-022 structured data and title test (tests only); services test file not changed because that page has no JSON-LD | 0 findings | 158 files, 4634 passed |
 | T015 | Docs for several time windows per date | 0 findings | 158 files, 4634 passed |
+| T016 | Core: several windows per date, per-window lock; temporary bridge in server and web (T017-T021 redo it) | 0 findings | 158 files, 4640 passed |
 
 ---
 
@@ -52,7 +53,7 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-Run 2026-12-07: `source/scripts/task-check.sh` PASS, 158 files, 4632 tests passed. Branch main, tree clean, 15 of 13 tasks committed.
+Run 2026-12-07: `source/scripts/task-check.sh` PASS, 158 files, 4632 tests passed. Branch main, tree clean, 16 of 13 tasks committed.
 
 | Criterion | Covered by | Result |
 | --- | --- | --- |
