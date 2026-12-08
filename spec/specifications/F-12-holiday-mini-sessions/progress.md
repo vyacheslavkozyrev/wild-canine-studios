@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 26 criteria (25 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user with Claude's recommendations: 12 screens; usability review (3 findings fixed or recorded) and visual review (5 findings fixed); save error placed above the button on screen 09 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 13 tasks |
-| Build    | 🔄 In Progress |      | 21 of 21 tasks committed |
+| Build    | 🔄 In Progress |      | 21 of 22 tasks committed |
 | Verify   | 🔄 In Progress | 2026-12-08 | Second run after Amendment 2026-12-08: all 25 automated criteria pass (4664 tests); awaiting manual checklist (AC-025, admin list labels, band styling) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -58,7 +58,7 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-Run 2026-12-08 (after Amendment 2026-12-08): `source/scripts/task-check.sh` PASS, 158 files, 4664 tests passed. Branch main, tree clean, 21 of 21 tasks committed, no skipped tests.
+Run 2026-12-08 (after Amendment 2026-12-08): `source/scripts/task-check.sh` PASS, 158 files, 4664 tests passed. Branch main, tree clean, 21 of 22 tasks committed, no skipped tests.
 
 | Criterion | Covered by (test files naming `F-12 AC-0xx`) | Result |
 | --- | --- | --- |
@@ -114,3 +114,8 @@ Feature scope in `features.md` is covered by the criteria (Requirement Coverage 
 **Changed**: `stories.md` (D1, D3, D5; AC-001, 003, 006, 007, 008, 010–013, 020, 024, 025; coverage), screens 01 and 03–12 redrawn and approved by the user (`screens.md`), `plan.md` (tasks T015–T021, rationale)
 **Reason**: Manual check of AC-025: the photographer needs several time windows per holiday date, each window one session of its own length, not a fixed 20-minute slot.
 **Impact**: T015–T021 rework the model, the server functions, the routes, the three admin pages and the public band; Verify runs again afterwards, and the manual checklist (`checklist.md`) is updated for two windows. Also open from the same check: the admin label keys that showed as text were a stale dev server, to be confirmed by the owner after a restart.
+
+### Amendment — 2026-12-08 (T022)
+**Changed**: `plan.md` (task T022)
+**Reason**: Manual check: a holiday date saved in the old shape (one start and end time, 20-minute slots) made the whole admin list unreadable ("Couldn't load the holiday dates"). The owner chose to convert old dates when read.
+**Impact**: T022 in `core`; the manual checklist runs again afterwards.
