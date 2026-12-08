@@ -46,6 +46,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T019 | List page with windows | 0 findings | 158 files, 4652 passed |
 | T020 | Windows editor in the add and edit forms; no test asserts focus after Remove | 0 findings | 158 files, 4664 passed |
 | T021 | Public band with windows; band layout checked against the SVGs by reading, not rendered | 0 findings | 158 files, 4664 passed |
+| T022 | Read dates saved in the old shape; tested through a fake Cosmos database | 0 findings | 159 files, 4676 passed |
 
 ---
 

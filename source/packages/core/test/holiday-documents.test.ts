@@ -153,6 +153,66 @@ describe("holiday date input", () => {
   });
 });
 
+describe("reading a date saved in the old shape", () => {
+  const old = {
+    id: "h1",
+    type: "holidayDate",
+    date: "2026-12-12",
+    deliveryDate: "2026-12-19",
+    published: true,
+    startTime: "10:00",
+    endTime: "11:30",
+    slotMinutes: 30,
+    slots: [
+      { startTime: "10:00", status: "booked" },
+      { startTime: "10:30", status: "free" },
+      { startTime: "11:00", status: "closed" },
+    ],
+    updatedAt: "2026-12-07T15:00:00.000Z",
+  };
+
+  it("F-12 AC-001 returns the old shape as sessions with an end time", () => {
+    const result = validateHolidayDateDocument(old);
+    expect(result).toEqual({
+      ok: true,
+      value: {
+        id: "h1",
+        type: "holidayDate",
+        date: "2026-12-12",
+        deliveryDate: "2026-12-19",
+        published: true,
+        slots: [
+          { startTime: "10:00", endTime: "10:30", status: "booked" },
+          { startTime: "10:30", endTime: "11:00", status: "free" },
+          { startTime: "11:00", endTime: "11:30", status: "closed" },
+        ],
+        updatedAt: "2026-12-07T15:00:00.000Z",
+      },
+    });
+  });
+
+  it("F-12 AC-002 leaves the new shape unchanged", () => {
+    const doc = planned(null);
+    expect(validateHolidayDateDocument(doc)).toEqual({ ok: true, value: doc });
+  });
+
+  it.each([
+    ["a bad time", { startTime: "25:00" }],
+    ["an end before the start", { endTime: "09:00" }],
+    ["a slot length of zero", { slotMinutes: 0 }],
+    ["a field not in the old shape", { extra: 1 }],
+    ["a slot past the end", { endTime: "11:15" }],
+    ["a bad status", { slots: [{ startTime: "10:00", status: "lost" }] }],
+    [
+      "a slot with an end time",
+      { slots: [{ startTime: "10:00", endTime: "10:30", status: "free" }] },
+    ],
+    ["a bad delivery date", { deliveryDate: "2026-12-01" }],
+  ])("F-12 AC-002 refuses an old shape with %s", (_name, changes) => {
+    expect(validateHolidayDateDocument({ ...old, ...changes }).ok).toBe(false);
+  });
+});
+
 describe("saving a holiday date", () => {
   it("F-12 AC-003 builds a new date with one free session per window, unpublished unless given", () => {
     const doc = planned(null);

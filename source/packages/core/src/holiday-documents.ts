@@ -113,11 +113,102 @@ export function validateHolidayDateInput(
   return parseWith(holidayDateInputSchema, input);
 }
 
-/** Checks the shape of a stored holiday date document. */
+// The shape saved before the amendment of 2026-12-08: one window and a slot
+// length at the top, and sessions with a start time only.
+const legacySlotSchema = z.strictObject(
+  {
+    startTime: raw.refine((t) => minutesOfDay(t).ok, "invalid_time"),
+    status: z.enum(["free", "held", "booked", "closed"], {
+      error: missingOr("invalid_status"),
+    }),
+  },
+  "required",
+);
+
+const legacyDocumentSchema = z
+  .strictObject(
+    {
+      id: text,
+      type: documentType("holidayDate"),
+      date: raw,
+      deliveryDate: raw,
+      published: flag,
+      startTime: raw.refine((t) => minutesOfDay(t).ok, "invalid_time"),
+      endTime: raw.refine((t) => minutesOfDay(t).ok, "invalid_time"),
+      slotMinutes: z
+        .number({ error: missingOr("invalid_input") })
+        .int("invalid_input")
+        .positive("invalid_input"),
+      slots: z.array(legacySlotSchema, { error: missingOr("invalid_input") }),
+      updatedAt: documentTime,
+    },
+    "required",
+  )
+  .superRefine((value, ctx) => {
+    checkDates(value, ctx);
+    const start = minutesOfDay(value.startTime);
+    const end = minutesOfDay(value.endTime);
+    if (start.ok && end.ok && end.value <= start.value) {
+      ctx.addIssue({
+        code: "custom",
+        message: "invalid_time",
+        path: ["endTime"],
+      });
+    }
+    if (!end.ok) return;
+    value.slots.forEach((slot, index) => {
+      const at = minutesOfDay(slot.startTime);
+      if (at.ok && at.value + value.slotMinutes > end.value) {
+        ctx.addIssue({
+          code: "custom",
+          message: "invalid_time",
+          path: ["slots", index, "startTime"],
+        });
+      }
+    });
+  });
+
+const clock = (minutes: number): string =>
+  `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+
+function fromLegacy(
+  old: z.infer<typeof legacyDocumentSchema>,
+): HolidayDateDocument {
+  return {
+    id: old.id,
+    type: "holidayDate",
+    date: old.date,
+    deliveryDate: old.deliveryDate,
+    published: old.published,
+    slots: old.slots.map((slot) => {
+      const start = minutesOfDay(slot.startTime);
+      return {
+        startTime: slot.startTime,
+        endTime: clock((start.ok ? start.value : 0) + old.slotMinutes),
+        status: slot.status,
+      };
+    }),
+    updatedAt: old.updatedAt,
+  };
+}
+
+const isLegacy = (input: unknown): boolean =>
+  typeof input === "object" &&
+  input !== null &&
+  ("slotMinutes" in input || "startTime" in input || "endTime" in input);
+
+/**
+ * Checks the shape of a stored holiday date document. A date saved before the
+ * amendment of 2026-12-08 (a window and a slot length, sessions with a start
+ * time only) is returned in the current shape: each session ends one slot
+ * length after it starts.
+ */
 export function validateHolidayDateDocument(
   input: unknown,
 ): Result<HolidayDateDocument> {
-  return parseWith(holidayDateDocumentSchema, input);
+  if (!isLegacy(input)) return parseWith(holidayDateDocumentSchema, input);
+  const parsed = parseWith(legacyDocumentSchema, input);
+  return parsed.ok ? ok(fromLegacy(parsed.value)) : parsed;
 }
 
 function isLocked(holiday: HolidayDate): boolean {
