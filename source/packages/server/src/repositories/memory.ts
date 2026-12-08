@@ -2,15 +2,23 @@ import {
   PAGE_TEXT_IDS,
   type HolidayDateDocument,
   type PageTextDocument,
+  type PayoutDocument,
   type PortfolioPhotoDocument,
+  type ReferralShareDocument,
+  type ReferrerDocument,
   type ServiceDocument,
 } from "@wcs/core";
 import type {
+  AppendOnlyRepository,
   CollectionRepository,
   HolidayDateRepository,
   PageTextRepository,
+  PayoutRepository,
   PortfolioPhotoRepository,
   PricingSettingsRepository,
+  ReferralShareRepository,
+  ReferredBookingReader,
+  ReferrerRepository,
   Repositories,
   ServiceRepository,
   SingletonRepository,
@@ -103,6 +111,65 @@ export const createMemoryHolidayDateRepository = (): HolidayDateRepository =>
     (a, b) => byId({ id: a.date }, { id: b.date }) || byId(a, b),
   );
 
+const byName = (a: ReferrerDocument, b: ReferrerDocument) =>
+  byId({ id: a.name.toLowerCase() }, { id: b.name.toLowerCase() }) ||
+  byId(a, b);
+
+export const createMemoryReferrerRepository = (): ReferrerRepository =>
+  memoryCollection<ReferrerDocument, string>(byName);
+
+function memoryAppendOnly<
+  Doc extends { readonly id: string; readonly referrerId: string },
+>(
+  documentType: "referralShare" | "payout",
+  newestFirst: (a: Doc, b: Doc) => number,
+): AppendOnlyRepository<Doc> {
+  const stored = new Map<string, Doc>();
+  return {
+    listByReferrer: (referrerId) =>
+      succeed(
+        structuredClone(
+          [...stored.values()]
+            .filter((document) => document.referrerId === referrerId)
+            .sort(newestFirst),
+        ),
+      ),
+    append: (document) => {
+      if (stored.has(document.id)) {
+        return Promise.resolve({
+          ok: false as const,
+          error: { code: "unavailable" as const, documentType },
+        });
+      }
+      stored.set(document.id, structuredClone(document));
+      return succeed(structuredClone(document));
+    },
+  };
+}
+
+const newestFirst = (a: string, b: string) => (a < b ? 1 : a > b ? -1 : 0);
+
+export const createMemoryReferralShareRepository =
+  (): ReferralShareRepository =>
+    memoryAppendOnly<ReferralShareDocument>(
+      "referralShare",
+      (a, b) => newestFirst(a.earnedAt, b.earnedAt) || byId(a, b),
+    );
+
+export const createMemoryPayoutRepository = (): PayoutRepository =>
+  memoryAppendOnly<PayoutDocument>(
+    "payout",
+    (a, b) =>
+      newestFirst(a.paidAt, b.paidAt) ||
+      newestFirst(a.updatedAt, b.updatedAt) ||
+      byId(a, b),
+  );
+
+/** No referred bookings until F-14 and F-19 fill the port (F-13 D1). */
+export const createEmptyReferredBookingReader = (): ReferredBookingReader => ({
+  listByReferrer: () => succeed([]),
+});
+
 /** A set of empty in-memory repositories, one per document type. */
 export const createMemoryRepositories = (): Repositories => ({
   studioSettings: createMemoryStudioSettingsRepository(),
@@ -112,4 +179,8 @@ export const createMemoryRepositories = (): Repositories => ({
   portfolioPhotos: createMemoryPortfolioPhotoRepository(),
   policyVersions: createMemoryPolicyVersionRepository(),
   holidayDates: createMemoryHolidayDateRepository(),
+  referrers: createMemoryReferrerRepository(),
+  referralShares: createMemoryReferralShareRepository(),
+  payouts: createMemoryPayoutRepository(),
+  referredBookings: createEmptyReferredBookingReader(),
 });

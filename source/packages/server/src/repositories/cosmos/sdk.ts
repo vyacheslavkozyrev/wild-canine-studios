@@ -27,6 +27,8 @@ export interface CosmosContainer {
       options?: { readonly partitionKey?: string },
     ): { fetchAll(): Promise<{ readonly resources: readonly unknown[] }> };
     upsert(body: object): Promise<unknown>;
+    /** Adds a new document; throws when its id is already stored. */
+    create(body: object): Promise<unknown>;
     /** A transactional batch in one partition: every operation or none. */
     batch(
       operations: CosmosReplaceOperation[],
@@ -84,6 +86,7 @@ export const cosmosDatabase = (database: Database): CosmosDatabase => ({
       items: {
         query: (query, options) => items.query(query, options),
         upsert: (body) => items.upsert(body),
+        create: (body) => items.create(body),
         batch: (operations, partitionKeyValue) =>
           items.batch(
             operations.map(({ operationType, id, resourceBody }) => ({

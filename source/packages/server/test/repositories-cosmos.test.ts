@@ -2,8 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   createCosmosHolidayDateRepository as holidayDates,
   createCosmosPageTextRepository as pageTexts,
+  createCosmosPayoutRepository as payouts,
   createCosmosPortfolioPhotoRepository as photos,
   createCosmosPricingSettingsRepository as pricingSettings,
+  createCosmosReferralShareRepository as referralShares,
+  createCosmosReferredBookingReader as referredBookings,
+  createCosmosReferrerRepository as referrers,
   createCosmosServiceRepository as services,
   createCosmosStudioSettingsRepository as studioSettings,
 } from "../src/repositories/cosmos/documents";
@@ -48,11 +52,17 @@ function fakeDatabase(failWith?: unknown) {
           fetchAll: async () => {
             calls.push({ query: [container, query, options] });
             await fail();
-            const [type] = query.parameters.map(({ value }) => value);
+            const [type, referrerId] = query.parameters.map(
+              ({ value }) => value,
+            );
             const resources = [...stored]
               .filter(
                 ([key, doc]) =>
-                  key.startsWith(`${container}/`) && doc.type === type,
+                  key.startsWith(`${container}/`) &&
+                  doc.type === type &&
+                  (referrerId === undefined ||
+                    (doc as { referrerId?: unknown }).referrerId ===
+                      referrerId),
               )
               .map(([, document]) => returned(document));
             return { resources };
@@ -63,6 +73,16 @@ function fakeDatabase(failWith?: unknown) {
           await fail();
           const { id } = body as { readonly id?: unknown };
           stored.set(`${container}/${String(id)}`, structuredClone(body));
+          return {};
+        },
+        create: async (body) => {
+          calls.push({ create: container });
+          await fail();
+          const key = `${container}/${String((body as { id?: unknown }).id)}`;
+          if (stored.has(key)) {
+            throw Object.assign(new Error("conflict"), { code: 409 });
+          }
+          stored.set(key, structuredClone(body));
           return {};
         },
         // Only the services write a batch (F-11 D6): every Replace or none.
@@ -96,6 +116,9 @@ describe("F-07 AC-005 Cosmos DB repositories pass the contract suites on a fake 
   contracts.pricingSettingsContract(on(pricingSettings));
   contracts.portfolioPhotoContract(on(photos));
   contracts.holidayDateContract(on(holidayDates));
+  contracts.referrerContract(on(referrers));
+  contracts.referralShareContract(on(referralShares));
+  contracts.payoutContract(on(payouts));
 });
 
 describe("F-10 AC-029 the Cosmos DB photo delete", () => {
@@ -110,6 +133,81 @@ describe("F-10 AC-029 the Cosmos DB photo delete", () => {
     expect(await photos(database).delete("p")).toEqual({
       ok: false,
       error: { code: "unavailable", documentType: "portfolioPhoto" },
+    });
+  });
+});
+
+describe("F-13 AC-002 the Cosmos DB referral repositories", () => {
+  const [referrer] = samples.referrers;
+  const [share] = samples.referralShares;
+  const [payout] = samples.payouts;
+  if (!referrer || !share || !payout) throw new Error("no samples");
+
+  it("F-13 AC-002 stores referrers in the referrer partition of catalog", async () => {
+    const { database, calls } = fakeDatabase();
+    await referrers(database).put(referrer);
+    await referrers(database).get(referrer.id);
+    expect(calls).toEqual([
+      { upsert: "catalog" },
+      { read: ["catalog", referrer.id, "referrer"] },
+    ]);
+  });
+
+  it("F-13 AC-002 appends a share or a payout with a create, never an upsert", async () => {
+    const { database, calls } = fakeDatabase();
+    await referralShares(database).append(share);
+    await payouts(database).append(payout);
+    expect(calls).toEqual([{ create: "catalog" }, { create: "catalog" }]);
+  });
+
+  it("F-13 AC-002 lists a referrer's payouts by a parameterised query in the payout partition", async () => {
+    const { database, calls } = fakeDatabase();
+    await payouts(database).listByReferrer("r-1");
+    const query = {
+      query:
+        "SELECT * FROM c WHERE c.type = @type AND c.referrerId = @referrerId",
+      parameters: [
+        { name: "@type", value: "payout" },
+        { name: "@referrerId", value: "r-1" },
+      ],
+    };
+    expect(calls).toEqual([
+      { query: ["catalog", query, { partitionKey: "payout" }] },
+    ]);
+  });
+
+  it("F-13 AC-002 reads a stored referral document that fails its schema as invalid_document", async () => {
+    const { database } = fakeDatabase();
+    await database
+      .container("catalog")
+      .items.upsert({ ...payout, updatedAt: "not a time" });
+    expect(await payouts(database).listByReferrer(payout.referrerId)).toEqual({
+      ok: false,
+      error: { code: "invalid_document", documentType: "payout" },
+    });
+  });
+
+  it("F-13 AC-002 maps an SDK error in an append or a list to unavailable without its detail", async () => {
+    const down = fakeDatabase(new Error("secret detail")).database;
+    const results = [
+      await referralShares(down).append(share),
+      await payouts(down).listByReferrer("r-1"),
+      await referrers(down).list(),
+    ];
+    expect(results).toEqual([
+      {
+        ok: false,
+        error: { code: "unavailable", documentType: "referralShare" },
+      },
+      { ok: false, error: { code: "unavailable", documentType: "payout" } },
+      { ok: false, error: { code: "unavailable", documentType: "referrer" } },
+    ]);
+  });
+
+  it("F-13 AC-002 the referred booking reader makes no request and is empty", async () => {
+    expect(await referredBookings().listByReferrer("r-1")).toEqual({
+      ok: true,
+      value: [],
     });
   });
 });

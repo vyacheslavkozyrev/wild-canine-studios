@@ -4,8 +4,11 @@ import { repositoriesFromEnv, type Repositories } from "../../src/index";
 import {
   holidayDateContract,
   pageTextContract,
+  payoutContract,
   portfolioPhotoContract,
   pricingSettingsContract,
+  referralShareContract,
+  referrerContract,
   serviceContract,
   studioSettingsContract,
 } from "../contracts/document-repositories";
@@ -41,4 +44,7 @@ describe("F-07 AC-010 Cosmos DB repositories on the emulator", () => {
   portfolioPhotoContract(async () => (await fresh()).portfolioPhotos);
   policyVersionContract(async () => (await fresh()).policyVersions);
   holidayDateContract(async () => (await fresh()).holidayDates);
+  referrerContract(async () => (await fresh()).referrers);
+  referralShareContract(async () => (await fresh()).referralShares);
+  payoutContract(async () => (await fresh()).payouts);
 });

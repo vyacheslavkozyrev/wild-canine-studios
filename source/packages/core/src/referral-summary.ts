@@ -4,10 +4,10 @@ import {
   type ReferralShareInput,
 } from "./referral";
 import type {
+  PayoutDocument,
   ReferralShareDocument,
   ReferrerDocument,
 } from "./referral-documents";
-import type { PayoutDocument } from "./referral-documents";
 import { ok, type Result } from "./result";
 
 // The summaries the Referrals section shows (F-13): what a referrer earned,

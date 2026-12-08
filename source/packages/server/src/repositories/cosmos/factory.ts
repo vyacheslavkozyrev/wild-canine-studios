@@ -4,8 +4,12 @@ import type { Repositories } from "../types";
 import {
   createCosmosHolidayDateRepository,
   createCosmosPageTextRepository,
+  createCosmosPayoutRepository,
   createCosmosPortfolioPhotoRepository,
   createCosmosPricingSettingsRepository,
+  createCosmosReferralShareRepository,
+  createCosmosReferredBookingReader,
+  createCosmosReferrerRepository,
   createCosmosServiceRepository,
   createCosmosStudioSettingsRepository,
 } from "./documents";
@@ -127,6 +131,10 @@ export function repositoriesFromEnv(env: Environment): CosmosRepositories {
       portfolioPhotos: createCosmosPortfolioPhotoRepository(db),
       policyVersions: createCosmosPolicyVersionRepository(db),
       holidayDates: createCosmosHolidayDateRepository(db),
+      referrers: createCosmosReferrerRepository(db),
+      referralShares: createCosmosReferralShareRepository(db),
+      payouts: createCosmosPayoutRepository(db),
+      referredBookings: createCosmosReferredBookingReader(),
     },
     ensureContainers: async () => {
       const created = await client.databases.createIfNotExists({

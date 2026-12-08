@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type {
+  AppendOnlyRepository,
   CollectionRepository,
   HolidayDateRepository,
   PageTextRepository,
+  PayoutRepository,
   PortfolioPhotoRepository,
   PricingSettingsRepository,
+  ReferralShareRepository,
+  ReferrerRepository,
   ServiceRepository,
   SingletonRepository,
   StudioSettingsRepository,
@@ -252,3 +256,84 @@ export const holidayDateContract = (make: Make<HolidayDateRepository>) => {
     });
   });
 };
+
+export const referrerContract = (make: Make<ReferrerRepository>) =>
+  collectionContract(
+    "referrer",
+    make,
+    samples.referrers,
+    "referrer-missing",
+    samples.tiedReferrers,
+  );
+
+function appendOnlyContract<Doc extends { id: string; referrerId: string }>(
+  name: string,
+  make: Make<AppendOnlyRepository<Doc>>,
+  newestFirst: readonly Doc[],
+  other: Doc,
+): void {
+  describe(`F-13 ${name} repository contract`, () => {
+    const store = async () => {
+      const repository = await make();
+      for (const document of [...newestFirst].reverse()) {
+        await repository.append(document);
+      }
+      await repository.append(other);
+      return repository;
+    };
+    const [first] = newestFirst;
+    if (first === undefined) throw new Error("no sample documents");
+
+    it("F-13 AC-002 lists one referrer's documents newest first, without another's", async () => {
+      const repository = await store();
+      expect(await repository.listByReferrer(first.referrerId)).toEqual({
+        ok: true,
+        value: newestFirst,
+      });
+      expect(await repository.listByReferrer(other.referrerId)).toEqual({
+        ok: true,
+        value: [other],
+      });
+    });
+
+    it("F-13 AC-002 lists nothing for a referrer with none", async () => {
+      const repository = await store();
+      expect(await repository.listByReferrer("referrer-none")).toEqual({
+        ok: true,
+        value: [],
+      });
+    });
+
+    it("F-13 AC-002 refuses a document whose id is stored and keeps the stored one", async () => {
+      const repository = await store();
+      const result = await repository.append({
+        ...first,
+        updatedAt: "2026-12-09T10:00:00.000Z",
+      });
+      expect(result.ok).toBe(false);
+      expect(await repository.listByReferrer(first.referrerId)).toEqual({
+        ok: true,
+        value: newestFirst,
+      });
+    });
+
+    it("F-13 AC-002 has no update and no delete", async () => {
+      const repository = await make();
+      expect(Object.keys(repository).sort()).toEqual([
+        "append",
+        "listByReferrer",
+      ]);
+    });
+  });
+}
+
+export const referralShareContract = (make: Make<ReferralShareRepository>) =>
+  appendOnlyContract(
+    "referral share",
+    make,
+    samples.referralShares,
+    samples.otherReferralShare,
+  );
+
+export const payoutContract = (make: Make<PayoutRepository>) =>
+  appendOnlyContract("payout", make, samples.payouts, samples.otherPayout);

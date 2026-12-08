@@ -29,8 +29,14 @@ export interface SeedCount {
   kept: number;
 }
 
-/** The seed writes no holiday dates: the photographer adds them (F-12). */
-type SeededType = Exclude<DocumentType, "holidayDate">;
+/**
+ * The seed writes no holiday dates (the photographer adds them, F-12) and no
+ * referral documents (the photographer adds referrers, F-13).
+ */
+type SeededType = Exclude<
+  DocumentType,
+  "holidayDate" | "referrer" | "referralShare" | "payout" | "referredBooking"
+>;
 
 export type SeedReport = Readonly<Record<SeededType, SeedCount>>;
 

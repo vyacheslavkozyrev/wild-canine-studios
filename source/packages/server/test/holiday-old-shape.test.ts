@@ -44,6 +44,7 @@ const databaseWith = (document: object): CosmosDatabase => ({
         }),
       }),
       upsert: async () => ({}),
+      create: async () => ({}),
       batch: async () => ({ code: 200, result: [] }),
     },
   }),

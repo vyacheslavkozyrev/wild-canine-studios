@@ -1,4 +1,5 @@
 import type {
+  BookingStatus,
   DocumentTime,
   DomainError,
   HolidayDateDocument,
@@ -9,7 +10,10 @@ import type {
   PolicyVersionDocument,
   PortfolioPhotoDocument,
   PricingSettingsDocument,
+  PayoutDocument,
   PublishedPolicyVersion,
+  ReferralShareDocument,
+  ReferrerDocument,
   ServiceDocument,
   StudioSettingsDocument,
 } from "@wcs/core";
@@ -28,7 +32,11 @@ export type DocumentType =
   | "pricingSettings"
   | "portfolioPhoto"
   | "policyVersion"
-  | "holidayDate";
+  | "holidayDate"
+  | "referrer"
+  | "referralShare"
+  | "payout"
+  | "referredBooking";
 
 /**
  * Why a read or a write failed. It names the document type and a code, never
@@ -96,6 +104,43 @@ export interface HolidayDateRepository extends CollectionRepository<HolidayDateD
   delete(id: string): Promise<RepositoryResult<null>>;
 }
 
+/** Lists by name (ignoring case), then by id. */
+export type ReferrerRepository = CollectionRepository<ReferrerDocument>;
+
+/**
+ * The documents of a referrer that are only ever added (F-13 D4): there is no
+ * update and no delete. An id already stored is refused as `unavailable` and
+ * nothing is written.
+ */
+export interface AppendOnlyRepository<Doc> {
+  /** The referrer's documents, newest first, then by id. */
+  listByReferrer(referrerId: string): Promise<RepositoryResult<readonly Doc[]>>;
+  append(document: Doc): Promise<RepositoryResult<Doc>>;
+}
+
+/** Newest earned first. */
+export type ReferralShareRepository =
+  AppendOnlyRepository<ReferralShareDocument>;
+
+/** Newest paid first (the day paid, then when it was recorded). */
+export type PayoutRepository = AppendOnlyRepository<PayoutDocument>;
+
+/** A booking that came from a referrer's code, as the Referrals section shows it. */
+export interface ReferredBooking {
+  readonly id: string;
+  readonly status: BookingStatus;
+}
+
+/**
+ * The bookings that used a referrer's code. Empty in production until F-14
+ * (requests) and F-19 (balance payment) fill it (F-13 D1); F-13 only reads.
+ */
+export interface ReferredBookingReader {
+  listByReferrer(
+    referrerId: string,
+  ): Promise<RepositoryResult<readonly ReferredBooking[]>>;
+}
+
 /**
  * The result of a policy version change: a repository error, or the `core`
  * rule that refused it (`draft_exists`, `version_not_greater`, `not_a_draft`,
@@ -156,4 +201,8 @@ export interface Repositories {
   readonly portfolioPhotos: PortfolioPhotoRepository;
   readonly policyVersions: PolicyVersionRepository;
   readonly holidayDates: HolidayDateRepository;
+  readonly referrers: ReferrerRepository;
+  readonly referralShares: ReferralShareRepository;
+  readonly payouts: PayoutRepository;
+  readonly referredBookings: ReferredBookingReader;
 }

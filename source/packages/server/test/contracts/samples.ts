@@ -6,8 +6,11 @@ import {
   STUDIO_SETTINGS_ID,
   type HolidayDateDocument,
   type PageTextDocument,
+  type PayoutDocument,
   type PortfolioPhotoDocument,
   type PricingSettingsDocument,
+  type ReferralShareDocument,
+  type ReferrerDocument,
   type ServiceDocument,
   type StudioSettingsDocument,
 } from "@wcs/core";
@@ -123,3 +126,85 @@ export const tiedHolidayDates: readonly HolidayDateDocument[] = [
   holidayDate("holiday-tied-0", "2026-12-12"),
   holidayDate("holiday-tied-1", "2026-12-12"),
 ];
+
+const referrer = (id: string, name: string): ReferrerDocument => ({
+  id,
+  type: "referrer",
+  name,
+  contact: "referrer@example.com",
+  code: `CODE-${id.toUpperCase()}`,
+  sharePercent: 10,
+  active: true,
+  updatedAt,
+});
+
+/** In name order, ignoring case; the ids sort the other way round. */
+export const referrers: readonly ReferrerDocument[] = [
+  referrer("referrer-3", "alice Sample"),
+  referrer("referrer-2", "Bob Sample"),
+  referrer("referrer-1", "Carol Sample"),
+];
+
+/** The same name, in id order. */
+export const tiedReferrers: readonly ReferrerDocument[] = [
+  referrer("referrer-tied-0", "Dan Sample"),
+  referrer("referrer-tied-1", "Dan Sample"),
+];
+
+const share = (
+  id: string,
+  referrerId: string,
+  earnedAt: string,
+): ReferralShareDocument => ({
+  id,
+  type: "referralShare",
+  referrerId,
+  bookingId: `booking-${id}`,
+  amountCents: 1500,
+  earnedAt,
+  updatedAt: earnedAt,
+});
+
+/** Of `referrer-1`, newest first; the ids sort the other way round. */
+export const referralShares: readonly ReferralShareDocument[] = [
+  share("share-1", "referrer-1", "2026-12-03T10:00:00.000Z"),
+  share("share-2", "referrer-1", "2026-12-02T10:00:00.000Z"),
+  share("share-3", "referrer-1", "2026-12-01T10:00:00.000Z"),
+];
+
+/** Of another referrer. */
+export const otherReferralShare = share(
+  "share-other",
+  "referrer-2",
+  "2026-12-04T10:00:00.000Z",
+);
+
+const payout = (
+  id: string,
+  referrerId: string,
+  paidAt: string,
+  updatedAt: string,
+): PayoutDocument => ({
+  id,
+  type: "payout",
+  referrerId,
+  amountCents: 1000,
+  paidAt,
+  note: "By check",
+  updatedAt,
+});
+
+/** Of `referrer-1`, newest first: by day paid, then by when recorded. */
+export const payouts: readonly PayoutDocument[] = [
+  payout("payout-1", "referrer-1", "2026-12-04", "2026-12-04T09:00:00.000Z"),
+  payout("payout-3", "referrer-1", "2026-12-03", "2026-12-04T11:00:00.000Z"),
+  payout("payout-2", "referrer-1", "2026-12-03", "2026-12-04T10:00:00.000Z"),
+];
+
+/** Of another referrer. */
+export const otherPayout = payout(
+  "payout-other",
+  "referrer-2",
+  "2026-12-05",
+  "2026-12-05T09:00:00.000Z",
+);

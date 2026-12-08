@@ -2,17 +2,24 @@ import { describe, expect, it } from "vitest";
 import {
   validateHolidayDateDocument,
   validatePageTextDocument,
+  validatePayoutDocument,
   validatePortfolioPhotoDocument,
   validatePricingSettingsDocument,
+  validateReferralShareDocument,
+  validateReferrerDocument,
   validateServiceDocument,
   validateStudioSettingsDocument,
 } from "@wcs/core";
 import {
+  createEmptyReferredBookingReader,
   createMemoryHolidayDateRepository,
   createMemoryPageTextRepository,
+  createMemoryPayoutRepository,
   createMemoryPolicyVersionRepository,
   createMemoryPortfolioPhotoRepository,
   createMemoryPricingSettingsRepository,
+  createMemoryReferralShareRepository,
+  createMemoryReferrerRepository,
   createMemoryRepositories,
   createMemoryServiceRepository,
   createMemoryStudioSettingsRepository,
@@ -20,8 +27,11 @@ import {
 import {
   holidayDateContract,
   pageTextContract,
+  payoutContract,
   portfolioPhotoContract,
   pricingSettingsContract,
+  referralShareContract,
+  referrerContract,
   serviceContract,
   studioSettingsContract,
 } from "./contracts/document-repositories";
@@ -36,6 +46,18 @@ describe("F-07 AC-005 in-memory repositories", () => {
   portfolioPhotoContract(createMemoryPortfolioPhotoRepository);
   policyVersionContract(createMemoryPolicyVersionRepository);
   holidayDateContract(createMemoryHolidayDateRepository);
+  referrerContract(createMemoryReferrerRepository);
+  referralShareContract(createMemoryReferralShareRepository);
+  payoutContract(createMemoryPayoutRepository);
+
+  it("F-13 AC-002 the referred booking reader is empty until F-14 and F-19 fill it", async () => {
+    expect(
+      await createEmptyReferredBookingReader().listByReferrer("referrer-1"),
+    ).toEqual({ ok: true, value: [] });
+    expect(
+      await createMemoryRepositories().referredBookings.listByReferrer("r"),
+    ).toEqual({ ok: true, value: [] });
+  });
 
   it("F-07 AC-005 gives a set of empty repositories, one per document type", async () => {
     const repositories = createMemoryRepositories();
@@ -123,6 +145,21 @@ describe("F-07 AC-006 contract samples", () => {
       "holiday date",
       [...samples.holidayDates, ...samples.tiedHolidayDates],
       validateHolidayDateDocument,
+    ],
+    [
+      "referrer",
+      [...samples.referrers, ...samples.tiedReferrers],
+      validateReferrerDocument,
+    ],
+    [
+      "referral share",
+      [...samples.referralShares, samples.otherReferralShare],
+      validateReferralShareDocument,
+    ],
+    [
+      "payout",
+      [...samples.payouts, samples.otherPayout],
+      validatePayoutDocument,
     ],
   ];
 

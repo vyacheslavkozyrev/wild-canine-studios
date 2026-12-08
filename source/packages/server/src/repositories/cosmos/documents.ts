@@ -4,20 +4,28 @@ import {
   STUDIO_SETTINGS_ID,
   validateHolidayDateDocument,
   validatePageTextDocument,
+  validatePayoutDocument,
   validatePortfolioPhotoDocument,
   validatePricingSettingsDocument,
+  validateReferralShareDocument,
+  validateReferrerDocument,
   validateServiceDocument,
   validateStudioSettingsDocument,
   type Result,
 } from "@wcs/core";
 import type {
+  AppendOnlyRepository,
   CollectionRepository,
   DocumentType,
   Found,
   HolidayDateRepository,
   PageTextRepository,
+  PayoutRepository,
   PortfolioPhotoRepository,
   PricingSettingsRepository,
+  ReferralShareRepository,
+  ReferredBookingReader,
+  ReferrerRepository,
   RepositoryResult,
   ServiceRepository,
   SingletonRepository,
@@ -101,6 +109,7 @@ export function stored<Doc extends object>(
         ? { ok: true, value: checked.value[0] ?? null }
         : checked;
     },
+    documentType,
     query,
     list: () =>
       query({
@@ -110,6 +119,15 @@ export function stored<Doc extends object>(
     async put(document: Doc): Promise<RepositoryResult<Doc>> {
       try {
         await container.items.upsert(document);
+        return { ok: true, value: document };
+      } catch {
+        return fail("unavailable");
+      }
+    },
+    /** Adds a document; one whose id is already stored is refused. */
+    async create(document: Doc): Promise<RepositoryResult<Doc>> {
+      try {
+        await container.items.create(document);
         return { ok: true, value: document };
       } catch {
         return fail("unavailable");
@@ -249,3 +267,64 @@ export const createCosmosHolidayDateRepository = (
     delete: documents.delete,
   };
 };
+
+export const createCosmosReferrerRepository = (
+  db: CosmosDatabase,
+): ReferrerRepository =>
+  collection(
+    stored(db, "catalog", "referrer", validateReferrerDocument),
+    (a, b) =>
+      byId({ id: a.name.toLowerCase() }, { id: b.name.toLowerCase() }) ||
+      byId(a, b),
+  );
+
+const newestFirst = (a: string, b: string) => (a < b ? 1 : a > b ? -1 : 0);
+
+function appendOnly<
+  Doc extends { readonly id: string; readonly referrerId: string },
+>(
+  documents: Documents<Doc>,
+  newest: (a: Doc, b: Doc) => number,
+): AppendOnlyRepository<Doc> {
+  return {
+    append: documents.create,
+    async listByReferrer(referrerId) {
+      // The type is the partition and the first parameter, as in `list`.
+      const listed = await documents.query({
+        query:
+          "SELECT * FROM c WHERE c.type = @type AND c.referrerId = @referrerId",
+        parameters: [
+          { name: "@type", value: documents.documentType },
+          { name: "@referrerId", value: referrerId },
+        ],
+      });
+      return listed.ok
+        ? { ok: true, value: listed.value.sort(newest) }
+        : listed;
+    },
+  };
+}
+
+export const createCosmosReferralShareRepository = (
+  db: CosmosDatabase,
+): ReferralShareRepository =>
+  appendOnly(
+    stored(db, "catalog", "referralShare", validateReferralShareDocument),
+    (a, b) => newestFirst(a.earnedAt, b.earnedAt) || byId(a, b),
+  );
+
+export const createCosmosPayoutRepository = (
+  db: CosmosDatabase,
+): PayoutRepository =>
+  appendOnly(
+    stored(db, "catalog", "payout", validatePayoutDocument),
+    (a, b) =>
+      newestFirst(a.paidAt, b.paidAt) ||
+      newestFirst(a.updatedAt, b.updatedAt) ||
+      byId(a, b),
+  );
+
+/** No referred bookings are stored until F-14 and F-19 fill the port (F-13 D1). */
+export const createCosmosReferredBookingReader = (): ReferredBookingReader => ({
+  listByReferrer: () => Promise.resolve({ ok: true, value: [] }),
+});

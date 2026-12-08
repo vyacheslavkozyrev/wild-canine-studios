@@ -54,6 +54,7 @@ function fakeDatabase(
           stored.set(`${container}/${String(document.id)}`, document);
           return {};
         },
+        create: async () => ({}),
         batch: async (operations, partitionKey) => {
           calls.push({ batch: [container, operations, partitionKey] });
           if (batchFails !== undefined) return batchFails();
