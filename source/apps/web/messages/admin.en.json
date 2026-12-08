@@ -303,6 +303,33 @@
       "status": {
         "published": "Published",
         "draft": "Draft"
+      },
+      "breadcrumb": "Breadcrumb",
+      "new": "New",
+      "addTitle": "Add a holiday date",
+      "form": {
+        "date": "Date",
+        "deliveryDate": "Delivery date",
+        "startTime": "Start time",
+        "endTime": "End time",
+        "dateHint": "YYYY-MM-DD",
+        "timeHint": "HH:MM, 24-hour",
+        "slotLength": "Slot length",
+        "slotLengthValue": "{minutes} minutes per slot",
+        "slotLengthNote": "Fixed for every holiday date.",
+        "preview": "{count, plural, one {# slot} other {# slots}}, {first} to {last}",
+        "published": "Published (shown on the home and services pages)",
+        "back": "← Holiday dates",
+        "create": "Add the date",
+        "errors": {
+          "date": "Enter a date as YYYY-MM-DD, like 2026-12-12.",
+          "dateTaken": "Another holiday date already uses this day.",
+          "deliveryDate": "Enter a date as YYYY-MM-DD, like 2026-12-19.",
+          "deliveryBeforeDate": "The delivery date can't be before the date.",
+          "time": "Enter a time as HH:MM, 24-hour, like 10:00.",
+          "endBeforeStart": "The end time must be after the start time.",
+          "rangeTooShort": "The times must be at least {minutes} minutes apart."
+        }
       }
     },
     "Services": {

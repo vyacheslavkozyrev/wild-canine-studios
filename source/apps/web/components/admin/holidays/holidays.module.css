@@ -267,3 +267,101 @@
     display: none;
   }
 }
+
+/* The date form (F-12 screens 04, 05 and 09). */
+.breadcrumb {
+  display: flex;
+  gap: var(--space);
+  margin-bottom: var(--space);
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.dateForm {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin-top: calc(var(--space) * 3);
+}
+
+.pair {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.slotLength {
+  display: grid;
+  gap: var(--space);
+}
+
+.slotLength > p {
+  margin: 0;
+}
+
+.slotLengthLabel {
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.slotLengthValue {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.preview {
+  color: var(--forest);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* "Published (…)", a 44 px touch target (screen 04). */
+.publishedChoice {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.publishedChoice input {
+  flex: none;
+  width: 22px; /* The checkbox of screen 04. */
+  height: 22px;
+  margin: 0;
+  accent-color: var(--rust);
+}
+
+/* The footer line, then the save button the full width above the back link
+   on a phone (screen 09). */
+.dateFooter {
+  display: grid;
+  gap: var(--space);
+  padding-top: calc(var(--space) * 3);
+  border-top: 1px solid var(--line);
+}
+
+.dateFooter > button {
+  order: -1;
+}
+
+@media (min-width: 1024px) {
+  .breadcrumb {
+    font-size: 0.875rem; /* 14 px on screen 04. */
+  }
+
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The back link at the left edge, the save button at the right. */
+  .dateFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dateFooter > button {
+    order: 0;
+  }
+}
