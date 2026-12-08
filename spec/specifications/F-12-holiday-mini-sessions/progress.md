@@ -8,8 +8,8 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 26 criteria (25 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user with Claude's recommendations: 12 screens; usability review (3 findings fixed or recorded) and visual review (5 findings fixed); save error placed above the button on screen 09 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 13 tasks |
-| Build    | 🔄 In Progress |      | 13 of 13 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Build    | 🔄 In Progress |      | 13 of 14 tasks committed |
+| Verify   | 🔄 In Progress | 2026-12-07 | Automated criteria pass; awaiting manual checklist AC-025 |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -50,7 +50,16 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-_Criteria coverage matrix and manual checklist outcome._
+Run 2026-12-07: `source/scripts/task-check.sh` PASS, 158 files, 4632 tests passed. Branch main, tree clean, 13 of 13 tasks committed.
+
+| Criterion | Covered by | Result |
+| --- | --- | --- |
+| AC-001 to AC-024, AC-026 | tests naming `F-12 AC-0xx` (every one has at least 3) | pass |
+| AC-022 last sentence (no more than the offer text in structured data and title) | no test; verified by code read: `localBusiness()` and `pageMetadata()` take no offer, and the band is only a child element | pass by read |
+| AC-025 `[device]` | `checklist.md` | awaiting the user |
+
+Feature scope in `features.md` is covered by the criteria (Requirement Coverage table).
+
 
 ---
 
@@ -62,3 +71,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Reason**: [why]
 **Impact**: [tasks or phases that must re-run]
 ```
+
+### Amendment — 2026-12-07
+**Changed**: `plan.md` (new task T014)
+**Reason**: Verify found no test for the last sentence of AC-022 (the band adds nothing to the structured data and title beyond the offer's own text); the code has no path for it, but the criterion is `[auto]`.
+**Impact**: T014 runs before Verify is repeated; the manual checklist (`checklist.md`) is unchanged.
