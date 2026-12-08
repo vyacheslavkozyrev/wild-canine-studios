@@ -169,5 +169,12 @@
     "title": "Something went wrong",
     "text": "This page could not be loaded right now. Please try again in a few minutes.",
     "homeLink": "Back to the home page"
+  },
+  "HolidayOffer": {
+    "heading": "Holiday mini sessions",
+    "dateLine": "{date} from {start} to {end}",
+    "delivery": "Photos delivered by {date}",
+    "book": "Book a holiday mini",
+    "datesLabel": "Holiday mini session dates"
   }
 }

@@ -1,0 +1,94 @@
+/* The holiday band (F-12 screens 10–12). Mobile first: one column at 390 px
+   (screen 12), the dates and the button side by side from 1024 px
+   (screens 10, 11). */
+
+.band {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 3);
+  /* The side margins of the frame: 18 px on a phone, 24 px from the tablet. */
+  width: min(var(--page), 100% - 2 * clamp(18px, 4.6vw, 24px));
+  margin: calc(var(--space) * 3) auto;
+  /* The 20 px padding of screen 12. */
+  padding: calc(var(--space) * 2.5);
+  border-radius: var(--radius);
+  background: var(--forest);
+  color: var(--cream);
+}
+
+.heading {
+  margin-bottom: calc(var(--space) * 1.5);
+  /* The 26 px band heading, as the home page's bands. */
+  font-size: 1.625rem;
+}
+
+.dates {
+  display: grid;
+  gap: var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.action {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 1.5);
+}
+
+.delivery {
+  margin: 0;
+  color: var(--amber-light);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* Amber with bark text, a pill 48 px high (as the home "Where we shoot"
+   button). */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 calc(var(--space) * 3);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--amber);
+  color: var(--bark);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--amber-light);
+  color: var(--bark);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 4px;
+}
+
+@media (min-width: 1024px) {
+  .band {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(var(--space) * 5);
+  }
+
+  .dates {
+    /* Two columns of dates on a desktop (screens 10, 11). */
+    grid-template-columns: repeat(2, auto);
+    column-gap: calc(var(--space) * 6);
+  }
+
+  .action {
+    align-items: center;
+  }
+}

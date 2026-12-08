@@ -1,6 +1,7 @@
 import type { PageTextId, PolicyId, PolicyVersionDocument } from "@wcs/core";
 import {
   CATALOG_TAG,
+  HOLIDAY_TAG,
   createAdminContentReader,
   createAdminPortfolioImageReader,
   createContentReader,
@@ -14,6 +15,7 @@ import {
   type ContentReader,
   type PortfolioImageResult,
   type PortfolioImageStore,
+  type PublicHolidayOffer,
   type ReadError,
   type ReadResult,
   type Repositories,
@@ -196,6 +198,26 @@ export const portfolioPhotos = cached(
   () => [PORTFOLIO_TAG],
   (r) => r.portfolioPhotos(),
 );
+
+const currentOffer = cached(
+  "holidayOffer",
+  () => [HOLIDAY_TAG],
+  (r) => r.currentHolidayOffer(new Date()),
+);
+
+/**
+ * The current holiday offer for the public pages (F-12 AC-019, AC-022), or
+ * `null` when there is none or the dates cannot be read: the pages then render
+ * without the band and without an error. The failure is logged by the read
+ * (document type and code only).
+ */
+export async function holidayOffer(): Promise<PublicHolidayOffer | null> {
+  try {
+    return await currentOffer();
+  } catch {
+    return null;
+  }
+}
 
 let imageStore: PortfolioImageStore | undefined;
 

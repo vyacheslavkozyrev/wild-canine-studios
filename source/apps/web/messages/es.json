@@ -169,5 +169,12 @@
     "title": "Algo salió mal",
     "text": "No se pudo cargar esta página en este momento. Vuelva a intentarlo en unos minutos.",
     "homeLink": "Volver al inicio"
+  },
+  "HolidayOffer": {
+    "heading": "Sesiones mini de temporada",
+    "dateLine": "{date}, de {start} a {end}",
+    "delivery": "Fotos entregadas antes del {date}",
+    "book": "Reservar una mini de temporada",
+    "datesLabel": "Fechas de las sesiones mini de temporada"
   }
 }
