@@ -321,6 +321,10 @@
         "published": "Published (shown on the home and services pages)",
         "back": "← Holiday dates",
         "create": "Add the date",
+        "added": "Holiday date added.",
+        "saved": "Saved.",
+        "lockedNote": "Locked while a request depends on a slot.",
+        "timesWarning": "Changing the times makes every slot free again.",
         "errors": {
           "date": "Enter a date as YYYY-MM-DD, like 2026-12-12.",
           "dateTaken": "Another holiday date already uses this day.",
@@ -328,7 +332,17 @@
           "deliveryBeforeDate": "The delivery date can't be before the date.",
           "time": "Enter a time as HH:MM, 24-hour, like 10:00.",
           "endBeforeStart": "The end time must be after the start time.",
-          "rangeTooShort": "The times must be at least {minutes} minutes apart."
+          "rangeTooShort": "The times must be at least {minutes} minutes apart.",
+          "unpublishLocked": "Unpublish is not possible while a slot is held or booked."
+        }
+      },
+      "slots": {
+        "title": "Slots",
+        "status": {
+          "free": "Free",
+          "held": "Held",
+          "booked": "Booked",
+          "closed": "Closed"
         }
       }
     },

@@ -70,3 +70,43 @@ export function formatAdminDate(date: string): string {
 export function formatAdminDay(date: string): string {
   return MEDIUM_DATE.format(calendarDateAsUtc(date));
 }
+
+const LONG_DATE = new Intl.DateTimeFormat("en-US", {
+  weekday: "long",
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const MONTH_DAY = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+/** A calendar date with the weekday in full (`Saturday, Dec 5, 2026`), the
+ * title of a holiday date's page (F-12 AC-008). */
+export function formatAdminLongDate(date: string): string {
+  return LONG_DATE.format(calendarDateAsUtc(date));
+}
+
+/** A calendar date as month and day (`Dec 5`), the page's breadcrumb. */
+export function formatAdminMonthDay(date: string): string {
+  return MONTH_DAY.format(calendarDateAsUtc(date));
+}
+
+/** A 24-hour time (`13:40`) as a slot shows it (`1:40 PM`). */
+export function formatSlotTime(time: string): string {
+  const [hours = 0, minutes = 0] = time.split(":").map(Number);
+  const hour = hours % 12 === 0 ? 12 : hours % 12;
+  return `${hour}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
+}
+
+/** The time `minutes` after a 24-hour time, in the same form (`23:50` and 20
+ * give `00:10`). */
+export function addMinutesToTime(time: string, minutes: number): string {
+  const [hours = 0, mins = 0] = time.split(":").map(Number);
+  const total = (hours * 60 + mins + minutes) % (24 * 60);
+  const h = String(Math.floor(total / 60)).padStart(2, "0");
+  return `${h}:${String(total % 60).padStart(2, "0")}`;
+}

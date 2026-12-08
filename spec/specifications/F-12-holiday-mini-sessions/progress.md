@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 26 criteria (25 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user with Claude's recommendations: 12 screens; usability review (3 findings fixed or recorded) and visual review (5 findings fixed); save error placed above the button on screen 09 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 13 tasks |
-| Build    | 🔄 In Progress |      | 9 of 13 tasks committed |
+| Build    | 🔄 In Progress |      | 10 of 13 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -34,6 +34,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T007 | Admin holiday routes (add, edit, delete, close or reopen a slot); size guard waived by the user for this task, 2026-12-07 | 0 findings | 151 files, 4546 passed |
 | T008 | Holiday dates list page; size guard waived by the user for this task, 2026-12-07 | 0 findings | 152 files, 4557 passed |
 | T009 | Add holiday date page; size guard waived by the user for this task, 2026-12-07; form shows one error at a time, not three as on screen 05 (accepted by the user) | 0 findings | 153 files, 4585 passed |
+| T010 | Holiday date page (editable and locked); size guard waived by the user for this task, 2026-12-07; refused unpublish shows both summary and band (accepted) | 0 findings | 154 files, 4606 passed |
 
 ---
 

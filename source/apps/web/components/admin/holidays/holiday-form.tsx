@@ -7,7 +7,8 @@ import {
 } from "@wcs/core";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { formatAdminLongDate, formatAdminMonthDay } from "../../../site/format";
 import { ErrorSummary } from "../form/error-summary";
 import { fieldId } from "../form/field";
 import formStyles from "../form/form.module.css";
@@ -18,6 +19,7 @@ import { LeaveLink, useUnsavedChanges } from "../form/unsaved-changes";
 import { fieldOfPath, useAdminSave } from "../form/use-admin-save";
 import { addedHolidayPath } from "./holiday-paths";
 import styles from "./holidays.module.css";
+import { SlotList } from "./slot-list";
 
 // The date form of a holiday date (F-12 AC-010 to AC-012, AC-014, AC-015;
 // screens 04, 05 and 09): the date, the delivery date, the start and end time
@@ -42,6 +44,17 @@ const EMPTY: Values = {
   endTime: "",
   published: false,
 };
+
+const valuesOf = (date: HolidayDateDocument): Values => ({
+  date: date.date,
+  deliveryDate: date.deliveryDate,
+  startTime: date.startTime,
+  endTime: date.endTime,
+  published: date.published,
+});
+
+const isHeldOrBooked = (date: HolidayDateDocument) =>
+  date.slots.some((slot) => slot.status === "held" || slot.status === "booked");
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^\d{2}:\d{2}$/;
@@ -72,16 +85,61 @@ function previewOf(startTime: string, endTime: string) {
   };
 }
 
+type Mode =
+  | { readonly kind: "add" }
+  | {
+      readonly kind: "edit";
+      readonly date: HolidayDateDocument;
+      readonly added: boolean;
+    };
+
 /** The add form at `/admin/holidays/new`; a saved date opens its page. */
 export function AddHolidayForm() {
+  return <HolidayEditor mode={{ kind: "add" }} />;
+}
+
+/** A stored date's form and slots at `/admin/holidays/<id>`; `added` right
+ * after it was added (AC-011). */
+export function HolidayDateForm({
+  date,
+  added = false,
+}: {
+  date: HolidayDateDocument;
+  added?: boolean;
+}) {
+  useEffect(() => {
+    // The message is shown once: a reload of the page does not repeat it.
+    if (added) window.history.replaceState(null, "", window.location.pathname);
+  }, [added]);
+  return <HolidayEditor mode={{ kind: "edit", date, added }} />;
+}
+
+function HolidayEditor({ mode }: { mode: Mode }) {
   const router = useRouter();
   const t = useTranslations("Admin");
-  const [values, setValues] = useState(EMPTY);
+  const edit = mode.kind === "edit";
+  const [stored, setStored] = useState<HolidayDateDocument | null>(
+    mode.kind === "edit" ? mode.date : null,
+  );
+  const [saved, setSaved] = useState<Values>(
+    mode.kind === "edit" ? valuesOf(mode.date) : EMPTY,
+  );
+  const [values, setValues] = useState(saved);
+  const locked = stored !== null && isHeldOrBooked(stored);
   const saving = useAdminSave<HolidayDateDocument>({
-    url: HOLIDAYS_URL,
-    method: "POST",
+    url: stored === null ? HOLIDAYS_URL : `${HOLIDAYS_URL}/${stored.id}`,
+    method: stored === null ? "POST" : "PUT",
     fields: FIELDS,
-    onSaved: (document) => router.push(addedHolidayPath(document.id)),
+    onSaved: (document) => {
+      if (stored === null) {
+        router.push(addedHolidayPath(document.id));
+        return;
+      }
+      const kept = valuesOf(document);
+      setStored(document);
+      setSaved(kept);
+      setValues(kept);
+    },
     refusal: (code, path) => {
       const field = fieldOfPath(path, FIELDS);
       const message = (key: string) => ({
@@ -110,52 +168,83 @@ export function AddHolidayForm() {
             values.endTime <= values.startTime;
           return message(after ? "endBeforeStart" : "time");
         }
+        case "published":
+          return code === "has_held_or_booked_slots"
+            ? message("unpublishLocked")
+            : undefined;
         default:
           return undefined;
       }
     },
   });
-  const dirty = isDirty(values, EMPTY);
+  const dirty = isDirty(values, saved);
   useUnsavedChanges(dirty);
 
+  const title =
+    stored === null ? t("Holidays.addTitle") : formatAdminLongDate(stored.date);
   const label = (field: string) => t(`Holidays.form.${field}`);
   const preview = previewOf(values.startTime, values.endTime);
   const publishedId = fieldId("published");
 
-  const text = (field: TextField) => (
-    <AdminTextInput
-      field={field}
-      label={label(field)}
-      hint={t(
-        field === "date" || field === "deliveryDate"
-          ? "Holidays.form.dateHint"
-          : "Holidays.form.timeHint",
-      )}
-      error={saving.fieldErrors[field]}
-      value={values[field]}
-      onChange={(value) => setValues((v) => ({ ...v, [field]: value }))}
-    />
-  );
+  const timesChanged =
+    values.startTime !== saved.startTime || values.endTime !== saved.endTime;
+
+  const text = (field: TextField) =>
+    locked && field !== "deliveryDate" ? (
+      <div className={styles.readOnly}>
+        <p className={styles.readOnlyLabel}>{label(field)}</p>
+        <p className={styles.readOnlyValue}>{saved[field]}</p>
+      </div>
+    ) : (
+      <AdminTextInput
+        field={field}
+        label={label(field)}
+        hint={t(
+          field === "date" || field === "deliveryDate"
+            ? "Holidays.form.dateHint"
+            : "Holidays.form.timeHint",
+        )}
+        error={saving.fieldErrors[field]}
+        value={values[field]}
+        onChange={(value) => setValues((v) => ({ ...v, [field]: value }))}
+      />
+    );
 
   return (
     <>
       <nav aria-label={t("Holidays.breadcrumb")} className={styles.breadcrumb}>
         <LeaveLink href="/admin/holidays">{t("Sections.holidays")}</LeaveLink>
         <span aria-hidden="true">›</span>
-        <span aria-current="page">{t("Holidays.new")}</span>
+        <span aria-current="page">
+          {mode.kind === "edit"
+            ? formatAdminMonthDay(mode.date.date)
+            : t("Holidays.new")}
+        </span>
       </nav>
-      <h1 className={styles.title}>{t("Holidays.addTitle")}</h1>
+      <h1 className={styles.title}>{title}</h1>
       <form
         className={styles.dateForm}
-        aria-label={t("Holidays.addTitle")}
+        aria-label={title}
         onSubmit={(event) => {
           event.preventDefault();
           // Added: the date's page is opening; a second post would be
           // refused as a taken day.
-          if (saving.state === "saved") return;
+          if (!edit && saving.state === "saved") return;
           void saving.save(values);
         }}
       >
+        {edit && saving.state === "saved" && !dirty ? (
+          <MessageBand tone="success">{t("Holidays.form.saved")}</MessageBand>
+        ) : null}
+        {mode.kind === "edit" &&
+        mode.added &&
+        saving.state === "idle" &&
+        !dirty ? (
+          <MessageBand tone="success">{t("Holidays.form.added")}</MessageBand>
+        ) : null}
+        {saving.fieldErrors.published === undefined ? null : (
+          <MessageBand tone="error">{saving.fieldErrors.published}</MessageBand>
+        )}
         <ErrorSummary
           labels={FIELDS.filter(
             (field) => saving.fieldErrors[field] !== undefined,
@@ -177,6 +266,9 @@ export function AddHolidayForm() {
             })}
           </p>
           <p className={formStyles.note}>{label("slotLengthNote")}</p>
+          {locked ? (
+            <p className={formStyles.note}>{label("lockedNote")}</p>
+          ) : null}
           {preview === null ? null : (
             <p className={styles.preview}>
               {t("Holidays.form.preview", preview)}
@@ -194,6 +286,9 @@ export function AddHolidayForm() {
           />
           {label("published")}
         </label>
+        {!locked && timesChanged ? (
+          <MessageBand tone="info">{label("timesWarning")}</MessageBand>
+        ) : null}
         {saving.formError === null ? null : (
           <MessageBand tone="error">{saving.formError}</MessageBand>
         )}
@@ -201,9 +296,13 @@ export function AddHolidayForm() {
           <LeaveLink className={formStyles.back} href="/admin/holidays">
             {label("back")}
           </LeaveLink>
-          <SaveButton saving={saving.saving} label={label("create")} />
+          <SaveButton
+            saving={saving.saving}
+            {...(edit ? {} : { label: label("create") })}
+          />
         </div>
       </form>
+      {stored === null ? null : <SlotList date={stored} />}
     </>
   );
 }
