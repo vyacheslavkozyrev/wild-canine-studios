@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="1636" viewBox="0 0 390 1636" role="img" aria-labelledby="t d">
+<title id="t">F-13 09 Phone 390: referrer page, payout and save errors</title>
+<desc id="d">/admin/referrals/&lt;id&gt; on a phone: payout above what is owed refused, a failed save keeping the typed values.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+
+<rect x="0" y="0" width="390" height="1636" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="56" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="56.5" x2="390" y2="56.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="16" y="8" width="40" height="40"/>
+<text x="66" y="34" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="262" y="6" width="112" height="44" rx="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="318" y="34" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Menu</text>
+<text x="16" y="92" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#5E4D40" text-anchor="start">Referrals  ›  Happy Tails Shelter</text>
+<text x="16" y="132" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" fill="#2B2118" text-anchor="start">Happy Tails Shelter</text>
+<rect x="16" y="148" width="70" height="24" rx="12" fill="#E3F1E7"/>
+<text x="51.0" y="165" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2E6B40" text-anchor="middle">Active</text>
+<rect x="16" y="196" width="358" height="60" rx="12" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="232" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5E4D40" text-anchor="start">Earned</text>
+<text x="358" y="234" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="end">$42.75</text>
+<rect x="16" y="266" width="358" height="60" rx="12" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="302" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5E4D40" text-anchor="start">Paid</text>
+<text x="358" y="304" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="end">$20.00</text>
+<rect x="16" y="336" width="358" height="60" rx="12" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="372" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5E4D40" text-anchor="start">Owed</text>
+<text x="358" y="374" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="end">$22.75</text>
+<text x="16" y="428" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Record a payout</text>
+<text x="16" y="462" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Date</text>
+<text x="374" y="462" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">YYYY-MM-DD</text>
+<rect x="16" y="471" width="358" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="30" y="498.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">2026-12-20</text>
+<text x="16" y="536" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Amount ($)</text>
+<text x="374" y="536" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Up to $22.75</text>
+<rect x="16" y="545" width="358" height="44" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+<text x="30" y="572.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">30.00</text>
+<text x="16" y="609" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#B42318" text-anchor="start">That is more than the $22.75 owed.</text>
+<text x="16" y="628" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Note (optional)</text>
+<rect x="16" y="637" width="358" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="30" y="664.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Bank transfer</text>
+<text x="16" y="706" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">A recorded payout can't be changed.</text>
+<rect x="16" y="722" width="358" height="48" rx="24.0" fill="#A4471F"/>
+<text x="195.0" y="751.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Record</text>
+<line x1="16" y1="802.5" x2="374" y2="802.5" stroke="#E2D4C1"/>
+<text x="16" y="836" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Details</text>
+<text x="16" y="870" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Name</text>
+<rect x="16" y="879" width="358" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="30" y="906.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Happy Tails Shelter</text>
+<text x="16" y="944" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Contact</text>
+<text x="374" y="944" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Email or phone</text>
+<rect x="16" y="953" width="358" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="30" y="980.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">hello@happytails.example</text>
+<text x="16" y="1018" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Code</text>
+<text x="374" y="1018" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">3–20 letters, digits, hyphens</text>
+<rect x="16" y="1027" width="358" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="30" y="1054.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">HAPPYTAILS</text>
+<text x="16" y="1092" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Share (%)</text>
+<text x="374" y="1092" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Percent after the discount</text>
+<rect x="16" y="1101" width="358" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="30" y="1128.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">8</text>
+<text x="16" y="1174" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">The new share applies to shares earned from now on.</text>
+<rect x="16" y="1190" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#A4471F" stroke-width="2"/>
+<text x="27" y="1207" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="middle">✓</text>
+<text x="50" y="1207" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start">Active</text>
+<text x="16" y="1246" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#B42318" text-anchor="start">Couldn't save. Please try again.</text>
+<rect x="16" y="1258" width="358" height="48" rx="24.0" fill="#A4471F"/>
+<text x="195.0" y="1287.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Save</text>
+<text x="16" y="1334" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">← Referrals</text>
+<rect x="16" y="1366" width="358" height="238" rx="8" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="32" y="1388" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start">Review notes (not part of the page)</text>
+<text x="32" y="1410" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">1. Over-the-limit payout: message under the</text>
+<text x="32" y="1432" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">    field with the owed amount (AC-018).</text>
+<text x="32" y="1454" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">    Nothing is saved.</text>
+<text x="32" y="1476" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">2. Failed save: typed values stay, error above</text>
+<text x="32" y="1498" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">    an enabled Save so the user can retry</text>
+<text x="32" y="1520" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">    (AC-015).</text>
+<text x="32" y="1542" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">3. Below 1024 px the section navigation is</text>
+<text x="32" y="1564" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">    behind "Menu"; fields stack in one column;</text>
+<text x="32" y="1586" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">    targets are 44 px or more.</text>
+</svg>

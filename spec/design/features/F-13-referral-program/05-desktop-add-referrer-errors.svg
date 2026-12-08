@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="734" viewBox="0 0 1280 734" role="img" aria-labelledby="t d">
+<title id="t">F-13 05 Desktop 1280: add a referrer, refused</title>
+<desc id="d">/admin/referrals/new refused: empty name, duplicate code, share above 100; errors beside the fields.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+
+<rect x="0" y="0" width="1280" height="734" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="64" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="64.5" x2="1280" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="24" y="12" width="40" height="40"/>
+<text x="76" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="208" y="21" width="60" height="22" rx="11" fill="#EFE3D2"/>
+<text x="238" y="37" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="middle">Admin</text>
+<text x="1000" y="39" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A3A" text-anchor="end" text-decoration="underline">View site</text>
+<line x1="1020" y1="22.5" x2="1020" y2="44.5" stroke="#E2D4C1"/>
+<text x="1040" y="39" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="start">Timofey</text>
+<rect x="1120" y="12" width="136" height="40" rx="20.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1188.0" y="37.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="middle">Sign out</text>
+<rect x="0" y="65" width="248" height="669" rx="0" fill="#FFFFFF"/>
+<line x1="248" y1="65.5" x2="248" y2="734.5" stroke="#E2D4C1"/>
+<text x="32" y="96" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Dashboard</text>
+<text x="32" y="140" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Requests</text>
+<text x="32" y="184" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Sessions</text>
+<text x="32" y="228" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Holiday dates</text>
+<text x="32" y="272" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Portfolio</text>
+<text x="32" y="316" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Services</text>
+<rect x="16" y="338" width="216" height="40" rx="8" fill="#EFE3D2"/>
+<text x="32" y="364" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="start">Referrals</text>
+<text x="32" y="404" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Reviews</text>
+<text x="32" y="448" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Content</text>
+<text x="296" y="112" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5E4D40" text-anchor="start">Referrals  ›  New</text>
+<text x="296" y="160" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="36" font-weight="600" fill="#2B2118" text-anchor="start">Add a referrer</text>
+<rect x="296" y="184" width="928" height="40" rx="8" fill="#FDECEA"/>
+<rect x="296" y="184" width="4" height="40" rx="2" fill="#B42318"/>
+<text x="316" y="209.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#B42318" text-anchor="start">Nothing was saved. Fix the 3 fields below.</text>
+<text x="296" y="244" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Name</text>
+<rect x="296" y="253" width="452" height="44" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+<text x="310" y="280.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<text x="296" y="317" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#B42318" text-anchor="start">Enter a name.</text>
+<text x="772" y="244" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Contact</text>
+<text x="1224" y="244" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Email or phone</text>
+<rect x="772" y="253" width="452" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="786" y="280.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">hello@happytails.example</text>
+<text x="296" y="344" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Code</text>
+<text x="748" y="344" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">3–20 letters, digits or hyphens. Not case-sensitive.</text>
+<rect x="296" y="353" width="452" height="44" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+<text x="310" y="380.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">groomer-10</text>
+<text x="296" y="417" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#B42318" text-anchor="start">That code is already in use.</text>
+<text x="772" y="344" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Share (%)</text>
+<text x="1224" y="344" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Percent of the service price after the discount.</text>
+<rect x="772" y="353" width="452" height="44" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+<text x="786" y="380.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">120</text>
+<text x="772" y="417" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#B42318" text-anchor="start">Enter a whole percent from 0 to 100.</text>
+<rect x="296" y="444" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#A4471F" stroke-width="2"/>
+<text x="307" y="461" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="middle">✓</text>
+<text x="330" y="461" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start">Active (the code gives the discount to new requests)</text>
+<line x1="296" y1="506.5" x2="1224" y2="506.5" stroke="#E2D4C1"/>
+<text x="296" y="557" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">← Referrals</text>
+<rect x="1004" y="530" width="220" height="44" rx="22.0" fill="#A4471F"/>
+<text x="1114.0" y="557.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Add the referrer</text>
+<rect x="296" y="606" width="928" height="88" rx="8" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="312" y="628" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start">Review notes (not part of the page)</text>
+<text x="312" y="650" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">1. Each message sits under its field; fields get a red border, aria-invalid and aria-describedby; focus goes to the first wrong field (AC-013).</text>
+<text x="312" y="672" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">2. The duplicate message does not say whose code it is (AC-013). Typed values stay.</text>
+</svg>

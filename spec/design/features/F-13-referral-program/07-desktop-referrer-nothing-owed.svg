@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="1370" viewBox="0 0 1280 1370" role="img" aria-labelledby="t d">
+<title id="t">F-13 07 Desktop 1280: a new referrer, nothing owed</title>
+<desc id="d">/admin/referrals/&lt;id&gt; just after adding: saved message, totals $0.00, nothing is owed, empty lists.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+
+<rect x="0" y="0" width="1280" height="1370" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="64" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="64.5" x2="1280" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="24" y="12" width="40" height="40"/>
+<text x="76" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="208" y="21" width="60" height="22" rx="11" fill="#EFE3D2"/>
+<text x="238" y="37" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="middle">Admin</text>
+<text x="1000" y="39" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A3A" text-anchor="end" text-decoration="underline">View site</text>
+<line x1="1020" y1="22.5" x2="1020" y2="44.5" stroke="#E2D4C1"/>
+<text x="1040" y="39" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="start">Timofey</text>
+<rect x="1120" y="12" width="136" height="40" rx="20.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1188.0" y="37.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="middle">Sign out</text>
+<rect x="0" y="65" width="248" height="1305" rx="0" fill="#FFFFFF"/>
+<line x1="248" y1="65.5" x2="248" y2="1370.5" stroke="#E2D4C1"/>
+<text x="32" y="96" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Dashboard</text>
+<text x="32" y="140" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Requests</text>
+<text x="32" y="184" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Sessions</text>
+<text x="32" y="228" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Holiday dates</text>
+<text x="32" y="272" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Portfolio</text>
+<text x="32" y="316" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Services</text>
+<rect x="16" y="338" width="216" height="40" rx="8" fill="#EFE3D2"/>
+<text x="32" y="364" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="start">Referrals</text>
+<text x="32" y="404" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Reviews</text>
+<text x="32" y="448" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Content</text>
+<text x="296" y="112" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5E4D40" text-anchor="start">Referrals  ›  Test Groomer</text>
+<text x="296" y="160" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="36" font-weight="600" fill="#2B2118" text-anchor="start">Test Groomer</text>
+<rect x="296" y="174" width="70" height="24" rx="12" fill="#E3F1E7"/>
+<text x="331.0" y="191" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2E6B40" text-anchor="middle">Active</text>
+<text x="380" y="191" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2E6B40" text-anchor="start">Referrer added.</text>
+<rect x="296" y="212" width="296" height="76" rx="12" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="316" y="242" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5E4D40" text-anchor="start">Earned</text>
+<text x="316" y="274" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="26" font-weight="600" fill="#2B2118" text-anchor="start">$0.00</text>
+<rect x="612" y="212" width="296" height="76" rx="12" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="632" y="242" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5E4D40" text-anchor="start">Paid</text>
+<text x="632" y="274" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="26" font-weight="600" fill="#2B2118" text-anchor="start">$0.00</text>
+<rect x="928" y="212" width="296" height="76" rx="12" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="948" y="242" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5E4D40" text-anchor="start">Owed</text>
+<text x="948" y="274" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="26" font-weight="600" fill="#2B2118" text-anchor="start">$0.00</text>
+<text x="296" y="336" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Name</text>
+<rect x="296" y="345" width="452" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="310" y="372.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Test Groomer</text>
+<text x="772" y="336" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Contact</text>
+<text x="1224" y="336" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Email or phone</text>
+<rect x="772" y="345" width="452" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="786" y="372.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">groomer@example.com</text>
+<text x="296" y="436" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Code</text>
+<text x="748" y="436" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">3–20 letters, digits or hyphens. Not case-sensitive.</text>
+<rect x="296" y="445" width="452" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="310" y="472.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">GROOMER-10</text>
+<text x="772" y="436" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Share (%)</text>
+<text x="1224" y="436" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Percent of the service price after the discount.</text>
+<rect x="772" y="445" width="452" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="786" y="472.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">10</text>
+<rect x="296" y="536" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#A4471F" stroke-width="2"/>
+<text x="307" y="553" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="middle">✓</text>
+<text x="330" y="553" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="600" fill="#2B2118" text-anchor="start">Active (the code gives the discount to new requests)</text>
+<rect x="1004" y="586" width="220" height="44" rx="22.0" fill="#A4471F"/>
+<text x="1114.0" y="613.0" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Save</text>
+<line x1="296" y1="646.5" x2="1224" y2="646.5" stroke="#E2D4C1"/>
+<text x="296" y="686" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Record a payout</text>
+<rect x="296" y="706" width="928" height="56" rx="8" fill="#EFE3D2"/>
+<text x="316" y="740" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#5E4D40" text-anchor="start">Nothing is owed.</text>
+<text x="296" y="808" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Referred bookings</text>
+<rect x="296" y="822" width="928" height="36" rx="8" fill="#EFE3D2"/>
+<text x="312" y="845" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5E4D40" text-anchor="start">Requested</text>
+<rect x="296" y="858" width="928" height="52" rx="0" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="312" y="889" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">No referred bookings yet.</text>
+<text x="296" y="960" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Shares earned</text>
+<rect x="296" y="974" width="928" height="36" rx="8" fill="#EFE3D2"/>
+<text x="312" y="997" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5E4D40" text-anchor="start">Booking</text>
+<rect x="296" y="1010" width="928" height="52" rx="0" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="312" y="1041" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">No shares earned yet.</text>
+<text x="296" y="1112" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Payouts</text>
+<rect x="296" y="1126" width="928" height="36" rx="8" fill="#EFE3D2"/>
+<text x="312" y="1149" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5E4D40" text-anchor="start">Date</text>
+<rect x="296" y="1162" width="928" height="52" rx="0" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="312" y="1193" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">No payouts yet.</text>
+<rect x="296" y="1242" width="928" height="88" rx="8" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="312" y="1264" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start">Review notes (not part of the page)</text>
+<text x="312" y="1286" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">1. With nothing owed the payout form is replaced by "Nothing is owed." and the route refuses a payout (AC-017).</text>
+<text x="312" y="1308" font-family="'Nunito', 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">2. Each empty list has its own message (AC-009). This is how every referrer looks until F-14 and F-19 write data (D1).</text>
+</svg>
