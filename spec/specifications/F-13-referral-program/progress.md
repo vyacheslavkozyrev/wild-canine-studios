@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-08 | Approved by the user: 23 criteria (22 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-08 | Approved by the user: 9 screens; usability review (no findings) and visual review (1 major + 4 minor fixed) |
 | Plan     | ✅ Complete | 2026-12-08 | Approved by the user; 12 tasks |
-| Build    | 🔄 In Progress | | 5 of 12 tasks committed |
+| Build    | 🔄 In Progress | | 6 of 12 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -30,6 +30,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T003 | Referral summaries (earned, paid, owed), referred-booking lines, rate-in-terms test | 1 suggestion fixed | 163 files, 4744 passed |
 | T004 | Referrer, share and payout repositories and the referred-booking port (memory and Cosmos) (549 lines, over the 400 guard; kept as one task at the user's request) | no findings, 1 suggestion deferred | 163 files, 4780 passed |
 | T005 | Change functions: saveReferrer, recordPayout, saveDiscountRate (451 lines; oversized approved for F-13) | no findings | 164 files, 4806 passed |
+| T006 | Read functions: admin referral readers and public checkReferralCode | 1 warning fixed | 165 files, 4817 passed |
 
 ---
 

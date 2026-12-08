@@ -20,6 +20,10 @@ import {
   createAdminHolidayReader,
   type AdminHolidayReader,
 } from "./holiday-read";
+import {
+  createAdminReferralReader,
+  type AdminReferralReader,
+} from "./referral-read";
 import { fail, guarded, required, type ReadResult } from "./read-result";
 
 // The read functions of the admin area (F-08 AC-040; architecture decision
@@ -53,7 +57,8 @@ export interface AdminPortfolioPhoto {
   readonly source: PortfolioPhotoSource;
 }
 
-export interface AdminContentReader extends AdminHolidayReader {
+export interface AdminContentReader
+  extends AdminHolidayReader, AdminReferralReader {
   /** Every version of one policy, drafts included, newest first. */
   policyVersions(
     id: PolicyId,
@@ -100,6 +105,7 @@ export function createAdminContentReader(
 
   return {
     ...createAdminHolidayReader(repositories),
+    ...createAdminReferralReader(repositories),
     policyVersions: async (id) => {
       const versions = await guarded("policyVersion", () =>
         policyVersions.list(id),

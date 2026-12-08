@@ -23,6 +23,10 @@ import {
   createPublicHolidayReader,
   type PublicHolidayReader,
 } from "./holiday-read";
+import {
+  createPublicReferralReader,
+  type PublicReferralReader,
+} from "./referral-read";
 
 // The read functions of the public content (F-07 AC-011, AC-017; architecture
 // decision 30): the only readers of the repositories besides the admin read
@@ -32,7 +36,8 @@ import {
 
 export type { ReadError, ReadResult };
 
-export interface ContentReader extends PublicHolidayReader {
+export interface ContentReader
+  extends PublicHolidayReader, PublicReferralReader {
   studioSettings(): Promise<ReadResult<StudioSettingsDocument>>;
   pageText(id: PageTextId): Promise<ReadResult<PageTextDocument>>;
   /** The one published version of a policy. */
@@ -79,6 +84,7 @@ export function createContentReader(repositories: Repositories): ContentReader {
 
   return {
     ...createPublicHolidayReader(repositories),
+    ...createPublicReferralReader(repositories),
     studioSettings: () =>
       required("studioSettings", () => repositories.studioSettings.get()),
     pageText: (id) =>

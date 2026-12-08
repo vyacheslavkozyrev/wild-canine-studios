@@ -17,3 +17,4 @@ export * from "./content/holiday-changes";
 export * from "./content/referral-changes";
 export * from "./content/holiday-read";
 export * from "./content/portfolio-image";
+export * from "./content/referral-read";
