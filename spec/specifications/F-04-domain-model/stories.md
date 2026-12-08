@@ -111,7 +111,7 @@ Every automated test names the feature and criterion it covers (`F-04 AC-003`).
 
 #### Acceptance Criteria
 
-- [ ] AC-017 `[auto]`: A holiday date with a start and end time on the same day and a slot length (default 20 minutes) gives back-to-back slots from the start; a final slot that would run past the end is not created (10:00–11:10 at 20 minutes → 10:00, 10:20, 10:40). A date is rejected when the end is not after the start or the delivery date is before the session date.
+- [ ] AC-017 `[auto]`: A holiday date is built from one or more time windows on the same day, each with a start and an end time, and gives one session per window, in time order (amended by F-12 2026-12-08; it was back-to-back 20-minute slots). A date is rejected when a window's end is not after its start, windows overlap, there is no window, or the delivery date is before the session date.
 - [ ] AC-018 `[auto]`: Slot changes: free → held (a request), held → booked (deposit paid), held → free (declined or expired), booked → free (cancelled by either side), free → closed and closed → free (photographer). Any other change is rejected.
 - [ ] AC-019 `[auto]`: A slot cannot be held when it is not free, when its date is not published, or when it starts at or before the current time.
 

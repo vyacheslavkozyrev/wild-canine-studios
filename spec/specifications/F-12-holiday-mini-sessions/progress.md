@@ -39,6 +39,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T012 | Holiday band component and cached read; size guard waived for F-12; band omits eyebrow, 'Holiday minis are back' heading and price line drawn on screens 10-12 (AC-020 governs; accepted); AC-022 test deferred to T013 | 0 findings | 156 files, 4622 passed |
 | T013 | Holiday band on the home and services pages; size guard waived for F-12 | 0 findings | 158 files, 4632 passed |
 | T014 | AC-022 structured data and title test (tests only); services test file not changed because that page has no JSON-LD | 0 findings | 158 files, 4634 passed |
+| T015 | Docs for several time windows per date | 0 findings | 158 files, 4634 passed |
 
 ---
 
@@ -51,7 +52,7 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-Run 2026-12-07: `source/scripts/task-check.sh` PASS, 158 files, 4632 tests passed. Branch main, tree clean, 14 of 13 tasks committed.
+Run 2026-12-07: `source/scripts/task-check.sh` PASS, 158 files, 4632 tests passed. Branch main, tree clean, 15 of 13 tasks committed.
 
 | Criterion | Covered by | Result |
 | --- | --- | --- |

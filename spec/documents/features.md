@@ -107,7 +107,7 @@ _Superseded on 2026-12-05 by F-07: the written text, the policies and the studio
 
 ### F-12 — Holiday mini sessions
 
-**Scope:** the photographer adds holiday dates (date, start and end time, slot length of 20 minutes, delivery date) and sees each slot as free, held or booked; can close a slot; the home page and the services page show the current holiday offer (dates and delivery date) when one is published, and nothing when none is; the booking form offers the free slots for the Holiday mini (F-14).
+**Scope:** the photographer adds holiday dates (date, one or more time windows each with a start and end time, each window one session, delivery date) and sees each slot as free, held or booked; can close a slot; the home page and the services page show the current holiday offer (dates and delivery date) when one is published, and nothing when none is; the booking form offers the free slots for the Holiday mini (F-14).
 **Where:** `web` (admin and public), `server`, `core`.
 
 ### F-13 — Referral program

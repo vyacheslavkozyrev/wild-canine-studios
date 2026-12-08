@@ -75,7 +75,7 @@ Every automated test names the feature and criterion it covers (`F-12 AC-003`).
 **I want to** add a holiday date with its times and delivery date, and change it
 **So that** the offer matches the days I will shoot
 
-**Requirements:** F-12 adds holiday dates (date, start and end time, slot length of 20 minutes, delivery date); D1, D3, D4, D6
+**Requirements:** F-12 adds holiday dates (date, one or more time windows each with a start and end time, delivery date); D1, D3, D4, D6
 
 #### Acceptance Criteria
 
