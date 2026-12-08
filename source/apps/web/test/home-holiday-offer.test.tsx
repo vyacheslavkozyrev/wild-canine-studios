@@ -23,7 +23,15 @@ afterEach(async () => {
 });
 
 const offered = [
-  { id: "a", date: "2026-12-12", published: true },
+  {
+    id: "a",
+    date: "2026-12-12",
+    published: true,
+    windows: [
+      { startTime: "10:00", endTime: "10:30" },
+      { startTime: "11:00", endTime: "11:45" },
+    ],
+  },
   { id: "b", date: "2026-12-13", published: false },
   { id: "c", date: "2026-12-01", published: true },
 ];
@@ -49,7 +57,11 @@ describe("F-12 home page holiday band", () => {
         container.querySelectorAll("section[aria-labelledby]").length,
       ).toBe(6);
       expect(within(band).getAllByRole("listitem").length).toBe(1);
-      expect(band.textContent).toMatch(/12/);
+      expect(band.textContent).toMatch(
+        locale === "en"
+          ? /10:00 AM – 10:30 AM, 11:00 AM – 11:45 AM/
+          : /10:00 – 10:30, 11:00 – 11:45/,
+      );
       expect(band.textContent).not.toMatch(/\b13\b|\b1 de/);
       const href = within(band).getByRole("link").getAttribute("href");
       expect(href).toBe(locale === "en" ? "/book" : "/es/book");

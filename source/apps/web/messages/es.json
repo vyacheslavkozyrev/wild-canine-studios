@@ -172,7 +172,7 @@
   },
   "HolidayOffer": {
     "heading": "Sesiones mini de temporada",
-    "dateLine": "{date}, de {start} a {end}",
+    "windowRange": "{start} – {end}",
     "delivery": "Fotos entregadas antes del {date}",
     "book": "Reservar una mini de temporada",
     "datesLabel": "Fechas de las sesiones mini de temporada"

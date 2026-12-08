@@ -18,14 +18,17 @@ const offer: PublicHolidayOffer = {
     {
       id: "b",
       date: "2026-12-12",
-      windows: [{ startTime: "09:00", endTime: "13:20" }],
+      windows: [
+        { startTime: "10:00", endTime: "10:30" },
+        { startTime: "11:00", endTime: "11:45" },
+      ],
       deliveryDate: "2026-12-19",
     },
   ],
 };
 
 describe("F-12 holiday band", () => {
-  it("F-12 AC-020 shows the heading, the dates with their time range, the delivery date and the booking link in English", () => {
+  it("F-12 AC-020 shows the heading, each date with its windows, the delivery date and the booking link in English", () => {
     renderInLocale("en", <HolidayOffer offer={offer} />);
     const band = screen.getByRole("region", { name: "Holiday mini sessions" });
     expect(
@@ -35,8 +38,8 @@ describe("F-12 holiday band", () => {
       .getAllByRole("listitem")
       .map((li) => li.textContent);
     expect(items).toEqual([
-      "Saturday, December 5 from 10:00 AM to 2:00 PM",
-      "Saturday, December 12 from 9:00 AM to 1:20 PM",
+      "Saturday, December 510:00 AM – 2:00 PM",
+      "Saturday, December 1210:00 AM – 10:30 AM, 11:00 AM – 11:45 AM",
     ]);
     expect(
       within(band).getByText("Photos delivered by December 19"),
@@ -51,8 +54,10 @@ describe("F-12 holiday band", () => {
   it("F-12 AC-021 formats the dates and times in Spanish and links to the Spanish booking page", () => {
     renderInLocale("es", <HolidayOffer offer={offer} />);
     const items = screen.getAllByRole("listitem").map((li) => li.textContent);
-    expect(items[0]).toContain("sábado, 5 de diciembre");
-    expect(items[0]).toBe("sábado, 5 de diciembre, de 10:00 a 14:00");
+    expect(items[0]).toBe("sábado, 5 de diciembre10:00 – 14:00");
+    expect(items[1]).toBe(
+      "sábado, 12 de diciembre10:00 – 10:30, 11:00 – 11:45",
+    );
     expect(
       screen.getByText(/Fotos entregadas antes del 19 de diciembre/),
     ).toBeTruthy();

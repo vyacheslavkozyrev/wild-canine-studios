@@ -23,7 +23,15 @@ afterEach(async () => {
 });
 
 const offered = [
-  { id: "a", date: "2026-12-12", published: true },
+  {
+    id: "a",
+    date: "2026-12-12",
+    published: true,
+    windows: [
+      { startTime: "10:00", endTime: "10:30" },
+      { startTime: "11:00", endTime: "11:45" },
+    ],
+  },
   { id: "b", date: "2026-12-13", published: false },
   { id: "c", date: "2026-12-01", published: true },
 ];
@@ -45,6 +53,11 @@ describe("F-12 services page holiday band", () => {
       expect(band).not.toBeNull();
       expect(within(band as HTMLElement).getAllByRole("listitem").length).toBe(
         1,
+      );
+      expect((band as HTMLElement).textContent).toMatch(
+        locale === "en"
+          ? /10:00 AM – 10:30 AM, 11:00 AM – 11:45 AM/
+          : /10:00 – 10:30, 11:00 – 11:45/,
       );
       const firstCard = container.querySelector("li h2") as Element;
       expect(

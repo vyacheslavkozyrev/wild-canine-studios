@@ -29,7 +29,16 @@
   padding: 0;
   list-style: none;
   font-size: var(--text-sm);
-  font-weight: 700;
+}
+
+.date {
+  display: block;
+  font-weight: 800;
+}
+
+.windows {
+  display: block;
+  font-weight: 400;
 }
 
 .action {
@@ -83,9 +92,16 @@
   }
 
   .dates {
-    /* Two columns of dates on a desktop (screens 10, 11). */
-    grid-template-columns: repeat(2, auto);
-    column-gap: calc(var(--space) * 6);
+    /* One line per date on a desktop, the windows aligned in a column
+       (screens 10, 11). */
+    grid-template-columns: auto 1fr;
+    column-gap: calc(var(--space) * 3);
+  }
+
+  .dates li {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
   }
 
   .action {

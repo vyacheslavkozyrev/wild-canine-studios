@@ -137,7 +137,12 @@ export function failingRead(
 /** The launch content with these holiday dates stored (F-12), or, with
  * `unreadable`, a holiday repository whose every call fails. */
 export async function setHolidayContent(
-  dates: readonly { id: string; date: string; published: boolean }[],
+  dates: readonly {
+    id: string;
+    date: string;
+    published: boolean;
+    windows?: { startTime: string; endTime: string }[];
+  }[],
   unreadable = false,
 ): Promise<void> {
   const launch = await setLaunchContent();
@@ -147,9 +152,11 @@ export async function setHolidayContent(
   }
   for (const input of dates) {
     const built = buildHolidayDate({
-      ...input,
+      id: input.id,
+      date: input.date,
+      published: input.published,
       deliveryDate: "2026-12-19",
-      windows: twentyMinuteWindows("10:00", "14:00"),
+      windows: input.windows ?? twentyMinuteWindows("10:00", "14:00"),
     });
     if (!built.ok) throw new Error("no holiday date");
     await launch.holidayDates.put({

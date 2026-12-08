@@ -172,7 +172,7 @@
   },
   "HolidayOffer": {
     "heading": "Holiday mini sessions",
-    "dateLine": "{date} from {start} to {end}",
+    "windowRange": "{start} – {end}",
     "delivery": "Photos delivered by {date}",
     "book": "Book a holiday mini",
     "datesLabel": "Holiday mini session dates"

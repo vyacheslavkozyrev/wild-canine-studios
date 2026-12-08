@@ -5,7 +5,7 @@ import { bookPage } from "../../site/pages";
 import styles from "./holiday-offer.module.css";
 
 // The holiday band of the home and services pages (F-12 AC-020, AC-021,
-// screens 10–12): the heading, every offered date with its time range, the
+// screens 10–12): the heading, every offered date with its windows, the
 // latest delivery date and "Book a holiday mini" to the booking page of the
 // same language. The dates and times are formatted for the page's language;
 // a calendar day is read as given, never moved by a time zone.
@@ -33,16 +33,24 @@ export function HolidayOffer({ offer }: { offer: PublicHolidayOffer }) {
         <ul className={styles.dates} aria-label={t("datesLabel")}>
           {offer.dates.map((d) => (
             <li key={d.id}>
-              {t("dateLine", {
-                date: format.dateTime(day(d.date), {
+              <span className={styles.date}>
+                {format.dateTime(day(d.date), {
                   weekday: "long",
                   month: "long",
                   day: "numeric",
                   timeZone: "UTC",
-                }),
-                start: time(d.windows[0]?.startTime ?? "00:00"),
-                end: time(d.windows[d.windows.length - 1]?.endTime ?? "00:00"),
-              })}
+                })}
+              </span>
+              <span className={styles.windows}>
+                {d.windows
+                  .map((w) =>
+                    t("windowRange", {
+                      start: time(w.startTime),
+                      end: time(w.endTime),
+                    }),
+                  )
+                  .join(", ")}
+              </span>
             </li>
           ))}
         </ul>
