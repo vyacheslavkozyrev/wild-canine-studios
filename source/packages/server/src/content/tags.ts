@@ -18,3 +18,6 @@ export const pageTag = (id: PageTextId) => `page:${id}`;
 
 /** A policy's versions, such as `policy:release`. */
 export const policyTag = (id: PolicyId) => `policy:${id}`;
+
+/** The holiday dates and their slots, shown in the offer band (F-12). */
+export const HOLIDAY_TAG = "holidays";
