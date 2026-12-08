@@ -439,3 +439,78 @@
 .slot_closed {
   color: var(--bark-soft);
 }
+
+/* The slot header row, the Close and Reopen buttons and "Delete this date"
+   (F-12 screens 06 to 08). */
+.slotHeader {
+  display: none;
+}
+
+.slot {
+  flex-wrap: wrap;
+}
+
+.slotButton {
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 calc(var(--space) * 2);
+  border: 1.5px solid var(--bark);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.slotButton[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.slotButton:focus-visible,
+.deleteButton:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.deleteButton {
+  justify-self: start;
+  margin-top: calc(var(--space) * 3);
+}
+
+.deleteNote {
+  margin: calc(var(--space) * 3) 0 0;
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 1024px) {
+  .slotHeader,
+  .slot {
+    display: grid;
+    grid-template-columns: 200px 1fr 224px;
+    align-items: center;
+  }
+
+  .slotHeader {
+    min-height: 40px;
+    padding: 0 calc(var(--space) * 2);
+    border-radius: var(--radius-sm);
+    background: var(--sand);
+    color: var(--bark-soft);
+    font-size: 0.875rem; /* 14 px on screen 06. */
+    font-weight: 800;
+  }
+
+  .slotActionHead {
+    text-align: right;
+  }
+
+  .slotButton {
+    justify-self: end;
+    width: 224px;
+    min-height: 36px;
+  }
+}

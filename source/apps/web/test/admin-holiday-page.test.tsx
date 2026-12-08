@@ -147,7 +147,11 @@ function forwardToRoute() {
 }
 
 const slotTexts = () =>
-  screen.getAllByRole("listitem").map((item) => item.textContent ?? "");
+  screen
+    .getAllByRole("listitem")
+    .map((item) =>
+      [...item.querySelectorAll("span")].map((s) => s.textContent).join(""),
+    );
 
 async function stored() {
   const found = await repositories.holidayDates.get("hd-1");

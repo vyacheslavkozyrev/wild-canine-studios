@@ -336,8 +336,31 @@
           "unpublishLocked": "Unpublish is not possible while a slot is held or booked."
         }
       },
+      "delete": {
+        "button": "Delete this date",
+        "title": "Delete this holiday date?",
+        "text": "Delete this holiday date? This can't be undone.",
+        "summary": "{date} · {count, plural, one {# free slot} other {# free slots}}.",
+        "cancel": "Cancel",
+        "confirm": "Delete",
+        "done": "Holiday date deleted.",
+        "failed": "Couldn't delete the date. Please try again.",
+        "locked": "Can't be deleted while a slot is held or booked."
+      },
       "slots": {
         "title": "Slots",
+        "columns": {
+          "slot": "Slot",
+          "state": "State",
+          "action": "Action"
+        },
+        "close": "Close",
+        "reopen": "Reopen",
+        "closeLabel": "Close {time}",
+        "reopenLabel": "Reopen {time}",
+        "closed": "Slot closed.",
+        "reopened": "Slot reopened.",
+        "failed": "Couldn't save the slot. Please try again.",
         "status": {
           "free": "Free",
           "held": "Held",

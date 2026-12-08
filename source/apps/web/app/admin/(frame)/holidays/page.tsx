@@ -4,6 +4,7 @@ import Link from "next/link";
 import { requireAdminPage } from "../../../../auth/guard";
 import { MessageBand } from "../../../../components/admin/form/message-band";
 import { HolidaysList } from "../../../../components/admin/holidays/holidays-list";
+import { DELETED_QUERY } from "../../../../components/admin/holidays/holiday-paths";
 import styles from "../../../../components/admin/holidays/holidays.module.css";
 import { adminTranslator } from "../../../../i18n/admin";
 import { ContentReadError, storedHolidayDates } from "../../../../site/content";
@@ -28,14 +29,25 @@ async function readDates(): Promise<readonly HolidayDateDocument[] | null> {
 
 // The Holiday dates section at `/admin/holidays` (F-12 AC-007, AC-009;
 // screens 01 to 03), read fresh.
-export default async function HolidaysPage() {
+export default async function HolidaysPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const session = await requireAdminPage("/admin/holidays");
   if (session.status !== "admin") return null;
+  const deleted = (await searchParams)[DELETED_QUERY] === "1";
   const dates = await readDates();
+  const done = deleted ? (
+    <div className={styles.message}>
+      <MessageBand tone="success">{t("Holidays.delete.done")}</MessageBand>
+    </div>
+  ) : null;
   if (dates === null) {
     return (
       <>
         <h1 className={styles.title}>{t("Sections.holidays")}</h1>
+        {done}
         <div className={styles.message}>
           <MessageBand tone="error">{t("Holidays.unavailable")}</MessageBand>
         </div>
@@ -56,6 +68,7 @@ export default async function HolidaysPage() {
         <p className={styles.lead}>{t("Holidays.lead")}</p>
         {add}
       </div>
+      {done}
       {dates.length === 0 ? (
         <section className={styles.empty}>
           <h2 className={styles.emptyTitle}>{t("Holidays.empty")}</h2>

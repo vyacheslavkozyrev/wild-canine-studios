@@ -17,6 +17,7 @@ import { SaveButton } from "../form/save-button";
 import { AdminTextInput } from "../form/text-input";
 import { LeaveLink, useUnsavedChanges } from "../form/unsaved-changes";
 import { fieldOfPath, useAdminSave } from "../form/use-admin-save";
+import { DeleteDate } from "./delete-date";
 import { addedHolidayPath } from "./holiday-paths";
 import styles from "./holidays.module.css";
 import { SlotList } from "./slot-list";
@@ -125,6 +126,9 @@ function HolidayEditor({ mode }: { mode: Mode }) {
     mode.kind === "edit" ? valuesOf(mode.date) : EMPTY,
   );
   const [values, setValues] = useState(saved);
+  const [slotMessage, setSlotMessage] = useState<"closed" | "reopened" | null>(
+    null,
+  );
   const locked = stored !== null && isHeldOrBooked(stored);
   const saving = useAdminSave<HolidayDateDocument>({
     url: stored === null ? HOLIDAYS_URL : `${HOLIDAYS_URL}/${stored.id}`,
@@ -137,6 +141,7 @@ function HolidayEditor({ mode }: { mode: Mode }) {
       }
       const kept = valuesOf(document);
       setStored(document);
+      setSlotMessage(null);
       setSaved(kept);
       setValues(kept);
     },
@@ -233,12 +238,18 @@ function HolidayEditor({ mode }: { mode: Mode }) {
           void saving.save(values);
         }}
       >
+        {slotMessage === null ? null : (
+          <MessageBand tone="success">
+            {t(`Holidays.slots.${slotMessage}`)}
+          </MessageBand>
+        )}
         {edit && saving.state === "saved" && !dirty ? (
           <MessageBand tone="success">{t("Holidays.form.saved")}</MessageBand>
         ) : null}
         {mode.kind === "edit" &&
         mode.added &&
         saving.state === "idle" &&
+        slotMessage === null &&
         !dirty ? (
           <MessageBand tone="success">{t("Holidays.form.added")}</MessageBand>
         ) : null}
@@ -302,7 +313,23 @@ function HolidayEditor({ mode }: { mode: Mode }) {
           />
         </div>
       </form>
-      {stored === null ? null : <SlotList date={stored} />}
+      {stored === null ? null : (
+        <>
+          <SlotList
+            date={stored}
+            slotsUrl={`${HOLIDAYS_URL}/${stored.id}/slots`}
+            onChanged={(document, message) => {
+              setStored(document);
+              setSlotMessage(message);
+            }}
+          />
+          <DeleteDate
+            date={stored}
+            locked={locked}
+            url={`${HOLIDAYS_URL}/${stored.id}`}
+          />
+        </>
+      )}
     </>
   );
 }

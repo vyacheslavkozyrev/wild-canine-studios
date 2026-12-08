@@ -124,7 +124,7 @@ describe("F-12 AC-007 the holiday dates list", () => {
       holiday("a", "2026-12-05"),
       holiday("b", "2026-12-06"),
     );
-    await renderInAdmin(HolidaysPage());
+    await renderInAdmin(HolidaysPage({ searchParams: Promise.resolve({}) }));
     expect(
       screen.getByRole("heading", { level: 1, name: texts.Sections.holidays }),
     ).toBeDefined();
@@ -146,13 +146,13 @@ describe("F-12 AC-007 the holiday dates list", () => {
 
   it('F-12 AC-007 "Add a holiday date" opens /admin/holidays/new', async () => {
     await store(holiday("a", "2026-12-05"));
-    await renderInAdmin(HolidaysPage());
+    await renderInAdmin(HolidaysPage({ searchParams: Promise.resolve({}) }));
     const add = screen.getByRole("link", { name: texts.Holidays.add });
     expect(add.getAttribute("href")).toBe("/admin/holidays/new");
   });
 
   it("F-12 AC-007 with no dates says so and still offers the add link", async () => {
-    await renderInAdmin(HolidaysPage());
+    await renderInAdmin(HolidaysPage({ searchParams: Promise.resolve({}) }));
     expect(screen.getByText(texts.Holidays.empty)).toBeDefined();
     expect(screen.getByText(texts.Holidays.emptyHint)).toBeDefined();
     expect(screen.queryByRole("table")).toBeNull();
@@ -184,7 +184,7 @@ describe("F-12 AC-009 the dates can't be read", () => {
   it("F-12 AC-009 shows the error in place of the list and the add link, with no data, and logs the type and code only", async () => {
     await failingDates();
     const logged = vi.spyOn(console, "error").mockReturnValue();
-    await renderInAdmin(HolidaysPage());
+    await renderInAdmin(HolidaysPage({ searchParams: Promise.resolve({}) }));
     expect(
       screen.getByRole("heading", { level: 1, name: texts.Sections.holidays }),
     ).toBeDefined();
