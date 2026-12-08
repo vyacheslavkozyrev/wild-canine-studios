@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 26 criteria (25 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user with Claude's recommendations: 12 screens; usability review (3 findings fixed or recorded) and visual review (5 findings fixed); save error placed above the button on screen 09 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 13 tasks |
-| Build    | 🔄 In Progress |      | 13 of 14 tasks committed |
+| Build    | 🔄 In Progress |      | 14 of 21 tasks committed |
 | Verify   | 🔄 In Progress | 2026-12-07 | Automated criteria pass; awaiting manual checklist AC-025 |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -77,3 +77,8 @@ Feature scope in `features.md` is covered by the criteria (Requirement Coverage 
 **Changed**: `plan.md` (new task T014)
 **Reason**: Verify found no test for the last sentence of AC-022 (the band adds nothing to the structured data and title beyond the offer's own text); the code has no path for it, but the criterion is `[auto]`.
 **Impact**: T014 runs before Verify is repeated; the manual checklist (`checklist.md`) is unchanged.
+
+### Amendment — 2026-12-08
+**Changed**: `stories.md` (D1, D3, D5; AC-001, 003, 006, 007, 008, 010–013, 020, 024, 025; coverage), screens 01 and 03–12 redrawn and approved by the user (`screens.md`), `plan.md` (tasks T015–T021, rationale)
+**Reason**: Manual check of AC-025: the photographer needs several time windows per holiday date, each window one session of its own length, not a fixed 20-minute slot.
+**Impact**: T015–T021 rework the model, the server functions, the routes, the three admin pages and the public band; Verify runs again afterwards, and the manual checklist (`checklist.md`) is updated for two windows. Also open from the same check: the admin label keys that showed as text were a stale dev server, to be confirmed by the owner after a restart.

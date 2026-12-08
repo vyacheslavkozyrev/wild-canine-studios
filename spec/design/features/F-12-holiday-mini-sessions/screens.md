@@ -8,16 +8,16 @@ Desktop screens are 1280 px wide, phone screens 390 px (`architecture.md` §5 "S
 
 | # | File | Screen and state | Criteria shown |
 |---|---|---|---|
-| 01 | `01-desktop-holidays.svg` | Desktop, `/admin/holidays` with the launch offer: four dates in order (date link, time range, delivery date, Published/Draft, counts of free, held, booked, closed), "Add a holiday date" | AC-007, AC-025 |
+| 01 | `01-desktop-holidays.svg` | Desktop, `/admin/holidays` with the launch offer: four dates in order (date link, time windows, delivery date, Published/Draft, counts of free, held, booked, closed), "Add a holiday date" | AC-007, AC-025 |
 | 02 | `02-desktop-holidays-empty.svg` | Desktop, no dates yet: "No holiday dates yet." with the add link | AC-007 |
 | 03 | `03-desktop-holidays-unavailable.svg` | Desktop, the dates can't be read: the error in place of the list | AC-009 |
-| 04 | `04-desktop-add-date.svg` | Desktop, `/admin/holidays/new`: date, delivery date, start and end time, slot length as text, slot-count preview, Published unticked | AC-010, AC-011 |
-| 05 | `05-desktop-add-date-errors.svg` | Desktop, adding refused: a taken day, an end before the start, a delivery date before the date; summary, focus on the first wrong field, typed values kept | AC-012 |
-| 06 | `06-desktop-date-edit.svg` | Desktop, `/admin/holidays/<id>` with no held or booked slot, after closing a slot: editable form with the times warning, slots with Close and Reopen, Delete this date | AC-008, AC-013, AC-016, AC-018 |
-| 07 | `07-desktop-date-locked.svg` | Desktop, a date with a held and a booked slot: date and times read-only, no buttons on held and booked slots, unpublish refused, no Delete | AC-004, AC-013, AC-016, AC-018 |
+| 04 | `04-desktop-add-date.svg` | Desktop, `/admin/holidays/new`: date, delivery date, two time windows (start, end, length as text, Remove), Add a window, session-count preview, Published unticked | AC-010, AC-011 |
+| 05 | `05-desktop-add-date-errors.svg` | Desktop, adding refused: a taken day, a delivery date before the date, a window ending before it starts; summary, focus on the first wrong field, typed values kept | AC-012 |
+| 06 | `06-desktop-date-edit.svg` | Desktop, `/admin/holidays/<id>` with no held or booked session, after closing a session: editable form and windows with the warning, sessions with Close and Reopen, Delete this date | AC-008, AC-013, AC-016, AC-018 |
+| 07 | `07-desktop-date-locked.svg` | Desktop, a date with a held session: its window and the date read-only, the other window editable with Remove, no buttons on held and booked sessions, unpublish refused, no Delete | AC-004, AC-013, AC-016, AC-018 |
 | 08 | `08-desktop-delete-confirm.svg` | Desktop, "Delete this holiday date? This can't be undone." with Cancel and Delete | AC-018 |
-| 09 | `09-phone-date-save-failed.svg` | Phone, a date after a failed save (values kept, Save enabled again to retry) and a slot close that failed | AC-014, AC-017 |
-| 10 | `10-desktop-en-home-holiday-offer.svg` | Desktop, English, `/`: the holiday band between the intro and "Our work" | AC-019, AC-020, AC-025 |
+| 09 | `09-phone-date-save-failed.svg` | Phone, a date after a failed save (values and windows kept, Save enabled again to retry) and a session close that failed | AC-014, AC-017 |
+| 10 | `10-desktop-en-home-holiday-offer.svg` | Desktop, English, `/`: the holiday band (heading, dates with their windows, delivery line, link) between the intro and "Our work" | AC-019, AC-020, AC-025 |
 | 11 | `11-desktop-en-services-holiday-offer.svg` | Desktop, English, `/services`: the same band above the service cards | AC-021, AC-025 |
 | 12 | `12-phone-es-home-holiday-offer.svg` | Phone, Spanish, `/es`: the band with Spanish texts and dates | AC-020, AC-021 |
 | — | (behaviour, no own screen) | The leave prompt on the forms of 04, 05, 06 and 09 | AC-015 |
@@ -29,28 +29,36 @@ Criteria with no screen, because nothing is seen: AC-001 to AC-006 (schema, repo
 As F-08 and F-11 `screens.md` (colours, type, frame, controls, footer, review notes), plus:
 
 - **State tags:** "Free" (success on its tint), "Closed" (bark-soft on the disabled grey), "Held" (amber-dark on its tint) and "Booked" (blue-grey on its tint); each is also written as text, so the state never depends on colour. "Published" uses the success tag, "Draft" the grey.
-- **Slot buttons:** "Close" on a free slot, "Reopen" on a closed one, secondary pills 36 px high on desktop and 44 px on a phone; held and booked slots have none.
-- **Holiday band (public):** forest panel, radius 16, cream text; the eyebrow, the Fraunces heading, the dates in two columns on desktop and one on a phone, the delivery line in light amber and an amber "Book a holiday mini" button with bark text.
-- **Read-only fields** (locked date): sand-grey fill with bark-soft text and the note "Locked while a request depends on a slot."
+- **Session buttons:** "Close" on a free session, "Reopen" on a closed one, secondary pills 36 px high on desktop and 44 px on a phone; held and booked sessions have none.
+- **Windows (forms):** each window is a row "Window N" with Start time, End time, its length as text and a "Remove" pill (not shown when it is the only window, nor on a locked window); "Add a window" is a secondary pill under the rows. A locked window is read-only with "Locked while a request depends on it." in amber.
+- **Holiday band (public):** forest panel, radius 16, cream text; the Fraunces heading, one line per date with its windows on desktop and two lines on a phone, the delivery line in light amber and an amber "Book a holiday mini" button with bark text.
+- **Read-only fields** (locked date): sand-grey fill with bark-soft text and the notes "Locked while a request depends on it." (window) and "Locked while a session is held or booked." (date)
 
 ## Open points for layout review
 
-1. **Slots as a list under the form** rather than a grid: 12 rows on a date, each with its own button; clear for a keyboard and a screen reader.
+1. **Sessions as a list under the form** rather than a grid: one row per window, each with its own button; clear for a keyboard and a screen reader.
 2. **The band is one block for all dates** (D2), not one card per date, so the home page stays short when four dates are on offer.
 3. **Held and booked look different** (amber and blue tags) although the photographer can't change either; F-14 will add the request that holds it.
+4. **Amended 2026-12-08** for several time windows per date (D3): screens 01, 04 to 12 redrawn; the band no longer shows the eyebrow, the sub-line or the price (as built, AC-020).
 
 ## Usability review
 
+Reviewed again on 2026-12-08 against the stories amended for several time windows per date.
+
 | Finding | Severity | Screen | What changed |
 |---|---|---|---|
-| The failed-save screen showed the error together with a disabled "Saving…" button: the user could not retry and the two states contradicted each other. | major | 09 | The button is now an enabled "Save" (primary); "Saving…" shows only while a save runs. Note and screens table updated. |
-| The error summary listed the fields in a different order from the form (Date, End time, Delivery date). | minor | 05 | Summary now follows the form order: Date, Delivery date, End time. |
-| The forms do not say which fields are required. | minor | 04, 05, 06, 07 | No change to the drawing: as F-11, every field is required and none says "(optional)"; recorded here for the build. |
+| The redraw brought back a disabled "Saving…" button next to the failed-save error (a contradiction; the user could not retry), and the error at the top of the form instead of above the button (the owner's decision of 2026-12-07, AC-014). | major | 09 | The error now sits just above the button; the button is an enabled primary "Save"; the notes and description say so. The form fields moved up 56 px to fill the gap. |
+| The close confirmation read "Session closed." while AC-016 says "Slot closed." (the same action named two ways with the reopen and failure messages, which say "slot"). | minor | 06 | Message and note now read "Slot closed."; screen 09's note says "slot". |
+| The forms do not say which fields are required. | minor | 04, 05, 06, 07 | No change to the drawing: as F-11, every field is required and none says "(optional)"; recorded for the build. |
+
+Checked and found consistent with the amended stories: windows per date with Add a window and Remove only when there is more than one (04 to 07, 09); the length shown as text per window; the preview "N sessions"; the lock note on the held window only, the date read-only, the other window editable and removable, delivery date and Published editable (07); no Delete on a locked date (07); the error summary in form order and each window's error inside its window (05); the band listing each date with its windows (10, 11, 12); counts on 01 matching screen 07.
 
 **Open points for the user**
 
-1. Screen 03 (dates can't be read) says "Please try again." with no control; the user must reload the page. Options: (a) keep, as F-11's equivalent; (b) add a "Try again" link, which needs a change to AC-009.
-2. Screen 09 shows the save error at the top of the form, while AC-014 says "above the save button". Options: (a) keep it at the top, where it is seen first and focus can move to it; (b) move it just above the button, which matches AC-014 literally. Decided at approval (2026-12-07): (b); screen 09 now shows the error just above the button.
+1. Screen 03 (dates can't be read) says "Please try again." with no control; the user must reload. Options: (a) keep, as F-11's equivalent; (b) add a "Try again" link, which needs a change to AC-009.
+2. Window times on the public band: screens 10 and 11 write "10:00 AM – 10:30 AM", screen 12 "10:00 – 10:30", while AC-020 gives "10:00–10:30, 11:00–11:45" for the band. Options: (a) keep the 12-hour English format on the English pages (as the admin session list, AC-008); (b) change the screens to the 24-hour form of AC-020.
+3. The Holiday mini service card on screens 10 and 11 still reads "20 minutes · 5 edited photos" and "20 minutes on one of the published holiday dates", while the windows are now of any length (30 and 45 minutes in the examples) and D3 retires the fixed length. The card text is F-11 and F-06 content, so it is not changed here. Options: (a) change the service's length text in F-11 content to not state a length for holidays; (b) keep and accept that the card and the band can differ.
+4. Screen 08 repeats the question in its heading and its text ("Delete this holiday date?"), because AC-018 gives the whole sentence as the prompt. Options: (a) keep; (b) change AC-018 so the heading is the question and the text only "This can't be undone."
 
 ## Visual review
 
@@ -60,10 +68,14 @@ As F-08 and F-11 `screens.md` (colours, type, frame, controls, footer, review no
 | The end-time error ran 300 px wide from a 220 px column, under the "Slot length" block. | minor | 05 | The message wraps to two lines inside the End time column; the Published row, footer and notes moved down 16 px; canvas 810 px. |
 | Review-note text ran past the note box and the phone canvas (clipped on the right). | minor | 09 | Note wrapped to four lines; box and canvas heightened (1360 px). |
 | Review-note lines ran to or past the right edge of the note box. | minor | 06, 10 | Both lines shortened to fit; no criterion reference removed. |
+| After the 2026-12-08 redraw, the side navigation on 03 was cut off again ("Referrals", "Reviews", "Content" below the 362 px canvas). | major | 03 | Canvas 480 px; sidebar and divider extended. |
+| The Spanish band heading "Sesiones mini de temporada" ran past the panel's right edge. | major | 12 | The heading wraps to two lines; the panel and everything below moved down 28 px; canvas 4475 px. |
+| The phone window rows were inconsistent (Remove only on window 2) and its pill touched the "End time" label. | major | 09 | Remove (44 px) now sits on the length line of both windows, as the legend and AC say for more than one window; the lower content moved down 24 px; canvas 1582 px. |
+| Review-note lines ran past the note box and the canvas (first line of each). | minor | 04, 06, 07, 10 | Lines shortened to fit; no criterion reference removed. |
+| Review-note text on the phone was clipped at the box edge. | minor | 09 | Note rewrapped to four lines; box 132 px. |
 
 The frame, grid, footer buttons (Back left, action right at x 1004 to 1224), type classes, colour roles and the state tags (also written as text) are consistent across the set.
 
 **Open points for the user**
 
-1. The band's sub-line reads "20 minutes, 5 edited photos, $100. · 10:00 AM - 2:00 PM · 20-minute slots": a full stop before the middle dot. It comes from the message text, not the drawing. Options: (a) drop the full stop after "$100"; (b) keep it and start the time range as a new sentence.
 2. The error summary on 05 sits 12 px lower under the title than the status banner on 06 and 07. Options: (a) leave, since each is a separate state and the build uses one banner component; (b) align all three at the same offset.
