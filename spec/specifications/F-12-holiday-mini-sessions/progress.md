@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 26 criteria (25 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user with Claude's recommendations: 12 screens; usability review (3 findings fixed or recorded) and visual review (5 findings fixed); save error placed above the button on screen 09 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 13 tasks |
-| Build    | 🔄 In Progress |      | 21 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 22 of 22 tasks committed |
 | Verify   | 🔄 In Progress | 2026-12-08 | Second run after Amendment 2026-12-08: all 25 automated criteria pass (4664 tests); awaiting manual checklist (AC-025, admin list labels, band styling) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -59,7 +59,7 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-Run 2026-12-08 (after Amendment 2026-12-08): `source/scripts/task-check.sh` PASS, 158 files, 4664 tests passed. Branch main, tree clean, 21 of 22 tasks committed, no skipped tests.
+Run 2026-12-08 (after Amendment 2026-12-08): `source/scripts/task-check.sh` PASS, 158 files, 4664 tests passed. Branch main, tree clean, 22 of 22 tasks committed, no skipped tests.
 
 | Criterion | Covered by (test files naming `F-12 AC-0xx`) | Result |
 | --- | --- | --- |
@@ -120,3 +120,8 @@ Feature scope in `features.md` is covered by the criteria (Requirement Coverage 
 **Changed**: `plan.md` (task T022)
 **Reason**: Manual check: a holiday date saved in the old shape (one start and end time, 20-minute slots) made the whole admin list unreadable ("Couldn't load the holiday dates"). The owner chose to convert old dates when read.
 **Impact**: T022 in `core`; the manual checklist runs again afterwards.
+
+### Amendment — 2026-12-08 (list labels)
+**Changed**: `holidays-list.tsx` marked `"use client"` (no new task; one line, no behaviour change)
+**Reason**: Manual check: the admin list showed label keys. The list was rendered straight from a server page, so `useTranslations` read the public messages, which have no `Admin` section; the admin provider only reaches client components. Not a stale dev server. Tests did not catch it because they render the list under a provider.
+**Impact**: none; the manual check of the list labels runs again.

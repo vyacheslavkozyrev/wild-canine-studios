@@ -1,3 +1,5 @@
+"use client";
+
 import type { HolidayDateDocument, HolidaySlotStatus } from "@wcs/core";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
