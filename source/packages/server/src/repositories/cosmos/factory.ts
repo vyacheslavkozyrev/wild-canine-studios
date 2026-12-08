@@ -2,6 +2,7 @@ import { CosmosClient } from "@azure/cosmos";
 import { AzureCliCredential, ManagedIdentityCredential } from "@azure/identity";
 import type { Repositories } from "../types";
 import {
+  createCosmosHolidayDateRepository,
   createCosmosPageTextRepository,
   createCosmosPortfolioPhotoRepository,
   createCosmosPricingSettingsRepository,
@@ -125,6 +126,7 @@ export function repositoriesFromEnv(env: Environment): CosmosRepositories {
       pricingSettings: createCosmosPricingSettingsRepository(db),
       portfolioPhotos: createCosmosPortfolioPhotoRepository(db),
       policyVersions: createCosmosPolicyVersionRepository(db),
+      holidayDates: createCosmosHolidayDateRepository(db),
     },
     ensureContainers: async () => {
       const created = await client.databases.createIfNotExists({

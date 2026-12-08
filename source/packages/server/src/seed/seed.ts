@@ -29,7 +29,10 @@ export interface SeedCount {
   kept: number;
 }
 
-export type SeedReport = Readonly<Record<DocumentType, SeedCount>>;
+/** The seed writes no holiday dates: the photographer adds them (F-12). */
+type SeededType = Exclude<DocumentType, "holidayDate">;
+
+export type SeedReport = Readonly<Record<SeededType, SeedCount>>;
 
 /** Fails naming the document type, its id and the code, never its content. */
 function check<T>(
@@ -68,7 +71,7 @@ export async function seedContent(
   const launch = launchDocuments(now);
   // A seed revalidates nothing: no page is cached from an empty store.
   const changes = createContentChanges(repositories, () => {});
-  const report: Record<DocumentType, SeedCount> = {
+  const report: Record<SeededType, SeedCount> = {
     studioSettings: { created: 0, kept: 0 },
     pageText: { created: 0, kept: 0 },
     policyVersion: { created: 0, kept: 0 },
@@ -78,7 +81,7 @@ export async function seedContent(
   };
 
   async function seed(
-    documentType: DocumentType,
+    documentType: SeededType,
     id: string,
     present: RepositoryResult<boolean>,
     create: () => Promise<PolicyChangeResult<unknown>>,

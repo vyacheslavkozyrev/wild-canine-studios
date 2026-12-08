@@ -2,6 +2,7 @@ import {
   PAGE_TEXT_IDS,
   PRICING_SETTINGS_ID,
   STUDIO_SETTINGS_ID,
+  validateHolidayDateDocument,
   validatePageTextDocument,
   validatePortfolioPhotoDocument,
   validatePricingSettingsDocument,
@@ -13,6 +14,7 @@ import type {
   CollectionRepository,
   DocumentType,
   Found,
+  HolidayDateRepository,
   PageTextRepository,
   PortfolioPhotoRepository,
   PricingSettingsRepository,
@@ -226,6 +228,24 @@ export const createCosmosPortfolioPhotoRepository = (
   );
   return {
     ...collection(documents, (a, b) => a.order - b.order || byId(a, b)),
+    delete: documents.delete,
+  };
+};
+
+export const createCosmosHolidayDateRepository = (
+  db: CosmosDatabase,
+): HolidayDateRepository => {
+  const documents = stored(
+    db,
+    "catalog",
+    "holidayDate",
+    validateHolidayDateDocument,
+  );
+  return {
+    ...collection(
+      documents,
+      (a, b) => byId({ id: a.date }, { id: b.date }) || byId(a, b),
+    ),
     delete: documents.delete,
   };
 };

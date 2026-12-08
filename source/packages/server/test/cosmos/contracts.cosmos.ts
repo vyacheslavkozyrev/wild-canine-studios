@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { describe } from "vitest";
 import { repositoriesFromEnv, type Repositories } from "../../src/index";
 import {
+  holidayDateContract,
   pageTextContract,
   portfolioPhotoContract,
   pricingSettingsContract,
@@ -39,4 +40,5 @@ describe("F-07 AC-010 Cosmos DB repositories on the emulator", () => {
   pricingSettingsContract(async () => (await fresh()).pricingSettings);
   portfolioPhotoContract(async () => (await fresh()).portfolioPhotos);
   policyVersionContract(async () => (await fresh()).policyVersions);
+  holidayDateContract(async () => (await fresh()).holidayDates);
 });

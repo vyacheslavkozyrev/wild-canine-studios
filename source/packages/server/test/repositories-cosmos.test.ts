@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  createCosmosHolidayDateRepository as holidayDates,
   createCosmosPageTextRepository as pageTexts,
   createCosmosPortfolioPhotoRepository as photos,
   createCosmosPricingSettingsRepository as pricingSettings,
@@ -94,6 +95,7 @@ describe("F-07 AC-005 Cosmos DB repositories pass the contract suites on a fake 
   contracts.serviceContract(on(services));
   contracts.pricingSettingsContract(on(pricingSettings));
   contracts.portfolioPhotoContract(on(photos));
+  contracts.holidayDateContract(on(holidayDates));
 });
 
 describe("F-10 AC-029 the Cosmos DB photo delete", () => {
@@ -114,7 +116,9 @@ describe("F-10 AC-029 the Cosmos DB photo delete", () => {
 
 const [service] = samples.services;
 const [photo] = samples.portfolioPhotos;
-if (service === undefined || photo === undefined) throw new Error("no samples");
+const [holiday] = samples.holidayDates;
+if (service === undefined || photo === undefined || holiday === undefined)
+  throw new Error("no samples");
 
 type Read = (database: CosmosDatabase) => Promise<unknown>;
 
@@ -125,6 +129,7 @@ const broken: Record<string, object> = {
   service: { ...service, id: "s" },
   pricingSettings: samples.pricingSettings,
   portfolioPhoto: { ...photo, id: "p" },
+  holidayDate: { ...holiday, id: "h" },
 };
 async function storeBroken(
   database: CosmosDatabase,
@@ -151,6 +156,7 @@ describe("F-07 AC-007 Cosmos DB repositories", () => {
       (db) => pricingSettings(db).get(),
     ],
     ["portfolioPhoto", "portfolio|p|p", (db) => photos(db).get("p")],
+    ["holidayDate", "catalog|h|holidayDate", (db) => holidayDates(db).get("h")],
   ])(
     "F-07 AC-007 reads a %s by a point read in its D7 container and partition, checked by its core schema",
     async (documentType, layout, get) => {
@@ -169,6 +175,7 @@ describe("F-07 AC-007 Cosmos DB repositories", () => {
     ["pageText", "content", (db) => pageTexts(db).list(), "pageText"],
     ["service", "catalog", (db) => services(db).list(), "service"],
     ["portfolioPhoto", "portfolio", (db) => photos(db).list()],
+    ["holidayDate", "catalog", (db) => holidayDates(db).list(), "holidayDate"],
   ])(
     "F-07 AC-007 lists %s documents by a parameterised query, checked by their core schema",
     async (documentType, container, list, partitionKey) => {
@@ -195,6 +202,7 @@ describe("F-07 AC-007 Cosmos DB repositories", () => {
   it.each<[string, string, Read]>([
     ["a point read", "studioSettings", (db) => studioSettings(db).get()],
     ["a query", "portfolioPhoto", (db) => photos(db).list()],
+    ["a list", "holidayDate", (db) => holidayDates(db).list()],
     ["a write", "service", (db) => services(db).put(service)],
     ["a batch", "service", (db) => services(db).replaceAll([service])],
   ])(
@@ -207,6 +215,22 @@ describe("F-07 AC-007 Cosmos DB repositories", () => {
       expect(JSON.stringify(result)).not.toContain("detail");
     },
   );
+});
+
+describe("F-12 AC-002 the Cosmos DB holiday date delete", () => {
+  it("F-12 AC-002 sends a point delete by id in the holidayDate partition of catalog", async () => {
+    const { database, calls } = fakeDatabase();
+    await holidayDates(database).delete("h");
+    expect(calls).toEqual([{ delete: ["catalog", "h", "holidayDate"] }]);
+  });
+
+  it("F-12 AC-002 reports a failed delete as unavailable without its detail", async () => {
+    const { database } = fakeDatabase(new Error("secret detail"));
+    expect(await holidayDates(database).delete("h")).toEqual({
+      ok: false,
+      error: { code: "unavailable", documentType: "holidayDate" },
+    });
+  });
 });
 
 describe("F-11 AC-016 AC-022 Cosmos DB service order", () => {

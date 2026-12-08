@@ -1,6 +1,7 @@
 import type {
   DocumentTime,
   DomainError,
+  HolidayDateDocument,
   PageTextDocument,
   PageTextId,
   PolicyDraftInput,
@@ -26,7 +27,8 @@ export type DocumentType =
   | "service"
   | "pricingSettings"
   | "portfolioPhoto"
-  | "policyVersion";
+  | "policyVersion"
+  | "holidayDate";
 
 /**
  * Why a read or a write failed. It names the document type and a code, never
@@ -85,6 +87,12 @@ export type PricingSettingsRepository =
 /** Lists by order, then by id. */
 export interface PortfolioPhotoRepository extends CollectionRepository<PortfolioPhotoDocument> {
   /** Deletes the photo; one that is not stored is not an error (F-10 AC-029). */
+  delete(id: string): Promise<RepositoryResult<null>>;
+}
+
+/** Lists by date, then by id. */
+export interface HolidayDateRepository extends CollectionRepository<HolidayDateDocument> {
+  /** Deletes the date; one that is not stored is not an error. */
   delete(id: string): Promise<RepositoryResult<null>>;
 }
 
@@ -147,4 +155,5 @@ export interface Repositories {
   readonly pricingSettings: PricingSettingsRepository;
   readonly portfolioPhotos: PortfolioPhotoRepository;
   readonly policyVersions: PolicyVersionRepository;
+  readonly holidayDates: HolidayDateRepository;
 }

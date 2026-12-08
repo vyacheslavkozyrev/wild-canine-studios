@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type {
   CollectionRepository,
+  HolidayDateRepository,
   PageTextRepository,
   PortfolioPhotoRepository,
   PricingSettingsRepository,
@@ -212,6 +213,39 @@ export const portfolioPhotoContract = (
     it("F-10 AC-029 deleting a photo that is not stored is not an error", async () => {
       const repository = await make();
       expect(await repository.delete("photo-missing")).toEqual({
+        ok: true,
+        value: null,
+      });
+    });
+  });
+};
+
+export const holidayDateContract = (make: Make<HolidayDateRepository>) => {
+  collectionContract(
+    "holiday date",
+    make,
+    samples.holidayDates,
+    "holiday-missing",
+    samples.tiedHolidayDates,
+  );
+
+  describe("F-12 holiday date repository contract: delete", () => {
+    it("F-12 AC-002 deletes one date and keeps the others", async () => {
+      const repository = await make();
+      for (const date of samples.holidayDates) await repository.put(date);
+      const [first, ...rest] = samples.holidayDates;
+      if (first === undefined) throw new Error("no sample documents");
+      expect(await repository.delete(first.id)).toEqual({
+        ok: true,
+        value: null,
+      });
+      expect(await repository.get(first.id)).toEqual({ ok: true, value: null });
+      expect(await repository.list()).toEqual({ ok: true, value: rest });
+    });
+
+    it("F-12 AC-002 deleting a date that is not stored is not an error", async () => {
+      const repository = await make();
+      expect(await repository.delete("holiday-missing")).toEqual({
         ok: true,
         value: null,
       });

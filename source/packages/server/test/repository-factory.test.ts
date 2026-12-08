@@ -140,6 +140,7 @@ describe("F-07 AC-009 repositories from the environment", () => {
       const built = repositoriesFromEnv(env);
       expect(built.host).toBe(host);
       expect(Object.keys(built.repositories).sort()).toEqual([
+        "holidayDates",
         "pageTexts",
         "policyVersions",
         "portfolioPhotos",

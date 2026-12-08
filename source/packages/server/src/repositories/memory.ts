@@ -1,11 +1,13 @@
 import {
   PAGE_TEXT_IDS,
+  type HolidayDateDocument,
   type PageTextDocument,
   type PortfolioPhotoDocument,
   type ServiceDocument,
 } from "@wcs/core";
 import type {
   CollectionRepository,
+  HolidayDateRepository,
   PageTextRepository,
   PortfolioPhotoRepository,
   PricingSettingsRepository,
@@ -96,6 +98,11 @@ export const createMemoryPortfolioPhotoRepository =
       (a, b) => a.order - b.order || byId(a, b),
     );
 
+export const createMemoryHolidayDateRepository = (): HolidayDateRepository =>
+  memoryCollection<HolidayDateDocument, string>(
+    (a, b) => byId({ id: a.date }, { id: b.date }) || byId(a, b),
+  );
+
 /** A set of empty in-memory repositories, one per document type. */
 export const createMemoryRepositories = (): Repositories => ({
   studioSettings: createMemoryStudioSettingsRepository(),
@@ -104,4 +111,5 @@ export const createMemoryRepositories = (): Repositories => ({
   pricingSettings: createMemoryPricingSettingsRepository(),
   portfolioPhotos: createMemoryPortfolioPhotoRepository(),
   policyVersions: createMemoryPolicyVersionRepository(),
+  holidayDates: createMemoryHolidayDateRepository(),
 });

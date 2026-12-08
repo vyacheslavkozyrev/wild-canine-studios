@@ -4,6 +4,7 @@ import {
   PAGE_TEXT_IDS,
   PRICING_SETTINGS_ID,
   STUDIO_SETTINGS_ID,
+  type HolidayDateDocument,
   type PageTextDocument,
   type PortfolioPhotoDocument,
   type PricingSettingsDocument,
@@ -96,3 +97,32 @@ export const tiedPortfolioPhotos: readonly PortfolioPhotoDocument[] =
     id: `photo-tied-${String(index)}`,
     order: 0,
   }));
+
+const holidayDate = (id: string, date: string): HolidayDateDocument => ({
+  id,
+  type: "holidayDate",
+  date,
+  startTime: "10:00",
+  endTime: "11:00",
+  slotMinutes: 30,
+  deliveryDate: "2026-12-20",
+  published: true,
+  slots: [
+    { startTime: "10:00", status: "free" },
+    { startTime: "10:30", status: "closed" },
+  ],
+  updatedAt,
+});
+
+/** In date order; the ids sort the other way round. */
+export const holidayDates: readonly HolidayDateDocument[] = [
+  holidayDate("holiday-3", "2026-12-12"),
+  holidayDate("holiday-2", "2026-12-13"),
+  holidayDate("holiday-1", "2026-12-19"),
+];
+
+/** Dates on the same day, in id order. */
+export const tiedHolidayDates: readonly HolidayDateDocument[] = [
+  holidayDate("holiday-tied-0", "2026-12-12"),
+  holidayDate("holiday-tied-1", "2026-12-12"),
+];

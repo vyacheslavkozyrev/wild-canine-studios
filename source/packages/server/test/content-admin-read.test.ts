@@ -64,6 +64,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
       publish: answer,
       deleteDraft: answer,
     },
+    holidayDates: { ...collection, delete: answer },
   };
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  validateHolidayDateDocument,
   validatePageTextDocument,
   validatePortfolioPhotoDocument,
   validatePricingSettingsDocument,
@@ -7,6 +8,7 @@ import {
   validateStudioSettingsDocument,
 } from "@wcs/core";
 import {
+  createMemoryHolidayDateRepository,
   createMemoryPageTextRepository,
   createMemoryPolicyVersionRepository,
   createMemoryPortfolioPhotoRepository,
@@ -16,6 +18,7 @@ import {
   createMemoryStudioSettingsRepository,
 } from "../src/index";
 import {
+  holidayDateContract,
   pageTextContract,
   portfolioPhotoContract,
   pricingSettingsContract,
@@ -32,6 +35,7 @@ describe("F-07 AC-005 in-memory repositories", () => {
   pricingSettingsContract(createMemoryPricingSettingsRepository);
   portfolioPhotoContract(createMemoryPortfolioPhotoRepository);
   policyVersionContract(createMemoryPolicyVersionRepository);
+  holidayDateContract(createMemoryHolidayDateRepository);
 
   it("F-07 AC-005 gives a set of empty repositories, one per document type", async () => {
     const repositories = createMemoryRepositories();
@@ -114,6 +118,11 @@ describe("F-07 AC-006 contract samples", () => {
       "portfolio photo",
       [...samples.portfolioPhotos, ...samples.tiedPortfolioPhotos],
       validatePortfolioPhotoDocument,
+    ],
+    [
+      "holiday date",
+      [...samples.holidayDates, ...samples.tiedHolidayDates],
+      validateHolidayDateDocument,
     ],
   ];
 
