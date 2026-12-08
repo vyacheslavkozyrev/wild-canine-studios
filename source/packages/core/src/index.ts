@@ -9,6 +9,7 @@ export * from "./order-total";
 export * from "./referral";
 export * from "./holiday";
 export * from "./holiday-documents";
+export * from "./holiday-offer";
 export * from "./release";
 export * from "./booking-state";
 export * from "./booking-transitions";
