@@ -119,6 +119,11 @@ export const storedServices = () =>
 export const storedPortfolioPhotos = () =>
   valueOf(createAdminContentReader(contentRepositories()).portfolioPhotos());
 
+/** Every holiday date, published or not, in date order, read fresh for the
+ * admin (F-12 AC-007). */
+export const storedHolidayDates = () =>
+  valueOf(createAdminContentReader(contentRepositories()).holidayDates());
+
 /** The pricing settings as stored now, read fresh for the admin (F-11
  * AC-017). */
 export const storedPricingSettings = () =>

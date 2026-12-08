@@ -283,6 +283,28 @@
         }
       }
     },
+    "Holidays": {
+      "lead": "The days you shoot holiday minis, and the state of every slot.",
+      "add": "Add a holiday date",
+      "empty": "No holiday dates yet.",
+      "emptyHint": "Add a date to show the holiday offer on the site.",
+      "unavailable": "Couldn't load the holiday dates. Please try again.",
+      "note": "Only published dates that have not passed are shown on the home and services pages.",
+      "columns": {
+        "date": "Date",
+        "time": "Time",
+        "delivery": "Delivery by",
+        "status": "Status",
+        "free": "Free",
+        "held": "Held",
+        "booked": "Booked",
+        "closed": "Closed"
+      },
+      "status": {
+        "published": "Published",
+        "draft": "Draft"
+      }
+    },
     "Services": {
       "lead": "What clients can book, in the order the site shows them.",
       "add": "Add a service",

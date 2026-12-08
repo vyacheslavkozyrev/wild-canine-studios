@@ -1,0 +1,269 @@
+/* The Holiday dates section (F-12 screens 01 to 03), mobile first: each date
+   a card below 1024 px, the table from 1024 px. */
+
+.header {
+  display: grid;
+  gap: var(--space);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.875rem; /* The 30 px phone page title, as the other sections. */
+  font-weight: 600;
+}
+
+.lead {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: 1rem;
+}
+
+/* "Add a holiday date", an outlined pill: the full width and 48 px high on a
+   phone, beside the title from 1024 px. */
+.add {
+  display: inline-grid;
+  place-items: center;
+  min-height: 48px;
+  margin-top: calc(var(--space) * 2);
+  padding: 0 calc(var(--space) * 3);
+  border: 1.5px solid var(--bark);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--bark);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.message {
+  margin-top: calc(var(--space) * 3);
+}
+
+/* The empty state of screen 02. */
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space);
+  margin-top: calc(var(--space) * 3);
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.emptyTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem; /* The 22 px state title, as the other sections. */
+  font-weight: 600;
+}
+
+.emptyHint {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: 1rem;
+}
+
+.table {
+  display: block;
+  width: 100%;
+  margin: calc(var(--space) * 3) 0 0;
+  border-collapse: collapse;
+  color: var(--bark);
+  text-align: left;
+}
+
+/* The column names are read by screen readers on a phone, not shown. */
+.table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.table tbody {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+/* A card: the date and its tag, the times, then the delivery date and the
+   four counts, each with its label. */
+.row {
+  display: grid;
+  grid-template-areas:
+    "date status"
+    "time time"
+    "delivery delivery";
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: calc(var(--space) * 2);
+  row-gap: var(--space);
+  padding: calc(var(--space) * 2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: var(--text-sm);
+}
+
+.row > * {
+  padding: 0;
+  font-weight: 400;
+}
+
+.date {
+  grid-area: date;
+  font-size: 1rem;
+}
+
+/* The date link is a 44 px touch target on a phone (ui-styling rules). */
+.date a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.time {
+  grid-area: time;
+}
+
+.delivery {
+  grid-area: delivery;
+}
+
+.status {
+  grid-area: status;
+}
+
+.count {
+  display: inline-block;
+  margin-right: calc(var(--space) * 2);
+}
+
+/* The phone card names each value; the table's header names it from 1024 px. */
+.label {
+  margin-right: var(--space);
+  color: var(--bark-soft);
+}
+
+.note {
+  margin: calc(var(--space) * 3) 0 0;
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px calc(var(--space) * 1.25);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.published {
+  background: var(--success-tint);
+  color: var(--success);
+}
+
+.draft {
+  background: var(--disabled-fill);
+  color: var(--bark-soft);
+}
+
+@media (min-width: 1024px) {
+  .header {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .title {
+    font-size: 2.25rem; /* The 36 px desktop page title. */
+  }
+
+  .lead {
+    grid-column: 1 / -1;
+    font-size: var(--text-md);
+  }
+
+  .add {
+    grid-area: 1 / 2;
+    min-width: 160px;
+    min-height: 44px;
+    margin-top: 0;
+  }
+
+  .table {
+    display: table;
+  }
+
+  .table thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .table thead th {
+    height: 48px;
+    padding: 0 calc(var(--space) * 2);
+    background: var(--sand);
+    color: var(--bark-soft);
+    font-size: 0.875rem; /* The 14 px table headers. */
+    font-weight: 800;
+  }
+
+  .table thead th:first-child {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  }
+
+  .table thead th:last-child {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .table tbody {
+    display: table-row-group;
+  }
+
+  .row {
+    display: table-row;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 1rem;
+  }
+
+  .row > * {
+    height: 64px;
+    padding: 0 calc(var(--space) * 2);
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+
+  .date,
+  .time,
+  .delivery,
+  .status {
+    display: table-cell;
+  }
+
+  .date a {
+    display: block;
+    min-height: 0;
+  }
+
+  .count {
+    display: table-cell;
+    margin: 0;
+  }
+
+  .label {
+    display: none;
+  }
+}

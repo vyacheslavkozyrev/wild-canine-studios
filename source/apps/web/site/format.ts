@@ -39,3 +39,34 @@ export function dollarsText(cents: number): string {
   const [dollars, rest] = dollarsAndCents(cents, "dollarsText");
   return `${dollars.replaceAll(",", "")}.${rest}`;
 }
+
+const SHORT_DATE = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const MEDIUM_DATE = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function calendarDateAsUtc(date: string): Date {
+  const [year = 0, month = 1, day = 1] = date.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day));
+}
+
+/** A calendar date (`2026-12-05`) as the admin lists show it
+ * (`Sat, Dec 5, 2026`); the day is read as given, never moved by a time
+ * zone (F-12 AC-007). */
+export function formatAdminDate(date: string): string {
+  return SHORT_DATE.format(calendarDateAsUtc(date));
+}
+
+/** A calendar date without its weekday (`Dec 19, 2026`). */
+export function formatAdminDay(date: string): string {
+  return MEDIUM_DATE.format(calendarDateAsUtc(date));
+}
