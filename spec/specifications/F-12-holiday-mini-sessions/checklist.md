@@ -18,7 +18,7 @@ Setup: Cosmos DB emulator running and seeded, web app running (`CLAUDE.md` Setup
 8. Untick "Published", save, and reload the four public pages. Expected: the band is gone and the rest of each page is unchanged.
 9. Delete the test date ("Delete this date", then "Delete"). Expected: back on the list with "Holiday date deleted."
 
-Result: pass    Date: ____    Notes: ____
+Result: pass    Date: 2026-12-08    Notes: reported by the user
 
 ## Admin Holiday dates list shows text, not label keys
 
@@ -29,7 +29,7 @@ Setup: dev server restarted and `.next` deleted (see top), signed in as the admi
    Expected: every label is readable English text; no dotted keys (such as `holidays.list.…`) and no `MISSING_MESSAGE` anywhere. Open the browser console and check there are no missing-message errors.
 3. Open a date page and the add page (`/admin/holidays/new`) and repeat the check for labels, buttons and messages.
 
-Result: pass    Date: ____    Notes: ____
+Result: pass    Date: 2026-12-08    Notes: reported by the user
 
 ## Public holiday band styling matches screens 10-12
 
@@ -40,4 +40,4 @@ Setup: a published upcoming date with two windows (AC-025 steps 1-4), screens op
    Expected: layout and look match the screens. Known accepted differences: no eyebrow, no "Holiday minis are back" heading and no price line (T012). The text does not overflow or clip on the phone, the button is at least 44 px high, and the keyboard focus outline is visible.
 3. Note any other difference.
 
-Result: pass    Date: ____    Notes: ____
+Result: pass    Date: 2026-12-08    Notes: reported by the user
