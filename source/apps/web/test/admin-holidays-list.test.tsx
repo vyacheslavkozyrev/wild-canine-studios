@@ -141,6 +141,31 @@ describe("F-12 AC-007 the holiday dates list", () => {
     );
   });
 
+  it("F-12 AC-007 shows a date's windows in time order, one window or several, each of its own length", async () => {
+    await store(
+      holiday("one", "2026-12-06", {
+        slots: [{ startTime: "10:00", endTime: "11:00", status: "free" }],
+      }),
+      holiday("many", "2026-12-05", {
+        slots: [
+          { startTime: "11:00", endTime: "11:45", status: "free" },
+          { startTime: "10:00", endTime: "10:30", status: "booked" },
+        ],
+      }),
+    );
+    await renderInAdmin(HolidaysPage({ searchParams: Promise.resolve({}) }));
+    expect(
+      screen
+        .getAllByRole("columnheader")
+        .map((cell) => cell.textContent)
+        .slice(0, 2),
+    ).toEqual(["Date", "Windows"]);
+    expect(rows()).toEqual([
+      "Sat, Dec 5, 2026 | 10:00–10:30, 11:00–11:45 | Dec 19, 2026 | Published | 1 | 0 | 1 | 0 /admin/holidays/many",
+      "Sun, Dec 6, 2026 | 10:00–11:00 | Dec 19, 2026 | Published | 1 | 0 | 0 | 0 /admin/holidays/one",
+    ]);
+  });
+
   it('F-12 AC-007 "Add a holiday date" opens /admin/holidays/new', async () => {
     await store(holiday("a", "2026-12-05"));
     await renderInAdmin(HolidaysPage({ searchParams: Promise.resolve({}) }));

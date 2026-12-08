@@ -12,6 +12,13 @@ const COUNTED = ["free", "held", "booked", "closed"] as const;
 const countOf = (date: HolidayDateDocument, status: HolidaySlotStatus) =>
   date.slots.filter((slot) => slot.status === status).length;
 
+/** The date's windows in time order: "10:00–10:30, 11:00–11:45". */
+const windowsOf = (date: HolidayDateDocument) =>
+  [...date.slots]
+    .sort((a, b) => a.startTime.localeCompare(b.startTime))
+    .map((slot) => `${slot.startTime}–${slot.endTime}`)
+    .join(", ");
+
 export function HolidaysList({
   dates,
   labelledBy,
@@ -27,7 +34,7 @@ export function HolidaysList({
         <thead>
           <tr>
             <th scope="col">{t("columns.date")}</th>
-            <th scope="col">{t("columns.time")}</th>
+            <th scope="col">{t("columns.windows")}</th>
             <th scope="col">{t("columns.delivery")}</th>
             <th scope="col">{t("columns.status")}</th>
             {COUNTED.map((status) => (
@@ -45,11 +52,7 @@ export function HolidaysList({
                   {formatAdminDate(date.date)}
                 </Link>
               </th>
-              <td className={styles.time}>
-                {date.slots
-                  .map((slot) => `${slot.startTime}–${slot.endTime}`)
-                  .join(", ")}
-              </td>
+              <td className={styles.windows}>{windowsOf(date)}</td>
               <td className={styles.delivery}>
                 <span className={styles.label}>{t("columns.delivery")}</span>
                 {formatAdminDay(date.deliveryDate)}

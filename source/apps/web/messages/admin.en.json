@@ -284,7 +284,7 @@
       }
     },
     "Holidays": {
-      "lead": "The days you shoot holiday minis, and the state of every slot.",
+      "lead": "The days you shoot holiday minis, and the state of every session.",
       "add": "Add a holiday date",
       "empty": "No holiday dates yet.",
       "emptyHint": "Add a date to show the holiday offer on the site.",
@@ -292,7 +292,7 @@
       "note": "Only published dates that have not passed are shown on the home and services pages.",
       "columns": {
         "date": "Date",
-        "time": "Time",
+        "windows": "Windows",
         "delivery": "Delivery by",
         "status": "Status",
         "free": "Free",

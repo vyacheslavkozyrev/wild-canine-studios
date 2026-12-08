@@ -95,7 +95,7 @@
   display: grid;
   grid-template-areas:
     "date status"
-    "time time"
+    "windows windows"
     "delivery delivery";
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -127,8 +127,8 @@
   font-weight: 700;
 }
 
-.time {
-  grid-area: time;
+.windows {
+  grid-area: windows;
 }
 
 .delivery {
@@ -247,7 +247,7 @@
   }
 
   .date,
-  .time,
+  .windows,
   .delivery,
   .status {
     display: table-cell;
