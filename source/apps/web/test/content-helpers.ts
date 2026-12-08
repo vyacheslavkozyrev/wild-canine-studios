@@ -1,4 +1,5 @@
 import {
+  buildHolidayDate,
   PRICING_SETTINGS_ID,
   type PageTextId,
   type PortfolioPhotoDocument,
@@ -131,4 +132,46 @@ export function failingRead(
   }
   if (name === "pricingSettings") return { pricingSettings: repository };
   return { portfolioPhotos: { ...repository, delete: failed } };
+}
+
+/** The launch content with these holiday dates stored (F-12), or, with
+ * `unreadable`, a holiday repository whose every call fails. */
+export async function setHolidayContent(
+  dates: readonly { id: string; date: string; published: boolean }[],
+  unreadable = false,
+): Promise<void> {
+  const launch = await setLaunchContent();
+  if (unreadable) {
+    setContentRepositories({ ...launch, ...failingHolidayDates() });
+    return;
+  }
+  for (const input of dates) {
+    const built = buildHolidayDate({
+      ...input,
+      deliveryDate: "2026-12-19",
+      startTime: "10:00",
+      endTime: "14:00",
+    });
+    if (!built.ok) throw new Error("no holiday date");
+    await launch.holidayDates.put({
+      ...built.value,
+      type: "holidayDate",
+      updatedAt: now,
+    });
+  }
+}
+
+/** A holiday repository whose every call fails (F-12 AC-022). */
+export function failingHolidayDates(): Pick<Repositories, "holidayDates"> {
+  const failed = () =>
+    Promise.resolve({
+      ok: false as const,
+      error: {
+        code: "unavailable" as const,
+        documentType: "holidayDate" as const,
+      },
+    });
+  return {
+    holidayDates: { get: failed, list: failed, put: failed, delete: failed },
+  };
 }

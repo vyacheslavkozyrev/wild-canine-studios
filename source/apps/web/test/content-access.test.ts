@@ -41,6 +41,7 @@ vi.doMock("next/cache", () => ({
   },
 }));
 const content = await import("../site/content");
+const { failingHolidayDates } = await import("./content-helpers");
 const { revalidateContent } = await import("../site/revalidate");
 
 const now = "2026-12-05T10:00:00.000Z";
@@ -254,4 +255,23 @@ describe("F-07 AC-033 fresh reads in development, a one-hour expiry in productio
       expect(await content.publishedPolicyVersion("terms")).not.toBeNull();
     },
   );
+});
+
+describe("F-12 AC-022 the holiday offer read", () => {
+  it("F-12 AC-022 is null, not a throw, when the dates cannot be read", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    content.setContentRepositories({
+      ...repositories,
+      ...failingHolidayDates(),
+    });
+    await expect(content.holidayOffer()).resolves.toBeNull();
+    expect(cache.entries.size).toBe(0);
+  });
+
+  it("F-12 AC-023 is cached under the holidays tag", async () => {
+    await content.holidayOffer();
+    expect([...cache.entries.values()].map((entry) => entry.tags)).toEqual([
+      ["holidays"],
+    ]);
+  });
 });

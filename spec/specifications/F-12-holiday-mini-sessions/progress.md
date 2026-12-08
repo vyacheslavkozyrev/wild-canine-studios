@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 26 criteria (25 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user with Claude's recommendations: 12 screens; usability review (3 findings fixed or recorded) and visual review (5 findings fixed); save error placed above the button on screen 09 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 13 tasks |
-| Build    | 🔄 In Progress |      | 12 of 13 tasks committed |
+| Build    | 🔄 In Progress |      | 13 of 13 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -37,6 +37,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T010 | Holiday date page (editable and locked); size guard waived by the user for this task, 2026-12-07; refused unpublish shows both summary and band (accepted) | 0 findings | 154 files, 4606 passed |
 | T011 | Slot close/reopen buttons and delete; size guard waived by the user for this task and the rest of F-12, 2026-12-07 | 0 findings | 155 files, 4619 passed |
 | T012 | Holiday band component and cached read; size guard waived for F-12; band omits eyebrow, 'Holiday minis are back' heading and price line drawn on screens 10-12 (AC-020 governs; accepted); AC-022 test deferred to T013 | 0 findings | 156 files, 4622 passed |
+| T013 | Holiday band on the home and services pages; size guard waived for F-12 | 0 findings | 158 files, 4632 passed |
 
 ---
 
@@ -44,7 +45,6 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 _Review suggestions intentionally not applied, with the reason._
 
-- T012 `source/apps/web/site/content.ts:214`: the unreadable-dates path of `holidayOffer()` (AC-022) has no test here; `unstable_cache` needs a faked `next/cache` as in `content-access.test.ts`, otherwise a test would pass on the catch by accident. Planned in T013.
 
 ---
 

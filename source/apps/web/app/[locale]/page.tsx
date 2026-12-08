@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { HolidayOffer } from "../../components/holiday/holiday-offer";
 import { Home } from "../../components/home/home";
 import { loadHomeText } from "../../components/home/home-text";
 import { routing } from "../../i18n/routing";
 import {
   activeServices,
   featuredPhotos,
+  holidayOffer,
   studioSettings,
 } from "../../site/content";
 import { pageMetadata } from "../../site/metadata";
@@ -28,6 +30,7 @@ export async function generateMetadata({
 // The home page (F-06 US-002): its page text with the amounts and periods of
 // the catalog, the best photos and the active services, read from the
 // database (F-07 AC-015);
+// the current holiday offer in the place F-06 AC-009 left (F-12 AC-020, AC-022);
 // the studio as `LocalBusiness` structured data for search (AC-037).
 export default async function HomePage({ params }: HomeProps) {
   const { locale } = await params;
@@ -35,12 +38,13 @@ export default async function HomePage({ params }: HomeProps) {
     notFound();
   }
   setRequestLocale(locale);
-  const [text, photos, services, t, studio] = await Promise.all([
+  const [text, photos, services, t, studio, offer] = await Promise.all([
     loadHomeText(locale),
     featuredPhotos(),
     activeServices(),
     getTranslations({ locale }),
     studioSettings(),
+    holidayOffer(),
   ]);
   const business = localBusiness({
     locale,
@@ -55,6 +59,7 @@ export default async function HomePage({ params }: HomeProps) {
         photos={photos}
         services={services}
         areaStatement={studio.serviceArea.statement}
+        offer={offer === null ? undefined : <HolidayOffer offer={offer} />}
       />
       <script
         type="application/ld+json"
