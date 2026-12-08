@@ -8,8 +8,8 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 26 criteria (25 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user with Claude's recommendations: 12 screens; usability review (3 findings fixed or recorded) and visual review (5 findings fixed); save error placed above the button on screen 09 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 13 tasks |
-| Build    | 🔄 In Progress |      | 14 of 21 tasks committed |
-| Verify   | 🔄 In Progress | 2026-12-07 | Automated criteria pass; awaiting manual checklist AC-025 |
+| Build    | 🔄 In Progress |      | 21 of 21 tasks committed |
+| Verify   | 🔄 In Progress | 2026-12-08 | Second run after Amendment 2026-12-08: all 25 automated criteria pass (4664 tests); awaiting manual checklist (AC-025, admin list labels, band styling) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -58,13 +58,38 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-Run 2026-12-07: `source/scripts/task-check.sh` PASS, 158 files, 4632 tests passed. Branch main, tree clean, 21 of 13 tasks committed.
+Run 2026-12-08 (after Amendment 2026-12-08): `source/scripts/task-check.sh` PASS, 158 files, 4664 tests passed. Branch main, tree clean, 21 of 21 tasks committed, no skipped tests.
 
-| Criterion | Covered by | Result |
+| Criterion | Covered by (test files naming `F-12 AC-0xx`) | Result |
 | --- | --- | --- |
-| AC-001 to AC-024, AC-026 | tests naming `F-12 AC-0xx` (every one has at least 3) | pass |
-| AC-022 last sentence (no more than the offer text in structured data and title) | no test; verified by code read: `localBusiness()` and `pageMetadata()` take no offer, and the band is only a child element | pass by read |
-| AC-025 `[device]` | `checklist.md` | awaiting the user |
+| AC-001 | core holiday-documents.test.ts (4) | pass |
+| AC-002 | server documents.test.ts, repositories-cosmos.test.ts (6) | pass |
+| AC-003 | server holiday-changes.test.ts, core holiday-documents.test.ts (17) | pass |
+| AC-004 | holiday-changes.test.ts, holiday-documents.test.ts, admin-holiday-page.test.tsx (7) | pass |
+| AC-005 | holiday-changes.test.ts, holiday-documents.test.ts (6) | pass |
+| AC-006 | holiday-changes.test.ts, holiday-documents.test.ts (8) | pass |
+| AC-007 | admin-holidays-list.test.tsx (7) | pass |
+| AC-008 | admin-holiday-page.test.tsx (5) | pass |
+| AC-009 | admin-holidays-list.test.tsx, holiday-read.test.ts (5) | pass |
+| AC-010 | admin-add-holiday.test.tsx (5) | pass |
+| AC-011 | admin-add-holiday.test.tsx, admin-holiday-page.test.tsx (5) | pass |
+| AC-012 | admin-add-holiday.test.tsx, admin-holiday-page.test.tsx (7) | pass |
+| AC-013 | admin-holiday-page.test.tsx (12) | pass |
+| AC-014 | admin-add-holiday.test.tsx, admin-holiday-page.test.tsx (5) | pass |
+| AC-015 | admin-add-holiday.test.tsx, admin-holiday-page.test.tsx (7) | pass |
+| AC-016 | admin-holiday-slots.test.tsx (6) | pass |
+| AC-017 | admin-holiday-slots.test.tsx (3) | pass |
+| AC-018 | admin-holiday-slots.test.tsx (6) | pass |
+| AC-019 | holiday-offer.test.ts, holiday-read.test.ts (8) | pass |
+| AC-020 | holiday-offer.test.tsx, home-holiday-offer.test.tsx (3) | pass |
+| AC-021 | holiday-offer.test.tsx, services-holiday-offer.test.tsx (4) | pass |
+| AC-022 | content-access.test.ts, home-holiday-offer.test.tsx, services-holiday-offer.test.tsx (5; JSON-LD and title test from T014) | pass |
+| AC-023 | content-access.test.ts, holiday-changes.test.ts (3) | pass |
+| AC-024 | holiday-offer.test.ts, holiday-read.test.ts (6) | pass |
+| AC-026 | api-admin-guarded.test.ts, api-admin-holidays.test.ts (29) | pass |
+| AC-025 `[device]` | `checklist.md` (rewritten for two windows) | awaiting the user |
+
+Also in `checklist.md`, not tied to a criterion: browser check of the admin Holiday dates list labels (text, not keys) and of the public band styling against screens 10-12.
 
 Feature scope in `features.md` is covered by the criteria (Requirement Coverage table).
 
