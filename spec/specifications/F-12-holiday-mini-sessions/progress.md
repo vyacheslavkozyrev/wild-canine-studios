@@ -8,8 +8,8 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 26 criteria (25 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user with Claude's recommendations: 12 screens; usability review (3 findings fixed or recorded) and visual review (5 findings fixed); save error placed above the button on screen 09 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 13 tasks |
-| Build    | 🔄 In Progress |      | 22 of 22 tasks committed |
-| Verify   | 🔄 In Progress | 2026-12-08 | Second run after Amendment 2026-12-08: all 25 automated criteria pass (4664 tests); awaiting manual checklist (AC-025, admin list labels, band styling) |
+| Build    | ✅ Complete | 2026-12-08 | 22 of 22 tasks committed |
+| Verify   | ✅ Complete | 2026-12-08 | 25 automated criteria pass (4676 tests); AC-025 and the two browser checks (list labels, band styling) passed, reported by the user |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -88,7 +88,7 @@ Run 2026-12-08 (after Amendment 2026-12-08): `source/scripts/task-check.sh` PASS
 | AC-023 | content-access.test.ts, holiday-changes.test.ts (3) | pass |
 | AC-024 | holiday-offer.test.ts, holiday-read.test.ts (6) | pass |
 | AC-026 | api-admin-guarded.test.ts, api-admin-holidays.test.ts (29) | pass |
-| AC-025 `[device]` | `checklist.md` (rewritten for two windows) | awaiting the user |
+| AC-025 `[device]` | `checklist.md` (rewritten for two windows) | pass (user, 2026-12-08) |
 
 Also in `checklist.md`, not tied to a criterion: browser check of the admin Holiday dates list labels (text, not keys) and of the public band styling against screens 10-12.
 
