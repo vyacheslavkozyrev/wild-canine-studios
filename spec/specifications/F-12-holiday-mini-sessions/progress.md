@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-07 | Approved by the user: 26 criteria (25 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-07 | Approved by the user with Claude's recommendations: 12 screens; usability review (3 findings fixed or recorded) and visual review (5 findings fixed); save error placed above the button on screen 09 |
 | Plan     | ✅ Complete | 2026-12-07 | Approved by the user; 13 tasks |
-| Build    | 🔄 In Progress |      | 6 of 13 tasks committed |
+| Build    | 🔄 In Progress |      | 7 of 13 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -31,6 +31,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T004 | Holiday date repository (memory and Cosmos DB, catalog container) | 0 findings | 148 files, 4500 passed |
 | T005 | Holiday change functions (save, delete, close or reopen a slot) and the holidays tag | 0 findings | 149 files, 4515 passed |
 | T006 | Holiday read functions (admin reader, public offer and free slots) | 0 findings | 150 files, 4527 passed |
+| T007 | Admin holiday routes (add, edit, delete, close or reopen a slot); size guard waived by the user for this task, 2026-12-07 | 0 findings | 151 files, 4546 passed |
 
 ---
 

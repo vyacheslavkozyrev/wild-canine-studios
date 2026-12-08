@@ -82,6 +82,7 @@ async function snapshot() {
     await repositories.policyVersions.list("terms"),
     await repositories.services.list(),
     await repositories.pricingSettings.get(),
+    await repositories.holidayDates.list(),
   ];
 }
 
@@ -105,6 +106,16 @@ describe("F-08 AC-009 every admin route is guarded", () => {
         "services/[id]/route.ts",
         "services/order/route.ts",
         "pricing/route.ts",
+      ]),
+    );
+  });
+
+  it("F-12 AC-026 finds the holiday date routes", () => {
+    expect(routeFiles.map((file) => file.replaceAll("\\", "/"))).toEqual(
+      expect.arrayContaining([
+        "holidays/route.ts",
+        "holidays/[id]/route.ts",
+        "holidays/[id]/slots/route.ts",
       ]),
     );
   });

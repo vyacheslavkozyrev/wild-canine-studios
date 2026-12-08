@@ -12,6 +12,7 @@ import {
   createAdminContentReader,
   createContentChanges,
   createContentReader,
+  createHolidayChanges,
   createPortfolioChanges,
   type NewPhotoFields,
   type NewServiceInput,
@@ -311,4 +312,21 @@ export function photoFields(body: Readonly<Record<string, unknown>>) {
     published: body.published,
     bestPhoto: body.bestPhoto,
   } as unknown as NewPhotoFields;
+}
+
+/** The change functions of the holiday dates (F-12 AC-026). */
+export function holidayChanges() {
+  return createHolidayChanges(contentRepositories(), revalidateContent);
+}
+
+/** The fields of a holiday date as the form sends them, picked by name; the
+ * id comes from the path and `core` checks every field (F-12 AC-026). */
+export function holidayFields(body: Readonly<Record<string, unknown>>) {
+  return {
+    date: body.date,
+    startTime: body.startTime,
+    endTime: body.endTime,
+    deliveryDate: body.deliveryDate,
+    published: body.published,
+  };
 }
