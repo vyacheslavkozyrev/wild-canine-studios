@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-08 | Approved by the user: 23 criteria (22 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-08 | Approved by the user: 9 screens; usability review (no findings) and visual review (1 major + 4 minor fixed) |
 | Plan     | ✅ Complete | 2026-12-08 | Approved by the user; 12 tasks |
-| Build    | ⏳ Pending  |      | 0 of 12 tasks committed |
+| Build    | 🔄 In Progress | | 1 of 12 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -25,6 +25,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
+| T001 | Record the F-13 decisions in architecture.md (§3, decision 35) | no findings | 159 files, 4676 passed |
 
 ---
 
