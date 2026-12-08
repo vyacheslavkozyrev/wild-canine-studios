@@ -1,6 +1,6 @@
 import { cleanup, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import HomePage from "../app/[locale]/page";
+import HomePage, { generateMetadata } from "../app/[locale]/page";
 import { setHolidayContent, setLaunchContent } from "./content-helpers";
 import { renderInLocale } from "./intl-helpers";
 
@@ -78,4 +78,36 @@ describe("F-12 home page holiday band", () => {
     );
     expect(container.textContent).not.toMatch(/error/i);
   });
+});
+
+describe("F-12 home page structured data and title", () => {
+  const jsonLd = (container: HTMLElement) =>
+    container.querySelector("script[type='application/ld+json']")?.textContent;
+
+  it.each(["en", "es"] as const)(
+    "F-12 AC-022 the band adds nothing to the JSON-LD, title or description in %s",
+    async (locale) => {
+      await setHolidayContent([]);
+      const without = await renderPage(locale);
+      const metaWithout = await generateMetadata({
+        params: Promise.resolve({ locale }),
+      });
+      const ldWithout = jsonLd(without.container);
+      cleanup();
+
+      await setHolidayContent(offered);
+      const withOffer = await renderPage(locale);
+      const metaWith = await generateMetadata({
+        params: Promise.resolve({ locale }),
+      });
+
+      expect(
+        withOffer.container.querySelector("#holiday-offer-heading"),
+      ).not.toBeNull();
+      expect(ldWithout).toBeTruthy();
+      expect(jsonLd(withOffer.container)).toBe(ldWithout);
+      expect(metaWith.title).toEqual(metaWithout.title);
+      expect(metaWith.description).toEqual(metaWithout.description);
+    },
+  );
 });
