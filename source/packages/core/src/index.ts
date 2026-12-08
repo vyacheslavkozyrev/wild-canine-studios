@@ -8,6 +8,7 @@ export * from "./booking-terms";
 export * from "./order-total";
 export * from "./referral";
 export * from "./referral-documents";
+export * from "./referral-summary";
 export * from "./holiday";
 export * from "./holiday-documents";
 export * from "./holiday-offer";

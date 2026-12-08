@@ -79,7 +79,7 @@ export interface ReferralShareInput {
   readonly balancePaid: boolean;
 }
 
-const NO_SHARE_STATUSES: ReadonlySet<Booking["status"]> = new Set([
+export const NO_SHARE_STATUSES: ReadonlySet<Booking["status"]> = new Set([
   "declined",
   "cancelled_by_client",
   "cancelled_by_studio",
