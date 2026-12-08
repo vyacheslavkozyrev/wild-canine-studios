@@ -14,6 +14,7 @@ import {
   createContentReader,
   createHolidayChanges,
   createPortfolioChanges,
+  createReferralChanges,
   type NewPhotoFields,
   type NewServiceInput,
   type ReadError,
@@ -327,5 +328,37 @@ export function holidayFields(body: Readonly<Record<string, unknown>>) {
     deliveryDate: body.deliveryDate,
     published: body.published,
     windows: body.windows,
+  };
+}
+
+/** The change functions of the referrers and their payouts (F-13 AC-007);
+ * referral data is never cached, so nothing is revalidated. */
+export function referralChanges() {
+  return createReferralChanges(contentRepositories());
+}
+
+/** The fields of a referrer as the form sends them, picked by name; the id
+ * comes from the path and `core` checks every field (F-13 AC-007). */
+export function referrerFields(body: Readonly<Record<string, unknown>>) {
+  return {
+    name: body.name,
+    contact: body.contact,
+    code: body.code,
+    sharePercent: body.sharePercent,
+    active: body.active,
+  };
+}
+
+/**
+ * A payout as the form sends it: the amount typed in dollars (`amount`) is
+ * parsed into `amountCents`, a refused amount answers 400 with the path
+ * `["amountCents"]`; the date and note are checked by `core` (F-13 AC-007).
+ */
+export function payoutBody(body: Readonly<Record<string, unknown>>) {
+  const amount = dollarsField(body.amount, "amountCents");
+  if (!amount.ok) return amount;
+  return {
+    ok: true as const,
+    value: { date: body.date, amountCents: amount.value, note: body.note },
   };
 }
