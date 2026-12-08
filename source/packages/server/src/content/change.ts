@@ -8,6 +8,7 @@ import {
   serviceIdFromName,
   validatePageTextDocument,
   validatePortfolioPhotoDocument,
+  validateDiscountRate,
   validatePricingSettingsDocument,
   validateService,
   validateServiceDocument,
@@ -342,6 +343,31 @@ export function createContentChanges(
         // `putPricingSettings` sets the id, type and updatedAt again.
         return putPricingSettings(
           { ...settings.value, depositCents, extraPhotoCents, deliveryDays },
+          now,
+        );
+      }),
+    /**
+     * Saves the referral discount rate (F-13 AC-005), every other pricing
+     * setting as stored: a whole percent from 0 to 50 (`invalid_percent`),
+     * and no service, active or not, may fall below the deposit after it
+     * (`price_below_deposit`). Revalidates the catalog tag, which the services
+     * and FAQ pages are cached with, as `savePricesAndDelivery` does.
+     */
+    saveDiscountRate: (percent: unknown, now: DocumentTime) =>
+      change("pricingSettings", [CATALOG_TAG], async () => {
+        const settings = await storedSettings();
+        if (!settings.ok) return settings;
+        const services = await repositories.services.list();
+        if (!services.ok) return services;
+        const checked = validateDiscountRate(
+          percent,
+          services.value,
+          settings.value,
+        );
+        if (!checked.ok) return checked;
+        // `putPricingSettings` sets the id, type and updatedAt again.
+        return putPricingSettings(
+          { ...settings.value, referralDiscountPercent: checked.value },
           now,
         );
       }),

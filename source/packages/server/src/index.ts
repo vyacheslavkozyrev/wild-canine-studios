@@ -14,5 +14,6 @@ export * from "./portfolio/image-store-blob";
 export * from "./portfolio/release-reader";
 export * from "./content/portfolio-changes";
 export * from "./content/holiday-changes";
+export * from "./content/referral-changes";
 export * from "./content/holiday-read";
 export * from "./content/portfolio-image";
