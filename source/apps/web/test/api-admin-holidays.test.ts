@@ -134,6 +134,138 @@ describe("F-12 AC-026 adding a holiday date", () => {
   });
 });
 
+describe("F-12 AC-026 windows of a holiday date", () => {
+  it("F-12 AC-026 AC-003 saves several windows as sessions with their end times", async () => {
+    const response = await collectionRoute.POST(
+      request("POST", {
+        ...entry,
+        windows: [
+          { startTime: "14:00", endTime: "14:45" },
+          { startTime: "10:00", endTime: "10:20" },
+        ],
+      }),
+      {},
+    );
+    expect(response.status).toBe(200);
+    const saved = (await response.json()) as {
+      slots: { startTime: string; endTime: string }[];
+    };
+    expect(saved.slots.map((s) => [s.startTime, s.endTime])).toEqual([
+      ["10:00", "10:20"],
+      ["14:00", "14:45"],
+    ]);
+  });
+
+  it("F-12 AC-026 AC-004 answers 400 naming the overlapping window and writes nothing", async () => {
+    const response = await collectionRoute.POST(
+      request("POST", {
+        ...entry,
+        windows: [
+          { startTime: "10:00", endTime: "11:00" },
+          { startTime: "10:30", endTime: "11:30" },
+        ],
+      }),
+      {},
+    );
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({
+      error: "invalid_time",
+      path: ["windows", 1, "startTime"],
+    });
+    expect(await stored()).toEqual([]);
+  });
+
+  it("F-12 AC-026 AC-004 answers 400 naming the window whose end is not after its start", async () => {
+    const response = await collectionRoute.POST(
+      request("POST", {
+        ...entry,
+        windows: [
+          { startTime: "10:00", endTime: "10:20" },
+          { startTime: "11:00", endTime: "10:30" },
+        ],
+      }),
+      {},
+    );
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({
+      error: "invalid_time",
+      path: ["windows", 1, "endTime"],
+    });
+  });
+
+  it.each([
+    ["an empty list", []],
+    ["no list", undefined],
+  ])(
+    "F-12 AC-026 AC-004 answers 400 for %s of windows",
+    async (_n, windows) => {
+      const response = await collectionRoute.POST(
+        request("POST", { ...entry, windows }),
+        {},
+      );
+      expect(response.status).toBe(400);
+      expect(await response.json()).toMatchObject({ path: ["windows"] });
+      expect(await stored()).toEqual([]);
+    },
+  );
+
+  it("F-12 AC-026 AC-012 answers 400 schedule_locked naming the window of a held session", async () => {
+    const id = await add();
+    const [doc] = await stored();
+    if (!doc) throw new Error("no date");
+    await repositories.holidayDates.put({
+      ...doc,
+      slots: doc.slots.map((s, i) => (i === 1 ? { ...s, status: "held" } : s)),
+    });
+    const response = await itemRoute.PUT(
+      request("PUT", {
+        ...entry,
+        windows: [entry.windows[0], entry.windows[2]],
+      }),
+      context(id),
+    );
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ error: "schedule_locked" });
+    expect((await stored())[0]?.slots).toHaveLength(3);
+  });
+
+  it("F-12 AC-026 AC-012 saves an edit that keeps the held window and adds one", async () => {
+    const id = await add();
+    const [doc] = await stored();
+    if (!doc) throw new Error("no date");
+    await repositories.holidayDates.put({
+      ...doc,
+      slots: doc.slots.map((s, i) => (i === 1 ? { ...s, status: "held" } : s)),
+    });
+    const response = await itemRoute.PUT(
+      request("PUT", {
+        ...entry,
+        windows: [...entry.windows, { startTime: "13:00", endTime: "13:30" }],
+      }),
+      context(id),
+    );
+    expect(response.status).toBe(200);
+    const slots = (await stored())[0]?.slots ?? [];
+    expect(slots).toHaveLength(4);
+    expect(slots[1]?.status).toBe("held");
+  });
+
+  it("F-12 AC-026 answers 503 unavailable when the write fails", async () => {
+    const logged = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    vi.spyOn(repositories.holidayDates, "put").mockResolvedValue({
+      ok: false,
+      error: { code: "unavailable", documentType: "holidayDate" },
+    });
+    const response = await collectionRoute.POST(request("POST", entry), {});
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "unavailable" });
+    expect(revalidateTag).not.toHaveBeenCalled();
+    expect(logged.mock.calls.flat().join(" ")).not.toMatch(/2026|10:|windows/);
+  });
+});
+
 describe("F-12 AC-026 editing a holiday date", () => {
   it("F-12 AC-026 saves a stored date under the id of the path", async () => {
     const id = await add();
