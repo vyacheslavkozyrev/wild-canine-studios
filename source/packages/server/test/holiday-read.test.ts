@@ -183,6 +183,32 @@ describe("F-12 public holiday reader", () => {
     });
   });
 
+  it("F-12 AC-024 returns sessions of different lengths with their own end times", async () => {
+    const s = await setup();
+    const doc = await s.add({
+      date: "2026-12-12",
+      windows: [
+        { startTime: "10:00", endTime: "10:20" },
+        { startTime: "10:30", endTime: "11:15" },
+      ],
+      deliveryDate: "2026-12-19",
+      published: true,
+    });
+    expect(await s.pub.freeHolidaySlots(now)).toEqual({
+      ok: true,
+      value: [
+        {
+          id: doc.id,
+          date: "2026-12-12",
+          slots: [
+            { startTime: "10:00", endTime: "10:20" },
+            { startTime: "10:30", endTime: "11:15" },
+          ],
+        },
+      ],
+    });
+  });
+
   it("F-12 AC-024 leaves out a slot already started and a date left with none", async () => {
     const s = await setup();
     await s.add(entry("2026-12-07", "2026-12-14", true, "07:00", "08:00"));

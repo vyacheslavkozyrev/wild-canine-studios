@@ -155,6 +155,66 @@ describe("F-12 AC-004 editing a holiday date", () => {
     expect((await stored(doc.id))?.slots).toHaveLength(3);
     expect(tags).toEqual([]);
   });
+
+  it("F-12 AC-003 AC-004 keeps a held window and a closed session when their windows are saved unchanged, and rebuilds a changed free window", async () => {
+    const { base, changes, doc, stored } = await added();
+    await base.holidayDates.put({
+      ...doc,
+      slots: doc.slots.map((s, i) =>
+        i === 0
+          ? { ...s, status: "held" as const }
+          : i === 1
+            ? { ...s, status: "closed" as const }
+            : s,
+      ),
+    });
+    const result = await changes.saveHolidayDate(
+      {
+        ...entry,
+        id: doc.id,
+        deliveryDate: "2026-12-24",
+        windows: [
+          entry.windows[0],
+          entry.windows[1],
+          { startTime: "10:40", endTime: "11:30" },
+        ],
+      },
+      now,
+    );
+    expect(result.ok).toBe(true);
+    const saved = await stored(doc.id);
+    expect(saved?.deliveryDate).toBe("2026-12-24");
+    expect(saved?.slots.map((s) => [s.startTime, s.endTime, s.status])).toEqual(
+      [
+        ["10:00", "10:20", "held"],
+        ["10:20", "10:40", "closed"],
+        ["10:40", "11:30", "free"],
+      ],
+    );
+  });
+
+  it("F-12 AC-004 refuses to remove a held window or to move the date, and writes nothing", async () => {
+    const { base, changes, doc, tags, stored } = await added();
+    await base.holidayDates.put(withStatus(doc, "booked"));
+    const removed = await changes.saveHolidayDate(
+      { ...entry, id: doc.id, windows: entry.windows.slice(1) },
+      now,
+    );
+    expect(removed).toMatchObject({
+      ok: false,
+      error: { code: "schedule_locked" },
+    });
+    const moved = await changes.saveHolidayDate(
+      { ...entry, id: doc.id, date: "2026-12-21" },
+      now,
+    );
+    expect(moved).toMatchObject({
+      ok: false,
+      error: { code: "schedule_locked" },
+    });
+    expect((await stored(doc.id))?.slots).toHaveLength(3);
+    expect(tags).toEqual([]);
+  });
 });
 
 describe("F-12 AC-005 deleting a holiday date", () => {
