@@ -283,6 +283,28 @@
         }
       }
     },
+    "Referrals": {
+      "lead": "Referrers, codes and what each is owed",
+      "listTitle": "Referrers",
+      "add": "Add a referrer",
+      "empty": "No referrers yet.",
+      "emptyHint": "Add a referrer to give them a code.",
+      "unavailable": "Couldn't load the referrers. Please try again.",
+      "note": "Shares are earned when a referred booking's balance is paid. Payouts are made outside the site and recorded on each referrer's page.",
+      "columns": {
+        "name": "Name",
+        "code": "Code",
+        "share": "Share",
+        "status": "Status",
+        "earned": "Earned",
+        "paid": "Paid",
+        "owed": "Owed"
+      },
+      "status": {
+        "active": "Active",
+        "off": "Turned off"
+      }
+    },
     "Holidays": {
       "lead": "The days you shoot holiday minis, and the state of every session.",
       "add": "Add a holiday date",

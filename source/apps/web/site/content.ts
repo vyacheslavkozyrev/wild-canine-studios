@@ -126,6 +126,23 @@ export const storedPortfolioPhotos = () =>
 export const storedHolidayDates = () =>
   valueOf(createAdminContentReader(contentRepositories()).holidayDates());
 
+/** Every referrer in name order with earned, paid and owed, read fresh for
+ * the admin (F-13 AC-008). A total that cannot be added up (`invalid_amount`)
+ * fails the list like an unreadable one: no partial data (AC-011). */
+export async function storedReferrers() {
+  const result = await createAdminContentReader(
+    contentRepositories(),
+  ).referrers();
+  if (result.ok) return result.value;
+  const failure = new ContentReadError(
+    result.error.code === "invalid_amount"
+      ? { code: "unavailable", documentType: "referrer" }
+      : result.error,
+  );
+  console.error(failure.message);
+  throw failure;
+}
+
 /** The pricing settings as stored now, read fresh for the admin (F-11
  * AC-017). */
 export const storedPricingSettings = () =>

@@ -18,7 +18,7 @@ export const adminSections = [
   { id: "holidays", path: "/admin/holidays", built: true },
   { id: "portfolio", path: "/admin/portfolio", built: true },
   { id: "services", path: "/admin/services", built: true },
-  { id: "referrals", path: "/admin/referrals", built: false },
+  { id: "referrals", path: "/admin/referrals", built: true },
   { id: "reviews", path: "/admin/reviews", built: false },
   { id: "content", path: "/admin/content", built: true },
 ] as const satisfies readonly AdminSection[];
