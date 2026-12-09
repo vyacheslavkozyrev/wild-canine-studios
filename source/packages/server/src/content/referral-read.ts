@@ -118,7 +118,16 @@ export function createAdminReferralReader(
         referredBookings.listByReferrer(id),
       );
       if (!referred.ok) return referred;
-      const bookings = referred.value.map((booking) => ({
+      // Newest request first, then by id, whatever order the port gives.
+      const newestFirst = [...referred.value].sort(
+        (a, b) =>
+          (a.requestedAt < b.requestedAt
+            ? 1
+            : a.requestedAt > b.requestedAt
+              ? -1
+              : 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+      );
+      const bookings = newestFirst.map((booking) => ({
         booking,
         line: referredBookingLine(
           booking,

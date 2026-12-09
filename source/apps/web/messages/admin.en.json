@@ -320,7 +320,12 @@
           "codeInvalid": "Enter 3 to 20 letters, digits or hyphens.",
           "codeDuplicate": "That code is already in use.",
           "sharePercent": "Enter a whole percent from 0 to 100."
-        }
+        },
+        "save": "Save",
+        "saved": "Saved.",
+        "added": "Referrer added.",
+        "offNote": "A turned-off code gives no discount to new requests. Bookings already referred still earn their share.",
+        "shareNote": "The new share applies to shares earned from now on."
       },
       "note": "Shares are earned when a referred booking's balance is paid. Payouts are made outside the site and recorded on each referrer's page.",
       "columns": {
@@ -335,6 +340,47 @@
       "status": {
         "active": "Active",
         "off": "Turned off"
+      },
+      "detail": {
+        "totals": "Totals",
+        "cannotCompute": "Couldn't compute what is owed.",
+        "bookings": {
+          "title": "Referred bookings",
+          "requestedOn": "Requested on",
+          "service": "Service",
+          "status": "Status",
+          "share": "Share",
+          "empty": "No referred bookings yet.",
+          "noShare": "No share",
+          "notEarned": "Not earned yet"
+        },
+        "shares": {
+          "title": "Shares earned",
+          "booking": "Booking",
+          "earnedOn": "Earned on",
+          "amount": "Amount",
+          "empty": "No shares earned yet."
+        },
+        "payouts": {
+          "title": "Payouts",
+          "date": "Date",
+          "note": "Note",
+          "amount": "Amount",
+          "empty": "No payouts yet."
+        },
+        "status": {
+          "requested": "Requested",
+          "awaiting_deposit": "Awaiting deposit",
+          "declined": "Declined",
+          "confirmed": "Confirmed",
+          "cancelled_by_client": "Cancelled by client",
+          "cancelled_by_studio": "Cancelled by studio",
+          "in_editing": "In editing",
+          "gallery_open": "Gallery open",
+          "delivered": "Delivered",
+          "closed": "Closed",
+          "expired": "Expired"
+        }
       }
     },
     "Holidays": {

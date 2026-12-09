@@ -16,6 +16,7 @@ import {
   type PortfolioImageResult,
   type PortfolioImageStore,
   type PublicHolidayOffer,
+  type ReferrerDetail,
   type ReadError,
   type ReadResult,
   type Repositories,
@@ -139,6 +140,30 @@ export async function storedReferrers() {
       ? { code: "unavailable", documentType: "referrer" }
       : result.error,
   );
+  console.error(failure.message);
+  throw failure;
+}
+
+/** One referrer with their referred bookings, shares and payouts, read fresh
+ * for the admin (F-13 AC-009, AC-010, AC-011): `not_found` for an id not
+ * stored, `cannot_compute` when the stored amounts cannot be added up; an
+ * unreadable store throws a `ContentReadError`. */
+export async function storedReferrer(
+  id: string,
+): Promise<
+  | { readonly status: "found"; readonly detail: ReferrerDetail }
+  | { readonly status: "not_found" }
+  | { readonly status: "cannot_compute" }
+> {
+  const result = await createAdminContentReader(contentRepositories()).referrer(
+    id,
+  );
+  if (result.ok) return { status: "found", detail: result.value };
+  if (result.error.code === "invalid_amount") {
+    return { status: "cannot_compute" };
+  }
+  if (result.error.code === "not_found") return { status: "not_found" };
+  const failure = new ContentReadError(result.error);
   console.error(failure.message);
   throw failure;
 }

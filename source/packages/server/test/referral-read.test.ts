@@ -138,9 +138,24 @@ describe("F-13 AC-009 AC-010 one referrer", () => {
   it("F-13 AC-010 gives a line for each referred booking", async () => {
     const repositories = await setup();
     const bookings = [
-      { id: "b1", status: "completed" },
-      { id: "b9", status: "requested" },
-      { id: "b8", status: "declined" },
+      {
+        id: "b1",
+        status: "completed",
+        requestedAt: "2026-11-02T15:00:00.000Z",
+        serviceName: "Pet portrait",
+      },
+      {
+        id: "b9",
+        status: "requested",
+        requestedAt: "2026-11-01T15:00:00.000Z",
+        serviceName: "Pet portrait",
+      },
+      {
+        id: "b8",
+        status: "declined",
+        requestedAt: "2026-10-01T15:00:00.000Z",
+        serviceName: "Pet portrait",
+      },
     ] as const;
     const reader = createAdminContentReader({
       ...repositories,
@@ -154,6 +169,33 @@ describe("F-13 AC-009 AC-010 one referrer", () => {
       { kind: "not_earned_yet" },
       { kind: "no_share" },
     ]);
+  });
+
+  it("F-13 AC-009 lists referred bookings newest request first", async () => {
+    const repositories = await setup();
+    const at = (id: string, requestedAt: string) => ({
+      id,
+      status: "requested",
+      requestedAt,
+      serviceName: "Pet portrait",
+    });
+    const reader = createAdminContentReader({
+      ...repositories,
+      referredBookings: {
+        listByReferrer: async () => ({
+          ok: true,
+          value: [
+            at("b2", "2026-11-02T15:00:00.000Z"),
+            at("b3", "2026-12-01T15:00:00.000Z"),
+            at("b1", "2026-11-02T15:00:00.000Z"),
+          ],
+        }),
+      },
+    } as unknown as Repositories);
+    const result = await reader.referrer("a");
+    expect(result.ok && result.value.bookings.map((b) => b.booking.id)).toEqual(
+      ["b3", "b1", "b2"],
+    );
   });
 
   it("F-13 AC-009 gives not_found for an unknown id", async () => {

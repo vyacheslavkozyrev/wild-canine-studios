@@ -385,3 +385,100 @@
     order: 0;
   }
 }
+
+/* A referrer's page (F-13 screens 06 and 07): name and status, the totals
+   cards, then the lists. */
+.nameLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+.totals {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  margin: calc(var(--space) * 3) 0 0;
+}
+
+.totalCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: calc(var(--space) * 2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.totalCard dt {
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.totalCard dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.listSection {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  margin-top: calc(var(--space) * 5);
+}
+
+.listEmpty {
+  margin: 0;
+  padding: calc(var(--space) * 2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+.detailTable {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--bark);
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.detailTable th {
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  background: var(--sand);
+  color: var(--bark-soft);
+  font-weight: 800;
+}
+
+.detailTable td {
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.detailTable th:last-child,
+.detailTable td.money {
+  text-align: right;
+}
+
+.noShare {
+  color: var(--bark-soft);
+  font-weight: 800;
+}
+
+@media (min-width: 1024px) {
+  .totals {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 640px;
+  }
+
+  .totalCard {
+    display: grid;
+    gap: var(--space);
+  }
+}

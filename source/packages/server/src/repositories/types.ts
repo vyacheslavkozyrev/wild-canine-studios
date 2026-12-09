@@ -129,6 +129,10 @@ export type PayoutRepository = AppendOnlyRepository<PayoutDocument>;
 export interface ReferredBooking {
   readonly id: string;
   readonly status: BookingStatus;
+  /** When the client sent the request (an instant). */
+  readonly requestedAt: string;
+  /** The English name of the service in the booking terms. */
+  readonly serviceName: string;
 }
 
 /**

@@ -101,3 +101,16 @@ export function formatSlotTime(time: string): string {
   const hour = hours % 12 === 0 ? 12 : hours % 12;
   return `${hour}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
 }
+
+const CHICAGO_DAY = new Intl.DateTimeFormat("en-CA", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: "America/Chicago",
+});
+
+/** The day an instant falls on at the studio (Chicago), as the lists show a
+ * date (`Dec 19, 2026`). */
+export function formatAdminInstantDay(instant: string): string {
+  return formatAdminDay(CHICAGO_DAY.format(new Date(instant)));
+}
