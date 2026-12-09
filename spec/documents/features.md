@@ -19,8 +19,8 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 | F-09 | Email service: bilingual templates, sending from the studio's domain | ⏳ Pending | F-03, F-04 |
 | F-10 | Portfolio: admin management and the public portfolio with filters | ✅ Complete | F-07, F-08 |
 | F-11 | Service and price settings in the admin area | ✅ Complete | F-07, F-08 |
-| F-12 | Holiday mini sessions: dates and slots in the admin area, the holiday offer on the home page | ⏳ Pending | F-06, F-11 |
-| F-13 | Referral program: referrers, codes and shares in the admin area, the 10% discount, payouts | ⏳ Pending | F-04, F-08 |
+| F-12 | Holiday mini sessions: dates and slots in the admin area, the holiday offer on the home page | ✅ Complete | F-06, F-11 |
+| F-13 | Referral program: referrers, codes and shares in the admin area, the 10% discount, payouts | ✅ Complete | F-04, F-08 |
 | F-14 | Booking request: the request form, receipt and photographer notification | ⏳ Pending | F-06, F-09, F-12, F-13 |
 | F-15 | Session rules and photo release: acceptance, release choice, electronic signature, signed copies, releases for other adults | ⏳ Pending | F-14 |
 | F-16 | Booking approval and deposit: approve, decline, Stripe deposit, cancellations and refund | ⏳ Pending | F-08, F-15 |

@@ -9,7 +9,7 @@
 | UX       | ✅ Complete | 2026-12-08 | Approved by the user: 9 screens; usability review (no findings) and visual review (1 major + 4 minor fixed) |
 | Plan     | ✅ Complete | 2026-12-08 | Approved by the user; 12 tasks |
 | Build    | ✅ Complete | 2026-12-08 | 12 of 12 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | ✅ Complete | 2026-12-08 | 22 automated criteria pass (4936 tests); AC-023 manual check completed by the user; label-key bug found in it fixed (17db655) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -53,6 +53,31 @@ _Review suggestions intentionally not applied, with the reason._
 ## Test Results
 
 _Criteria coverage matrix and manual checklist outcome._
+
+Run 2026-12-08: `source/scripts/task-check.sh` PASS, 171 files, 4936 tests passed.
+
+| Criterion | Covering tests |
+| --- | --- |
+| AC-001 | referral-documents.test.ts |
+| AC-002 | repositories-memory.test.ts, repositories-cosmos.test.ts (emulator only) |
+| AC-003, AC-004 | referral-changes.test.ts |
+| AC-005 | discount-rate.test.ts, referral-changes.test.ts |
+| AC-006 | referral-read.test.ts |
+| AC-007 | api-admin-referrals.test.ts |
+| AC-008 | admin-referrals-list.test.tsx |
+| AC-009, AC-010 | referral-summary.test.ts, referral-read.test.ts, admin-referrer-page.test.tsx |
+| AC-011 | referral-read.test.ts, admin-referrals-list.test.tsx, admin-referrer-page.test.tsx |
+| AC-012 | admin-referrer-form.test.tsx, admin-referrer-page.test.tsx |
+| AC-013, AC-015 | admin-referrer-form.test.tsx |
+| AC-014 | admin-referrer-page.test.tsx |
+| AC-016 | admin-unsaved, admin-payout-form, admin-discount-rate-form, admin-referrer-form tests |
+| AC-017, AC-019 | admin-payout-form.test.tsx |
+| AC-018 | catalog-admin.test.ts, admin-payout-form.test.tsx, api-admin-referrals.test.ts |
+| AC-020, AC-021 | admin-discount-rate-form.test.tsx |
+| AC-022 | booking-terms-rate.test.ts |
+| AC-023 [device] | checklist.md, passed (reported by the user, 2026-12-08) |
+
+No gaps. Verify awaits the manual checklist.
 
 ---
 
