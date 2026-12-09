@@ -290,6 +290,16 @@
       "empty": "No referrers yet.",
       "emptyHint": "Add a referrer to give them a code.",
       "unavailable": "Couldn't load the referrers. Please try again.",
+      "rate": {
+        "title": "Discount rate",
+        "note": "Applies to new requests. Requests already made keep their rate. The discount is on the service price only, not on extras.",
+        "label": "Percent (0–50)",
+        "unit": "%",
+        "save": "Save",
+        "saved": "Saved. New requests get the new rate.",
+        "invalidPercent": "Enter a whole percent from 0 to 50.",
+        "belowDeposit": "At that rate, {name}'s price after the discount would not cover the {deposit} deposit."
+      },
       "note": "Shares are earned when a referred booking's balance is paid. Payouts are made outside the site and recorded on each referrer's page.",
       "columns": {
         "name": "Name",
