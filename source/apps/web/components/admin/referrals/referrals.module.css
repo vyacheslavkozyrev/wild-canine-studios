@@ -319,3 +319,69 @@
     max-width: 420px;
   }
 }
+
+/* The add form of a referrer (F-13 screens 04 and 05), mobile first. */
+.breadcrumb {
+  display: flex;
+  gap: var(--space);
+  margin-bottom: var(--space);
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.referrerForm {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin-top: calc(var(--space) * 3);
+}
+
+.activeChoice {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.activeChoice input {
+  flex: none;
+  width: 22px; /* The checkbox of screen 04. */
+  height: 22px;
+  margin: 0;
+  accent-color: var(--rust);
+}
+
+/* The footer line, then the save button the full width above the back link
+   on a phone (screen 09). */
+.referrerFooter {
+  display: grid;
+  gap: var(--space);
+  padding-top: calc(var(--space) * 3);
+  border-top: 1px solid var(--line);
+}
+
+.referrerFooter > button {
+  order: -1;
+}
+
+@media (min-width: 1024px) {
+  .breadcrumb {
+    font-size: 0.875rem; /* 14 px on screen 04. */
+  }
+
+  .referrerForm {
+    max-width: 640px;
+  }
+
+  .referrerFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .referrerFooter > button {
+    order: 0;
+  }
+}

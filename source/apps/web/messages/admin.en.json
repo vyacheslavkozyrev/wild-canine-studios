@@ -300,6 +300,28 @@
         "invalidPercent": "Enter a whole percent from 0 to 50.",
         "belowDeposit": "At that rate, {name}'s price after the discount would not cover the {deposit} deposit."
       },
+      "breadcrumb": "Breadcrumb",
+      "new": "New",
+      "form": {
+        "title": "Add a referrer",
+        "name": "Name",
+        "contact": "Contact",
+        "contactHint": "Email or phone",
+        "code": "Code",
+        "codeHint": "3 to 20 letters, digits or hyphens. Not case-sensitive.",
+        "sharePercent": "Share (%)",
+        "shareHint": "Percent of the service price after the discount.",
+        "active": "Active (the code gives the discount to new requests)",
+        "back": "← Referrals",
+        "create": "Add the referrer",
+        "errors": {
+          "nameRequired": "Enter a name.",
+          "contactRequired": "Enter an email or a phone number.",
+          "codeInvalid": "Enter 3 to 20 letters, digits or hyphens.",
+          "codeDuplicate": "That code is already in use.",
+          "sharePercent": "Enter a whole percent from 0 to 100."
+        }
+      },
       "note": "Shares are earned when a referred booking's balance is paid. Payouts are made outside the site and recorded on each referrer's page.",
       "columns": {
         "name": "Name",

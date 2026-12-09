@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-08 | Approved by the user: 23 criteria (22 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-08 | Approved by the user: 9 screens; usability review (no findings) and visual review (1 major + 4 minor fixed) |
 | Plan     | ✅ Complete | 2026-12-08 | Approved by the user; 12 tasks |
-| Build    | 🔄 In Progress | | 9 of 12 tasks committed |
+| Build    | 🔄 In Progress | | 10 of 12 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -34,6 +34,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T007 | Admin referral routes: add, edit, payout, rate | no findings | 166 files, 4849 passed |
 | T008 | Referrals list page: names, codes, shares, totals, empty and unavailable states | no findings, 1 suggestion deferred | 167 files, 4857 passed |
 | T009 | Discount-rate form on the Referrals page | no findings | 168 files, 4871 passed |
+| T010 | Add a referrer page and form | 1 suggestion fixed, 1 deferred (one error shown at a time, as in F-11 and F-12) | 169 files, 4894 passed |
 
 ---
 
@@ -43,6 +44,7 @@ _Review suggestions intentionally not applied, with the reason._
 
 - T004 `source/packages/server/src/repositories/memory.ts:147` and `cosmos/documents.ts:287`: `newestFirst` is defined twice; one shared helper would remove it. Not blocking, no behaviour change.
 - T008 `source/apps/web/site/content.ts:138`: the `invalid_amount` to `unavailable` mapping in `storedReferrers` has no test; the in-memory reader cannot produce that error, so it needs a fake reader. Not blocking.
+- T010 `source/apps/web/components/admin/referrals/referrer-form.tsx` (screen 05): the form marks one wrong field per save, where screen 05 draws three. The shared `useAdminSave` hook and the admin route return the first refusal only, as in F-08, F-11 and F-12; AC-013 (first wrong field gets the message and focus) is met. Showing all would need `core` to collect every error; not done.
 
 ---
 
