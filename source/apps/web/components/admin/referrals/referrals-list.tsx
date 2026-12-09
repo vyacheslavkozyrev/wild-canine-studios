@@ -1,6 +1,6 @@
 import type { ReferrerOverview } from "@wcs/server";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { adminTranslator } from "../../../i18n/admin";
 import { formatDollars } from "../../../site/format";
 import styles from "./referrals.module.css";
 
@@ -15,7 +15,7 @@ export function ReferralsList({
   /** The id of the heading that names the list. */
   labelledBy: string;
 }) {
-  const t = useTranslations("Admin.Referrals");
+  const t = adminTranslator();
   return (
     <>
       <table className={styles.table} aria-labelledby={labelledBy}>
@@ -33,7 +33,7 @@ export function ReferralsList({
               ] as const
             ).map((column) => (
               <th key={column} scope="col">
-                {t(`columns.${column}`)}
+                {t(`Referrals.columns.${column}`)}
               </th>
             ))}
           </tr>
@@ -48,33 +48,43 @@ export function ReferralsList({
               </th>
               <td className={styles.code}>{referrer.code}</td>
               <td className={styles.share}>
-                <span className={styles.label}>{t("columns.share")}</span>
+                <span className={styles.label}>
+                  {t("Referrals.columns.share")}
+                </span>
                 {`${referrer.sharePercent}%`}
               </td>
               <td className={styles.status}>
                 <span
                   className={`${styles.tag} ${referrer.active ? styles.active : styles.off}`}
                 >
-                  {referrer.active ? t("status.active") : t("status.off")}
+                  {referrer.active
+                    ? t("Referrals.status.active")
+                    : t("Referrals.status.off")}
                 </span>
               </td>
               <td className={styles.amount}>
-                <span className={styles.label}>{t("columns.earned")}</span>
+                <span className={styles.label}>
+                  {t("Referrals.columns.earned")}
+                </span>
                 {formatDollars(summary.earnedCents)}
               </td>
               <td className={styles.amount}>
-                <span className={styles.label}>{t("columns.paid")}</span>
+                <span className={styles.label}>
+                  {t("Referrals.columns.paid")}
+                </span>
                 {formatDollars(summary.paidCents)}
               </td>
               <td className={`${styles.amount} ${styles.owed}`}>
-                <span className={styles.label}>{t("columns.owed")}</span>
+                <span className={styles.label}>
+                  {t("Referrals.columns.owed")}
+                </span>
                 {formatDollars(summary.owedCents)}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className={styles.note}>{t("note")}</p>
+      <p className={styles.note}>{t("Referrals.note")}</p>
     </>
   );
 }

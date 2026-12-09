@@ -1,5 +1,5 @@
 import type { ReferrerDetail } from "@wcs/server";
-import { useTranslations } from "next-intl";
+import { adminTranslator } from "../../../i18n/admin";
 import { formatDollars } from "../../../site/format";
 import { LeaveLink } from "../form/unsaved-changes";
 import { PayoutForm } from "./payout-form";
@@ -21,7 +21,7 @@ export function ReferrerPage({
   /** Today's date in Chicago time, the payout form's default date. */
   today: string;
 }) {
-  const t = useTranslations("Admin.Referrals");
+  const t = adminTranslator();
   const { referrer, summary } = detail;
   const totals = [
     ["earned", summary.earnedCents],
@@ -30,8 +30,10 @@ export function ReferrerPage({
   ] as const;
   return (
     <>
-      <nav aria-label={t("breadcrumb")} className={styles.breadcrumb}>
-        <LeaveLink href="/admin/referrals">{t("listTitle")}</LeaveLink>
+      <nav aria-label={t("Referrals.breadcrumb")} className={styles.breadcrumb}>
+        <LeaveLink href="/admin/referrals">
+          {t("Referrals.listTitle")}
+        </LeaveLink>
         <span aria-hidden="true">›</span>
         <span aria-current="page">{referrer.name}</span>
       </nav>
@@ -40,13 +42,15 @@ export function ReferrerPage({
         <span
           className={`${styles.tag} ${referrer.active ? styles.active : styles.off}`}
         >
-          {referrer.active ? t("status.active") : t("status.off")}
+          {referrer.active
+            ? t("Referrals.status.active")
+            : t("Referrals.status.off")}
         </span>
       </div>
-      <dl className={styles.totals} aria-label={t("detail.totals")}>
+      <dl className={styles.totals} aria-label={t("Referrals.detail.totals")}>
         {totals.map(([key, cents]) => (
           <div key={key} className={styles.totalCard}>
-            <dt>{t(`columns.${key}`)}</dt>
+            <dt>{t(`Referrals.columns.${key}`)}</dt>
             <dd>{formatDollars(cents)}</dd>
           </div>
         ))}
