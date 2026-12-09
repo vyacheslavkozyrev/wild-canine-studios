@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-08 | Approved by the user: 23 criteria (22 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-08 | Approved by the user: 9 screens; usability review (no findings) and visual review (1 major + 4 minor fixed) |
 | Plan     | ✅ Complete | 2026-12-08 | Approved by the user; 12 tasks |
-| Build    | 🔄 In Progress | | 12 of 12 tasks committed |
+| Build    | ✅ Complete | 2026-12-08 | 12 of 12 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
