@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="982" viewBox="0 0 1280 982" role="img" aria-labelledby="t d">
+<title id="t">F-31 08 Desktop 1280: portfolio, a new filter with no photo yet</title>
+<desc id="d">/portfolio?filter=puppy-love: five filters from the database, Puppy Love chosen, none published yet.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="1280" height="982" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="76" rx="0" fill="#FBF6EE"/>
+<line x1="0" y1="76.5" x2="1280" y2="76.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="74" y="14" width="48" height="48"/>
+<text x="134" y="41" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="135" y="57" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="3.3">STUDIOS</text>
+<rect x="459.5" y="22" width="89" height="34" rx="8" fill="#EFE3D2"/>
+<text x="504" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#A4471F" text-anchor="middle">Portfolio</text>
+<text x="592" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Services</text>
+<text x="669" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">About</text>
+<text x="746" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Reviews</text>
+<text x="815" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">FAQ</text>
+<text x="883" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Contact</text>
+<rect x="946" y="23" width="72" height="30" rx="15" fill="none" stroke="#E2D4C1" stroke-width="1"/>
+<rect x="946" y="23" width="36" height="30" rx="15" fill="#2B2118"/>
+<text x="964" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">EN</text>
+<text x="1000" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">ES</text>
+<rect x="1042" y="14" width="164" height="48" rx="24.0" fill="#A4471F"/>
+<text x="1124.0" y="43.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Book a session</text>
+<text x="74" y="148" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="1.6">PORTFOLIO</text>
+<text x="74" y="202" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="48" font-weight="600" fill="#2B2118" text-anchor="start">Portfolio</text>
+<text x="74" y="244" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="400" fill="#5E4D40" text-anchor="start">Real sessions with dogs and their people, around Buffalo Grove.</text>
+<rect x="74" y="276" width="67" height="44" rx="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/><text x="107.5" y="304" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">All</text><rect x="149" y="276" width="76" height="44" rx="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/><text x="187.0" y="304" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Dogs</text><rect x="233" y="276" width="187" height="44" rx="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/><text x="326.5" y="304" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Pets with People</text><rect x="428" y="276" width="104" height="44" rx="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/><text x="480.0" y="304" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Holiday</text><rect x="540" y="276" width="132" height="44" rx="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/><text x="606.0" y="304" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Gotcha Day</text><rect x="680" y="276" width="132" height="44" rx="22" fill="#2B2118"/><text x="746.0" y="304" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FBF6EE" text-anchor="middle">Puppy Love</text>
+<text x="74" y="386" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">No photos here yet.</text>
+<text x="74" y="422" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">See all photos</text>
+<rect x="0" y="506" width="1280" height="360" rx="0" fill="#2B2118"/>
+<use href="#mark" xlink:href="#mark" x="74" y="546" width="64" height="64"/>
+<text x="150" y="584" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" fill="#FBF6EE" text-anchor="start">Wild Canine</text>
+<text x="152" y="604" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#E8A33D" text-anchor="start" letter-spacing="6">STUDIOS</text>
+<text x="74" y="655" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Calm handling of dogs and fast</text>
+<text x="74" y="677" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">delivery.</text>
+<text x="395" y="576" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">WHERE WE SHOOT</text>
+<text x="395" y="606" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Sessions take place on</text>
+<text x="395" y="629" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">location in Buffalo Grove,</text>
+<text x="395" y="652" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Illinois and nearby suburbs</text>
+<text x="395" y="675" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">(up to 30 miles), at no</text>
+<text x="395" y="698" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">travel fee.</text>
+<text x="668" y="576" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">SAY HELLO</text>
+<text x="668" y="606" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">info@wildcaninestudios.com</text>
+<text x="668" y="638" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Phone:</text>
+<rect x="754" y="623" width="170" height="21" rx="6" fill="none" stroke="#F2C477" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="761" y="638" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#F2C477" text-anchor="start">Placeholder: to be added</text>
+<text x="668" y="670" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#FBF6EE" text-anchor="start">Instagram:</text>
+<rect x="754" y="655" width="170" height="21" rx="6" fill="none" stroke="#F2C477" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="761" y="670" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#F2C477" text-anchor="start">Placeholder: to be added</text>
+<text x="965" y="576" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#E8A33D" text-anchor="start" letter-spacing="1.2">POLICIES</text>
+<text x="965" y="606" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Booking policies</text>
+<text x="965" y="636" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Session rules and safety</text>
+<text x="965" y="666" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Liability</text>
+<text x="965" y="696" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Photo release</text>
+<text x="965" y="726" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Gallery and download rules</text>
+<text x="965" y="756" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Review policy</text>
+<text x="965" y="786" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Site terms</text>
+<text x="965" y="816" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#E8A33D" text-anchor="start" text-decoration="underline">Privacy policy</text>
+<rect x="74" y="896" width="1132" height="56" rx="4" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="90" y="918" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start">Review notes (not part of the page)</text>
+<text x="90" y="940" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">1. "No photos here yet." with a link back to All, never an empty grid (AC-012).</text>
+</svg>

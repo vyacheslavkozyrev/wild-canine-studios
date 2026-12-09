@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F-31 Portfolio filters — screens</title>
+<style>
+  body { margin: 0; padding: 32px; background: #EDE7DE; font-family: Nunito, "Trebuchet MS", Arial, sans-serif; color: #2B2118; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p { margin: 0 0 24px; }
+  figure { margin: 0 0 48px; }
+  figcaption { font-weight: 800; margin-bottom: 12px; }
+  img { display: block; max-width: 100%; height: auto; box-shadow: 0 2px 12px rgba(43, 33, 24, .18); background: #FBF6EE; }
+</style>
+</head>
+<body>
+<h1>F-31 Portfolio filters</h1>
+<p>10 screens; criteria per screen in <a href="screens.md">screens.md</a>. The blue dashed boxes are review notes, not part of the page.</p>
+  <figure id="s01">
+    <figcaption>01 Desktop, /admin/portfolio/filters: list with names, usage counts, Move up/Move down, Rename, Remove; add form; "Order saved…"</figcaption>
+    <img src="01-desktop-filters.svg" alt="01">
+  </figure>
+  <figure id="s02">
+    <figcaption>02 Desktop, remove refused ("Holiday is used by 3 photos…") and add refused (duplicate English name, empty Spanish name, focus on first wrong field)</figcaption>
+    <img src="02-desktop-filters-refused.svg" alt="02">
+  </figure>
+  <figure id="s03">
+    <figcaption>03 Desktop, rename open while saving (controls disabled) and "Couldn't save. Please try again."</figcaption>
+    <img src="03-desktop-filters-rename-failed.svg" alt="03">
+  </figure>
+  <figure id="s04">
+    <figcaption>04 Desktop, remove confirmation for an unused filter ("Keep" has focus)</figcaption>
+    <img src="04-desktop-filters-remove-confirm.svg" alt="04">
+  </figure>
+  <figure id="s05">
+    <figcaption>05 Desktop, the filters can't be read</figcaption>
+    <img src="05-desktop-filters-unavailable.svg" alt="05">
+  </figure>
+  <figure id="s06">
+    <figcaption>06 Desktop, /admin/portfolio with "Manage filters" beside "Add a photo"; filter names in the list</figcaption>
+    <img src="06-desktop-portfolio-manage-filters.svg" alt="06">
+  </figure>
+  <figure id="s07">
+    <figcaption>07 Desktop, /admin/portfolio/new: one checkbox per filter in the list, including a new one (Puppy Love, ticked)</figcaption>
+    <img src="07-desktop-add-photo-filters.svg" alt="07">
+  </figure>
+  <figure id="s08">
+    <figcaption>08 Desktop, /portfolio?filter=puppy-love: five filters from the database, chosen one filled, no published photo yet</figcaption>
+    <img src="08-desktop-portfolio-new-filter.svg" alt="08">
+  </figure>
+  <figure id="s09">
+    <figcaption>09 Phone, /es/portfolio?filter=puppy-love: Spanish names, wrapped row, chosen filter, two photos</figcaption>
+    <img src="09-phone-es-portfolio-new-filter.svg" alt="09">
+  </figure>
+  <figure id="s10">
+    <figcaption>10 Phone, /admin/portfolio/filters: filters as cards, 44 px buttons</figcaption>
+    <img src="10-phone-filters.svg" alt="10">
+  </figure>
+</body>
+</html>

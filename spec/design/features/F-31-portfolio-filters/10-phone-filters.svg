@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="1196" viewBox="0 0 390 1196" role="img" aria-labelledby="t d">
+<title id="t">F-31 10 Phone 390: portfolio filters</title>
+<desc id="d">The filter list as cards on a phone.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="1280" height="824" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="1196" rx="0" fill="#FBF6EE"/><rect x="0" y="0" width="390" height="64" rx="0" fill="#FFFFFF"/><line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1"/><use href="#mark" xlink:href="#mark" x="18" y="12" width="40" height="40"/><text x="70" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text><rect x="210" y="21" width="56" height="22" rx="11" fill="#EFE3D2"/><text x="238" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="middle">Admin</text><rect x="284" y="10" width="88" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/><text x="328.0" y="37.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="middle">Menu</text><text x="18" y="100" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">Portfolio</text><text x="80" y="100" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">›  Filters</text><text x="18" y="142" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#2B2118" text-anchor="start">Portfolio filters</text><rect x="18" y="166" width="354" height="48" rx="8" fill="#E6F2E8"/><rect x="18" y="166" width="4" height="48" rx="2" fill="#2E6B40"/><text x="36" y="196" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2E6B40" text-anchor="start">Order saved. The site shows the change now.</text><rect x="18" y="232" width="354" height="226" rx="12" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="34" y="266" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="700" fill="#2B2118" text-anchor="start">Dogs</text>
+<text x="34" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">Perros</text>
+<text x="34" y="314" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">9 photos</text>
+<rect x="34" y="330" width="100" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="84.0" y="357" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Move down</text>
+<rect x="142" y="330" width="84" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="184.0" y="357" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Rename</text>
+<rect x="34" y="386" width="150" height="44" rx="22.0" fill="#FFFFFF" stroke="#B42318" stroke-width="1.5"/>
+<text x="109.0" y="413" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#B42318" text-anchor="middle">Remove Dogs</text>
+<rect x="18" y="474" width="354" height="226" rx="12" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="34" y="508" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="700" fill="#2B2118" text-anchor="start">Pets with People</text>
+<text x="34" y="532" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">Mascotas con sus personas</text>
+<text x="34" y="556" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">4 photos</text>
+<rect x="34" y="572" width="92" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="80.0" y="599" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Move up</text>
+<rect x="134" y="572" width="100" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="184.0" y="599" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Move down</text>
+<rect x="242" y="572" width="84" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="284.0" y="599" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Rename</text>
+<rect x="34" y="628" width="180" height="44" rx="22.0" fill="#FFFFFF" stroke="#B42318" stroke-width="1.5"/>
+<text x="124.0" y="655" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#B42318" text-anchor="middle">Remove Pets with People</text>
+<rect x="18" y="716" width="354" height="226" rx="12" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="34" y="750" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="700" fill="#2B2118" text-anchor="start">Holiday</text>
+<text x="34" y="774" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">Fiestas</text>
+<text x="34" y="798" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">3 photos</text>
+<rect x="34" y="814" width="92" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="80.0" y="841" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Move up</text>
+<rect x="134" y="814" width="100" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="184.0" y="841" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Move down</text>
+<rect x="242" y="814" width="84" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="284.0" y="841" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Rename</text>
+<rect x="34" y="870" width="150" height="44" rx="22.0" fill="#FFFFFF" stroke="#B42318" stroke-width="1.5"/>
+<text x="109.0" y="897" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#B42318" text-anchor="middle">Remove Holiday</text>
+<text x="18" y="966" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Gotcha Day and the Add a filter form follow</text><text x="18" y="984" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">below, as on desktop.</text><rect x="18" y="1004" width="354" height="168" rx="4" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="5 4"/><text x="34" y="1026" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start">Review notes (not part of the page)</text><text x="34" y="1048" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">1. Each filter is a card; every button is at least</text><text x="34" y="1070" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">    44 px high (AC-006).</text><text x="34" y="1092" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">2. Remove sits at the bottom of the card of the</text><text x="34" y="1114" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">    filter it removes; it asks for confirmation</text><text x="34" y="1136" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">    (AC-010).</text><text x="34" y="1158" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">3. The first card has no Move up (AC-009).</text>
+</svg>
