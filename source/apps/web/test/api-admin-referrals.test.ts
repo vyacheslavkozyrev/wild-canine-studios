@@ -237,7 +237,24 @@ describe("F-13 AC-007 recording a payout", () => {
     expect(await storedPayouts(id)).toEqual([]);
   });
 
-  it.each([["abc"], [""], [undefined], ["0"]])(
+  it.each([
+    ["0.01", 1],
+    ["0.50", 50],
+  ])(
+    "F-13 AC-018 records a payout of $%s, below F-11's $1.00 minimum",
+    async (amount, cents) => {
+      const id = await add();
+      await earn(id, 50);
+      const response = await payoutsRoute.POST(
+        request("POST", { ...payout, amount }),
+        context(id),
+      );
+      expect(response.status).toBe(200);
+      expect(await response.json()).toMatchObject({ amountCents: cents });
+    },
+  );
+
+  it.each([["abc"], [""], [undefined], ["0"], ["0.00"], ["-1"]])(
     "F-13 AC-007 answers 400 invalid_amount for the amount %j",
     async (amount) => {
       const id = await add();
@@ -248,6 +265,7 @@ describe("F-13 AC-007 recording a payout", () => {
       );
       expect(response.status).toBe(400);
       expect(await response.json()).toMatchObject({
+        error: "invalid_amount",
         path: ["amountCents"],
       });
       expect(await storedPayouts(id)).toEqual([]);

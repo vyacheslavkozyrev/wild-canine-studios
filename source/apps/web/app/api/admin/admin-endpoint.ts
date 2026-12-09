@@ -1,4 +1,5 @@
 import {
+  err,
   isPolicyVersionLabel,
   parseDollars,
   parseWith,
@@ -351,11 +352,18 @@ export function referrerFields(body: Readonly<Record<string, unknown>>) {
 
 /**
  * A payout as the form sends it: the amount typed in dollars (`amount`) is
- * parsed into `amountCents`, a refused amount answers 400 with the path
+ * parsed into `amountCents` (from $0.01 up), a refused amount answers 400 with the path
  * `["amountCents"]`; the date and note are checked by `core` (F-13 AC-007).
  */
 export function payoutBody(body: Readonly<Record<string, unknown>>) {
-  const amount = dollarsField(body.amount, "amountCents");
+  // Any positive amount is a payout (F-13 AC-018): the $1.00 minimum of F-11
+  // prices does not apply, and zero is an `invalid_amount`.
+  const typed = typeof body.amount === "string" ? body.amount : "";
+  const parsed = parseDollars(typed, ["amountCents"], 1);
+  const amount =
+    !parsed.ok && parsed.error.code === "below_minimum"
+      ? err("invalid_amount", ["amountCents"])
+      : parsed;
   if (!amount.ok) return amount;
   return {
     ok: true as const,

@@ -14,16 +14,21 @@ const DOLLARS = /^(\d+)(?:\.(\d{1,2}))?$/;
 /**
  * Turns an amount typed in dollars into whole cents (F-11 D3). Surrounding
  * spaces are ignored; an empty text, a sign, letters, `$`, a comma or more than
- * two decimals is `invalid_amount`, and less than $1.00 is `below_minimum`.
+ * two decimals is `invalid_amount`, and less than `minimumCents` (default
+ * $1.00) is `below_minimum`.
  */
-export function parseDollars(text: string, path?: FieldPath): Result<Cents> {
+export function parseDollars(
+  text: string,
+  path?: FieldPath,
+  minimumCents: Cents = MINIMUM_AMOUNT_CENTS,
+): Result<Cents> {
   const match = DOLLARS.exec(text.trim());
   if (match === null) return err("invalid_amount", path);
   const dollars = Number(match[1]);
   const fraction = Number((match[2] ?? "").padEnd(2, "0"));
   const cents = dollars * 100 + fraction;
   if (!Number.isSafeInteger(cents)) return err("invalid_amount", path);
-  if (cents < MINIMUM_AMOUNT_CENTS) return err("below_minimum", path);
+  if (cents < minimumCents) return err("below_minimum", path);
   return ok(cents);
 }
 

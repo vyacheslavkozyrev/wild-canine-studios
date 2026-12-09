@@ -2,6 +2,7 @@ import type { ReferrerDetail } from "@wcs/server";
 import { useTranslations } from "next-intl";
 import { formatDollars } from "../../../site/format";
 import { LeaveLink } from "../form/unsaved-changes";
+import { PayoutForm } from "./payout-form";
 import { ReferralLists } from "./referral-lists";
 import { ReferrerForm } from "./referrer-form";
 import styles from "./referrals.module.css";
@@ -13,9 +14,12 @@ import styles from "./referrals.module.css";
 export function ReferrerPage({
   detail,
   added,
+  today,
 }: {
   detail: ReferrerDetail;
   added: boolean;
+  /** Today's date in Chicago time, the payout form's default date. */
+  today: string;
 }) {
   const t = useTranslations("Admin.Referrals");
   const { referrer, summary } = detail;
@@ -48,6 +52,11 @@ export function ReferrerPage({
         ))}
       </dl>
       <ReferrerForm referrer={referrer} label={referrer.name} added={added} />
+      <PayoutForm
+        referrerId={referrer.id}
+        owedCents={summary.owedCents}
+        today={today}
+      />
       <ReferralLists detail={detail} />
     </>
   );

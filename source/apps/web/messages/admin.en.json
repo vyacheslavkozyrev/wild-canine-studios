@@ -327,6 +327,22 @@
         "offNote": "A turned-off code gives no discount to new requests. Bookings already referred still earn their share.",
         "shareNote": "The new share applies to shares earned from now on."
       },
+      "payout": {
+        "title": "Record a payout",
+        "date": "Date",
+        "dateHint": "YYYY-MM-DD",
+        "amount": "Amount ($)",
+        "amountHint": "Up to {owed}.",
+        "note": "Note",
+        "immutable": "A recorded payout can't be changed.",
+        "record": "Record",
+        "recorded": "Payout recorded.",
+        "none": "Nothing is owed.",
+        "errors": {
+          "exceeds": "That is more than the {owed} owed.",
+          "date": "Enter a real date, like 2026-12-20."
+        }
+      },
       "note": "Shares are earned when a referred booking's balance is paid. Payouts are made outside the site and recorded on each referrer's page.",
       "columns": {
         "name": "Name",

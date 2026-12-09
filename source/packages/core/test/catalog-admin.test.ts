@@ -22,6 +22,17 @@ const fail = (code: string, path?: (string | number)[]) => ({
   error: path === undefined ? { code } : { code, path },
 });
 
+describe("F-13 AC-018 parseDollars with a lower minimum", () => {
+  it("accepts one cent and refuses zero when the minimum is one cent", () => {
+    expect(parseDollars("0.01", ["a"], 1)).toEqual({ ok: true, value: 1 });
+    expect(parseDollars("0", ["a"], 1)).toEqual(fail("below_minimum", ["a"]));
+  });
+
+  it("keeps the $1.00 minimum by default", () => {
+    expect(parseDollars("0.01")).toEqual(fail("below_minimum"));
+  });
+});
+
 describe("F-11 parseDollars", () => {
   it.each([
     ["175", 17500],

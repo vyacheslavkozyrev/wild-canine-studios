@@ -482,3 +482,45 @@
     gap: var(--space);
   }
 }
+
+/* The payout form (F-13 screens 06, 07 and 09): three fields in a row on a
+   desktop, the record button at the right, and the bar that replaces the form
+   when nothing is owed. */
+.payoutForm {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.payoutFields {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.payoutNote {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}
+
+.payoutFooter {
+  display: grid;
+}
+
+.nothingOwed {
+  margin: calc(var(--space) * 5) 0 0;
+  padding: calc(var(--space) * 2);
+  border-radius: var(--radius);
+  background: var(--sand);
+  color: var(--bark);
+  font-weight: 800;
+}
+
+@media (min-width: 1024px) {
+  .payoutFields {
+    grid-template-columns: 1fr 1fr 1.4fr;
+  }
+
+  .payoutFooter {
+    justify-content: end;
+  }
+}

@@ -27,7 +27,8 @@ import styles from "./form.module.css";
 
 type LeaveGuard = {
   isDirty: () => boolean;
-  setDirty: (dirty: boolean) => void;
+  /** Each form reports under its own key, so one clean form never hides another's edits. */
+  setDirty: (key: string, dirty: boolean) => void;
   /** Runs `proceed` at once when nothing is unsaved, otherwise after "Leave". */
   confirmLeave: (proceed: () => void) => void;
 };
@@ -37,12 +38,12 @@ const LeaveGuardContext = createContext<LeaveGuard | null>(null);
 type Pending = { proceed: () => void; returnFocus: Element | null };
 
 export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
-  const dirty = useRef(false);
+  const dirty = useRef(new Set<string>());
   const [pending, setPending] = useState<Pending | null>(null);
 
   useEffect(() => {
     function onBeforeUnload(event: BeforeUnloadEvent) {
-      if (dirty.current) event.preventDefault();
+      if (dirty.current.size > 0) event.preventDefault();
     }
     window.addEventListener("beforeunload", onBeforeUnload);
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
@@ -50,12 +51,13 @@ export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
 
   const guard = useMemo<LeaveGuard>(
     () => ({
-      isDirty: () => dirty.current,
-      setDirty: (value) => {
-        dirty.current = value;
+      isDirty: () => dirty.current.size > 0,
+      setDirty: (key, value) => {
+        if (value) dirty.current.add(key);
+        else dirty.current.delete(key);
       },
       confirmLeave: (proceed) => {
-        if (!dirty.current) proceed();
+        if (dirty.current.size === 0) proceed();
         else setPending({ proceed, returnFocus: document.activeElement });
       },
     }),
@@ -67,7 +69,7 @@ export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
     setPending(null);
     if (pending.returnFocus instanceof HTMLElement) pending.returnFocus.focus();
     if (leave) {
-      dirty.current = false;
+      dirty.current.clear();
       pending.proceed();
     }
   }
@@ -83,11 +85,12 @@ export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
 /** Reports whether the form has unsaved edits; clean again when it unmounts. */
 export function useUnsavedChanges(dirty: boolean): void {
   const guard = useContext(LeaveGuardContext);
+  const key = useId();
   useEffect(() => {
     if (guard === null) return;
-    guard.setDirty(dirty);
-    return () => guard.setDirty(false);
-  }, [guard, dirty]);
+    guard.setDirty(key, dirty);
+    return () => guard.setDirty(key, false);
+  }, [guard, key, dirty]);
 }
 
 /** Runs `proceed` once leaving is confirmed (at once outside the frame). */

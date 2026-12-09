@@ -266,3 +266,25 @@ describe("F-08 AC-050 closing or reloading the tab", () => {
     expect(unload()).toBe(false);
   });
 });
+
+describe("F-13 AC-016 two forms on one page", () => {
+  it("F-13 AC-016 a clean form does not hide another form's unsaved edits", () => {
+    render(
+      <NextIntlClientProvider locale={ADMIN_LOCALE} messages={adminMessages}>
+        <AdminFrame name="Timofey">
+          <EditForm />
+          <CleanForm />
+        </AdminFrame>
+      </NextIntlClientProvider>,
+    );
+    type("Tim");
+    fireEvent.click(screen.getByRole("link", { name: "← Content" }));
+    expect(dialog()).not.toBeNull();
+  });
+});
+
+/** A second form on the page that never has edits. */
+function CleanForm() {
+  useUnsavedChanges(false);
+  return null;
+}

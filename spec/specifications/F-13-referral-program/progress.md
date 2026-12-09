@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-08 | Approved by the user: 23 criteria (22 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-08 | Approved by the user: 9 screens; usability review (no findings) and visual review (1 major + 4 minor fixed) |
 | Plan     | ✅ Complete | 2026-12-08 | Approved by the user; 12 tasks |
-| Build    | 🔄 In Progress | | 11 of 12 tasks committed |
+| Build    | 🔄 In Progress | | 12 of 12 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -36,6 +36,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T009 | Discount-rate form on the Referrals page | no findings | 168 files, 4871 passed |
 | T010 | Add a referrer page and form | 1 suggestion fixed, 1 deferred (one error shown at a time, as in F-11 and F-12) | 169 files, 4894 passed |
 | T011 | Referrer page: totals, edit form, referred bookings, shares and payouts lists (ReferredBooking gains request date and service name) | 2 warnings fixed | 170 files, 4915 passed |
+| T012 | Record a payout form; payout minimum 1 cent; per-form unsaved-changes tracking | 2 warnings fixed | 171 files, 4936 passed |
 
 ---
 

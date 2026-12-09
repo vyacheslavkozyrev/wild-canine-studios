@@ -1,3 +1,4 @@
+import { studioDateOf } from "@wcs/core";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdminPage } from "../../../../../auth/guard";
@@ -57,5 +58,9 @@ export default async function ReferrerDetailPage({
     return <Failure message={t("Referrals.detail.cannotCompute")} />;
   }
   const added = (await searchParams)[ADDED_QUERY] === "1";
-  return <ReferrerPage detail={found.detail} added={added} />;
+  const today = studioDateOf(new Date());
+  if (!today.ok) return <Failure message={t("Referrals.unavailable")} />;
+  return (
+    <ReferrerPage detail={found.detail} added={added} today={today.value} />
+  );
 }
