@@ -35,6 +35,7 @@ export * from "./portfolio";
 export * from "./portfolio-filters";
 export * from "./schemas/signature";
 export * from "./schemas/booking-request";
+export * from "./schemas/session-request";
 export * from "./schemas/approval";
 export * from "./schemas/selection";
 export * from "./schemas/review-submission";
