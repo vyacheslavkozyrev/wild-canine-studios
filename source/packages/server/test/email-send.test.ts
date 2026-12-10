@@ -2,6 +2,7 @@ import { createEmailService, createMemoryRepositories } from "../src/index";
 import { describe, expect, it } from "vitest";
 import { EMAIL_MESSAGES } from "@wcs/core";
 import { readersOf, setup } from "./email-send-setup";
+
 const CLIENT = "client@client.test";
 const pdf = {
   name: "copy.pdf",

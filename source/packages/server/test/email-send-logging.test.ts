@@ -159,12 +159,11 @@ describe("F-09 AC-018 the log line and the result hold no personal data", () => 
     [
       "unavailable",
       async () => {
-        const { service, sender, logs } = await setup({
+        const { service, logs } = await setup({
           createSender: () => ({
             send: () => Promise.reject(new Error(SECRETS.join(" "))),
           }),
         });
-        void sender;
         return { result: await service.sendEmail(base), entries: logs };
       },
     ],
