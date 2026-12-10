@@ -20,7 +20,8 @@ const databaseSdk = {
 };
 
 // The repositories are called only by the read and change functions
-// (server/src/content/) and the seed script (server/src/seed/) (F-07 AC-014).
+// (server/src/content/, and server/src/booking/ for the F-14 request) and the
+// seed script (server/src/seed/) (F-07 AC-014).
 // The package entry (server/src/index.ts) re-exports them for the tests of web.
 const repositoriesReason =
   "Only the read and change functions and the seed script import the repositories (architecture.md decision 30).";
@@ -31,8 +32,8 @@ const repositoriesByName = {
 const repositoryZones = [
   {
     target: [
-      "./packages/server/src/!(repositories|content|seed|index.ts)",
-      "./packages/server/src/!(repositories|content|seed)/**",
+      "./packages/server/src/!(repositories|content|booking|seed|index.ts)",
+      "./packages/server/src/!(repositories|content|booking|seed)/**",
     ],
     from: "./packages/server/src/repositories",
     message: repositoriesReason,

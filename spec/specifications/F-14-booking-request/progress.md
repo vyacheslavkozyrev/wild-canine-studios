@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 39 criteria (37 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 11 screens; usability review (5 findings fixed) and visual review (6 findings fixed); location hint shortened to "Never published." |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 16 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 6 of 16 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 7 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -18,6 +18,8 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 ## Current Task
 
 _None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
+
+_While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
 ---
 
@@ -31,6 +33,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T004 | Booking document and `buildRequestedBooking` | no findings | 199 files, 5596 passed |
 | T005 | Booking repository, conditional holiday write (`putIfVersion`), referred-booking reader | no findings (size guard waived) | 199 files, 5612 passed |
 | T006 | The request guard: rate limit and duplicate window | 1 warning, 2 suggestions fixed | 200 files, 5620 passed |
+| T007 | `requestSession` for date choices (honeypot, validate, duplicate, referral, store) | 1 suggestion fixed | 201 files, 5636 passed |
 
 ---
 

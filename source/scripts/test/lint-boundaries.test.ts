@@ -322,6 +322,7 @@ describe("repository imports", () => {
   it.each([
     ["packages/server/src/content/read.ts", "../repositories/types"],
     ["packages/server/src/content/change.ts", "../repositories/memory"],
+    ["packages/server/src/booking/request-session.ts", "../repositories/types"],
     ["packages/server/src/seed/seed.ts", "../repositories/memory-policies"],
     ["packages/server/src/repositories/memory.ts", "./types"],
     ["packages/server/src/repositories/cosmos/factory.ts", "../types"],
