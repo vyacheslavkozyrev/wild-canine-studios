@@ -1,0 +1,112 @@
+import { z } from "zod";
+import { addDays } from "./calendar";
+import { bookingTermsSchema } from "./booking-terms";
+import type { DocumentTime } from "./content-documents";
+import { documentTime, documentType, missingOr, text } from "./document-schema";
+import type { Booking, Reschedule } from "./entities";
+import { TIME_BANDS } from "./preferred-choices";
+import type { Result } from "./result";
+import { parseWith } from "./validate";
+
+// The booking document of F-14 (architecture decision 30): the F-04 `Booking`
+// with the document's `type` and `updatedAt`, its instants stored as ISO text.
+// An error names the field in its path and a code, never the value.
+
+export interface RescheduleDocument extends Omit<
+  Reschedule,
+  "at" | "from" | "to"
+> {
+  readonly at: DocumentTime;
+  readonly from: DocumentTime;
+  readonly to: DocumentTime;
+}
+
+export interface BookingDocument extends Omit<
+  Booking,
+  "preferredTimes" | "agreedTime" | "depositDeadline" | "reschedules"
+> {
+  readonly type: "booking";
+  readonly preferredTimes: readonly DocumentTime[];
+  readonly agreedTime?: DocumentTime;
+  readonly depositDeadline?: DocumentTime;
+  readonly reschedules: readonly RescheduleDocument[];
+  /** Identifies a repeated request for the duplicate window (F-14 D4). */
+  readonly fingerprint: string;
+  readonly createdAt: DocumentTime;
+  readonly updatedAt: DocumentTime;
+}
+
+const raw = z.string("required");
+const day = raw.refine((value) => addDays(value, 0).ok, "invalid_date");
+const optionalText = z.string({ error: missingOr("invalid_input") }).optional();
+const person = z.object({ name: text, email: text }, "required");
+const pet = z.object({ name: text, breed: text, age: text }, "required");
+
+const STATUSES = [
+  "requested",
+  "awaiting_deposit",
+  "declined",
+  "confirmed",
+  "cancelled_by_client",
+  "cancelled_by_studio",
+  "in_editing",
+  "gallery_open",
+  "delivered",
+  "closed",
+  "expired",
+] as const;
+
+export const bookingDocumentSchema = z.object(
+  {
+    id: text,
+    type: documentType("booking"),
+    client: z.object({ name: text, email: text, phone: text }, "required"),
+    pets: z.array(pet, { error: missingOr("invalid_input") }),
+    childrenFirstNames: z.array(raw),
+    otherAdults: z.array(person),
+    concerns: optionalText,
+    location: text,
+    preferredTimes: z.array(documentTime),
+    preferredChoices: z
+      .array(z.object({ date: day, band: z.enum(TIME_BANDS, "invalid_input") }))
+      .optional(),
+    holidaySlot: z
+      .object({ holidayDateId: text, startTime: raw }, "required")
+      .optional(),
+    agreedTime: documentTime.optional(),
+    serviceId: text,
+    terms: bookingTermsSchema,
+    referral: z
+      .object({
+        referrerId: text,
+        discountPercent: z.number("invalid_percent"),
+      })
+      .optional(),
+    notes: optionalText,
+    language: z.enum(["en", "es"], "invalid_input"),
+    status: z.enum(STATUSES, "invalid_input"),
+    statusBeforeClose: z.enum(["gallery_open", "delivered"]).optional(),
+    depositPaymentId: optionalText,
+    deliveryDueDate: day.optional(),
+    depositDeadline: documentTime.optional(),
+    reschedules: z.array(
+      z.object({
+        at: documentTime,
+        from: documentTime,
+        to: documentTime,
+        reason: z.enum(["client", "weather", "studio"]),
+      }),
+    ),
+    fingerprint: text,
+    createdAt: documentTime,
+    updatedAt: documentTime,
+  },
+  "required",
+);
+
+/** Checks the shape of a stored booking document. */
+export function validateBookingDocument(
+  input: unknown,
+): Result<BookingDocument> {
+  return parseWith(bookingDocumentSchema, input) as Result<BookingDocument>;
+}

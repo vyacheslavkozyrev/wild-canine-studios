@@ -1,4 +1,5 @@
 import type { CalendarDate } from "./calendar";
+import type { PreferredChoice } from "./preferred-choices";
 
 // The records of architecture.md §3. Money is integer cents; times are passed
 // in; days and times of day are Chicago; ids, blobs and hashes are opaque.
@@ -155,6 +156,8 @@ export interface Booking {
   readonly concerns?: string;
   readonly location: string;
   readonly preferredTimes: readonly Instant[];
+  /** F-14: one to three dates with a time-of-day band; `preferredTimes` stays empty. */
+  readonly preferredChoices?: readonly PreferredChoice[];
   readonly holidaySlot?: {
     readonly holidayDateId: Id;
     readonly startTime: TimeOfDay;

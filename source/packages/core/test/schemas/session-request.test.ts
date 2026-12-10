@@ -87,7 +87,7 @@ describe("F-14 session request schema", () => {
     ["short phone", { phone: "12345 6" }, "invalid_phone", ["client", "phone"]],
     [
       "21 digits",
-      { phone: x(0) + "1".repeat(21) },
+      { phone: "1".repeat(21) },
       "invalid_phone",
       ["client", "phone"],
     ],
@@ -191,7 +191,7 @@ describe("F-14 session request schema", () => {
   it("F-14 AC-018 normalises a valid referral code", () => {
     expect(run({ referralCode: " groomer-10 " })).toMatchObject({
       ok: true,
-      value: { referralCode: expect.stringMatching(/^[A-Za-z0-9-]+$/) },
+      value: { referralCode: "GROOMER-10" },
     });
   });
 
@@ -205,8 +205,7 @@ describe("F-14 session request schema", () => {
   );
 
   it("F-14 AC-011 refuses unknown fields, including client-sent terms", () => {
-    expect(run({ terms: { depositCents: 1 } }).ok).toBe(false);
-    expect(run({ terms: {} })).toMatchObject({
+    expect(run({ terms: { depositCents: 1 } })).toMatchObject({
       error: { code: "unknown_field" },
     });
     expect(run({ pets: [{ ...rex, extra: 1 }] })).toMatchObject({

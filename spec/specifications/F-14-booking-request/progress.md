@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 39 criteria (37 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 11 screens; usability review (5 findings fixed) and visual review (6 findings fixed); location hint shortened to "Never published." |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 16 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 3 of 16 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 4 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -28,6 +28,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T001 | Record the F-14 decisions (architecture §3, decision 39) | no findings | 196 files, 5508 passed |
 | T002 | Preferred choices: time bands and `validatePreferredChoices` | 1 suggestion fixed | 197 files, 5537 passed |
 | T003 | The request schema `sessionRequestSchema` | 2 suggestions fixed | 198 files, 5586 passed |
+| T004 | Booking document and `buildRequestedBooking` | no findings | 199 files, 5596 passed |
 
 ---
 
