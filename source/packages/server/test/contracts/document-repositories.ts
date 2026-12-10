@@ -129,7 +129,26 @@ export const pricingSettingsContract = (
 
 export const portfolioFilterListContract = (
   make: Make<PortfolioFilterListRepository>,
-) => singletonContract("portfolio filters", make, samples.portfolioFilters);
+) => {
+  singletonContract("portfolio filters", make, samples.portfolioFilters);
+  describe("F-31 portfolio filter list repository", () => {
+    it("F-31 AC-005 reads no list before the first save", async () => {
+      const repository = await make();
+      expect(await repository.get()).toEqual({ ok: true, value: null });
+    });
+
+    it("F-31 AC-005 saves a changed list in place of the whole earlier list", async () => {
+      const repository = await make();
+      const changed = {
+        ...samples.portfolioFilters,
+        filters: samples.portfolioFilters.filters.slice(0, 1),
+      };
+      await repository.put(samples.portfolioFilters);
+      await repository.put(changed);
+      expect(await repository.get()).toEqual({ ok: true, value: changed });
+    });
+  });
+};
 
 export const pageTextContract = (make: Make<PageTextRepository>) => {
   const [missing, ...present] = samples.pageTexts;
