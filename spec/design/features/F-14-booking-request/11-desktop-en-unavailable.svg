@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="630" viewBox="0 0 1280 630" role="img" aria-labelledby="t d">
+<title id="t">F-14 11 Desktop 1280, English: form unavailable</title>
+<desc id="d">The services or holiday slots cannot be read: an error with a retry in place of the form.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="1280" height="630" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="76" fill="#FBF6EE"/><line x1="0" y1="76.5" x2="1280" y2="76.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="74" y="14" width="48" height="48"/>
+<text x="134" y="41" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118">Wild Canine</text><text x="135" y="57" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" letter-spacing="3.3">STUDIOS</text>
+<rect x="1042" y="14" width="164" height="48" rx="24" fill="#A4471F"/><text x="1124" y="43" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Book a session</text>
+<rect x="946" y="23" width="72" height="30" rx="15" fill="none" stroke="#E2D4C1"/><rect x="946" y="23" width="36" height="30" rx="15" fill="#2B2118"/><text x="964" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">EN</text><text x="1000" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">ES</text>
+<text x="504" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Portfolio</text>
+<text x="592" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Services</text>
+<text x="669" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">About</text>
+<text x="746" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Reviews</text>
+<text x="815" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">FAQ</text>
+<text x="883" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Contact</text>
+<text x="74" y="148" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="1.6">BOOK A SESSION</text>
+<text x="74" y="202" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="48" font-weight="600" fill="#2B2118" text-anchor="start">Request a session</text>
+<text x="74" y="244" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="400" fill="#5E4D40" text-anchor="start">Tell us about you and your pet. This is a request, not a confirmed booking: we reply by email.</text>
+<rect x="74" y="280" width="700" height="200" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<rect x="94" y="300" width="660" height="70" rx="10" fill="#FDECEA" stroke="#B3261E" stroke-width="1.5"/>
+<text x="114" y="330" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#B3261E" text-anchor="start">⚠ The booking form could not be loaded.</text>
+<text x="114" y="356" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#B3261E" text-anchor="start">Nothing was lost. Please try again in a moment.</text>
+<rect x="94" y="396" width="160" height="48" rx="24.0" fill="#A4471F"/>
+<text x="174.0" y="425.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Try again</text>
+<text x="280" y="426" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">or email info@wildcaninestudios.com</text>
+<rect x="0" y="534" width="1280" height="96" fill="#2B2118"/><text x="74" y="578" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#FBF6EE">Footer as the F-05 frame</text>
+
+</svg>

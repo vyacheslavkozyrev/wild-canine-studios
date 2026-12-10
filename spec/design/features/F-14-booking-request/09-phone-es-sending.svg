@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="2292" viewBox="0 0 390 2292" role="img" aria-labelledby="t d">
+<title id="t">F-14 09 Phone 390, Spanish: sending</title>
+<desc id="d">While sending: the button disabled and labelled &quot;Enviando…&quot;, a status line; a second tap sends nothing.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="390" height="2292" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="64" fill="#FBF6EE"/><line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="18" y="12" width="40" height="40"/>
+<text x="70" y="35" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118">Wild Canine</text><text x="71" y="51" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" letter-spacing="3.3">STUDIOS</text>
+<rect x="212" y="10" width="88" height="44" rx="22" fill="none" stroke="#E2D4C1"/><rect x="256" y="10" width="44" height="44" rx="22" fill="#2B2118"/><text x="278" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">ES</text><text x="234" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">EN</text>
+<rect x="308" y="10" width="64" height="44" rx="22" fill="none" stroke="#2B2118" stroke-width="2"/><text x="340" y="36" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2B2118" text-anchor="middle">Menú</text>
+<text x="18" y="104" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="1.6">RESERVE UNA SESIÓN</text>
+<text x="18" y="146" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" fill="#2B2118" text-anchor="start">Solicite una sesión</text>
+<text x="18" y="182" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#5E4D40" text-anchor="start">Cuéntenos sobre usted y su mascota. Es</text>
+<text x="18" y="206" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#5E4D40" text-anchor="start">una solicitud, no una reserva</text>
+<text x="18" y="230" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#5E4D40" text-anchor="start">confirmada: le respondemos por correo.</text>
+<rect x="18" y="268" width="354" height="1884" rx="14" fill="#FFFFFF" stroke="#E2D4C1"/>
+<text x="38" y="302" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Servicio *</text>
+<rect x="38" y="312" width="314" height="48" rx="10" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<rect x="52" y="326" width="20" height="20" rx="10" fill="#FFFFFF" stroke="#2B2118" stroke-width="2"/>
+<text x="84" y="342" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Mini de temporada · $100</text>
+<rect x="38" y="368" width="314" height="48" rx="10" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<rect x="52" y="382" width="20" height="20" rx="10" fill="#FFFFFF" stroke="#2B2118" stroke-width="2"/>
+<text x="84" y="398" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Día de adopción · $175</text>
+<rect x="38" y="424" width="314" height="48" rx="10" fill="#EFE3D2" stroke="#A4471F" stroke-width="2"/>
+<rect x="52" y="438" width="20" height="20" rx="10" fill="#FFFFFF" stroke="#2B2118" stroke-width="2"/>
+<rect x="57" y="443" width="10" height="10" rx="5" fill="#A4471F"/>
+<text x="84" y="454" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Estándar · $200</text>
+<text x="38" y="496" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#2B2118" text-anchor="start">Fechas y horarios preferidos</text>
+<text x="38" y="524" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Una a tres opciones; acordamos la hora.</text>
+<text x="38" y="562" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#5E4D40" text-anchor="start">1.</text>
+<text x="62" y="562" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Fecha *</text>
+<rect x="62" y="570" width="290" height="44" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="76" y="597.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">20 jun 2027</text>
+<rect x="62.0" y="628" width="141.0" height="44" rx="22.0" fill="#FFFFFF" stroke="#B9A894" stroke-width="1.5"/>
+<text x="132.5" y="655.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2118" text-anchor="middle">Mañana</text>
+<rect x="211.0" y="628" width="141.0" height="44" rx="22.0" fill="#2B2118" stroke="#2B2118" stroke-width="1.5"/>
+<text x="281.5" y="655.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FBF6EE" text-anchor="middle">Mediodía</text>
+<rect x="62.0" y="680" width="141.0" height="44" rx="22.0" fill="#FFFFFF" stroke="#B9A894" stroke-width="1.5"/>
+<text x="132.5" y="707.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2118" text-anchor="middle">Tarde</text>
+<rect x="211.0" y="680" width="141.0" height="44" rx="22.0" fill="#FFFFFF" stroke="#B9A894" stroke-width="1.5"/>
+<text x="281.5" y="707.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2118" text-anchor="middle">Hora dorada</text>
+<text x="38" y="748" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#5E4D40" text-anchor="start">2.</text>
+<text x="352" y="748" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="end" text-decoration="underline">Quitar</text>
+
+<text x="62" y="748" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Fecha *</text>
+<rect x="62" y="756" width="290" height="44" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="76" y="783.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">27 jun 2027</text>
+<rect x="62.0" y="814" width="141.0" height="44" rx="22.0" fill="#FFFFFF" stroke="#B9A894" stroke-width="1.5"/>
+<text x="132.5" y="841.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2118" text-anchor="middle">Mañana</text>
+<rect x="211.0" y="814" width="141.0" height="44" rx="22.0" fill="#FFFFFF" stroke="#B9A894" stroke-width="1.5"/>
+<text x="281.5" y="841.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2118" text-anchor="middle">Mediodía</text>
+<rect x="62.0" y="866" width="141.0" height="44" rx="22.0" fill="#FFFFFF" stroke="#B9A894" stroke-width="1.5"/>
+<text x="132.5" y="893.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2118" text-anchor="middle">Tarde</text>
+<rect x="211.0" y="866" width="141.0" height="44" rx="22.0" fill="#2B2118" stroke="#2B2118" stroke-width="1.5"/>
+<text x="281.5" y="893.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FBF6EE" text-anchor="middle">Hora dorada</text>
+<rect x="62" y="922" width="250" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="187.0" y="949.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">+ Agregar otra opción</text>
+<text x="38" y="1002" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Lugar de la sesión *</text>
+<rect x="38" y="1010" width="314" height="44" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="52" y="1037.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Busse Woods, Elk Grove Village</text>
+<text x="38" y="1074" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Nunca se publica.</text>
+<text x="38" y="1092" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Atendemos Buffalo Grove, IL, hasta 30 millas.</text>
+<text x="38" y="1116" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Sus datos</text>
+<text x="38" y="1138" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Nombre completo *</text>
+<rect x="38" y="1146" width="314" height="44" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="52" y="1173.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Maria Lopez</text>
+<text x="38" y="1204" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Correo electrónico *</text>
+<rect x="38" y="1212" width="314" height="44" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="52" y="1239.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">maria@example.com</text>
+<text x="38" y="1270" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Teléfono *</text>
+<rect x="38" y="1278" width="314" height="44" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="52" y="1305.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">(847) 555-0134</text>
+<text x="38" y="1358" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Sus mascotas</text>
+<rect x="38" y="1380" width="314" height="258" rx="10" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="54" y="1408" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Mascota 1</text>
+<text x="54" y="1438" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Nombre *</text>
+<rect x="54" y="1446" width="282" height="44" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="68" y="1473.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Biscuit</text>
+<text x="54" y="1504" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Raza *</text>
+<rect x="54" y="1512" width="282" height="44" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="68" y="1539.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Golden retriever</text>
+<text x="54" y="1570" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Edad *</text>
+<rect x="54" y="1578" width="282" height="44" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="68" y="1605.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">3 years</text>
+<rect x="38" y="1668" width="210" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="143.0" y="1695" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">+ Agregar otra mascota</text>
+<text x="38" y="1732" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Comportamiento o problemas de salud</text>
+<rect x="38" y="1740" width="314" height="76" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="52" y="1766" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#8A7B6D" text-anchor="start">Por ejemplo: nervioso, mala cadera</text>
+<text x="38" y="1830" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Código de referido (opcional)</text>
+<rect x="38" y="1838" width="160" height="44" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="52" y="1867" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<text x="38" y="1906" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Notas</text>
+<rect x="38" y="1914" width="314" height="76" rx="8" fill="#FFFFFF" stroke="#B9A894" stroke-width="1"/>
+<text x="52" y="1940" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#8A7B6D" text-anchor="start">Ej.: cotización de impresiones</text>
+<rect x="38" y="2008" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#2B2118" stroke-width="2"/>
+<path d="M43 2020 L48 2026 L57 2014" stroke="#2F4A3A" stroke-width="3" fill="none"/>
+<text x="74" y="2026" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Tengo 18 años o más *</text>
+<rect x="38" y="2056" width="314" height="48" rx="24.0" fill="#E7DFD3" stroke="#D6C9B8" stroke-width="1"/>
+<text x="195.0" y="2085" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#7A6C5F" text-anchor="middle">Enviando…</text>
+<text x="38" y="2126" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#5E4D40" text-anchor="start">Enviando. Espere un momento.</text>
+<rect x="0" y="2172" width="390" height="120" fill="#2B2118"/><text x="18" y="2216" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#FBF6EE">Footer as the F-05 frame</text>
+
+</svg>
