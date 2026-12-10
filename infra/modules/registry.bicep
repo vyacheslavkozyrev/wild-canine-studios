@@ -7,6 +7,9 @@ param location string
 @description('Prefix of every resource name.')
 param prefix string
 
+@description('Environment abbreviation in every resource name: dev or prod.')
+param env string
+
 @description('Principal id of the web identity, the only one that pulls images.')
 param pullPrincipalId string
 
@@ -15,7 +18,7 @@ var acrPullRoleId = '7f951dda-4ed3-4680-a7ca-43fe172d538d'
 
 resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   // Registry names are global and alphanumeric: a suffix from the resource group keeps them unique.
-  name: '${prefix}${uniqueString(resourceGroup().id)}'
+  name: '${prefix}acr${env}${uniqueString(resourceGroup().id)}'
   location: location
   sku: {
     name: 'Basic'

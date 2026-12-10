@@ -9,14 +9,12 @@ param location string
 @maxLength(12)
 param prefix string
 
+@description('Environment abbreviation in every resource name: dev or prod.')
+@allowed(['dev', 'prod'])
+param env string
+
 @description('Apex domain of the site.')
 param domain string
-
-@description('Address that receives the budget alerts.')
-param alertEmail string
-
-@description('First day of the monthly budget, yyyy-MM-01: a fixed date, never the deployment time, as Azure does not let an existing budget change its start date.')
-param budgetStartDate string
 
 @description('Link the email domain to Communication Services: off for the first deployment, on once the domain records are verified and in every deployment after that (off unlinks the domain).')
 param linkEmailDomain bool = false
@@ -42,6 +40,7 @@ module monitoring 'modules/monitoring.bicep' = {
   params: {
     location: location
     prefix: prefix
+    env: env
   }
 }
 
@@ -50,6 +49,7 @@ module identities 'modules/identities.bicep' = {
   params: {
     location: location
     prefix: prefix
+    env: env
   }
 }
 
@@ -58,6 +58,7 @@ module keyVault 'modules/keyvault.bicep' = {
   params: {
     location: location
     prefix: prefix
+    env: env
     readerPrincipalIds: [
       identities.outputs.webPrincipalId
       identities.outputs.jobsPrincipalId
@@ -70,6 +71,7 @@ module registry 'modules/registry.bicep' = {
   params: {
     location: location
     prefix: prefix
+    env: env
     pullPrincipalId: identities.outputs.webPrincipalId
   }
 }
@@ -79,6 +81,7 @@ module storage 'modules/storage.bicep' = {
   params: {
     location: location
     prefix: prefix
+    env: env
     blobPrincipalIds: [
       identities.outputs.webPrincipalId
       identities.outputs.jobsPrincipalId
@@ -92,6 +95,7 @@ module cosmos 'modules/cosmos.bicep' = {
   params: {
     location: location
     prefix: prefix
+    env: env
     dataPrincipalIds: [
       identities.outputs.webPrincipalId
       identities.outputs.jobsPrincipalId
@@ -103,6 +107,7 @@ module email 'modules/email.bicep' = {
   name: 'email'
   params: {
     prefix: prefix
+    env: env
     domain: domain
     linkEmailDomain: linkEmailDomain
   }
@@ -113,6 +118,7 @@ module web 'modules/web.bicep' = {
   params: {
     location: location
     prefix: prefix
+    env: env
     workspaceName: monitoring.outputs.workspaceName
     identityId: identities.outputs.webId
     identityClientId: identities.outputs.webClientId
@@ -135,6 +141,7 @@ module jobs 'modules/jobs.bicep' = {
   params: {
     location: location
     prefix: prefix
+    env: env
     workspaceId: monitoring.outputs.workspaceId
     identityId: identities.outputs.jobsId
     principalId: identities.outputs.jobsPrincipalId
@@ -144,16 +151,6 @@ module jobs 'modules/jobs.bicep' = {
   }
 }
 
-module budget 'modules/budget.bicep' = {
-  name: 'budget'
-  params: {
-    prefix: prefix
-    alertEmail: alertEmail
-    startDate: budgetStartDate
-  }
-}
-
-output budgetName string = budget.outputs.budgetName
 output workspaceId string = monitoring.outputs.workspaceId
 output webIdentityId string = identities.outputs.webId
 output webIdentityClientId string = identities.outputs.webClientId

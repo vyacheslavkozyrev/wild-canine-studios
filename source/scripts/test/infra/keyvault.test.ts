@@ -135,10 +135,10 @@ describe("F-03 Key Vault", () => {
       (each) => each.type === "Microsoft.KeyVault/vaults",
     );
     expect(vault?.name).toBe(
-      "[take(format('{0}-kv-{1}', parameters('prefix'), uniqueString(resourceGroup().id)), 24)]",
+      "[take(format('{0}-kv-{1}-{2}', parameters('prefix'), parameters('env'), uniqueString(resourceGroup().id)), 24)]",
     );
     for (const prefix of prefixes) {
-      const name = `${prefix}-kv-${sampleUnique}`.slice(0, 24);
+      const name = `${prefix}-kv-prod-${sampleUnique}`.slice(0, 24);
       expect(name.length, name).toBeGreaterThanOrEqual(3);
       expect(name, name).toMatch(vaultNameRule);
     }
@@ -198,10 +198,10 @@ describe("F-03 Container Registry", () => {
       (each) => each.type === "Microsoft.ContainerRegistry/registries",
     );
     expect(found?.name).toBe(
-      "[format('{0}{1}', parameters('prefix'), uniqueString(resourceGroup().id))]",
+      "[format('{0}acr{1}{2}', parameters('prefix'), parameters('env'), uniqueString(resourceGroup().id))]",
     );
     for (const prefix of prefixes) {
-      expect(`${prefix}${sampleUnique}`).toMatch(registryNameRule);
+      expect(`${prefix}acrprod${sampleUnique}`).toMatch(registryNameRule);
     }
   });
 

@@ -7,6 +7,9 @@ param location string
 @description('Prefix of every resource name.')
 param prefix string
 
+@description('Environment abbreviation in every resource name: dev or prod.')
+param env string
+
 @description('Principal ids of the identities that read and write blobs (web and jobs).')
 param blobPrincipalIds string[]
 
@@ -35,7 +38,7 @@ var containerNames = [
 
 resource account 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   // Account names are global, 3–24 lowercase letters and digits: no hyphen.
-  name: take('${prefix}st${uniqueString(resourceGroup().id)}', 24)
+  name: take('${prefix}st${env}${uniqueString(resourceGroup().id)}', 24)
   location: location
   kind: 'StorageV2'
   sku: {

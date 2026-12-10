@@ -7,6 +7,9 @@ param location string
 @description('Prefix of every resource name.')
 param prefix string
 
+@description('Environment abbreviation in every resource name: dev or prod.')
+param env string
+
 @description('Resource id of the Log Analytics workspace that receives the logs.')
 param workspaceId string
 
@@ -38,7 +41,7 @@ var deploymentContainer = 'deployments'
 
 resource hostAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   // Account names are global, 3–24 lowercase letters and digits: no hyphen.
-  name: take('${prefix}fn${uniqueString(resourceGroup().id)}', 24)
+  name: take('${prefix}fn${env}${uniqueString(resourceGroup().id)}', 24)
   location: location
   kind: 'StorageV2'
   sku: {
@@ -77,7 +80,7 @@ resource hostRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [
 ]
 
 resource insights 'Microsoft.Insights/components@2020-02-02' = {
-  name: '${prefix}-appi-jobs'
+  name: '${prefix}-appi-jobs-${env}'
   location: location
   kind: 'web'
   properties: {
@@ -98,7 +101,7 @@ resource metricsPublisher 'Microsoft.Authorization/roleAssignments@2022-04-01' =
 }
 
 resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
-  name: '${prefix}-plan-jobs'
+  name: '${prefix}-plan-jobs-${env}'
   location: location
   kind: 'functionapp'
   sku: {
@@ -111,7 +114,7 @@ resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
 }
 
 resource app 'Microsoft.Web/sites@2024-04-01' = {
-  name: '${prefix}-jobs'
+  name: '${prefix}-jobs-${env}'
   location: location
   kind: 'functionapp,linux'
   identity: {

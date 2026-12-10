@@ -37,7 +37,7 @@ const sqlRoleAssignmentType = `${accountType}/sqlRoleAssignments`;
 const [account] = cosmos.filter((each) => each.type === accountType);
 const databases = cosmos.filter((each) => each.type === databaseType);
 const accountName =
-  "take(format('{0}-cosmos-{1}', parameters('prefix'), uniqueString(resourceGroup().id)), 44)";
+  "take(format('{0}-cosmos-{1}-{2}', parameters('prefix'), parameters('env'), uniqueString(resourceGroup().id)), 44)";
 const accountId = `resourceId('${accountType}', ${accountName})`;
 const freeThroughput = "[variables('freeThroughput')]";
 
@@ -114,7 +114,7 @@ describe("F-03 Cosmos DB", () => {
   it("F-03 AC-028 the account name is valid for Azure for every allowed prefix", () => {
     expect(account?.name).toBe(`[${accountName}]`);
     for (const prefix of prefixes) {
-      const name = `${prefix}-cosmos-${sampleUnique}`.slice(0, 44);
+      const name = `${prefix}-cosmos-prod-${sampleUnique}`.slice(0, 44);
       expect(name, name).toMatch(accountNameRule);
     }
   });

@@ -193,7 +193,7 @@ describe("F-03 web container app", () => {
     // off: no host name; added and bound: both host names.
     expect(domains?.count).toBe(`[length(${hosts})]`);
     const name = `${hosts}[copyIndex('customDomains')].name`;
-    const certificateId = `resourceId('${certificateType}', format('{0}-env', parameters('prefix')), format('{0}-cert-{1}', parameters('prefix'), variables('hosts')[copyIndex('customDomains')].cert))`;
+    const certificateId = `resourceId('${certificateType}', format('{0}-env-{1}', parameters('prefix'), parameters('env')), format('{0}-cert-{1}-{2}', parameters('prefix'), variables('hosts')[copyIndex('customDomains')].cert, parameters('env')))`;
     expect(domains?.input).toBe(
       `[if(equals(parameters('customDomains'), 'bound'), createObject('name', ${name}, 'bindingType', 'SniEnabled', 'certificateId', ${certificateId}), createObject('name', ${name}, 'bindingType', 'Disabled'))]`,
     );
@@ -231,16 +231,16 @@ describe("F-03 web container app", () => {
     }
     // The app outputs are empty while the app is skipped; the static IP is not.
     const ofApp = (path: string) =>
-      `[coalesce(tryGet(if(variables('deployed'), reference(resourceId('${appType}', format('{0}-web', parameters('prefix'))), '2024-03-01', 'full'), null()), 'properties', ${path}), '')]`;
+      `[coalesce(tryGet(if(variables('deployed'), reference(resourceId('${appType}', format('{0}-web-{1}', parameters('prefix'), parameters('env'))), '2024-03-01', 'full'), null()), 'properties', ${path}), '')]`;
     expect(nested.outputs).toMatchObject({
       appName: {
         value:
-          "[if(variables('deployed'), format('{0}-web', parameters('prefix')), '')]",
+          "[if(variables('deployed'), format('{0}-web-{1}', parameters('prefix'), parameters('env')), '')]",
       },
       fqdn: { value: ofApp("'configuration', 'ingress', 'fqdn'") },
       verificationId: { value: ofApp("'customDomainVerificationId'") },
       staticIp: {
-        value: `[reference(resourceId('${environmentType}', format('{0}-env', parameters('prefix'))), '2024-03-01').staticIp]`,
+        value: `[reference(resourceId('${environmentType}', format('{0}-env-{1}', parameters('prefix'), parameters('env'))), '2024-03-01').staticIp]`,
       },
     });
   });
@@ -248,7 +248,7 @@ describe("F-03 web container app", () => {
 
 // The address the Google sign-in comes back to: the apex once bound, the app's own before.
 const appAddress =
-  "format('https://{0}-web.{1}', parameters('prefix'), reference(resourceId('Microsoft.App/managedEnvironments', format('{0}-env', parameters('prefix'))), '2024-03-01').defaultDomain)";
+  "format('https://{0}-web-{1}.{2}', parameters('prefix'), parameters('env'), reference(resourceId('Microsoft.App/managedEnvironments', format('{0}-env-{1}', parameters('prefix'), parameters('env'))), '2024-03-01').defaultDomain)";
 const siteUrl = `[if(equals(parameters('customDomains'), 'bound'), format('https://{0}', parameters('domain')), ${appAddress})]`;
 
 describe("F-08 admin sign-in settings", () => {

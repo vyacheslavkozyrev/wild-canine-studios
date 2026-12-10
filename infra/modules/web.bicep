@@ -7,6 +7,9 @@ param location string
 @description('Prefix of every resource name.')
 param prefix string
 
+@description('Environment abbreviation in every resource name: dev or prod.')
+param env string
+
 @description('Name of the Log Analytics workspace that receives the environment logs.')
 param workspaceName string
 
@@ -64,7 +67,7 @@ var deployed = !empty(webImage)
 // is bound, before that the app's own address, the only one with a valid certificate.
 var siteUrl = customDomains == 'bound'
   ? 'https://${domain}'
-  : 'https://${prefix}-web.${environment.properties.defaultDomain}'
+  : 'https://${prefix}-web-${env}.${environment.properties.defaultDomain}'
 var hosts = [
   { name: domain, validation: 'HTTP', cert: 'apex' }
   { name: 'www.${domain}', validation: 'CNAME', cert: 'www' }
@@ -75,7 +78,7 @@ resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' existin
 }
 
 resource environment 'Microsoft.App/managedEnvironments@2024-03-01' = {
-  name: '${prefix}-env'
+  name: '${prefix}-env-${env}'
   location: location
   properties: {
     appLogsConfiguration: {
@@ -92,7 +95,7 @@ resource environment 'Microsoft.App/managedEnvironments@2024-03-01' = {
 resource certificates 'Microsoft.App/managedEnvironments/managedCertificates@2024-03-01' = [
   for host in hosts: if (deployed && customDomains == 'bound') {
     parent: environment
-    name: '${prefix}-cert-${host.cert}'
+    name: '${prefix}-cert-${host.cert}-${env}'
     location: location
     properties: {
       subjectName: host.name
@@ -102,7 +105,7 @@ resource certificates 'Microsoft.App/managedEnvironments/managedCertificates@202
 ]
 
 resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployed) {
-  name: '${prefix}-web'
+  name: '${prefix}-web-${env}'
   location: location
   identity: {
     type: 'UserAssigned'

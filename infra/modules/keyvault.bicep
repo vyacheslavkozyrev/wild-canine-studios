@@ -7,6 +7,9 @@ param location string
 @description('Prefix of every resource name.')
 param prefix string
 
+@description('Environment abbreviation in every resource name: dev or prod.')
+param env string
+
 @description('Principal ids of the identities that read secrets (web and jobs).')
 param readerPrincipalIds string[]
 
@@ -15,7 +18,7 @@ var secretsUserRoleId = '4633458b-17de-408a-b874-0445c86b69e6'
 
 resource vault 'Microsoft.KeyVault/vaults@2023-07-01' = {
   // Vault names are global: a suffix from the resource group keeps them unique.
-  name: take('${prefix}-kv-${uniqueString(resourceGroup().id)}', 24)
+  name: take('${prefix}-kv-${env}-${uniqueString(resourceGroup().id)}', 24)
   location: location
   properties: {
     tenantId: subscription().tenantId

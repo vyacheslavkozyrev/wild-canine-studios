@@ -7,6 +7,9 @@
 @description('Prefix of every resource name.')
 param prefix string
 
+@description('Environment abbreviation in every resource name: dev or prod.')
+param env string
+
 @description('Apex domain the email is sent from.')
 param domain string
 
@@ -22,7 +25,7 @@ var dataLocation = 'United States'
 
 resource emailService 'Microsoft.Communication/emailServices@2023-04-01' = {
   // 1–63 letters, digits and hyphens.
-  name: '${prefix}-email-${uniqueString(resourceGroup().id)}'
+  name: '${prefix}-email-${env}-${uniqueString(resourceGroup().id)}'
   location: 'global'
   properties: {
     dataLocation: dataLocation
@@ -48,7 +51,7 @@ resource emailService 'Microsoft.Communication/emailServices@2023-04-01' = {
 
 resource communication 'Microsoft.Communication/communicationServices@2023-04-01' = {
   // Globally unique host name: 1–63 letters, digits and hyphens.
-  name: '${prefix}-acs-${uniqueString(resourceGroup().id)}'
+  name: '${prefix}-acs-${env}-${uniqueString(resourceGroup().id)}'
   location: 'global'
   properties: {
     dataLocation: dataLocation

@@ -2,7 +2,9 @@
 
 Everything runs in one resource group, deployed from `infra/main.bicep` with the values in `infra/main.bicepparam`. The first deployment is done by hand, once. After that every push to `main` deploys, and a person promotes the new version to the live site. Background: `spec/documents/architecture.md` §5 and `spec/specifications/F-03-azure-infrastructure/`.
 
-In the commands below, `<rg>` is the resource group name, `<vault>` the Key Vault name and `<owner>/<repo>` the GitHub repository.
+Every resource is named `wcs-<type>-<env>`, where `<env>` is `dev` or `prod` (the `env` parameter of `main.bicep`, set in the environment's parameter file); this environment is `dev` and its resource group is `wcs-rg-dev`. Names that cannot hold hyphens (container registry, storage accounts) are `wcs<type><env><hash>`, for example `wcsacrdev<hash>`; the Key Vault, Cosmos DB and email names also end with a hash of the group, so they stay unique. `infra/main.bicepparam` holds the `dev` values; `prod` gets its own parameter file when it is deployed.
+
+In the commands below, `<rg>` is the resource group name (`wcs-rg-dev`), `<vault>` the Key Vault name and `<owner>/<repo>` the GitHub repository.
 
 ## Prerequisites
 
@@ -21,7 +23,7 @@ The templates need things done in this order. A resource that is missing a step 
    `az group create -n <rg> -l northcentralus`
 2. **Deploy the base, with no web image.**
    `az deployment group create -g <rg> -n main -f infra/main.bicep -p infra/main.bicepparam`
-   With `webImage` empty, the template skips the `web` container app and its certificates. It creates everything else: the logs workspace, the identities, Key Vault, the registry, storage, Cosmos DB, email, the Container Apps environment, the `jobs` Functions app and the budget.
+   With `webImage` empty, the template skips the `web` container app and its certificates. It creates everything else: the logs workspace, the identities, Key Vault, the registry, storage, Cosmos DB, email, the Container Apps environment and the `jobs` Functions app. Budgets are not part of the templates: the owner keeps them at subscription scope.
    If Cosmos DB fails because the free tier has no capacity, delete the group and start again from step 1 with a **new** group name in Central US (`az group create -n <new rg> -l centralus`), and set `param location = 'centralus'` in `main.bicepparam` (commit that change).
 3. **Let yourself write secrets.** The vault uses role-based access, so even an Owner cannot write secrets until they have this role:
    ```
@@ -130,15 +132,15 @@ GitHub Actions signs in to Azure with OpenID Connect (OIDC). No client secret is
 
 1. Create an identity for GitHub. The commands below use a user-assigned identity; an app registration works the same way. Then add a federated credential for the `main` branch. That one subject covers the Deploy workflow and the Promote workflow, because Promote is started by hand from `main`.
    ```
-   az identity create -g <rg> -n wcs-github
-   az identity federated-credential create -g <rg> --identity-name wcs-github -n main \
+   az identity create -g <rg> -n wcs-id-github-dev
+   az identity federated-credential create -g <rg> --identity-name wcs-id-github-dev -n main \
      --issuer https://token.actions.githubusercontent.com \
      --subject repo:<owner>/<repo>:ref:refs/heads/main \
      --audiences api://AzureADTokenExchange
    ```
 2. Give the identity two roles on the resource group: **Contributor** and **Role Based Access Control Administrator**. The second is needed because the templates create role assignments.
    ```
-   principal=$(az identity show -g <rg> -n wcs-github --query principalId -o tsv)
+   principal=$(az identity show -g <rg> -n wcs-id-github-dev --query principalId -o tsv)
    for role in "Contributor" "Role Based Access Control Administrator"; do
      az role assignment create --assignee-object-id "$principal" --assignee-principal-type ServicePrincipal \
        --role "$role" --scope "$(az group show -n <rg> --query id -o tsv)"
@@ -149,7 +151,7 @@ GitHub Actions signs in to Azure with OpenID Connect (OIDC). No client secret is
 
 | Variable | Value |
 | --- | --- |
-| `AZURE_CLIENT_ID` | `az identity show -g <rg> -n wcs-github --query clientId -o tsv` |
+| `AZURE_CLIENT_ID` | `az identity show -g <rg> -n wcs-id-github-dev --query clientId -o tsv` |
 | `AZURE_TENANT_ID` | `az account show --query tenantId -o tsv` |
 | `AZURE_SUBSCRIPTION_ID` | `az account show --query id -o tsv` |
 | `AZURE_RESOURCE_GROUP` | `<rg>` |
@@ -217,6 +219,5 @@ The estimate in `architecture.md` §5 (Cost estimate) is **about $16–26 a mont
 | Log Analytics | $0 |
 | Communication Services Email, Key Vault | under $1 |
 
-- **Budget alert.** There is a $50 monthly budget on the resource group. It emails `alertEmail` (the studio inbox) at 80% and 100% of actual spend, and at 100% of forecast spend. Its start date is `budgetStartDate` in `main.bicepparam`. That date is fixed: Azure does not let an existing budget change its start date, so do not edit it.
 - **Staging revision.** A staging revision that is not promoted keeps a second replica running. It adds about **$0.14 a day** until you promote it.
 - **Logs.** The Log Analytics workspace has a daily cap of **0.15 GB**, which keeps it inside the 5 GB a month free allowance, and keeps logs for 30 days. Once the cap is reached, logging stops until the next day.

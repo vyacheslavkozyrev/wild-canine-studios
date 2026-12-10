@@ -6,7 +6,7 @@ set -euo pipefail
 
 group="${1:?usage: promote.sh <resource-group>}"
 
-app=$(az containerapp list -g "$group" --query "[?ends_with(name, '-web')].name | [0]" -o tsv)
+app=$(az containerapp list -g "$group" --query "[?starts_with(name, 'wcs-web-')].name | [0]" -o tsv)
 if [[ -z "$app" ]]; then
   echo "No web container app in $group: nothing to promote." >&2
   exit 1

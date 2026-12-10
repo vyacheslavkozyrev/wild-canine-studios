@@ -55,9 +55,9 @@ const identityId = "[parameters('identityId')]";
 const identityOutput = (name: string) =>
   `[reference(resourceId('Microsoft.Resources/deployments', 'identities'), '2025-04-01').outputs.${name}.value]`;
 const accountName =
-  "take(format('{0}fn{1}', parameters('prefix'), uniqueString(resourceGroup().id)), 24)";
+  "take(format('{0}fn{1}{2}', parameters('prefix'), parameters('env'), uniqueString(resourceGroup().id)), 24)";
 const accountId = `resourceId('${accountType}', ${accountName})`;
-const insightsId = `resourceId('${insightsType}', format('{0}-appi-jobs', parameters('prefix')))`;
+const insightsId = `resourceId('${insightsType}', format('{0}-appi-jobs-{1}', parameters('prefix'), parameters('env')))`;
 
 const withRole = (variable: string) =>
   assignments.filter((each) =>
@@ -73,7 +73,7 @@ describe("F-03 Functions app for jobs", () => {
     });
     expect(app["kind"]).toBe("functionapp,linux");
     expect(site.serverFarmId).toBe(
-      "[resourceId('Microsoft.Web/serverfarms', format('{0}-plan-jobs', parameters('prefix')))]",
+      "[resourceId('Microsoft.Web/serverfarms', format('{0}-plan-jobs-{1}', parameters('prefix'), parameters('env')))]",
     );
     expect(site.functionAppConfig).toMatchObject({
       runtime: { name: "node", version: "24" },
@@ -188,11 +188,11 @@ describe("F-03 Functions app for jobs", () => {
       policies.map((each) => [each.name, each.properties?.["allow"]]),
     ).toEqual([
       [
-        "[format('{0}/{1}', format('{0}-jobs', parameters('prefix')), 'scm')]",
+        "[format('{0}/{1}', format('{0}-jobs-{1}', parameters('prefix'), parameters('env')), 'scm')]",
         false,
       ],
       [
-        "[format('{0}/{1}', format('{0}-jobs', parameters('prefix')), 'ftp')]",
+        "[format('{0}/{1}', format('{0}-jobs-{1}', parameters('prefix'), parameters('env')), 'ftp')]",
         false,
       ],
     ]);
@@ -200,9 +200,9 @@ describe("F-03 Functions app for jobs", () => {
 
   it("F-03 AC-020 new resource names follow the prefix; main.bicep outputs them", () => {
     expect([insights, plan, app, account].map((each) => each.name)).toEqual([
-      "[format('{0}-appi-jobs', parameters('prefix'))]",
-      "[format('{0}-plan-jobs', parameters('prefix'))]",
-      "[format('{0}-jobs', parameters('prefix'))]",
+      "[format('{0}-appi-jobs-{1}', parameters('prefix'), parameters('env'))]",
+      "[format('{0}-plan-jobs-{1}', parameters('prefix'), parameters('env'))]",
+      "[format('{0}-jobs-{1}', parameters('prefix'), parameters('env'))]",
       `[${accountName}]`,
     ]);
     const outputs = template["outputs"] as Record<string, { value?: unknown }>;

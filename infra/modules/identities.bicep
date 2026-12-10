@@ -7,13 +7,16 @@ param location string
 @description('Prefix of every resource name.')
 param prefix string
 
+@description('Environment abbreviation in every resource name: dev or prod.')
+param env string
+
 resource web 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
-  name: '${prefix}-id-web'
+  name: '${prefix}-id-web-${env}'
   location: location
 }
 
 resource jobs 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
-  name: '${prefix}-id-jobs'
+  name: '${prefix}-id-jobs-${env}'
   location: location
 }
 

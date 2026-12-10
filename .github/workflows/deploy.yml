@@ -61,7 +61,7 @@ jobs:
           # Keep the 10 newest web tags and the tag of every active revision; delete the rest.
           set -o pipefail
           registry=$(az acr list -g "$RESOURCE_GROUP" --query "[0].name" -o tsv)
-          app=$(az containerapp list -g "$RESOURCE_GROUP" --query "[?ends_with(name, '-web')].name | [0]" -o tsv)
+          app=$(az containerapp list -g "$RESOURCE_GROUP" --query "[?starts_with(name, 'wcs-web-')].name | [0]" -o tsv)
           active=""
           if [[ -n "$app" ]]; then
             active=$(az containerapp revision list -n "$app" -g "$RESOURCE_GROUP" \

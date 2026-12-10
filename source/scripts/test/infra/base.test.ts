@@ -15,6 +15,7 @@ const { template, lint, parameters } = compile();
 
 const fromLocation = "[parameters('location')]";
 const fromPrefix = "[parameters('prefix')]";
+const fromEnv = "[parameters('env')]";
 // Communication Services resources exist only in the 'global' location (their data
 // location is set apart); every other resource takes the location parameter.
 const globalTypes = new Set([
@@ -22,9 +23,7 @@ const globalTypes = new Set([
   "Microsoft.Communication/emailServices/domains",
   "Microsoft.Communication/communicationServices",
 ]);
-// Cost budgets have no location at all: their module takes none.
-const budgetType = "Microsoft.Consumption/budgets";
-const noLocationModules = new Set(["email", "budget"]);
+const noLocationModules = new Set(["email"]);
 
 // Values that look like a secret: keys, tokens, connection strings, private keys.
 // Built from parts so this file is not itself flagged by a secret scanner.
@@ -57,7 +56,7 @@ describe("F-03 infrastructure base", () => {
     expect(template.parameters?.["prefix"]?.type).toBe("string");
   });
 
-  it("F-03 AC-010 every module receives the location and prefix of main.bicep", () => {
+  it("F-03 AC-010 every module receives the location, prefix and env of main.bicep", () => {
     const all = modules(template);
     expect(all.map((module) => module.name)).toEqual(
       expect.arrayContaining(["identities", "monitoring"]),
@@ -67,12 +66,13 @@ describe("F-03 infrastructure base", () => {
         string,
         { value?: unknown }
       >;
-      // The email (global) and budget (no location) modules take no location.
+      // The email module (global) takes no location.
       const location = noLocationModules.has(module.name)
         ? undefined
         : fromLocation;
       expect(passed["location"]?.value, module.name).toBe(location);
       expect(passed["prefix"]?.value, module.name).toBe(fromPrefix);
+      expect(passed["env"]?.value, module.name).toBe(fromEnv);
     }
   });
 
@@ -80,10 +80,7 @@ describe("F-03 infrastructure base", () => {
     const all = resources(template);
     expect(all.length).toBeGreaterThanOrEqual(3);
     for (const resource of all) {
-      if (resource.type === budgetType) {
-        expect(resource, resource.type).not.toHaveProperty("location");
-        expect(resource.name, resource.type).toContain("parameters('prefix')");
-      } else if ("location" in resource) {
+      if ("location" in resource) {
         const location = globalTypes.has(resource.type)
           ? "global"
           : fromLocation;
@@ -99,8 +96,8 @@ describe("F-03 infrastructure base", () => {
       "Microsoft.ManagedIdentity/userAssignedIdentities",
     );
     expect(identities.map((identity) => identity.name).sort()).toEqual([
-      "[format('{0}-id-jobs', parameters('prefix'))]",
-      "[format('{0}-id-web', parameters('prefix'))]",
+      "[format('{0}-id-jobs-{1}', parameters('prefix'), parameters('env'))]",
+      "[format('{0}-id-web-{1}', parameters('prefix'), parameters('env'))]",
     ]);
     expect(identities.every((i) => i.location === fromLocation)).toBe(true);
   });
@@ -152,13 +149,12 @@ describe("F-03 infrastructure base", () => {
     expect(secretsIn(text)).toEqual([]);
   });
 
-  it("F-03 AC-011 the parameter file holds only names, the region, the domain, the alert email, the budget start, identifiers and the two DNS switches; F-08 AC-046 no admin account", () => {
+  it("F-03 AC-011 the parameter file holds only names, the region, the domain, identifiers and the two DNS switches; F-08 AC-046 no admin account", () => {
     const shapes: Record<string, RegExp> = {
       location: /^[a-z0-9]+$/,
       prefix: /^[a-z][a-z0-9]{2,11}$/,
+      env: /^(dev|prod)$/,
       domain: /^[a-z0-9-]+(\.[a-z0-9-]+)+$/,
-      alertEmail: /^[^@\s]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/,
-      budgetStartDate: /^20\d\d-(0[1-9]|1[0-2])-01$/,
       customDomains: /^(off|added|bound)$/,
       linkEmailDomain: /^(true|false)$/,
       // F-08 AC-046: the Google client id, empty until the owner sets it. The admin account

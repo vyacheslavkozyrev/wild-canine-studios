@@ -7,7 +7,7 @@ group="${1:?usage: deploy-web.sh <resource-group> <image>}"
 image="${2:?usage: deploy-web.sh <resource-group> <image>}"
 infra="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-app=$(az containerapp list -g "$group" --query "[?ends_with(name, '-web')].name | [0]" -o tsv)
+app=$(az containerapp list -g "$group" --query "[?starts_with(name, 'wcs-web-')].name | [0]" -o tsv)
 live=""
 live_image="$image"
 if [[ -n "$app" ]]; then

@@ -8,6 +8,9 @@ param location string
 @description('Prefix of every resource name.')
 param prefix string
 
+@description('Environment abbreviation in every resource name: dev or prod.')
+param env string
+
 @description('Principal ids of the identities that read and write data (web and jobs).')
 param dataPrincipalIds string[]
 
@@ -28,7 +31,7 @@ var dataContributorRoleId = '00000000-0000-0000-0000-000000000002'
 
 resource account 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' = {
   // Account names are global, 3–44 lowercase letters, digits and hyphens.
-  name: take('${prefix}-cosmos-${uniqueString(resourceGroup().id)}', 44)
+  name: take('${prefix}-cosmos-${env}-${uniqueString(resourceGroup().id)}', 44)
   location: location
   kind: 'GlobalDocumentDB'
   properties: {

@@ -26,8 +26,8 @@ const sender = one(senderType);
 const communication = one(communicationType);
 
 const unique = "uniqueString(resourceGroup().id)";
-const serviceName = `format('{0}-email-{1}', parameters('prefix'), ${unique})`;
-const communicationName = `format('{0}-acs-{1}', parameters('prefix'), ${unique})`;
+const serviceName = `format('{0}-email-{1}-{2}', parameters('prefix'), parameters('env'), ${unique})`;
+const communicationName = `format('{0}-acs-{1}-{2}', parameters('prefix'), parameters('env'), ${unique})`;
 const domainId = `resourceId('${domainType}', ${serviceName}, parameters('domain'))`;
 
 // Communication Services and Email Communication Service names: 1–63 letters, digits
@@ -110,8 +110,8 @@ describe("F-03 email", () => {
     expect(communication?.name).toBe(`[${communicationName}]`);
     for (const prefix of prefixes) {
       for (const name of [
-        `${prefix}-email-${sampleUnique}`,
-        `${prefix}-acs-${sampleUnique}`,
+        `${prefix}-email-prod-${sampleUnique}`,
+        `${prefix}-acs-prod-${sampleUnique}`,
       ]) {
         expect(name, name).toMatch(nameRule);
       }

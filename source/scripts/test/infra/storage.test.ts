@@ -112,10 +112,10 @@ describe("F-03 Storage", () => {
 
   it("F-03 AC-024 the account name is valid for Azure for every allowed prefix", () => {
     expect(account?.name).toBe(
-      "[take(format('{0}st{1}', parameters('prefix'), uniqueString(resourceGroup().id)), 24)]",
+      "[take(format('{0}st{1}{2}', parameters('prefix'), parameters('env'), uniqueString(resourceGroup().id)), 24)]",
     );
     for (const prefix of prefixes) {
-      const name = `${prefix}st${sampleUnique}`.slice(0, 24);
+      const name = `${prefix}stprod${sampleUnique}`.slice(0, 24);
       expect(name, name).toMatch(accountNameRule);
     }
   });
