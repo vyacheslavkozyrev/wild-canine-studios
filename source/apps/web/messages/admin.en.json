@@ -65,7 +65,7 @@
       "viewSite": "View site"
     },
     "Content": {
-      "intro": "What the public site says, in English and Spanish.",
+      "intro": "What the public site and the emails say, in English and Spanish.",
       "breadcrumb": "Breadcrumb",
       "studio": {
         "title": "Studio settings",
@@ -81,6 +81,26 @@
         "title": "Policies",
         "description": "Versions of the eight policies: drafts and publishing",
         "note": "{count, plural, =0 {None under legal review} other {# under legal review}}"
+      },
+      "emails": {
+        "title": "Emails",
+        "description": "Subject and text of the {count} emails the site sends",
+        "note": "{count} emails"
+      }
+    },
+    "Emails": {
+      "lead": "Every email the site sends. Pick one to read it, reword it and send yourself a test.",
+      "toClients": "To clients",
+      "toStudio": "To the studio",
+      "unavailable": "Couldn't load the emails. Please try again.",
+      "columns": {
+        "message": "Message",
+        "sentWhen": "Sent when",
+        "languages": "Languages"
+      },
+      "languages": {
+        "en": "EN",
+        "es": "ES"
       }
     },
     "Studio": {

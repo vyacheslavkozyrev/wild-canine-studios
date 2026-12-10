@@ -78,7 +78,7 @@ const answer = (body: unknown, status = 200) =>
   Promise.resolve(Response.json(body, { status }));
 
 describe("F-08 AC-025 the Content section", () => {
-  it("F-08 AC-025 lists its three parts, each a whole-row link", async () => {
+  it("F-08 AC-025 lists its four parts, each a whole-row link", async () => {
     await renderInAdmin(ContentPage());
     screen.getByRole("heading", { level: 1, name: texts.Sections.content });
     const parts = [...screen.getByRole("list").querySelectorAll("a")];
@@ -91,6 +91,7 @@ describe("F-08 AC-025 the Content section", () => {
       "Studio settings /admin/content/studio",
       "Page texts /admin/content/pages",
       "Policies /admin/content/policies",
+      "Emails /admin/content/emails",
     ]);
   });
 
@@ -107,6 +108,7 @@ describe("F-08 AC-025 the Content section", () => {
       "Studio settings: Changed Dec 5, 2026",
       "Page texts: 6 texts",
       "Policies: 8 under legal review",
+      "Emails: 15 emails",
     ]);
   });
 
@@ -144,6 +146,7 @@ describe("F-08 AC-025 the Content section", () => {
       "Studio settings: Changed Dec 6, 2026",
       "Page texts: 6 texts",
       "Policies: 7 under legal review",
+      "Emails: 15 emails",
     ]);
   });
 

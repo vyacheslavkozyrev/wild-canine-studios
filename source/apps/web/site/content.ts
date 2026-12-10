@@ -5,6 +5,7 @@ import {
   createAdminContentReader,
   createAdminPortfolioImageReader,
   createContentReader,
+  createEmailTemplateReader,
   createPortfolioImageReader,
   createPortfolioImageStore,
   pageTag,
@@ -336,3 +337,11 @@ export async function adminPortfolioImage(
     version,
   );
 }
+
+/** Every email template, in the order of the message catalog, read fresh for
+ * the admin (F-09 AC-026); an unreadable store throws a `ContentReadError`,
+ * never a partial list (AC-030). */
+export const storedEmailTemplates = () =>
+  valueOf(
+    createEmailTemplateReader(contentRepositories()).readEmailTemplates(),
+  );

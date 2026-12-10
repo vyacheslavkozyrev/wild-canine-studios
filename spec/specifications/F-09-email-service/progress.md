@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 32 criteria (30 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user: 9 screens; test sends the saved text, reload is the retry |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |  | 14 of 18 tasks committed |
+| Build    | 🔄 In Progress |  | 15 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -41,6 +41,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T012 | sendEmail: typed result, one retry, attachments, address check, logging proof | 2 suggestions fixed | 191 files, 5421 passed |
 | T013 | previewEmail and sendTestEmail admin helpers | 1 suggestion fixed | 192 files, 5434 passed |
 | T014 | Admin routes: save, preview, test send | 0 findings | 193 files, 5454 passed |
+| T015 | Emails row on Content and the Emails list page | 1 suggestion fixed | 194 files, 5462 passed |
 
 ---
 
