@@ -44,7 +44,8 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T015 | Emails row on Content and the Emails list page | 1 suggestion fixed | 194 files, 5462 passed |
 | T016 | The email editor: placeholders, two languages, save, refusals in words | 1 suggestion fixed | 195 files, 5494 passed |
 | T017 | Preview in a sandboxed iframe and test send in the editor; phone action layout | 1 suggestion fixed | 196 files, 5508 passed |
-| T018 | Runbook, setup note and the manual checklist | 3 suggestions fixed | 196 files, 5508 passed |
+| T018 | Runbook, setup note and the manual checklist | 3 suggestions fixed | 196 files, 5508 passed (after the fix below) |
+| T018 fix | The runbook section-order test expects the new "Email sending" section; T018 was committed while that test failed (the check's exit code was hidden by a pipe), fixed here | — | 196 files, 5508 passed |
 
 ---
 

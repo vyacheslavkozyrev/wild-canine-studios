@@ -45,13 +45,14 @@ const guid =
   /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i;
 
 describe("F-03 infrastructure runbook", () => {
-  it("F-03 AC-047 F-08 AC-047 has the sections in order, Admin sign-in after GitHub setup", () => {
+  it("F-03 AC-047 F-08 AC-047 F-09 AC-032 has the sections in order, Email sending after Secrets, Admin sign-in after GitHub setup", () => {
     const sections = [...readme.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
     expect(sections).toEqual([
       "Prerequisites",
       "First deployment",
       "DNS records",
       "Secrets",
+      "Email sending",
       "GitHub setup",
       "Admin sign-in",
       "Deploy and promote",
