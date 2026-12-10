@@ -33,6 +33,8 @@ export interface SendEmailInput {
   readonly to?: string;
   readonly data: Readonly<Record<string, string>>;
   readonly attachments?: readonly EmailAttachment[];
+  /** A test send (F-09 AC-024): to the studio's email, `[Test] ` before the subject. */
+  readonly test?: boolean;
 }
 
 /** The clock port: the wait before the one retry. */
@@ -124,7 +126,11 @@ export function createEmailService(deps: EmailServiceDeps) {
     ) {
       return { ok: false, reason: "attachment_not_allowed" };
     }
-    if (definition.recipient === "client" && !isAddress(input.to)) {
+    if (
+      definition.recipient === "client" &&
+      input.test !== true &&
+      !isAddress(input.to)
+    ) {
       return { ok: false, reason: "invalid_data" };
     }
 
@@ -171,12 +177,17 @@ export function createEmailService(deps: EmailServiceDeps) {
 
     const studioEmail = studio.value.email;
     const to =
-      definition.recipient === "studio" ? studioEmail : (input.to ?? "");
+      definition.recipient === "studio" || input.test === true
+        ? studioEmail
+        : (input.to ?? "");
     return deliver(sender, {
       from: studioEmail,
       replyTo: studioEmail,
       to,
-      subject: rendered.value.subject,
+      subject:
+        input.test === true
+          ? `[Test] ${rendered.value.subject}`
+          : rendered.value.subject,
       html: rendered.value.html,
       text: rendered.value.text,
       attachments,
