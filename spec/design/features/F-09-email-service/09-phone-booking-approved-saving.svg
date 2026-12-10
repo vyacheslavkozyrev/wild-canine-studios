@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="1880" viewBox="0 0 390 1880" role="img" aria-labelledby="t d">
+<title id="t">F-09 09 Phone 390: Booking approved, saving</title>
+<desc id="d">The editor on a phone: languages stacked, actions full width, Saving… disabled.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="390" height="1880" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="64" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" xlink:href="#mark" x="18" y="12" width="40" height="40"/>
+<text x="68" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="196" y="21" width="60" height="22" rx="11" fill="#EFE3D2"/>
+<text x="226" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="middle">Admin</text>
+<rect x="296" y="10" width="76" height="44" rx="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="334" y="37.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Menu</text>
+<text x="18" y="100" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#5E4D40" text-anchor="start">Content  ›  Emails</text>
+<text x="18" y="140" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" fill="#2B2118" text-anchor="start">Booking approved</text>
+<text x="18" y="168" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Sent to the client when you approve a request.</text>
+<rect x="18" y="190" width="354" height="214" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="34" y="218" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#2B2118" text-anchor="start">Placeholders you can use</text>
+<rect x="34" y="232" width="178" height="30" rx="15" fill="#EFE3D2"/>
+<text x="44" y="252" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{clientName}</text>
+<text x="148" y="252" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#A4471F" text-anchor="start">required</text>
+<rect x="220" y="232" width="124" height="30" rx="15" fill="#EFE3D2"/>
+<text x="230" y="252" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{serviceName}</text>
+<rect x="34" y="270" width="124" height="30" rx="15" fill="#EFE3D2"/>
+<text x="44" y="290" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{sessionDate}</text>
+<rect x="166" y="270" width="140" height="30" rx="15" fill="#EFE3D2"/>
+<text x="176" y="290" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{depositAmount}</text>
+<rect x="34" y="308" width="186" height="30" rx="15" fill="#EFE3D2"/>
+<text x="44" y="328" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{paymentLink}</text>
+<text x="156" y="328" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#A4471F" text-anchor="start">required</text>
+<rect x="34" y="346" width="156" height="30" rx="15" fill="#EFE3D2"/>
+<text x="44" y="366" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{paymentDeadline}</text>
+<text x="34" y="396" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">Also: {studioName} {studioEmail} {siteUrl} …</text>
+<g transform="translate(0,46)">
+<text x="18" y="390" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">English</text>
+<text x="18" y="424" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Subject</text>
+<rect x="18" y="434" width="354" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="461.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Your {serviceName} is approved</text>
+<text x="18" y="502" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Text</text>
+<text x="372" y="502" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Markdown</text>
+<rect x="18" y="512" width="354" height="330" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="538" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">Hi {clientName},</text>
+<text x="32" y="582" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">Good news: your {serviceName}</text>
+<text x="32" y="604" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">is approved for {sessionDate}. To</text>
+<text x="32" y="626" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">confirm it, please pay the</text>
+<text x="32" y="648" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{depositAmount} deposit here:</text>
+<text x="32" y="692" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">[Pay the deposit]({paymentLink})</text>
+<text x="32" y="736" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">The link works until</text>
+<text x="32" y="758" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{paymentDeadline}.</text>
+<text x="32" y="802" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{ownerFirstName}</text>
+<text x="18" y="882" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Spanish</text>
+<text x="18" y="916" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Subject</text>
+<rect x="18" y="926" width="354" height="44" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="953.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Su sesión {serviceName} está aprobada</text>
+<text x="18" y="994" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Text</text>
+<text x="372" y="994" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="end">Markdown</text>
+<rect x="18" y="1004" width="354" height="330" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="1030" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">Hola {clientName}:</text>
+<text x="32" y="1074" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">Buenas noticias: su sesión</text>
+<text x="32" y="1096" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{serviceName} está aprobada para</text>
+<text x="32" y="1118" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">el {sessionDate}. Para confirmarla,</text>
+<text x="32" y="1140" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">pague el depósito de</text>
+<text x="32" y="1162" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{depositAmount} aquí:</text>
+<text x="32" y="1206" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">[Pagar el depósito]({paymentLink})</text>
+<text x="32" y="1250" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">El enlace funciona hasta el</text>
+<text x="32" y="1272" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{paymentDeadline}.</text>
+<text x="32" y="1316" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">{ownerFirstName}</text>
+<line x1="18" y1="1374.5" x2="372" y2="1374.5" stroke="#E2D4C1"/>
+<rect x="18" y="1398" width="354" height="48" rx="24.0" fill="#EDE5DA"/>
+<text x="195.0" y="1427.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#5E4D40" text-anchor="middle">Saving…</text>
+<rect x="18" y="1458" width="354" height="48" rx="24.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="195.0" y="1487.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Preview</text>
+<rect x="18" y="1518" width="354" height="48" rx="24.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="195.0" y="1547.25" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Send a test to the studio inbox</text>
+<text x="18" y="1604" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">← Emails</text>
+<rect x="18" y="1644" width="354" height="166" rx="8" fill="none" stroke="#1D4ED8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="34" y="1666" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="start">Review notes (not part of the page)</text>
+<text x="34" y="1688" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">1. Languages stack; every field has a</text>
+<text x="34" y="1710" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">visible label (AC-031).</text>
+<text x="34" y="1732" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">2. Actions full width, 48 px high; Back</text>
+<text x="34" y="1754" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">follows them.</text>
+<text x="34" y="1776" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">3. 'Saving…' is disabled grey while the</text>
+<text x="34" y="1798" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8" text-anchor="start">save runs (AC-028).</text>
+</g>
+</svg>
