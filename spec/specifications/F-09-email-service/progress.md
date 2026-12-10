@@ -8,10 +8,12 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 32 criteria (30 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user: 9 screens; test sends the saved text, reload is the retry |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |  | 2 of 18 tasks committed |
+| Build    | 🔄 In Progress |  | 3 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
+
+**Decision (user, 2026-12-10):** the 400-line size guard is waived for every task of this feature. Reviews do not stop on size; a task is still kept to one purpose.
 
 ---
 
@@ -27,6 +29,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | ---- | ------- | ------ | ----- |
 | T001 | Architecture decisions: EmailTemplate document, email SDK and markdown-it in server, decision 38 | 0 findings | 177 files, 5117 passed |
 | T002 | Message catalog in core: 15 messages, placeholders, sample data | 0 findings | 178 files, 5136 passed |
+| T003 | Template schemas and the placeholder check in core | 1 suggestion fixed | 180 files, 5162 passed |
 
 ---
 

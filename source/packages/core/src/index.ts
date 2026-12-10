@@ -26,6 +26,7 @@ export * from "./content-documents";
 export * from "./policy-versions";
 export * from "./admin";
 export * from "./email-catalog";
+export * from "./email-documents";
 export * from "./catalog-documents";
 export * from "./catalog-admin";
 export * from "./portfolio";
