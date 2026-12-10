@@ -1,4 +1,5 @@
 import {
+  emailMessage,
   err,
   isPolicyVersionLabel,
   parseDollars,
@@ -13,6 +14,10 @@ import {
   createAdminContentReader,
   createContentChanges,
   createContentReader,
+  createEmailAdmin,
+  createEmailService,
+  createEmailTemplateChanges,
+  createEmailTemplateReader,
   createHolidayChanges,
   createPortfolioFilterChanges,
   createPortfolioChanges,
@@ -378,4 +383,65 @@ export function payoutBody(body: Readonly<Record<string, unknown>>) {
     ok: true as const,
     value: { date: body.date, amountCents: amount.value, note: body.note },
   };
+}
+
+/** The key of an email template as the path gives it, or `null` for a key
+ * outside the catalog: the route answers 404 before any read, write or send
+ * (F-09 AC-025). */
+export function knownEmailKey(key: string): string | null {
+  return emailMessage(key) === undefined ? null : key;
+}
+
+/** The answer for an email key outside the catalog (F-09 AC-025). */
+export const emailNotFound = (): Response =>
+  adminJson({ error: "not_found" }, 404);
+
+/** The save function of the email templates (F-09 AC-021, AC-025); a save is
+ * read at once by each send, so nothing is revalidated. */
+export function emailChanges() {
+  return createEmailTemplateChanges(contentRepositories());
+}
+
+/** The preview and test-send helpers over the stored templates and the
+ * studio's settings (F-09 AC-023, AC-024). */
+export function emailAdmin() {
+  const repositories = contentRepositories();
+  const allowLocalhost = process.env.NODE_ENV !== "production";
+  const content = createContentReader(repositories);
+  const service = createEmailService({
+    templates: createEmailTemplateReader(repositories),
+    content,
+    allowLocalhost,
+  });
+  return createEmailAdmin({ content, service, allowLocalhost });
+}
+
+type EmailOutcome =
+  | { readonly ok: true; readonly value: unknown }
+  | {
+      readonly ok: false;
+      readonly error:
+        | { readonly code: "not_found" }
+        | { readonly code: "unavailable" | "invalid_document" }
+        | {
+            readonly code: "invalid_input";
+            readonly errors: readonly unknown[];
+          };
+    };
+
+/**
+ * The answer to a save or a preview of an email template: 200 with the
+ * document; 404 `not_found`; 400 `invalid_input` with each field's path and
+ * code, never the text; 503 `unavailable` for a store that cannot be used
+ * (F-09 AC-025).
+ */
+export function emailResult(outcome: EmailOutcome): Response {
+  if (outcome.ok) return adminJson(outcome.value);
+  const { error } = outcome;
+  if (error.code === "not_found") return emailNotFound();
+  if (error.code === "invalid_input") {
+    return adminJson({ error: error.code, errors: error.errors }, 400);
+  }
+  console.error(`admin email error: ${error.code}`);
+  return adminJson({ error: "unavailable" }, 503);
 }
