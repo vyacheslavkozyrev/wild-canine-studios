@@ -2,11 +2,17 @@ import { randomUUID } from "node:crypto";
 import {
   buildRequestedBooking,
   err,
+  holdSlot,
   requestFingerprint,
   resolveReferralCode,
+  setSlotStatus,
   validateSessionRequest,
+  type BookingDocument,
   type DomainError,
+  type HolidayDateDocument,
 } from "@wcs/core";
+import type { Revalidate } from "../content/change";
+import { HOLIDAY_TAG } from "../content/tags";
 import type { Repositories } from "../repositories/types";
 import type { RequestGuard } from "./request-guard";
 
@@ -24,7 +30,9 @@ export interface SessionReceipt {
 export type RequestSessionError =
   | DomainError
   | { readonly code: "rate_limited" }
-  | { readonly code: "unavailable" };
+  | { readonly code: "unavailable" }
+  /** The chosen holiday slot is no longer free (F-14 AC-009, AC-031). */
+  | { readonly code: "slot_taken" };
 
 export type RequestSessionResult =
   | { readonly ok: true; readonly value: SessionReceipt }
@@ -37,6 +45,8 @@ export interface RequestSessionContext {
   readonly address: string;
   readonly now: Date;
   readonly newId?: () => string;
+  /** Refreshes the holiday pages after a slot is held or freed (AC-032). */
+  readonly revalidate?: Revalidate;
 }
 
 const unavailable: RequestSessionResult = {
@@ -73,10 +83,6 @@ export async function requestSession(
 
   const request = validateSessionRequest(fields, now);
   if (!request.ok) return request;
-  if (request.value.holidaySlot !== undefined) {
-    // F-14 T008 adds the holiday slot path with its hold.
-    return err("holiday_slot_not_allowed", ["holidaySlot"]);
-  }
 
   const duplicate = guard.findDuplicate(requestFingerprint(request.value));
   if (duplicate) return { ok: true, value: duplicate };
@@ -104,12 +110,103 @@ export async function requestSession(
     );
     if (!built.ok) return built;
 
-    const stored = await repositories.bookings.put(built.value);
-    if (!stored.ok) return unavailable;
+    const slot = built.value.holidaySlot;
+    let hold: HeldSlot | undefined;
+    if (slot) {
+      const held = await holdRequestedSlot(slot, context);
+      if (!held.ok) return held;
+      hold = held.value;
+    }
+
+    let stored;
+    try {
+      stored = await repositories.bookings.put(built.value);
+    } catch {
+      stored = undefined;
+    }
+    if (!stored?.ok) {
+      if (hold) await freeHeldSlot(hold, context);
+      return unavailable;
+    }
     const receipt = { bookingId: built.value.id };
     guard.rememberReceipt(built.value.fingerprint, receipt);
     return { ok: true, value: receipt };
   } catch {
     return unavailable;
+  }
+}
+
+interface HeldSlot {
+  readonly holidayDateId: string;
+  readonly startTime: string;
+}
+
+type HoldResult =
+  | { readonly ok: true; readonly value: HeldSlot }
+  | { readonly ok: false; readonly error: RequestSessionError };
+
+/** Refreshes the holiday pages; a failure here never fails the request. */
+async function refreshHolidays(context: RequestSessionContext): Promise<void> {
+  try {
+    await context.revalidate?.([HOLIDAY_TAG]);
+  } catch {
+    // The pages refresh on their own schedule; the slot change stands.
+  }
+}
+
+/**
+ * Holds the slot with a conditional write of its date (F-14 D5, AC-030,
+ * AC-031): a slot that is not free, or a date another request changed first,
+ * is `slot_taken`; a past, unpublished or unknown slot is refused.
+ */
+async function holdRequestedSlot(
+  slot: NonNullable<BookingDocument["holidaySlot"]>,
+  context: RequestSessionContext,
+): Promise<HoldResult> {
+  const { holidayDates } = context.repositories;
+  const found = await holidayDates.get(slot.holidayDateId);
+  if (!found.ok) return { ok: false, error: { code: "unavailable" } };
+  if (found.value === null) return err("not_found", ["holidaySlot"]);
+  const date: HolidayDateDocument = found.value;
+  const held = holdSlot(date, slot.startTime, context.now);
+  if (!held.ok) {
+    return held.error.code === "slot_not_free"
+      ? { ok: false, error: { code: "slot_taken" } }
+      : held;
+  }
+  const written = await holidayDates.putIfVersion(
+    { ...date, slots: held.value.slots },
+    date.version,
+  );
+  if (!written.ok) {
+    return {
+      ok: false,
+      error: {
+        code: written.error.code === "conflict" ? "slot_taken" : "unavailable",
+      },
+    };
+  }
+  await refreshHolidays(context);
+  return { ok: true, value: slot };
+}
+
+/** Frees a slot held for a booking that was not stored (AC-033). */
+async function freeHeldSlot(
+  slot: HeldSlot,
+  context: RequestSessionContext,
+): Promise<void> {
+  try {
+    const { holidayDates } = context.repositories;
+    const found = await holidayDates.get(slot.holidayDateId);
+    if (!found.ok || found.value === null) return;
+    const freed = setSlotStatus(found.value, slot.startTime, "free");
+    if (!freed.ok) return;
+    const written = await holidayDates.putIfVersion(
+      { ...found.value, slots: freed.value.slots },
+      found.value.version,
+    );
+    if (written.ok) await refreshHolidays(context);
+  } catch {
+    // The slot stays held until the request expires; nothing more to do here.
   }
 }

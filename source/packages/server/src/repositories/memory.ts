@@ -122,18 +122,28 @@ export function createMemoryHolidayDateRepository(): HolidayDateRepository {
   const collection = memoryCollection<HolidayDateDocument, string>(
     (a, b) => byId({ id: a.date }, { id: b.date }) || byId(a, b),
   );
+  // The check and the write run one at a time, as one conditional replace does.
+  let queue: Promise<unknown> = Promise.resolve();
   return {
     ...collection,
-    putIfVersion: async (document, expectedVersion) => {
-      const found = await collection.get(document.id);
-      if (!found.ok) return found;
-      if (found.value?.version !== expectedVersion) {
-        return {
-          ok: false,
-          error: { code: "conflict", documentType: "holidayDate" },
-        };
-      }
-      return collection.put({ ...document, version: expectedVersion + 1 });
+    putIfVersion: (document, expectedVersion) => {
+      const run = async () => {
+        const found = await collection.get(document.id);
+        if (!found.ok) return found;
+        if (found.value?.version !== expectedVersion) {
+          return {
+            ok: false as const,
+            error: {
+              code: "conflict" as const,
+              documentType: "holidayDate" as const,
+            },
+          };
+        }
+        return collection.put({ ...document, version: expectedVersion + 1 });
+      };
+      const result = queue.then(run);
+      queue = result.catch(() => undefined);
+      return result;
     },
   };
 }
