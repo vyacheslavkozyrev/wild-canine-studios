@@ -27,3 +27,4 @@ export * from "./email/sender-memory";
 export * from "./email/sender-acs";
 export * from "./email/send";
 export * from "./email/admin";
+export * from "./booking/request-guard";
