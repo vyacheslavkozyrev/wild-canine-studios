@@ -2,7 +2,7 @@
 
 One entry per `[device]` criterion in `stories.md`. Fill in the result line after each check.
 
-## [ ] AC-019 — Add, use, rename, remove and reorder a filter without a restart
+## [x] AC-019 — Add, use, rename, remove and reorder a filter without a restart
 
 **Setup** (`CLAUDE.md` Setup): Cosmos DB emulator running in Docker, `source/apps/web/.env.local` filled in (emulator and admin sign-in values, and `PORTFOLIO_IMAGE_DIR` as an absolute path), launch content and photos seeded (`npm run seed -w @wcs/server`; the seed creates the four launch filters, with the Spanish names it seeds: Perros, Mascotas con personas, and the seeded names of Holiday and Gotcha Day), web app running (`npm run dev -w @wcs/web`, http://localhost:3000).
 
@@ -19,4 +19,4 @@ One entry per `[device]` criterion in `stories.md`. Fill in the result line afte
 
 **Expected result:** the new filter appears on the photo form and the public row with no restart and no deploy, its link survives a rename, a used filter cannot be removed, a removed filter's link shows All, and the public row follows the order.
 
-**Result:**  Date:  Notes:
+**Result:** Pass  Date: 2026-12-09  Notes: confirmed by the user (local emulator re-seeded first: the filter list was missing from a database seeded before F-31)

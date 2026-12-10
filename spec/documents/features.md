@@ -31,7 +31,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 | F-21 | Gallery closing, restoring and retention | ⏳ Pending | F-20 |
 | F-22 | Reviews: invitation, submission, moderation by the policy, public reviews page | ⏳ Pending | F-09, F-20 |
 | F-23 | Admin dashboard: bookings, due dates, signatures, orders, payments, referral shares and reviews at a glance | ⏳ Pending | F-16, F-19, F-22 |
-| F-31 | Portfolio filters managed in the admin area | ⏳ Pending | F-10 |
+| F-31 | Portfolio filters managed in the admin area | ✅ Complete | F-10 |
 
 ## 2. Post MVP
 
