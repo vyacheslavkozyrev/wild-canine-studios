@@ -8,7 +8,6 @@ import {
   checkPortfolioOrder,
   checkUpload,
   detectImageType,
-  parseFilter,
   parseFilterChoice,
   placeNewPhoto,
   publishedPhotos,
@@ -133,18 +132,6 @@ describe("F-10 AC-003 public selection", () => {
   it("does not change its input", () => {
     publishedPhotos(photos);
     expect(ids(photos)).toEqual(["c", "a", "hidden", "b"]);
-  });
-
-  it.each([
-    ["dogs", "dogs"],
-    ["holiday", "holiday"],
-    ["all", "all"],
-    ["nope", "all"],
-    [undefined, "all"],
-    [null, "all"],
-    [["dogs"], "all"],
-  ])("parseFilter(%j) is %s", (value, expected) => {
-    expect(parseFilter(value)).toBe(expected);
   });
 });
 

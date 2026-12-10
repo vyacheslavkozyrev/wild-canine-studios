@@ -2,6 +2,7 @@ import {
   buildHolidayDate,
   PRICING_SETTINGS_ID,
   type PageTextId,
+  type PortfolioFilterItem,
   type PortfolioPhotoDocument,
   type PricingSettings,
   type Service,
@@ -63,8 +64,22 @@ export async function setCatalogContent(content: {
   readonly services?: readonly Service[];
   readonly pricing?: PricingSettings;
   readonly photos?: readonly PortfolioPhotoDocument[];
+  /** Gets the launch filter list and returns the list to store (F-31). */
+  readonly filters?: (
+    launch: readonly PortfolioFilterItem[],
+  ) => PortfolioFilterItem[];
 }): Promise<void> {
   const launch = await setLaunchContent();
+  if (content.filters !== undefined) {
+    const list = await launch.portfolioFilters.get();
+    if (!list.ok || list.value === null) {
+      throw new Error("the launch content has the filter list");
+    }
+    await launch.portfolioFilters.put({
+      ...list.value,
+      filters: content.filters(list.value.filters),
+    });
+  }
   const services = createMemoryServiceRepository();
   const portfolioPhotos = createMemoryPortfolioPhotoRepository();
   for (const service of content.services ?? []) {

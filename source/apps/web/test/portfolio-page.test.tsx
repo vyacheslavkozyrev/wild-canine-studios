@@ -1,5 +1,5 @@
 import { cleanup, within } from "@testing-library/react";
-import type { PortfolioPhotoDocument } from "@wcs/core";
+import type { PortfolioFilterItem, PortfolioPhotoDocument } from "@wcs/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import PortfolioPage, {
   generateMetadata,
@@ -52,8 +52,12 @@ async function render(
   locale: Locale,
   filter?: string | string[],
   content: readonly PortfolioPhotoDocument[] = photos,
+  filters?: (launch: readonly PortfolioFilterItem[]) => PortfolioFilterItem[],
 ) {
-  await setCatalogContent({ photos: content });
+  await setCatalogContent({
+    photos: content,
+    ...(filters !== undefined && { filters }),
+  });
   return renderInLocale(
     locale,
     await PortfolioPage({
@@ -201,6 +205,150 @@ describe("F-10 the Portfolio page", () => {
         searchParams: Promise.resolve({}),
       }),
     ).rejects.toThrow(ContentReadError);
+  });
+
+  it.each(locales)(
+    "F-31 AC-015 the row is All and the stored names in %s, in the stored order",
+    async (locale) => {
+      const repositories = await setLaunchContent();
+      const list = await repositories.portfolioFilters.get();
+      if (!list.ok || list.value === null)
+        throw new Error("the launch content has the filter list");
+      await repositories.portfolioFilters.put({
+        ...list.value,
+        filters: [
+          ...list.value.filters,
+          {
+            key: "puppy-love",
+            name: { en: "Puppy Love", es: "Amor de cachorros" },
+          },
+        ],
+      });
+      const { container } = await renderInLocale(
+        locale,
+        await PortfolioPage({
+          params: Promise.resolve({ locale }),
+          searchParams: Promise.resolve({ filter: "puppy-love" }),
+        }),
+      );
+      const links = [...container.querySelectorAll("nav a")];
+      expect(links.map((a) => a.textContent)).toEqual([
+        String(messageAt(locale, "Portfolio.filterAll")),
+        ...list.value.filters.map((item) => item.name[locale]),
+        locale === "en" ? "Puppy Love" : "Amor de cachorros",
+      ]);
+      expect(links.at(-1)?.getAttribute("href")).toBe(
+        `${prefix[locale]}/portfolio?filter=puppy-love`,
+      );
+      expect(links.at(-1)?.getAttribute("aria-current")).toBe("page");
+    },
+  );
+
+  const addedAndRemoved = (items: readonly PortfolioFilterItem[]) => [
+    ...items.filter((item) => item.key !== "pets-with-people"),
+    { key: "puppy-love", name: { en: "Puppy Love", es: "Amor" } },
+  ];
+  const all = ["a", "b", "c", "d", "p"];
+
+  it.each([
+    ["dogs", ["a", "c", "p"], "/portfolio?filter=dogs"],
+    ["holiday", ["b", "c"], "/portfolio?filter=holiday"],
+    ["gotcha-day", ["d"], "/portfolio?filter=gotcha-day"],
+    ["puppy-love", ["p"], "/portfolio?filter=puppy-love"],
+    ["pets-with-people", all, "/portfolio"],
+    ["removed-key", all, "/portfolio"],
+    ["never-existed", all, "/portfolio"],
+  ])(
+    "F-31 AC-016 ?filter=%s with a filter added and one removed shows %j",
+    async (filter, ids, current) => {
+      const { container } = await render(
+        "en",
+        filter,
+        [
+          ...photos,
+          photo("p", ["dogs", "puppy-love"]),
+          photo("old", ["removed-key"], false),
+        ],
+        addedAndRemoved,
+      );
+      expect(alts(container)).toEqual(ids.map((id) => `${id} in English`));
+      const marked = container.querySelectorAll('[aria-current="page"]');
+      expect(marked).toHaveLength(1);
+      expect(marked[0]?.getAttribute("href")).toBe(current);
+    },
+  );
+
+  it("F-31 AC-017 renaming a filter changes the row's text and the link keeps its key", async () => {
+    const { container } = await render("en", "dogs", photos, (items) =>
+      items.map((item) =>
+        item.key === "dogs"
+          ? { key: "dogs", name: { en: "Good Dogs", es: "Buenos perros" } }
+          : item,
+      ),
+    );
+    const link = [...container.querySelectorAll("nav a")].find(
+      (a) => a.textContent === "Good Dogs",
+    );
+    expect(link?.getAttribute("href")).toBe("/portfolio?filter=dogs");
+    expect(link?.getAttribute("aria-current")).toBe("page");
+    expect(alts(container)).toEqual(["a in English", "c in English"]);
+  });
+
+  it("F-31 AC-017 reordering the filters changes the order of the row", async () => {
+    const { container } = await render("en", undefined, photos, (items) =>
+      [...items].reverse(),
+    );
+    expect(
+      [...container.querySelectorAll("nav a")].map((a) =>
+        a.getAttribute("href"),
+      ),
+    ).toEqual([
+      "/portfolio",
+      "/portfolio?filter=gotcha-day",
+      "/portfolio?filter=holiday",
+      "/portfolio?filter=pets-with-people",
+      "/portfolio?filter=dogs",
+    ]);
+  });
+
+  it("F-31 AC-016 a key that is not in the list shows All, though a photo still holds it", async () => {
+    const { container } = await render("en", "removed-key", [
+      photo("a", ["dogs"]),
+      photo("b", ["removed-key"]),
+    ]);
+    expect(alts(container)).toEqual(["a in English", "b in English"]);
+    expect(
+      container.querySelector('[aria-current="page"]')?.getAttribute("href"),
+    ).toBe("/portfolio");
+  });
+
+  it("F-31 AC-017 a filter with no photo stays in the row and shows the message with the link to All", async () => {
+    const { container } = await render("en", "pets-with-people");
+    expect(container.querySelectorAll("nav a")).toHaveLength(5);
+    expect(container.textContent).toContain("No photos here yet.");
+    expect(
+      within(container)
+        .getByRole("link", { name: "See all photos" })
+        .getAttribute("href"),
+    ).toBe("/portfolio");
+  });
+
+  it("F-31 AC-015 when the filter list cannot be read the page shows every photo and no filter row", async () => {
+    const repositories = await setLaunchContent();
+    vi.spyOn(repositories.portfolioFilters, "get").mockResolvedValue({
+      ok: false,
+      error: { code: "unavailable", documentType: "portfolioFilters" },
+    });
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const { container } = renderInLocale(
+      "en",
+      await PortfolioPage({
+        params: Promise.resolve({ locale: "en" }),
+        searchParams: Promise.resolve({ filter: "dogs" }),
+      }),
+    );
+    expect(container.querySelector("nav")).toBeNull();
+    expect(container.querySelectorAll("ul img").length).toBeGreaterThan(0);
   });
 
   it("F-10 AC-013 the message files keep the same Portfolio keys", () => {

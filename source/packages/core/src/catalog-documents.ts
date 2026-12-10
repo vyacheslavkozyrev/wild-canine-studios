@@ -26,17 +26,6 @@ export interface PricingSettingsDocument extends PricingSettings {
   readonly updatedAt: DocumentTime;
 }
 
-/**
- * The launch filters of the portfolio page (F-10 D5). Kept until the pages
- * read the list of F-31; a photo now holds any keys of that list.
- */
-export const PORTFOLIO_FILTERS = [
-  "dogs",
-  "pets-with-people",
-  "holiday",
-  "gotcha-day",
-] as const;
-
 /** The key of a filter in the portfolio filter list (F-31). */
 export type PortfolioPhotoFilter = string;
 

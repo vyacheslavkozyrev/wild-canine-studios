@@ -247,6 +247,15 @@ export const portfolioPhotos = cached(
   (r) => r.portfolioPhotos(),
 );
 
+/** The portfolio filters in order with their names (F-31 AC-015), cached
+ * under the portfolio tag; the admin reads them fresh with
+ * `storedPortfolioFilters`. */
+export const portfolioFilters = cached(
+  "portfolioFilters",
+  () => [PORTFOLIO_TAG],
+  (r) => r.portfolioFilters(),
+);
+
 const currentOffer = cached(
   "holidayOffer",
   () => [HOLIDAY_TAG],

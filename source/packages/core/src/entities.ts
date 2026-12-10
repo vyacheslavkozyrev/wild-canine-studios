@@ -310,15 +310,12 @@ export type Review = {
     }
 );
 
-export type PortfolioFilter =
-  "dogs" | "pets_with_people" | "holiday" | "gotcha_day";
-
 export interface PortfolioImage {
   readonly id: Id;
   readonly webBlob: BlobName;
   readonly description: LocalizedText;
   readonly caption: LocalizedText;
-  readonly filters: readonly PortfolioFilter[];
+  readonly filters: readonly string[];
   readonly sortOrder: number;
   readonly published: boolean;
   readonly best: boolean;

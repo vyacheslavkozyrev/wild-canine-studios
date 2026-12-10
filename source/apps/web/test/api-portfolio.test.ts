@@ -55,6 +55,17 @@ describe("F-06 GET /api/portfolio/featured", () => {
     });
   });
 
+  it("F-31 AC-018 the filters of a photo are keys only: no names, counts or admin data leave the server", async () => {
+    const { photos } = await body();
+    for (const photo of photos) {
+      expect(Object.keys(photo).sort()).toEqual(PHOTO_FIELDS);
+      const filters = photo.filters as unknown[];
+      expect(filters.length).toBeGreaterThan(0);
+      for (const key of filters) expect(typeof key).toBe("string");
+    }
+    expect(Object.keys(await body())).toEqual(["photos"]);
+  });
+
   it("F-07 AC-021 F-06 AC-004 follows the repositories: other photos give another answer", async () => {
     const photo = {
       id: "sample",

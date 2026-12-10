@@ -1,7 +1,6 @@
-import {
-  PORTFOLIO_FILTERS,
-  type PortfolioPhotoDocument,
-  type PortfolioPhotoFilter,
+import type {
+  PortfolioPhotoDocument,
+  PortfolioPhotoFilter,
 } from "./catalog-documents";
 import type { Id } from "./entities";
 import type { PortfolioFilterItem } from "./portfolio-filters";
@@ -54,11 +53,6 @@ export function checkUpload(upload: UploadCandidate): Result<UploadType> {
   if (upload.bytes > MAX_UPLOAD_BYTES) return err("too_large");
   if (upload.longEdge < MIN_UPLOAD_LONG_EDGE) return err("too_small");
   return ok(upload.type);
-}
-
-/** An unknown or missing value is `all`. */
-export function parseFilter(value: unknown): PortfolioFilterChoice {
-  return PORTFOLIO_FILTERS.find((filter) => filter === value) ?? "all";
 }
 
 /** A key of the list, or `all` for an unknown or missing value (F-31). */

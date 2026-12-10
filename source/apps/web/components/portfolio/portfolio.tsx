@@ -1,7 +1,7 @@
-import {
-  PORTFOLIO_FILTERS,
-  type PortfolioFilterChoice,
-  type PortfolioPhotoDocument,
+import type {
+  PortfolioFilterChoice,
+  PortfolioFilterItem,
+  PortfolioPhotoDocument,
 } from "@wcs/core";
 import Image from "next/image";
 import { hasLocale, useLocale, useTranslations } from "next-intl";
@@ -12,26 +12,22 @@ import { photoImageSize, photoImageUrl } from "../../site/photo-image";
 import { LargerView } from "./larger-view";
 import styles from "./portfolio.module.css";
 
-/** The filter's message key under `Portfolio`. */
-const FILTER_KEYS: Record<(typeof PORTFOLIO_FILTERS)[number], string> = {
-  dogs: "filterDogs",
-  "pets-with-people": "filterPetsWithPeople",
-  holiday: "filterHoliday",
-  "gotcha-day": "filterGotchaDay",
-};
-
 /** Photos of the first row (three on desktop) load at once, the rest lazily. */
 const FIRST_ROW = 3;
 
 // The public Portfolio page (F-10 AC-010 to AC-012, screens 01–04): the
 // filter links, the grid of thumbnails linking to the web size, and the two
 // messages that stand in for an empty grid. `photos` are all the published
-// photos in order; the chosen filter narrows them here.
+// photos in order; the chosen filter narrows them here. `filters` is the
+// stored list (F-31): its names in the page's language follow "All"; an empty
+// list draws no row.
 export function Portfolio({
   photos,
+  filters,
   filter,
 }: {
   photos: readonly PortfolioPhotoDocument[];
+  filters: readonly PortfolioFilterItem[];
   filter: PortfolioFilterChoice;
 }) {
   const t = useTranslations("Portfolio");
@@ -49,25 +45,27 @@ export function Portfolio({
       <p className={styles.eyebrow}>{t("eyebrow")}</p>
       <h1 className={styles.title}>{t("title")}</h1>
       <p className={styles.lead}>{t("lead")}</p>
-      <nav className={styles.filters} aria-label={t("filtersLabel")}>
-        <Link
-          href={path}
-          className={styles.filter}
-          aria-current={filter === "all" ? "page" : undefined}
-        >
-          {t("filterAll")}
-        </Link>
-        {PORTFOLIO_FILTERS.map((name) => (
+      {filters.length > 0 && (
+        <nav className={styles.filters} aria-label={t("filtersLabel")}>
           <Link
-            key={name}
-            href={`${path}?filter=${name}`}
+            href={path}
             className={styles.filter}
-            aria-current={filter === name ? "page" : undefined}
+            aria-current={filter === "all" ? "page" : undefined}
           >
-            {t(FILTER_KEYS[name])}
+            {t("filterAll")}
           </Link>
-        ))}
-      </nav>
+          {filters.map((item) => (
+            <Link
+              key={item.key}
+              href={`${path}?filter=${item.key}`}
+              className={styles.filter}
+              aria-current={filter === item.key ? "page" : undefined}
+            >
+              {item.name[language]}
+            </Link>
+          ))}
+        </nav>
+      )}
       {photos.length === 0 ? (
         <div className={styles.empty}>
           <p className={styles.message}>{t("comingSoon")}</p>

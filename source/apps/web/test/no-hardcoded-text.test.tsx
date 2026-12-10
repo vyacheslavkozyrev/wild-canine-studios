@@ -15,6 +15,7 @@ import { catalogValues } from "../site/catalog-values";
 import {
   activeServices,
   featuredPhotos,
+  portfolioFilters,
   publishedPolicyVersion,
 } from "../site/content";
 import { formatUsd } from "../site/format";
@@ -101,6 +102,7 @@ function contentTexts(locale: Locale): string[] {
 
 const services = await activeServices();
 const photos = await featuredPhotos();
+const filters = await portfolioFilters();
 const policies = (
   await Promise.all(policyIds.map((id) => publishedPolicyVersion(id)))
 ).filter((policy) => policy !== null);
@@ -108,8 +110,8 @@ const policies = (
 /**
  * The data a page of a language shows, as the page formats it: the content
  * files (F-06 D4), the services, photos and published policy versions of
- * the repositories (F-07, AC-016) and the studio settings and service area
- * in `core` (D8).
+ * the repositories (F-07, AC-016), the portfolio filter names (F-31) and the
+ * studio settings and service area in `core` (D8).
  * The labels around the data come from the message files (F-06 AC-032).
  */
 function dataTexts(locale: Locale): string[] {
@@ -121,6 +123,7 @@ function dataTexts(locale: Locale): string[] {
       formatUsd(service.priceCents),
     ]),
     ...photos.map((photo) => photo.description[locale]),
+    ...filters.map((filter) => filter.name[locale]),
     ...policies.flatMap((policy) => [
       policy.title[locale],
       policy.version,

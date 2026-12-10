@@ -22,7 +22,6 @@ const sameInBothLanguages = new Set([
   "Contact.instagramLabel",
   "Contact.instagramHandle",
   "HolidayOffer.windowRange",
-  "Portfolio.filterGotchaDay",
   "Pages.home",
   "NotFound.tag",
   "ServerError.tag",
