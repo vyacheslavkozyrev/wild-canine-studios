@@ -9,9 +9,9 @@
 | UX       | ➖ Not needed | 2026-12-03 | Infrastructure only; no screens (the `www` redirect and health route have no UI) |
 | Plan     | ✅ Complete | 2026-12-03 | Approved by the user; 14 tasks; `package-lock.json` left out of the size guard |
 | Build    | ✅ Complete | 2026-12-03 | 14 of 14 tasks committed |
-| Verify   | ⛔ Blocked | 2026-12-04 | 35/35 auto pass (1317 tests); the 13 device checks in `checklist.md` are not run: no Azure resources exist yet (the owner is freeing a subscription, earliest 2026-12-07). Resume with `/pipeline F-03` |
+| Verify   | ✅ Complete | 2026-12-10 | 34 `[auto]` criteria pass (AC-045 removed) (417 tests in the `scripts` project, 5117 in the whole run); AC-001 to AC-003 checked against `architecture.md`; nine `[device]` criteria moved to F-32 (the real deployment is F-32); the budget criteria were dropped (owner-managed budgets) |
 
-**Paused 2026-12-04:** code is complete and pushed; still needed are all Azure resources (resource group, base deployment, secrets, GitHub identity and variables, DNS). F-08 and F-09 stay blocked until Verify is ✅ Complete.
+**Closed 2026-12-10:** the templates, workflows and runbook are complete and were exercised by a real deployment (a first deployment as `dev`, redone as `prod`, decision 37). The budget module and its criteria AC-045 and AC-046 were removed, resource names follow `wcs-<type>-<env>`, and the device criteria that need the production deployment moved to F-32. F-08 and F-09 are unblocked.
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -72,15 +72,15 @@ Verify run 2026-12-03 on `main` (383308c): `source/scripts/task-check.sh` → `P
 
 | Criterion | Tag | Covering tests (`F-03 AC-###`) | Status |
 | --- | --- | --- | --- |
-| AC-001 | device | `checklist.md` Part A | Awaiting owner |
-| AC-002 | device | `checklist.md` Part A | Awaiting owner |
-| AC-003 | device | `checklist.md` Part A | Awaiting owner |
+| AC-001 | device | `checklist.md` Part A | Pass (2026-12-10) |
+| AC-002 | device | `checklist.md` Part A | Pass (2026-12-10) |
+| AC-003 | device | `checklist.md` Part A | Pass (2026-12-10) |
 | AC-004 | auto | `scripts/test/infra/dockerfile.test.ts` (3) | Pass |
 | AC-005 | auto | `scripts/test/infra/dockerfile.test.ts` (1) | Pass |
 | AC-006 | auto | `scripts/test/infra/dockerfile.test.ts` (2) | Pass |
 | AC-007 | auto | `apps/web/test/next-config.test.ts` (1) | Pass |
 | AC-008 | auto | `apps/web/test/health.test.ts` (3) | Pass |
-| AC-009 | device | `checklist.md` Part C | Awaiting owner |
+| AC-009 | device | F-32 `checklist.md` (AC-002) | Moved to F-32 |
 | AC-010 | auto | `scripts/test/infra/base.test.ts` (4) | Pass |
 | AC-011 | auto | `scripts/test/infra/base.test.ts` (5) | Pass |
 | AC-012 | auto | `scripts/test/infra/base.test.ts` (1) | Pass |
@@ -90,36 +90,36 @@ Verify run 2026-12-03 on `main` (383308c): `source/scripts/task-check.sh` → `P
 | AC-016 | auto | `scripts/test/infra/keyvault.test.ts`, `web.test.ts` (7) | Pass |
 | AC-017 | auto | `scripts/test/infra/web.test.ts` (4) | Pass |
 | AC-018 | auto | `apps/web/test/next-config.test.ts` (3) | Pass |
-| AC-019 | device | `checklist.md` Part D | Awaiting owner |
+| AC-019 | device | F-32 `checklist.md` (AC-009) | Moved to F-32 |
 | AC-020 | auto | `scripts/test/infra/jobs.test.ts` (6) | Pass |
 | AC-021 | auto | `scripts/test/infra/jobs.test.ts` (3) | Pass |
-| AC-022 | device | `checklist.md` Part C | Awaiting owner |
+| AC-022 | device | F-32 `checklist.md` (AC-003) | Moved to F-32 |
 | AC-023 | auto | `scripts/test/infra/storage.test.ts` (2) | Pass |
 | AC-024 | auto | `scripts/test/infra/storage.test.ts` (2) | Pass |
 | AC-025 | auto | `scripts/test/infra/storage.test.ts` (1) | Pass |
 | AC-026 | auto | `scripts/test/infra/storage.test.ts` (2) | Pass |
-| AC-027 | device | `checklist.md` Part B | Awaiting owner |
+| AC-027 | device | F-32 `checklist.md` (AC-004) | Moved to F-32 |
 | AC-028 | auto | `scripts/test/infra/cosmos.test.ts` (5) | Pass |
 | AC-029 | auto | `scripts/test/infra/cosmos.test.ts` (2) | Pass |
 | AC-030 | auto | `scripts/test/infra/cosmos.test.ts` (2) | Pass |
-| AC-031 | device | `checklist.md` Part B | Awaiting owner |
+| AC-031 | device | F-32 `checklist.md` (AC-005) | Moved to F-32 |
 | AC-032 | auto | `scripts/test/infra/email.test.ts` (8) | Pass |
 | AC-033 | auto | `scripts/test/infra/keyvault.test.ts` (5) | Pass |
 | AC-034 | auto | `scripts/test/infra/web.test.ts` ("F-03 AC-016 AC-034 every secret is a Key Vault reference…"); secret names in the runbook also by `runbook.test.ts` (AC-047) | Pass |
-| AC-035 | device | `checklist.md` Part D | Awaiting owner |
+| AC-035 | device | F-32 `checklist.md` (AC-012) | Moved to F-32 |
 | AC-036 | auto | `scripts/test/infra/deploy-workflow.test.ts` (3) | Pass |
 | AC-037 | auto | `scripts/test/infra/deploy-workflow.test.ts` (2) | Pass |
 | AC-038 | auto | `scripts/test/infra/deploy-workflow.test.ts` (4) | Pass |
 | AC-039 | auto | `scripts/test/infra/deploy-workflow.test.ts`, `promote.test.ts` (4) | Pass |
 | AC-040 | auto | `scripts/test/infra/deploy-workflow.test.ts`, `promote.test.ts` (2) | Pass |
-| AC-041 | device | `checklist.md` Part E | Awaiting owner |
+| AC-041 | device | F-32 `checklist.md` (AC-006) | Moved to F-32 |
 | AC-042 | auto | `scripts/test/infra/promote.test.ts` (4) | Pass |
 | AC-043 | auto | `scripts/test/infra/promote.test.ts` (2) | Pass |
-| AC-044 | device | `checklist.md` Part E | Awaiting owner |
-| AC-045 | auto | `scripts/test/infra/budget.test.ts` (3) | Pass |
-| AC-046 | device | `checklist.md` Part B | Awaiting owner |
+| AC-044 | device | F-32 `checklist.md` (AC-010) | Moved to F-32 |
+| AC-045 | auto | removed 2026-12-10 (owner-managed budgets) | Removed |
+| AC-046 | device | removed 2026-12-10 (owner-managed budgets) | Removed |
 | AC-047 | auto | `scripts/test/infra/runbook.test.ts` (4) | Pass |
-| AC-048 | device | `checklist.md` Part F | Awaiting owner |
+| AC-048 | device | F-32 `checklist.md` (AC-001) | Moved to F-32 |
 
 Test paths are relative to `source/`. Manual checklist: written, not yet run (AWAITING CONFIRMATION).
 

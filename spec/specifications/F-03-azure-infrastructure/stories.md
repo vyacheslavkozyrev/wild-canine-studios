@@ -10,7 +10,7 @@ Decisions from Specify (owner, 2026-12-03):
 - **D3** **Staging revision by label, promoted by hand.** Each push to `main` deploys a new revision of `web` with 0% of the traffic under the label `staging`; a manually started workflow moves 100% of the traffic to it.
 - **D4** GitHub Actions signs in to Azure with **OIDC (a federated identity)**; no Azure secret is stored in GitHub.
 - **D5** (proposed by Claude; the owner has not set up `www` yet) **`wildcaninestudios.com` serves the site**; `www.wildcaninestudios.com` has its own free managed certificate and redirects permanently to the same path on the apex domain.
-- **D6** (proposed by Claude) **One environment** (production) with one region for every resource, chosen in research as the region nearest to Buffalo Grove where every service and the Cosmos DB free tier are available. Staging is a revision of the same app, not a second environment.
+- **D6** (proposed by Claude) **One environment** (production) with one region for every resource, chosen in research as the region nearest to Buffalo Grove where every service and the Cosmos DB free tier are available. Staging is a revision of the same app, not a second environment. *Amended 2026-12-10 (decision 37): the one environment is `prod`; every resource is named `wcs-<type>-<env>` with `env` a template parameter that allows `dev` and `prod`; the production deployment and its device checks are F-32.*
 - **D7** (proposed by Claude) **Logs stay within the free allowance**: one Log Analytics workspace for `web` and `jobs` with a daily ingestion cap and the free retention period, so logging cannot exceed the budget.
 
 ## Out of Scope
@@ -64,7 +64,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 - [ ] AC-006 `[auto]`: no `ARG` or `ENV` in the Dockerfile carries a secret (no name containing `KEY`, `SECRET`, `TOKEN`, `PASSWORD` or `CONNECTION`), and a `.dockerignore` keeps `node_modules`, `.next`, `.git`, `.env*` and `local.settings.json` out of the build context.
 - [ ] AC-007 `[auto]`: the Next.js configuration traces files from the workspace root, so the standalone output includes the workspace packages `@wcs/web` imports.
 - [ ] AC-008 `[auto]`: `GET /api/health` answers 200 with a body that contains no configuration, version of a dependency, or secret, and reads no database or storage; it is what the container's probes call.
-- [ ] AC-009 `[device]`: the image built by the workflow starts, answers `/api/health` with 200 and shows the placeholder page.
+- AC-009 *(moved to F-32 AC-002, 2026-12-10)*: the image built by the workflow starts, answers `/api/health` with 200 and shows the placeholder page.
 
 ### US-003: Infrastructure as Bicep
 
@@ -96,7 +96,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 - [ ] AC-016 `[auto]`: the `web` app has a managed identity; it pulls its image from the Azure Container Registry with that identity (the registry's admin user is off, no registry password), and its application secrets are Key Vault references read through that identity, never values in the template.
 - [ ] AC-017 `[auto]`: the custom domains `wildcaninestudios.com` and `www.wildcaninestudios.com` are bound to the `web` app with free managed certificates, the domain given as a parameter.
 - [ ] AC-018 `[auto]`: a request to `www.wildcaninestudios.com/<path>?<query>` is answered with a permanent redirect to `https://wildcaninestudios.com/<path>?<query>`; a request to the apex domain is not redirected.
-- [ ] AC-019 `[device]`: `https://wildcaninestudios.com` serves the site with a valid certificate, `http://` is redirected to `https://`, and `https://www.wildcaninestudios.com` redirects to the apex domain.
+- AC-019 *(moved to F-32 AC-009, 2026-12-10)*: `https://wildcaninestudios.com` serves the site with a valid certificate, `http://` is redirected to `https://`, and `https://www.wildcaninestudios.com` redirects to the apex domain.
 
 ### US-005: Jobs on Azure Functions
 
@@ -110,7 +110,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 
 - [ ] AC-020 `[auto]`: a Functions app for Node.js 24 on the plan chosen in research has a managed identity, HTTPS only, a minimum TLS version of 1.2, sends its logs to the same Log Analytics workspace, and reads its secrets as Key Vault references.
 - [ ] AC-021 `[auto]`: the Functions host storage is reached with the managed identity, not an account key or connection string.
-- [ ] AC-022 `[device]`: the `jobs` app deployed by the workflow starts without errors in the portal (no functions yet).
+- AC-022 *(moved to F-32 AC-003, 2026-12-10)*: the `jobs` app deployed by the workflow starts without errors in the portal (no functions yet).
 
 ### US-006: Private storage with soft delete as the gallery backup
 
@@ -126,7 +126,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 - [ ] AC-024 `[auto]`: the account allows HTTPS only with a minimum TLS version of 1.2, and shared key (account key) access is turned off, so access goes through managed identities and user-delegation SAS only.
 - [ ] AC-025 `[auto]`: blob soft delete and container soft delete are on, with the retention in days given by a parameter whose default is the short period chosen in research.
 - [ ] AC-026 `[auto]`: the `web` and `jobs` identities have the data roles they need on the storage account (read and write blobs, issue user-delegation SAS; `jobs` also queues), and no identity has an owner or account-key role.
-- [ ] AC-027 `[device]`: an anonymous request to a blob URL in each container is refused.
+- AC-027 *(moved to F-32 AC-004, 2026-12-10)*: an anonymous request to a blob URL in each container is refused.
 
 ### US-007: Database with backups
 
@@ -141,7 +141,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 - [ ] AC-028 `[auto]`: a Cosmos DB for NoSQL account has the free tier on, its total throughput limit set to the free amount, a database with shared throughput within that limit, and local authentication (keys) turned off.
 - [ ] AC-029 `[auto]`: the account uses periodic backup with the interval, retention and redundancy that keep the backups free, as recorded in research.
 - [ ] AC-030 `[auto]`: the `web` and `jobs` identities have the Cosmos DB built-in data contributor role on the account, and no other identity has data access.
-- [ ] AC-031 `[device]`: the portal shows the free tier applied and the backup policy, and the cost analysis shows no throughput charge.
+- AC-031 *(moved to F-32 AC-005, 2026-12-10)*: the portal shows the free tier applied and the backup policy, and the cost analysis shows no throughput charge.
 
 ### US-008: Email, Key Vault and identities
 
@@ -156,7 +156,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 - [ ] AC-032 `[auto]`: a Communication Services resource is linked to an Email Communication Service with the custom domain `wildcaninestudios.com` (customer managed) and the sender `info`.
 - [ ] AC-033 `[auto]`: a Key Vault uses Azure role-based access (no access policies), has soft delete and purge protection on, and the `web` and `jobs` identities have only the role to read secrets.
 - [ ] AC-034 `[auto]`: the apps reference the secrets the later features need by name (Stripe secret key, Stripe webhook secret, the email connection, the sign-in secret); the template creates no secret value, and the runbook lists each name for the owner to fill in.
-- [ ] AC-035 `[device]`: the email domain shows verified (domain, SPF and DKIM records) in the portal.
+- AC-035 *(moved to F-32 AC-012, 2026-12-10)*: the email domain shows verified (domain, SPF and DKIM records) in the portal.
 
 ### US-009: Build and deploy on push to `main`
 
@@ -173,7 +173,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 - [ ] AC-038 `[auto]`: the workflow signs in to Azure with OIDC (`id-token: write`, client, tenant and subscription IDs from repository variables, no client secret), deploys `infra/main.bicep`, deploys the `jobs` package, and creates a `web` revision with the new image that gets 0% of the traffic and the label `staging`.
 - [ ] AC-039 `[auto]`: every workflow declares the least permissions it needs per job, runs one deployment at a time (a concurrency group without cancelling a running deploy), and pins every third-party action to a full commit SHA.
 - [ ] AC-040 `[auto]`: no workflow file contains a secret value or prints one; secrets are read only from GitHub secrets or Azure.
-- [ ] AC-041 `[device]`: a push to `main` runs the workflow to the end, and the new revision answers at its `staging` label URL while the live site still serves the previous revision.
+- AC-041 *(moved to F-32 AC-006, 2026-12-10)*: a push to `main` runs the workflow to the end, and the new revision answers at its `staging` label URL while the live site still serves the previous revision.
 
 ### US-010: Promote the staging revision
 
@@ -187,7 +187,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 
 - [ ] AC-042 `[auto]`: a promote workflow started by hand (`workflow_dispatch`) signs in with OIDC, gives the revision labelled `staging` 100% of the traffic, and deactivates the revisions that no longer get traffic, so only one replica keeps running.
 - [ ] AC-043 `[auto]`: the promote workflow stops with a clear message, changing nothing, when no revision is labelled `staging`.
-- [ ] AC-044 `[device]`: running the promote workflow moves `https://wildcaninestudios.com` to the staging revision.
+- AC-044 *(moved to F-32 AC-010, 2026-12-10)*: running the promote workflow moves `https://wildcaninestudios.com` to the staging revision.
 
 ### US-011: Budget alert
 
@@ -199,8 +199,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 
 #### Acceptance Criteria
 
-- [ ] AC-045 `[auto]`: a monthly cost budget of $50 on the resource group sends email alerts at 80% and 100% of actual spend and at 100% of forecast spend to the address given as a parameter.
-- [ ] AC-046 `[device]`: the budget appears in Cost Management with its alerts and the studio inbox as the recipient.
+- AC-045 and AC-046 were removed on 2026-12-10: the owner keeps the cost budgets at subscription scope, so the templates hold none (`architecture.md` decision 37). Criterion numbers are not reused.
 
 ### US-012: Runbook and documentation
 
@@ -213,7 +212,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 #### Acceptance Criteria
 
 - [ ] AC-047 `[auto]`: `infra/README.md` has the sections Prerequisites, First deployment, DNS records, Secrets, GitHub setup, Deploy and promote, and Costs; it names every secret of AC-034 and every repository variable the workflows read.
-- [ ] AC-048 `[device]`: following `infra/README.md` from an empty resource group, the owner creates the federated identity, the repository variables, the DNS records (apex, `www`, the email domain) and the secret values, and the first deployment succeeds; `CLAUDE.md` Layout and `README.md` point to it.
+- AC-048 *(moved to F-32 AC-001, 2026-12-10)*: following `infra/README.md` from an empty resource group, the owner creates the federated identity, the repository variables, the DNS records (apex, `www`, the email domain) and the secret values, and the first deployment succeeds; `CLAUDE.md` Layout and `README.md` point to it.
 
 ---
 
@@ -232,7 +231,7 @@ Every automated test names the feature and criterion it covers (`F-03 AC-003`). 
 | S9 Custom domain with HTTPS | AC-017, AC-018, AC-019, AC-048 |
 | S10 GitHub Actions: `task-check.sh`, build and push the image, deploy on push to `main` | AC-036, AC-037, AC-038, AC-039, AC-040, AC-041 |
 | S11 Staging revision | AC-015, AC-038, AC-041, AC-042, AC-043, AC-044 |
-| S12 Budget alert at $50 a month | AC-045, AC-046 |
+| S12 Budget alert at $50 a month | removed 2026-12-10 (owner-managed budgets) |
 | D1 Cosmos DB free tier | AC-001, AC-028, AC-029, AC-031 |
 | D2 Code with offline checks, first deployment by the owner | AC-012, AC-047, AC-048 |
 | D3 Staging by label, promoted by hand | AC-038, AC-042, AC-043, AC-044 |

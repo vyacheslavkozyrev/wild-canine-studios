@@ -10,7 +10,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 |---|---|---|---|
 | F-01 | Project scaffolding: workspace, TypeScript strict, lint, format, Vitest, `task-check.sh` | ✅ Complete | — |
 | F-02 | Brand identity and clickable prototype: logo, palette, type, watermark, an HTML prototype of the site for the photographer's approval | ✅ Complete | — |
-| F-03 | Azure infrastructure and deployment: Bicep, custom domain, backups, CI/CD | ⛔ Blocked | F-01 |
+| F-03 | Azure infrastructure and deployment: Bicep, custom domain, backups, CI/CD | ✅ Complete | F-01 |
 | F-04 | Domain model: services, prices, totals, holiday slots, releases, booking and order states, gallery window, reviews | ✅ Complete | F-01 |
 | F-05 | Site frame and languages: layout, navigation, footer, English and Spanish | ✅ Complete | F-01, F-02 |
 | F-06 | Public pages: home, services and prices, about, FAQ, contact, policy pages, local search setup | ✅ Complete | F-04, F-05 |
@@ -32,6 +32,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 | F-22 | Reviews: invitation, submission, moderation by the policy, public reviews page | ⏳ Pending | F-09, F-20 |
 | F-23 | Admin dashboard: bookings, due dates, signatures, orders, payments, referral shares and reviews at a glance | ⏳ Pending | F-16, F-19, F-22 |
 | F-31 | Portfolio filters managed in the admin area | ✅ Complete | F-10 |
+| F-32 | Production deployment: the production resources from the runbook, the launch content, the studio's domain with HTTPS, the email domain, the staging and promote pipeline on the live site | ⏳ Pending | F-03 |
 
 ## 2. Post MVP
 
@@ -60,7 +61,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 
 ### F-03 — Azure infrastructure and deployment
 
-**Scope:** research and choose the database, confirm the Container Apps rates, the idle billing and the cost estimate against the pricing calculator (`architecture.md` §4, §5, decision 9); a Dockerfile for the Next.js standalone output; Bicep for the Container Apps environment and app (web, one replica of 0.25 vCPU and 0.5 GiB, custom domain with a free managed certificate), the Functions app (jobs), Storage (containers private, soft delete for backups, idea decision 36), the database with its backups, Communication Services Email, Key Vault and managed identity; the custom domain with HTTPS; GitHub Actions running `task-check.sh` and building and pushing the image and deploying on push to `main`; a staging revision; a budget alert at $50 a month.
+**Scope:** research and choose the database, confirm the Container Apps rates, the idle billing and the cost estimate against the pricing calculator (`architecture.md` §4, §5, decision 9); a Dockerfile for the Next.js standalone output; Bicep for the Container Apps environment and app (web, one replica of 0.25 vCPU and 0.5 GiB, custom domain with a free managed certificate), the Functions app (jobs), Storage (containers private, soft delete for backups, idea decision 36), the database with its backups, Communication Services Email, Key Vault and managed identity; the custom domain with HTTPS; GitHub Actions running `task-check.sh` and building and pushing the image and deploying on push to `main`; a staging revision. *(Amended 2026-12-10: the budget alert left the templates, the owner keeps the budgets; the resources are named `wcs-<type>-<env>`; the checks that need the real deployment moved to F-32.)*
 **Where:** `infra`.
 
 ### F-04 — Domain model
@@ -169,6 +170,11 @@ _Superseded on 2026-12-05 by F-07: the written text, the policies and the studio
 
 **Scope:** the photographer adds, renames (English and Spanish), reorders and removes portfolio filters without a deploy; the four launch filters (Dogs, Pets with People, Holiday, Gotcha Day, F-10 decision D4) are the initial data; the photo forms and the public filter links read the list from the database; a filter still used by a photo cannot be removed. Replaces the fixed filter list of F-10 (owner, 2026-12-07); recorded in `architecture.md` decision 36.
 **Where:** `web` (admin and public), `server`, `core`.
+
+### F-32 — Production deployment
+
+**Scope:** the one environment, `prod` (`architecture.md` decisions 25 and 37): the base deployment into `wcs-rg-prod` and its secrets, the GitHub identity and variables (done by hand on 2026-12-10, after the first deployment as `dev` was deleted and redone), the first push that creates the `web` app, the seed of the launch content and photos, the custom domain `wildcaninestudios.com` with `www` and managed certificates, the email domain verified and linked, the Google sign-in client for the admin area, and the manual checks that F-03, F-07, F-08 and F-10 deferred until Azure existed (the checklist is `spec/specifications/F-32-production-deployment/checklist.md`). An open question: whether promotion should become automatic later (F-32 D3).
+**Where:** `infra`.
 
 ## 4. Order
 

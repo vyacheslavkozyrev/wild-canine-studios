@@ -2,9 +2,9 @@
 
 Everything runs in one resource group, deployed from `infra/main.bicep` with the values in `infra/main.bicepparam`. The first deployment is done by hand, once. After that every push to `main` deploys, and a person promotes the new version to the live site. Background: `spec/documents/architecture.md` §5 and `spec/specifications/F-03-azure-infrastructure/`.
 
-Every resource is named `wcs-<type>-<env>`, where `<env>` is `dev` or `prod` (the `env` parameter of `main.bicep`, set in the environment's parameter file); this environment is `dev` and its resource group is `wcs-rg-dev`. Names that cannot hold hyphens (container registry, storage accounts) are `wcs<type><env><hash>`, for example `wcsacrdev<hash>`; the Key Vault, Cosmos DB and email names also end with a hash of the group, so they stay unique. `infra/main.bicepparam` holds the `dev` values; `prod` gets its own parameter file when it is deployed.
+Every resource is named `wcs-<type>-<env>`, where `<env>` is `dev` or `prod` (the `env` parameter of `main.bicep`, set in the environment's parameter file); the one environment is `prod` and its resource group is `wcs-rg-prod`. Names that cannot hold hyphens (container registry, storage accounts) are `wcs<type><env><hash>`, for example `wcsacrprod<hash>`; the Key Vault, Cosmos DB and email names also end with a hash of the group, so they stay unique. `infra/main.bicepparam` holds the `prod` values; `dev` is allowed by the template for a later second environment.
 
-In the commands below, `<rg>` is the resource group name (`wcs-rg-dev`), `<vault>` the Key Vault name and `<owner>/<repo>` the GitHub repository.
+In the commands below, `<rg>` is the resource group name (`wcs-rg-prod`), `<vault>` the Key Vault name and `<owner>/<repo>` the GitHub repository.
 
 ## Prerequisites
 
@@ -56,7 +56,7 @@ The templates need things done in this order. A resource that is missing a step 
    ```
    PORTFOLIO_BLOB_ENDPOINT=$(az deployment group show -g <rg> -n main --query properties.outputs.storageBlobEndpoint.value -o tsv)
    ```
-   A new role can take a few minutes to apply. `COSMOS_KEY=` blanks an emulator key in `source/apps/web/.env.local`, which the script refuses beside `COSMOS_AUTH`. The script prints the counts per document type. Then open the home, contact and one policy page of the live site and check they show the content. Remove your role when you are done:
+   A new role can take a few minutes to apply. `COSMOS_KEY=` blanks an emulator key in `source/apps/web/.env.local`, which the script refuses beside `COSMOS_AUTH`. The script prints the counts per document type. Then open the home, contact and one policy page of the live site and check they show the content. If the `web` app was already running, restart its revision once (`az containerapp revision restart -n <app> -g <rg> --revision <revision>`): reads that found the containers empty before the seed stay cached for an hour. Remove your role when you are done:
    ```
    for id in $(az cosmosdb sql role assignment list -g <rg> -a "$account" \
        --query "[?principalId=='$me'].id" -o tsv); do
@@ -130,17 +130,17 @@ az rest --method post --url "$jobs/config/configreferences/appsettings/refresh?a
 
 GitHub Actions signs in to Azure with OpenID Connect (OIDC). No client secret is stored anywhere.
 
-1. Create an identity for GitHub. The commands below use a user-assigned identity; an app registration works the same way. Then add a federated credential for the `main` branch. That one subject covers the Deploy workflow and the Promote workflow, because Promote is started by hand from `main`.
+1. Create an identity for GitHub. The commands below use a user-assigned identity; an app registration works the same way. Then add a federated credential for the `main` branch. That one subject covers the Deploy workflow and the Promote workflow, because Promote is started by hand from `main`. Some repositories send the subject with immutable ids, `repo:<owner>@<owner id>/<repo>@<repo id>:ref:refs/heads/main`; if the Deploy run fails at `azure/login` with `AADSTS700213`, the error shows the exact subject GitHub sent: use that value.
    ```
-   az identity create -g <rg> -n wcs-id-github-dev
-   az identity federated-credential create -g <rg> --identity-name wcs-id-github-dev -n main \
+   az identity create -g <rg> -n wcs-id-github-prod
+   az identity federated-credential create -g <rg> --identity-name wcs-id-github-prod -n main \
      --issuer https://token.actions.githubusercontent.com \
      --subject repo:<owner>/<repo>:ref:refs/heads/main \
      --audiences api://AzureADTokenExchange
    ```
 2. Give the identity two roles on the resource group: **Contributor** and **Role Based Access Control Administrator**. The second is needed because the templates create role assignments.
    ```
-   principal=$(az identity show -g <rg> -n wcs-id-github-dev --query principalId -o tsv)
+   principal=$(az identity show -g <rg> -n wcs-id-github-prod --query principalId -o tsv)
    for role in "Contributor" "Role Based Access Control Administrator"; do
      az role assignment create --assignee-object-id "$principal" --assignee-principal-type ServicePrincipal \
        --role "$role" --scope "$(az group show -n <rg> --query id -o tsv)"
@@ -151,7 +151,7 @@ GitHub Actions signs in to Azure with OpenID Connect (OIDC). No client secret is
 
 | Variable | Value |
 | --- | --- |
-| `AZURE_CLIENT_ID` | `az identity show -g <rg> -n wcs-id-github-dev --query clientId -o tsv` |
+| `AZURE_CLIENT_ID` | `az identity show -g <rg> -n wcs-id-github-prod --query clientId -o tsv` |
 | `AZURE_TENANT_ID` | `az account show --query tenantId -o tsv` |
 | `AZURE_SUBSCRIPTION_ID` | `az account show --query id -o tsv` |
 | `AZURE_RESOURCE_GROUP` | `<rg>` |
