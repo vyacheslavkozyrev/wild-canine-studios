@@ -169,3 +169,118 @@
     margin-left: var(--space);
   }
 }
+
+/* The editor of one email (F-09 screens 03, 04, 07 and 09). */
+
+/* The legend's monospace for placeholders and Markdown: the brand has no
+   token for it, so it is set once here for the editor. */
+.form {
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin-top: calc(var(--space) * 3);
+}
+
+/* The refused-save summary: the band, then one line per problem. */
+.summary {
+  display: grid;
+  gap: var(--space);
+  color: var(--error);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.summary ul {
+  margin: 0;
+  padding-left: calc(var(--space) * 5);
+}
+
+/* The placeholder card. */
+.card {
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.cardTitle,
+.languageTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem; /* The 20 px card titles of the legend. */
+  font-weight: 600;
+}
+
+.cardLead {
+  margin: var(--space) 0 0;
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space) calc(var(--space) * 2);
+  margin: calc(var(--space) * 2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+}
+
+/* A sand chip in monospace. */
+.chip {
+  padding: 2px calc(var(--space) * 1.25);
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  color: var(--bark);
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+}
+
+.required {
+  color: var(--rust);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.always {
+  margin: calc(var(--space) * 2) 0 0;
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+/* English, then Spanish: stacked, side by side from 1024 px (448 px each). */
+.languages {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+.language {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 2);
+  min-width: 0;
+}
+
+.language textarea {
+  min-height: 220px;
+  padding: calc(var(--space) * 1.5) 14px;
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+@media (min-width: 1024px) {
+  .languages {
+    grid-template-columns: repeat(2, minmax(0, 448px));
+    column-gap: calc(var(--space) * 4);
+  }
+}

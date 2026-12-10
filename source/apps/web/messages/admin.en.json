@@ -101,6 +101,42 @@
       "languages": {
         "en": "EN",
         "es": "ES"
+      },
+      "editor": {
+        "back": "← Emails",
+        "placeholdersTitle": "Placeholders you can use",
+        "placeholdersLead": "Type them exactly as shown, with the braces.",
+        "required": "required",
+        "always": "Always available: {names}",
+        "language": {
+          "en": "English",
+          "es": "Spanish"
+        },
+        "subject": "Subject",
+        "body": "Text",
+        "markdown": "Markdown",
+        "studioOnly": "This message goes only to you, so it has no Spanish text.",
+        "saved": "Saved. The next email uses this text.",
+        "summary": "{count, plural, one {# thing} other {# things}} to fix. Nothing was saved.",
+        "summaryLine": "{field}: {message}",
+        "fields": {
+          "subject": {
+            "en": "English subject",
+            "es": "Spanish subject"
+          },
+          "body": {
+            "en": "English text",
+            "es": "Spanish text"
+          }
+        },
+        "errors": {
+          "unknown_placeholder": "{name} is not available in this message.",
+          "missing_placeholder": "{name} is required in the {language} text.",
+          "missing_placeholder_summary": "{name} is required.",
+          "link_in_subject": "{name} is a link and can't be used in the subject.",
+          "malformed_placeholder": "A brace is left open or unmatched. Write a placeholder like '{'clientName'}'.",
+          "invalid_text": "The subject must be on one line."
+        }
       }
     },
     "Studio": {

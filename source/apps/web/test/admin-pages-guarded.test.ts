@@ -1,4 +1,9 @@
-import { LAUNCH_SERVICES, PAGE_TEXT_IDS, POLICY_IDS } from "@wcs/core";
+import {
+  EMAIL_MESSAGES,
+  LAUNCH_SERVICES,
+  PAGE_TEXT_IDS,
+  POLICY_IDS,
+} from "@wcs/core";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -39,6 +44,7 @@ const segmentValues: Readonly<Record<string, readonly string[]>> = {
   "[pageId]": PAGE_TEXT_IDS,
   "[policyId]": POLICY_IDS,
   "[version]": ["v0.1"],
+  "[key]": EMAIL_MESSAGES.map((message) => message.key),
   // The services' ids and a portfolio photo's.
   "[id]": [...LAUNCH_SERVICES.map((service) => service.id), "a-photo-id"],
 };
