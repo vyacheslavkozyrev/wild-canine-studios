@@ -11,6 +11,7 @@
     "seed": "node --env-file-if-exists=../../apps/web/.env.local src/seed/run.ts"
   },
   "dependencies": {
+    "@azure/communication-email": "^1.1.0",
     "@azure/cosmos": "^4.10.3",
     "@azure/identity": "^4.14.1",
     "@azure/storage-blob": "^12.34.0",

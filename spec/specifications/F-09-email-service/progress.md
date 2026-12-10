@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 32 criteria (30 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user: 9 screens; test sends the saved text, reload is the retry |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |  | 10 of 18 tasks committed |
+| Build    | 🔄 In Progress |  | 11 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -37,12 +37,15 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T008 | Read and change functions for email templates | 0 findings | 184 files, 5290 passed |
 | T009 | Email Markdown subset, HTML layout and plain-text part; markdown-it in server | 1 warning fixed (nested list text) | 186 files, 5319 passed |
 | T010 | renderEmail: validated data, token substitution, subject, HTML and text | 1 warning fixed (token collision) | 187 files, 5360 passed |
+| T011 | Email sender port, in-memory fake and Communication Services sender; SDK boundary test | 0 findings, 1 suggestion deferred to T012 | 189 files, 5384 passed |
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- source/packages/server/src/email/sender-acs.ts:73 (SUGGESTION): `new EmailClient(connectionString)` throws on a malformed string and its message is not under our control; the T012 caller must catch it and log only a fixed reason. Not changed here: the caller does not exist yet.
 
 ---
 

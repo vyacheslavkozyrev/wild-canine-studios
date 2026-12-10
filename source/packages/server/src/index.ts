@@ -21,3 +21,6 @@ export * from "./content/portfolio-image";
 export * from "./content/referral-read";
 export * from "./content/email-read";
 export * from "./content/email-changes";
+export * from "./email/sender";
+export * from "./email/sender-memory";
+export * from "./email/sender-acs";
