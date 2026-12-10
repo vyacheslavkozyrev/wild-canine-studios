@@ -20,6 +20,7 @@ const allCreated = {
   policyVersion: { created: 8, kept: 0 },
   pricingSettings: { created: 1, kept: 0 },
   service: { created: launch.services.length, kept: 0 },
+  portfolioFilters: { created: 1, kept: 0 },
   portfolioPhoto: { created: 6, kept: 0 },
 };
 
@@ -34,6 +35,7 @@ async function contents(repositories: Repositories) {
     pageTexts: await repositories.pageTexts.list(),
     pricingSettings: await repositories.pricingSettings.get(),
     services: await repositories.services.list(),
+    portfolioFilters: await repositories.portfolioFilters.get(),
     portfolioPhotos: await repositories.portfolioPhotos.list(),
     policies: policies.map((list) => (list.ok ? list.value : list)),
   };
@@ -48,6 +50,7 @@ describe("F-07 AC-023 the seed writes the launch content", () => {
       pageTexts: { ok: true, value: launch.pageTexts },
       pricingSettings: { ok: true, value: launch.pricingSettings },
       services: { ok: true, value: launch.services },
+      portfolioFilters: { ok: true, value: launch.portfolioFilters },
       portfolioPhotos: { ok: true, value: launch.portfolioPhotos },
       // Published v0.1, pending legal review, with the files' dates.
       policies: launch.policyVersions.map((policy) => [policy]),
@@ -120,6 +123,57 @@ describe("F-07 AC-024 the seed creates only missing documents", () => {
   });
 });
 
+describe("F-31 AC-004 the seed writes the launch filter list once", () => {
+  it("F-31 AC-004 creates the list on an empty store before the photos, which keep Dogs", async () => {
+    const repositories = createMemoryRepositories();
+    const report = await seedContent(repositories, now);
+    expect(report.portfolioFilters).toEqual({ created: 1, kept: 0 });
+    expect(await repositories.portfolioFilters.get()).toEqual({
+      ok: true,
+      value: launch.portfolioFilters,
+    });
+    expect(
+      launch.portfolioFilters.filters.map((f) => [f.key, f.name.en, f.name.es]),
+    ).toEqual([
+      ["dogs", "Dogs", "Perros"],
+      ["pets-with-people", "Pets with People", "Mascotas con personas"],
+      ["holiday", "Holiday", "Fiestas"],
+      ["gotcha-day", "Gotcha Day", "Día de adopción"],
+    ]);
+    const photos = await repositories.portfolioPhotos.list();
+    if (!photos.ok) throw new Error("photos");
+    expect(photos.value).toHaveLength(6);
+    expect(photos.value.every((photo) => photo.filters.join() === "dogs")).toBe(
+      true,
+    );
+  });
+
+  it("F-31 AC-004 never overwrites a list the photographer changed", async () => {
+    const repositories = createMemoryRepositories();
+    await seedContent(repositories, now);
+    const changed = {
+      ...launch.portfolioFilters,
+      updatedAt: later,
+    };
+    await repositories.portfolioFilters.put(changed);
+    const report = await seedContent(repositories, later);
+    expect(report.portfolioFilters).toEqual({ created: 0, kept: 1 });
+    expect(await repositories.portfolioFilters.get()).toEqual({
+      ok: true,
+      value: changed,
+    });
+  });
+
+  it("F-31 AC-004 changes nothing on a rerun", async () => {
+    const repositories = createMemoryRepositories();
+    await seedContent(repositories, now);
+    const before = await repositories.portfolioFilters.get();
+    const report = await seedContent(repositories, later);
+    expect(report.portfolioFilters).toEqual({ created: 0, kept: 1 });
+    expect(await repositories.portfolioFilters.get()).toEqual(before);
+  });
+});
+
 describe("F-07 AC-026 the seed run prints the host and counts only", () => {
   const env = {
     COSMOS_ENDPOINT: "http://localhost:8081",
@@ -156,6 +210,7 @@ describe("F-07 AC-026 the seed run prints the host and counts only", () => {
       "policyVersion: 8 created, 0 kept",
       "pricingSettings: 1 created, 0 kept",
       `service: ${launch.services.length} created, 0 kept`,
+      "portfolioFilters: 1 created, 0 kept",
       "portfolioPhoto: 6 created, 0 kept",
     ]);
     const output = lines.join("\n");

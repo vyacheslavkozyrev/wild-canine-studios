@@ -35,12 +35,7 @@ export interface SeedCount {
  */
 type SeededType = Exclude<
   DocumentType,
-  | "holidayDate"
-  | "referrer"
-  | "referralShare"
-  | "payout"
-  | "referredBooking"
-  | "portfolioFilters"
+  "holidayDate" | "referrer" | "referralShare" | "payout" | "referredBooking"
 >;
 
 export type SeedReport = Readonly<Record<SeededType, SeedCount>>;
@@ -88,6 +83,7 @@ export async function seedContent(
     policyVersion: { created: 0, kept: 0 },
     pricingSettings: { created: 0, kept: 0 },
     service: { created: 0, kept: 0 },
+    portfolioFilters: { created: 0, kept: 0 },
     portfolioPhoto: { created: 0, kept: 0 },
   };
 
@@ -158,16 +154,12 @@ export async function seedContent(
   }
   // Before the photos: a photo is checked against the stored filter list.
   const list = await repositories.portfolioFilters.get();
-  if (!list.ok)
-    throw new Error(`seed of portfolioFilters failed: ${list.error.code}`);
-  if (list.value === null) {
-    const written = await repositories.portfolioFilters.put(
-      launch.portfolioFilters,
-    );
-    if (!written.ok) {
-      throw new Error(`seed of portfolioFilters failed: ${written.error.code}`);
-    }
-  }
+  await seed(
+    "portfolioFilters",
+    launch.portfolioFilters.id,
+    list.ok ? { ok: true, value: list.value !== null } : list,
+    () => repositories.portfolioFilters.put(launch.portfolioFilters),
+  );
   for (const photo of launch.portfolioPhotos) {
     await seed(
       "portfolioPhoto",

@@ -156,10 +156,13 @@ export function launchDocuments(now: DocumentTime): LaunchDocuments {
         { key: "dogs", name: { en: "Dogs", es: "Perros" } },
         {
           key: "pets-with-people",
-          name: { en: "Pets with People", es: "Mascotas con sus personas" },
+          name: { en: "Pets with People", es: "Mascotas con personas" },
         },
         { key: "holiday", name: { en: "Holiday", es: "Fiestas" } },
-        { key: "gotcha-day", name: { en: "Gotcha Day", es: "Gotcha Day" } },
+        {
+          key: "gotcha-day",
+          name: { en: "Gotcha Day", es: "Día de adopción" },
+        },
       ],
       updatedAt: now,
     },
