@@ -296,7 +296,34 @@
       "used": "{count, plural, =0 {Not used} one {# photo} other {# photos}}",
       "empty": "No filters yet.",
       "unavailable": "Couldn't load the filters. Please try again.",
-      "tryAgain": "Try again"
+      "tryAgain": "Try again",
+      "actions": "Actions",
+      "rename": "Rename",
+      "renameLabel": "Rename {name}",
+      "saved": "Saved. The site shows the change now.",
+      "added": "Filter added. The site shows it now.",
+      "limit": "You can have up to 12 filters.",
+      "errors": {
+        "required": "Enter the {language, select, en {English} other {Spanish}} name.",
+        "tooLong": "Use {max} characters or fewer.",
+        "duplicate": "A filter named “{name}” exists already."
+      },
+      "add": {
+        "title": "Add a filter",
+        "english": "English name",
+        "spanish": "Spanish name",
+        "required": "Required",
+        "note": "Up to 12 filters, names up to 40 characters. The link key is made from the English name and never changes.",
+        "submit": "Add filter"
+      },
+      "renamePanel": {
+        "title": "Rename “{name}”",
+        "english": "English name",
+        "spanish": "Spanish name",
+        "required": "Required",
+        "key": "The link key ({key}) stays the same.",
+        "cancel": "Cancel"
+      }
     },
     "Referrals": {
       "lead": "Referrers, codes and what each is owed",

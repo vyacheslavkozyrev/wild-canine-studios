@@ -13,6 +13,10 @@ import { setLaunchContent } from "./content-helpers";
 // The filters at `/admin/portfolio/filters` (F-31 screens 01, 05 and 10).
 
 vi.mock("next-auth/next", () => ({ getServerSession: vi.fn() }));
+vi.mock("next/navigation", async (original) => ({
+  ...(await original<typeof import("next/navigation")>()),
+  useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
+}));
 
 const texts = adminMessages.Admin;
 const t = adminTranslator();
@@ -84,10 +88,10 @@ describe("F-31 AC-006 the filters list", () => {
         [...row.children].map((cell) => cell.textContent).join(" | "),
       );
     expect(rows).toEqual([
-      "Dogs | Perros | 2 photos",
-      "Pets with People | Mascotas con personas | Not used",
-      "Holiday | Fiestas | 1 photo",
-      "Gotcha Day | Día de adopción | 1 photo",
+      "Dogs | Perros | 2 photos | Rename",
+      "Pets with People | Mascotas con personas | Not used | Rename",
+      "Holiday | Fiestas | 1 photo | Rename",
+      "Gotcha Day | Día de adopción | 1 photo | Rename",
     ]);
     expect(filtersPage.metadata.title).toBe(
       t("Metadata.title", { page: texts.PortfolioFilters.title }),

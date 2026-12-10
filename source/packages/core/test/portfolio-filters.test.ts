@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   addFilter,
+  filterNameProblems,
   generateFilterKey,
   removeFilter,
   renameFilter,
@@ -183,5 +184,27 @@ describe("F-31 AC-010 removeFilter", () => {
       fail("last_filter", ["key"]),
     );
     expect(removeFilter(stored, "zz", [])).toEqual(fail("not_found", ["key"]));
+  });
+});
+
+describe("F-31 AC-007 AC-008 filterNameProblems", () => {
+  const others = [{ en: "Dogs", es: "Perros" }];
+  it("shows every wrong field at once", () => {
+    expect(
+      filterNameProblems({ en: "  ", es: "x".repeat(41) }, others),
+    ).toEqual({ en: "required", es: "too_long" });
+  });
+  it("finds a duplicate per language without case, after trimming", () => {
+    expect(filterNameProblems({ en: " dogs ", es: "Gatos" }, others)).toEqual({
+      en: "duplicate_name",
+    });
+    expect(filterNameProblems({ en: "Perros", es: "perros" }, others)).toEqual({
+      es: "duplicate_name",
+    });
+  });
+  it("accepts 40 characters and a good pair", () => {
+    expect(
+      filterNameProblems({ en: "x".repeat(40), es: "Gatos" }, others),
+    ).toEqual({});
   });
 });

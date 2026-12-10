@@ -161,3 +161,85 @@
     background: transparent;
   }
 }
+
+/* The message band above the list (screens 01, 02 and 03). */
+.notice {
+  margin-top: calc(var(--space) * 3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+
+/* The pill of a row, 44 px high for touch (legend of screen 10). */
+.rowButton {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 calc(var(--space) * 2);
+  border: 1.5px solid var(--bark);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.rowButton:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.panelRow td {
+  padding: 0;
+}
+
+/* The rename panel under its row (screen 03): sand, with the fields stacked. */
+.renamePanel {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sand);
+}
+
+.formTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.panelActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(var(--space) * 1.5);
+}
+
+/* "Add a filter" below the list (screens 01 and 02). */
+.addForm {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  margin-top: calc(var(--space) * 4);
+}
+
+.nameForm {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  max-width: 560px;
+}
+
+@media (min-width: 1024px) {
+  .rowButton {
+    min-height: 36px;
+  }
+
+  .renamePanel {
+    max-width: 560px;
+  }
+}

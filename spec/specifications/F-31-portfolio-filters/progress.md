@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-08 | Approved by the user: 19 criteria (18 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-08 | Approved by the user: 10 screens; usability review (2 major, 2 minor fixed) and visual review (5 major, 2 minor fixed); no extra links added |
 | Plan     | ✅ Complete | 2026-12-08 | Approved by the user; 14 tasks |
-| Build    | 🔄 In Progress | 2026-12-09 | 9 of 14 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-09 | 10 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -36,6 +36,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T007 | seed the four launch filters once, reported and never overwritten | 1 warning fixed | 172 files, 5028 passed |
 | T008 | admin API routes for the portfolio filters | 1 suggestion fixed | 173 files, 5050 passed |
 | T009 | admin filters page, Manage filters button, filter names in the photo list | 0 findings | 174 files, 5063 passed |
+| T010 | add form and rename panel for the portfolio filters | 1 warning fixed | 175 files, 5087 passed |
 
 ---
 

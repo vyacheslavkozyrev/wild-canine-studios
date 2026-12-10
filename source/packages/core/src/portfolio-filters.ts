@@ -89,6 +89,36 @@ export const portfolioFilterListDocumentSchema = z.object(
   "required",
 );
 
+export type FilterNameProblem = "required" | "too_long" | "duplicate_name";
+
+/**
+ * Every wrong name field of a filter being added or renamed at once, for a
+ * form that shows all its messages together (F-31 AC-007, AC-008): empty,
+ * over 40 characters, or the same as another filter's name in that language
+ * (`others`, compared without case). The same rules as the saved list.
+ */
+export function filterNameProblems(
+  input: LocalizedText,
+  others: readonly LocalizedText[],
+): Partial<Record<"en" | "es", FilterNameProblem>> {
+  const found: Partial<Record<"en" | "es", FilterNameProblem>> = {};
+  for (const language of ["en", "es"] as const) {
+    const checked = parseWith(name, input[language]);
+    if (!checked.ok) {
+      found[language] =
+        checked.error.code === "too_long" ? "too_long" : "required";
+    } else if (
+      others.some(
+        (other) =>
+          other[language].toLowerCase() === checked.value.toLowerCase(),
+      )
+    ) {
+      found[language] = "duplicate_name";
+    }
+  }
+  return found;
+}
+
 /** Checks a list of filters: the limits, the names and the unique keys. */
 export function validatePortfolioFilters(
   input: unknown,
