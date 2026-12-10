@@ -41,6 +41,8 @@ const data = (holidaySlots: readonly FormSlot[]): FormData => ({
     },
   ],
   holidaySlots,
+  discountPercent: 10,
+  serviceArea: { en: "Area", es: "Zona" },
 });
 
 function text(locale: string, key: string): string {

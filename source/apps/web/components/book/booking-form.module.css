@@ -262,3 +262,128 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* Part two: details, pets, referral, notes, consent (screens 01, 02). */
+
+.layout {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.fields {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.textarea {
+  padding: var(--space) calc(var(--space) * 1.5);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-md);
+  resize: vertical;
+}
+
+.textarea:focus-visible,
+.referralInput:focus-visible,
+.checkbox:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.referralInput {
+  min-height: 44px;
+  width: 100%;
+  max-width: 160px;
+  padding: var(--space) calc(var(--space) * 1.5);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-md);
+  text-transform: uppercase;
+}
+
+.referralInput[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.referralOk,
+.referralBad {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.referralOk {
+  color: var(--success);
+}
+
+.referralBad {
+  color: var(--error);
+}
+
+.consent {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  min-height: 44px;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--rust);
+}
+
+/* The one-line service-area note under the location hint is for phones; the
+   side column carries it from 1024 px. */
+.areaNote {
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}
+
+.side {
+  display: none;
+}
+
+.sideTitle {
+  margin: 0 0 var(--space);
+  font-size: var(--text-md);
+}
+
+.sideText {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: calc(var(--space) * 5);
+  }
+
+  .side {
+    display: block;
+    padding: calc(var(--space) * 2.5);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--sand);
+  }
+
+  .areaNote {
+    display: none;
+  }
+
+  .fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
