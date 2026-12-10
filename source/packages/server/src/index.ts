@@ -19,3 +19,5 @@ export * from "./content/referral-changes";
 export * from "./content/holiday-read";
 export * from "./content/portfolio-image";
 export * from "./content/referral-read";
+export * from "./content/email-read";
+export * from "./content/email-changes";
