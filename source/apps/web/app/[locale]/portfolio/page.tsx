@@ -11,6 +11,10 @@ import { pageById } from "../../../site/pages";
 
 const page = pageById("portfolio");
 
+// The page reads `?filter=` per request; without this Next builds it as a static
+// page and answers 500 (DYNAMIC_SERVER_USAGE) once it runs.
+export const dynamic = "force-dynamic";
+
 interface PortfolioProps {
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ filter?: string | string[] }>;

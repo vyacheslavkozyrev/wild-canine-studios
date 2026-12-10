@@ -2,6 +2,7 @@ import { cleanup, within } from "@testing-library/react";
 import type { PortfolioFilterItem, PortfolioPhotoDocument } from "@wcs/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import PortfolioPage, {
+  dynamic,
   generateMetadata,
 } from "../app/[locale]/portfolio/page";
 import { ContentReadError } from "../site/content";
@@ -349,6 +350,10 @@ describe("F-10 the Portfolio page", () => {
     );
     expect(container.querySelector("nav")).toBeNull();
     expect(container.querySelectorAll("ul img").length).toBeGreaterThan(0);
+  });
+
+  it("F-10 AC-010 the page is rendered per request, as it reads ?filter=: a static page answers 500 once deployed", () => {
+    expect(dynamic).toBe("force-dynamic");
   });
 
   it("F-10 AC-013 the message files keep the same Portfolio keys", () => {
