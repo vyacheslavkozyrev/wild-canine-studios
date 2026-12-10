@@ -300,6 +300,26 @@
       "actions": "Actions",
       "rename": "Rename",
       "renameLabel": "Rename {name}",
+      "move": {
+        "up": "Move up",
+        "down": "Move down",
+        "upLabel": "Move {name} up",
+        "downLabel": "Move {name} down"
+      },
+      "orderSaved": "Order saved. The site shows the change now.",
+      "orderFailed": "Couldn't save the order. Please try again.",
+      "remove": {
+        "button": "Remove",
+        "label": "Remove {name}",
+        "title": "Remove the filter {name}?",
+        "text": "No photo uses it. It is removed from the site and from the photo forms.",
+        "keep": "Keep",
+        "confirm": "Remove",
+        "done": "Filter removed. The site shows the change now.",
+        "failed": "Couldn't remove the filter. Please try again.",
+        "inUse": "{name} is used by {count, plural, one {# photo} other {# photos}}. Change those photos first.",
+        "last": "You need at least one filter."
+      },
       "saved": "Saved. The site shows the change now.",
       "added": "Filter added. The site shows it now.",
       "limit": "You can have up to 12 filters.",

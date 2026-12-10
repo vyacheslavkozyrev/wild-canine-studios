@@ -88,10 +88,10 @@ describe("F-31 AC-006 the filters list", () => {
         [...row.children].map((cell) => cell.textContent).join(" | "),
       );
     expect(rows).toEqual([
-      "Dogs | Perros | 2 photos | Rename",
-      "Pets with People | Mascotas con personas | Not used | Rename",
-      "Holiday | Fiestas | 1 photo | Rename",
-      "Gotcha Day | Día de adopción | 1 photo | Rename",
+      "Dogs | Perros | 2 photos | Move downRenameRemove",
+      "Pets with People | Mascotas con personas | Not used | Move upMove downRenameRemove",
+      "Holiday | Fiestas | 1 photo | Move upMove downRenameRemove",
+      "Gotcha Day | Día de adopción | 1 photo | Move upRenameRemove",
     ]);
     expect(filtersPage.metadata.title).toBe(
       t("Metadata.title", { page: texts.PortfolioFilters.title }),

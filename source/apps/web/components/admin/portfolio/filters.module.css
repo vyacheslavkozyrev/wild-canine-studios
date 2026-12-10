@@ -193,6 +193,20 @@
   outline-offset: 2px;
 }
 
+/* "Remove" is outlined in the error colour (screens 01 and 10). */
+.removeButton {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+/* Inactive while the order saves; it keeps focus. */
+.rowButton[aria-disabled="true"] {
+  border-color: var(--disabled);
+  background: var(--disabled-fill);
+  color: var(--disabled);
+  cursor: progress;
+}
+
 .panelRow td {
   padding: 0;
 }
