@@ -34,6 +34,7 @@ const strip = (photo: PortfolioPhotoDocument) =>
 async function setup(photos: readonly PortfolioPhotoDocument[]) {
   const repositories = createMemoryRepositories();
   for (const photo of photos) await repositories.portfolioPhotos.put(photo);
+  await repositories.portfolioFilters.put(samples.portfolioFilters);
   const calls: (readonly string[])[] = [];
   const changes = createContentChanges(repositories, (tags) => {
     calls.push(tags);
@@ -202,9 +203,84 @@ describe("F-10 savePortfolioPhoto", () => {
       { ...strip(photo), filters: [] },
       now,
     );
-    expect(result.ok).toBe(false);
+    expect(result).toMatchObject({
+      ok: false,
+      error: { code: "required", path: ["filters"] },
+    });
     expect(await stored(repositories)).toEqual([photo]);
     expect(calls).toEqual([]);
+  });
+});
+
+describe("F-31 savePortfolioPhoto checks the stored filter list", () => {
+  it("F-31 AC-012 refuses a filter that is not in the list and writes nothing", async () => {
+    const photo = base("a", 1);
+    const { repositories, changes, calls } = await setup([photo]);
+    const result = await changes.savePortfolioPhoto(
+      { ...strip(photo), filters: ["dogs", "gone"] },
+      now,
+    );
+    expect(result).toEqual({
+      ok: false,
+      error: { code: "filters_unknown", path: ["filters"] },
+    });
+    expect(await stored(repositories)).toEqual([photo]);
+    expect(calls).toEqual([]);
+  });
+
+  it("F-31 AC-012 refuses a save with no filter as required", async () => {
+    const photo = base("a", 1);
+    const { changes } = await setup([photo]);
+    const result = await changes.savePortfolioPhoto(
+      { ...strip(photo), filters: [] },
+      now,
+    );
+    expect(result).toMatchObject({
+      ok: false,
+      error: { code: "required", path: ["filters"] },
+    });
+  });
+
+  it("F-31 AC-014 accepts a filter added a moment ago and refuses one removed", async () => {
+    const photo = base("a", 1);
+    const { repositories, changes } = await setup([photo]);
+    await repositories.portfolioFilters.put({
+      ...samples.portfolioFilters,
+      filters: [
+        ...samples.portfolioFilters.filters,
+        { key: "birds", name: { en: "Birds", es: "Aves" } },
+      ],
+    });
+    const added = await changes.savePortfolioPhoto(
+      { ...strip(photo), filters: ["birds"] },
+      now,
+    );
+    expect(added.ok).toBe(true);
+    await repositories.portfolioFilters.put({
+      ...samples.portfolioFilters,
+      filters: [{ key: "dogs", name: { en: "Dogs", es: "Perros" } }],
+    });
+    const removed = await changes.savePortfolioPhoto(
+      { ...strip(photo), filters: ["birds"] },
+      now,
+    );
+    expect(removed).toMatchObject({
+      ok: false,
+      error: { code: "filters_unknown" },
+    });
+  });
+
+  it("F-31 AC-012 reports a failing filter list as unavailable", async () => {
+    const photo = base("a", 1);
+    const repositories: Repositories = {
+      ...createMemoryRepositories(),
+      portfolioFilters: { get: down, put: down },
+    };
+    const result = await createContentChanges(
+      repositories,
+      () => {},
+    ).savePortfolioPhoto(strip(photo), now);
+    expect(result).toMatchObject({ ok: false, error: { code: "unavailable" } });
   });
 });
 

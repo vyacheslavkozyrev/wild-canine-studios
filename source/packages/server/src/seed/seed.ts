@@ -156,6 +156,18 @@ export async function seedContent(
       () => changes.saveService(service, now),
     );
   }
+  // Before the photos: a photo is checked against the stored filter list.
+  const list = await repositories.portfolioFilters.get();
+  if (!list.ok)
+    throw new Error(`seed of portfolioFilters failed: ${list.error.code}`);
+  if (list.value === null) {
+    const written = await repositories.portfolioFilters.put(
+      launch.portfolioFilters,
+    );
+    if (!written.ok) {
+      throw new Error(`seed of portfolioFilters failed: ${written.error.code}`);
+    }
+  }
   for (const photo of launch.portfolioPhotos) {
     await seed(
       "portfolioPhoto",

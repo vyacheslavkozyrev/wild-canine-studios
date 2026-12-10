@@ -1,4 +1,5 @@
 import {
+  checkPhotoFilters,
   err,
   placeNewPhoto,
   validatePortfolioPhotoDocument,
@@ -51,6 +52,22 @@ const unavailable = {
   error: { code: "unavailable", documentType: "portfolioPhoto" },
 } as const;
 
+/**
+ * A photo's filters against the list stored now (F-31 AC-012, AC-014): read at
+ * each save, so a filter removed in another tab is refused and one added a
+ * moment ago is accepted. A list that is not stored is `not_found`.
+ */
+export async function checkStoredPhotoFilters(
+  repositories: Repositories,
+  filters: unknown,
+): Promise<PolicyChangeResult<null>> {
+  const list = await repositories.portfolioFilters.get();
+  if (!list.ok) return list;
+  if (list.value === null) return err("not_found");
+  const checked = checkPhotoFilters(filters, list.value.filters);
+  return checked.ok ? { ok: true, value: null } : checked;
+}
+
 export type PortfolioChanges = ReturnType<typeof createPortfolioChanges>;
 
 export function createPortfolioChanges(
@@ -97,6 +114,8 @@ export function createPortfolioChanges(
       updatedAt: now,
     });
     if (!checked.ok) return checked;
+    const listed = await checkStoredPhotoFilters(repositories, fields.filters);
+    if (!listed.ok) return listed;
 
     const key = { id, version: ids.imageVersion };
     const saved = await store.save(key, {

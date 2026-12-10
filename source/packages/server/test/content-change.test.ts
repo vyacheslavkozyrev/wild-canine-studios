@@ -41,6 +41,7 @@ if (!service || !photo || !page) throw new Error("sample documents");
 async function setup() {
   const repositories = createMemoryRepositories();
   await repositories.pricingSettings.put(samples.pricingSettings);
+  await repositories.portfolioFilters.put(samples.portfolioFilters);
   const { policyVersions } = repositories;
   await policyVersions.createDraft(draft("v0.1"), now);
   await policyVersions.publish("release", "v0.1", "pending", now);

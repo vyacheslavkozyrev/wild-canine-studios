@@ -31,6 +31,7 @@ import type {
   Repositories,
   RepositoryResult,
 } from "../repositories/types";
+import { checkStoredPhotoFilters } from "./portfolio-changes";
 import {
   CATALOG_TAG,
   PORTFOLIO_TAG,
@@ -391,6 +392,11 @@ export function createContentChanges(
             updatedAt: now,
           });
           if (!checked.ok) return checked;
+          const listed = await checkStoredPhotoFilters(
+            repositories,
+            checked.value.filters,
+          );
+          if (!listed.ok) return listed;
           const previous = await repositories.portfolioPhotos.get(input.id);
           if (!previous.ok) return previous;
           const fixed =

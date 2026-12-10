@@ -50,6 +50,7 @@ async function setup(
   } = () => ({}),
 ) {
   const base = createMemoryRepositories();
+  await base.portfolioFilters.put(samples.portfolioFilters);
   for (const stored of photos) await base.portfolioPhotos.put(stored);
   const memoryStore = createMemoryImageStore();
   const replaced = overrides(base, memoryStore);
@@ -76,6 +77,43 @@ const listed = async (repositories: Repositories) => {
 
 const exists = async (store: PortfolioImageStore, id: string, version = "v1") =>
   (await store.read({ id, version }, "web")).ok;
+
+describe("F-31 adding a photo checks the stored filter list", () => {
+  it("F-31 AC-012 refuses an unknown filter and stores no file and no record", async () => {
+    const { base, memoryStore, changes, tags } = await setup();
+    const result = await changes.addPortfolioPhoto(
+      await upload(),
+      { ...fields, filters: ["gone"] },
+      { id: "new", imageVersion: "v1" },
+      now,
+    );
+    expect(result).toEqual({
+      ok: false,
+      error: { code: "filters_unknown", path: ["filters"] },
+    });
+    expect(await listed(base)).toEqual([]);
+    expect(await exists(memoryStore, "new")).toBe(false);
+    expect(tags).toEqual([]);
+  });
+
+  it("F-31 AC-014 accepts a filter added to the list a moment ago", async () => {
+    const { base, changes } = await setup();
+    await base.portfolioFilters.put({
+      ...samples.portfolioFilters,
+      filters: [
+        ...samples.portfolioFilters.filters,
+        { key: "birds", name: { en: "Birds", es: "Aves" } },
+      ],
+    });
+    const result = await changes.addPortfolioPhoto(
+      await upload(),
+      { ...fields, filters: ["birds"] },
+      { id: "new", imageVersion: "v1" },
+      now,
+    );
+    expect(result.ok).toBe(true);
+  });
+});
 
 describe("F-10 AC-024 adding a photo", () => {
   it("F-10 AC-024 stores both files, then saves the record last in the order", async () => {

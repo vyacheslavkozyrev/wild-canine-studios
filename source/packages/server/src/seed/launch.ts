@@ -3,6 +3,7 @@ import {
   LAUNCH_SERVICES,
   PAGE_TEXT_IDS,
   POLICY_IDS,
+  PORTFOLIO_FILTERS_ID,
   PRICING_SETTINGS_ID,
   SERVICE_AREA,
   STUDIO,
@@ -14,6 +15,7 @@ import {
   type PolicyFrontMatter,
   type PolicyId,
   type PolicyVersionDocument,
+  type PortfolioFilterListDocument,
   type PortfolioPhotoDocument,
   type PricingSettingsDocument,
   type ServiceDocument,
@@ -44,6 +46,7 @@ export interface LaunchDocuments {
   readonly policyVersions: readonly PolicyVersionDocument[];
   readonly pricingSettings: PricingSettingsDocument;
   readonly services: readonly ServiceDocument[];
+  readonly portfolioFilters: PortfolioFilterListDocument;
   readonly portfolioPhotos: readonly PortfolioPhotoDocument[];
 }
 
@@ -146,6 +149,20 @@ export function launchDocuments(now: DocumentTime): LaunchDocuments {
       type: "service",
       updatedAt: now,
     })),
+    portfolioFilters: {
+      id: PORTFOLIO_FILTERS_ID,
+      type: "portfolioFilters",
+      filters: [
+        { key: "dogs", name: { en: "Dogs", es: "Perros" } },
+        {
+          key: "pets-with-people",
+          name: { en: "Pets with People", es: "Mascotas con sus personas" },
+        },
+        { key: "holiday", name: { en: "Holiday", es: "Fiestas" } },
+        { key: "gotcha-day", name: { en: "Gotcha Day", es: "Gotcha Day" } },
+      ],
+      updatedAt: now,
+    },
     portfolioPhotos: FEATURED_PHOTOS.map((photo, index) => ({
       ...photo,
       type: "portfolioPhoto",

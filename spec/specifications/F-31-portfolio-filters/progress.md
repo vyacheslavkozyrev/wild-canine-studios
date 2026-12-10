@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-08 | Approved by the user: 19 criteria (18 auto, 1 device); decisions D1–D6 |
 | UX       | ✅ Complete | 2026-12-08 | Approved by the user: 10 screens; usability review (2 major, 2 minor fixed) and visual review (5 major, 2 minor fixed); no extra links added |
 | Plan     | ✅ Complete | 2026-12-08 | Approved by the user; 14 tasks |
-| Build    | 🔄 In Progress | 2026-12-09 | 5 of 14 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-09 | 6 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -32,6 +32,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T003 | repository for the portfolio filter list | 1 warning fixed | 172 files, 4990 passed |
 | T004 | read functions for the portfolio filter list | 0 findings | 172 files, 4999 passed |
 | T005 | change functions for the portfolio filter list | 0 findings | 173 files, 5022 passed |
+| T006 | photo add and save check filters against the stored list; seed writes the launch filter list | 1 suggestion fixed | 172 files, 5025 passed |
 
 ---
 
