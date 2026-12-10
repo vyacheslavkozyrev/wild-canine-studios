@@ -20,12 +20,16 @@ export const moveButtonId = (id: string, direction: MoveDirection) =>
 export function PortfolioList({
   photos,
   labelledBy,
+  filterNames,
   saving,
   onMove,
 }: {
   photos: readonly AdminPortfolioPhoto[];
   /** The id of the heading that names the list. */
   labelledBy: string;
+  /** The English name of each filter by its key (F-31 AC-013); a key the list
+   * lacks is shown as it is. */
+  filterNames: Readonly<Record<string, string>>;
   /** While the order is saving, every Move button is inactive. */
   saving: boolean;
   onMove: (index: number, direction: MoveDirection) => void;
@@ -89,7 +93,10 @@ export function PortfolioList({
               </th>
               <td className={styles.filters}>
                 {photo.filters
-                  .map((filter: PortfolioPhotoFilter) => t(`filters.${filter}`))
+                  .map(
+                    (filter: PortfolioPhotoFilter) =>
+                      filterNames[filter] ?? filter,
+                  )
                   .join(", ")}
               </td>
               <td className={styles.status}>

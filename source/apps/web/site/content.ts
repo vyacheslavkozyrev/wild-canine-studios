@@ -122,6 +122,12 @@ export const storedServices = () =>
 export const storedPortfolioPhotos = () =>
   valueOf(createAdminContentReader(contentRepositories()).portfolioPhotos());
 
+/** The portfolio filters in order, each with its English and Spanish names
+ * and the number of photos that use it, published or not, read fresh for the
+ * admin (F-31 AC-006). */
+export const storedPortfolioFilters = () =>
+  valueOf(createAdminContentReader(contentRepositories()).portfolioFilters());
+
 /** Every holiday date, published or not, in date order, read fresh for the
  * admin (F-12 AC-007). */
 export const storedHolidayDates = () =>

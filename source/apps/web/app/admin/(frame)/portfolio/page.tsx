@@ -9,6 +9,7 @@ import styles from "../../../../components/admin/portfolio/portfolio.module.css"
 import { adminTranslator } from "../../../../i18n/admin";
 import {
   ContentReadError,
+  storedPortfolioFilters,
   storedPortfolioPhotos,
 } from "../../../../site/content";
 
@@ -30,6 +31,20 @@ async function readPhotos(): Promise<readonly AdminPortfolioPhoto[] | null> {
   }
 }
 
+/** The English name of each filter by its key; empty when the list can't be
+ * read, so the photos show their keys (F-31 AC-013). */
+async function readFilterNames(): Promise<Record<string, string>> {
+  try {
+    const filters = await storedPortfolioFilters();
+    return Object.fromEntries(
+      filters.map(({ filter }) => [filter.key, filter.name.en]),
+    );
+  } catch (error) {
+    if (error instanceof ContentReadError) return {};
+    throw error;
+  }
+}
+
 // The Portfolio section at `/admin/portfolio` (F-10 AC-018, AC-020; screens
 // 07, 09, 10 and 18), read fresh.
 export default async function PortfolioPage({
@@ -41,6 +56,7 @@ export default async function PortfolioPage({
   if (session.status !== "admin") return null;
   const deleted = (await searchParams)[DELETED_QUERY] === "1";
   const photos = await readPhotos();
+  const filterNames = photos === null ? {} : await readFilterNames();
   const done = deleted ? (
     <div className={styles.message}>
       <MessageBand tone="success">{t("Portfolio.delete.done")}</MessageBand>
@@ -52,9 +68,14 @@ export default async function PortfolioPage({
         {t("Sections.portfolio")}
       </h1>
       <p className={styles.lead}>{t("Portfolio.lead")}</p>
-      <Link className={styles.add} href="/admin/portfolio/new">
-        {t("Portfolio.add")}
-      </Link>
+      <div className={styles.actions}>
+        <Link className={styles.add} href="/admin/portfolio/filters">
+          {t("Portfolio.manageFilters")}
+        </Link>
+        <Link className={styles.add} href="/admin/portfolio/new">
+          {t("Portfolio.add")}
+        </Link>
+      </div>
     </div>
   );
   if (photos === null) {
@@ -87,7 +108,11 @@ export default async function PortfolioPage({
     <>
       {header}
       {done}
-      <PortfolioOrder photos={photos} labelledBy={TITLE_ID} />
+      <PortfolioOrder
+        photos={photos}
+        filterNames={filterNames}
+        labelledBy={TITLE_ID}
+      />
     </>
   );
 }

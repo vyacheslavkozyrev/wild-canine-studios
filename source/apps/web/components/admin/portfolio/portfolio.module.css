@@ -40,6 +40,12 @@
   margin-top: calc(var(--space) * 3);
 }
 
+/* "Manage filters" beside "Add a photo" (F-31 screen 06): stacked on a phone. */
+.actions {
+  display: grid;
+  gap: var(--space);
+}
+
 /* The empty state of screen 09: the message, the way forward and the button
    again. */
 .empty {
@@ -263,8 +269,13 @@
     font-size: var(--text-md);
   }
 
-  .add {
+  .actions {
     grid-area: 1 / 2;
+    display: flex;
+    gap: calc(var(--space) * 2);
+  }
+
+  .add {
     min-width: 160px;
     min-height: 44px;
     margin-top: 0;

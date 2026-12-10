@@ -34,9 +34,12 @@ function focusMoveButton(id: string, direction: MoveDirection) {
 
 export function PortfolioOrder({
   photos,
+  filterNames,
   labelledBy,
 }: {
   photos: Photos;
+  /** The English name of each filter by its key (F-31 AC-013). */
+  filterNames: ComponentProps<typeof PortfolioList>["filterNames"];
   /** The id of the heading that names the list. */
   labelledBy: string;
 }) {
@@ -92,6 +95,7 @@ export function PortfolioOrder({
       ) : null}
       <PortfolioList
         photos={shown}
+        filterNames={filterNames}
         labelledBy={labelledBy}
         saving={saving.saving}
         onMove={(index, direction) => void move(index, direction)}

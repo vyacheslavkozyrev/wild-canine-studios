@@ -1,4 +1,5 @@
 import type { PortfolioPhotoDocument } from "@wcs/core";
+import { createMemoryPortfolioPhotoRepository } from "@wcs/server";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { getServerSession } from "next-auth/next";
 import { NextIntlClientProvider } from "next-intl";
@@ -145,6 +146,7 @@ describe("F-10 AC-018 the photos list", () => {
         wrap(
           <PortfolioOrder
             labelledBy="x"
+            filterNames={{}}
             photos={[
               {
                 photo: photo("s", { sourceBookingId: "b" }),
@@ -179,6 +181,55 @@ describe("F-10 AC-018 the photos list", () => {
       path: "/admin/portfolio",
       built: true,
     });
+  });
+});
+
+describe("F-31 the photos list and the filters", () => {
+  it('F-31 AC-006 "Manage filters" opens /admin/portfolio/filters', async () => {
+    await renderInAdmin(PortfolioPage({ searchParams: Promise.resolve({}) }));
+    const link = screen.getByRole("link", {
+      name: texts.Portfolio.manageFilters,
+    });
+    expect(link.getAttribute("href")).toBe("/admin/portfolio/filters");
+  });
+
+  it("F-31 AC-013 shows each photo's filters by their English names from the list", async () => {
+    const launch = await setLaunchContent();
+    const stored = await launch.portfolioFilters.get();
+    if (!stored.ok || stored.value === null) throw new Error("no filter list");
+    await launch.portfolioFilters.put({
+      ...stored.value,
+      filters: stored.value.filters.map((item) =>
+        item.key === "dogs"
+          ? { ...item, name: { en: "Good dogs", es: "Perros" } }
+          : item,
+      ),
+    });
+    const photos = createMemoryPortfolioPhotoRepository();
+    await photos.put(photo("a", { filters: ["dogs", "gotcha-day"], order: 1 }));
+    setContentRepositories({ ...launch, portfolioPhotos: photos });
+    await renderInAdmin(PortfolioPage({ searchParams: Promise.resolve({}) }));
+    expect(rows()).toEqual([
+      " | Photo a | Good dogs, Gotcha Day | Published | Uploaded directly |  /admin/portfolio/a",
+    ]);
+  });
+
+  it("F-31 AC-013 a filter key the list lacks is shown as it is", () => {
+    render(
+      wrap(
+        <PortfolioOrder
+          labelledBy="x"
+          filterNames={{ dogs: "Dogs" }}
+          photos={[
+            {
+              photo: photo("k", { filters: ["dogs", "gone"] }),
+              source: { kind: "direct" },
+            },
+          ]}
+        />,
+      ),
+    );
+    expect(screen.getByText("Dogs, gone")).toBeDefined();
   });
 });
 
