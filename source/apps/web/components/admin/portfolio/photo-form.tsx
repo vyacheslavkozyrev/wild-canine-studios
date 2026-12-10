@@ -1,7 +1,10 @@
 "use client";
 
-import type { PortfolioPhotoDocument, PortfolioPhotoFilter } from "@wcs/core";
-import { PORTFOLIO_FILTERS } from "@wcs/core";
+import type {
+  PortfolioFilterItem,
+  PortfolioPhotoDocument,
+  PortfolioPhotoFilter,
+} from "@wcs/core";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
@@ -112,6 +115,7 @@ export function PhotoForm({
   onSaved,
   added = false,
   details,
+  filters,
 }: {
   /** The stored photo to edit; none adds a photo. */
   photo?: PortfolioPhotoDocument;
@@ -121,6 +125,8 @@ export function PhotoForm({
   added?: boolean;
   /** What the edit page shows above the fields: preview, source, size. */
   details?: ReactNode;
+  /** The stored filter list, in its order: one checkbox for each (F-31 AC-012). */
+  filters: readonly PortfolioFilterItem[];
 }) {
   const t = useTranslations("Admin");
   const router = useRouter();
@@ -160,7 +166,10 @@ export function PhotoForm({
           message: t(`Portfolio.form.fileRefused.${key}`),
         };
       }
-      if (field === "filters" && code === "required") {
+      if (
+        field === "filters" &&
+        (code === "required" || code === "filters_unknown")
+      ) {
         return { field, message: t("Portfolio.form.missing.filters") };
       }
       if (
@@ -368,22 +377,22 @@ export function PhotoForm({
             </span>
           </legend>
           <div className={styles.filterOptions}>
-            {PORTFOLIO_FILTERS.map((filter, index) => (
-              <label key={filter} className={styles.flag}>
+            {filters.map(({ key, name }, index) => (
+              <label key={key} className={styles.flag}>
                 <input
                   id={index === 0 ? filtersId : undefined}
                   type="checkbox"
-                  checked={values.filters.includes(filter)}
+                  checked={values.filters.includes(key)}
                   onChange={(event) =>
                     setValues((v) => ({
                       ...v,
                       filters: event.target.checked
-                        ? [...v.filters, filter]
-                        : v.filters.filter((chosen) => chosen !== filter),
+                        ? [...v.filters, key]
+                        : v.filters.filter((chosen) => chosen !== key),
                     }))
                   }
                 />
-                {t(`Portfolio.filters.${filter}`)}
+                {name.en}
               </label>
             ))}
           </div>

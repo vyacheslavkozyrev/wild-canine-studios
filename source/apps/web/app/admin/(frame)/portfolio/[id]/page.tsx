@@ -9,6 +9,7 @@ import styles from "../../../../../components/admin/portfolio/portfolio.module.c
 import { adminTranslator } from "../../../../../i18n/admin";
 import {
   ContentReadError,
+  storedPortfolioFilters,
   storedPortfolioPhotos,
 } from "../../../../../site/content";
 
@@ -35,8 +36,10 @@ export default async function EditPhotoPage({
   if (session.status !== "admin") return null;
   const added = (await searchParams)[ADDED_QUERY] === "1";
   let photos;
+  let filters;
   try {
     photos = await storedPortfolioPhotos();
+    filters = await storedPortfolioFilters();
   } catch (error) {
     if (error instanceof ContentReadError) {
       return (
@@ -54,6 +57,7 @@ export default async function EditPhotoPage({
       key={entry.photo.id}
       photo={entry.photo}
       added={added}
+      filters={filters.map(({ filter }) => filter)}
       details={<PhotoDetails entry={entry} />}
     />
   );

@@ -200,6 +200,33 @@ describe("F-10 AC-025 the edit page", () => {
     );
     expect(screen.getByText(texts.Portfolio.unavailable)).toBeDefined();
   });
+
+  it("F-31 AC-012 shows a message and no form when the filter list cannot be read", async () => {
+    const repositories = await setLaunchContent();
+    const failed = () =>
+      Promise.resolve({
+        ok: false as const,
+        error: {
+          code: "unavailable" as const,
+          documentType: "portfolioFilters" as const,
+        },
+      });
+    setContentRepositories({
+      ...repositories,
+      portfolioFilters: { get: failed, put: failed },
+    });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <NextIntlClientProvider locale={ADMIN_LOCALE} messages={adminMessages}>
+        {await EditPhotoPage({
+          params: Promise.resolve({ id: "husky" }),
+          searchParams: Promise.resolve({}),
+        })}
+      </NextIntlClientProvider>,
+    );
+    expect(screen.getByText(texts.Portfolio.unavailable)).toBeDefined();
+    expect(screen.queryByRole("checkbox")).toBeNull();
+  });
 });
 
 describe("F-10 AC-022 the page right after adding", () => {

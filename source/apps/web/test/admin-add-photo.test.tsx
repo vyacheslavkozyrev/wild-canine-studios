@@ -16,6 +16,8 @@ import { UnsavedChangesProvider } from "../components/admin/form/unsaved-changes
 import { PORTFOLIO_URL } from "../components/admin/portfolio/photo-form";
 import { addedPhotoPath } from "../components/admin/portfolio/portfolio-paths";
 import { ADMIN_LOCALE, adminMessages } from "../i18n/admin";
+import { setContentRepositories } from "../site/content";
+import { setLaunchContent } from "./content-helpers";
 
 // Adding a photo at `/admin/portfolio/new` (F-10 screens 11 to 14 and 19).
 
@@ -30,7 +32,8 @@ vi.mock("next/navigation", async (original) => ({
 const form = adminMessages.Admin.Portfolio.form;
 const fetchMock = vi.fn<typeof fetch>();
 
-beforeEach(() => {
+beforeEach(async () => {
+  await setLaunchContent();
   vi.stubEnv("ADMIN_EMAIL", "owner@example.com");
   vi.stubEnv("AUTH_SECRET", "secret-value-for-tests-only-0123456789");
   vi.stubEnv("AUTH_GOOGLE_ID", "google-client-id-value");
@@ -133,6 +136,75 @@ describe("F-10 AC-021 the add form", () => {
       form.bestPhoto,
     ]);
     expect(boxes.some((box) => box.checked)).toBe(false);
+  });
+});
+
+describe("F-31 AC-012 the filter checkboxes", () => {
+  it("F-31 AC-012 shows one checkbox per filter of the stored list, in its order, by English name", async () => {
+    const launch = await setLaunchContent();
+    const stored = await launch.portfolioFilters.get();
+    if (!stored.ok || stored.value === null) throw new Error("no filter list");
+    const [first, second, ...rest] = stored.value.filters;
+    if (first === undefined || second === undefined) throw new Error("short");
+    await launch.portfolioFilters.put({
+      ...stored.value,
+      filters: [
+        second,
+        { key: "puppies", name: { en: "Puppies", es: "Cachorros" } },
+        first,
+        ...rest,
+      ],
+    });
+    await renderNew();
+    const names = screen
+      .getAllByRole("checkbox")
+      .map((box) => (box as HTMLInputElement).labels?.[0]?.textContent);
+    expect(names.slice(0, 3)).toEqual([
+      second.name.en,
+      "Puppies",
+      first.name.en,
+    ]);
+    expect(names.slice(-2)).toEqual([form.published, form.bestPhoto]);
+  });
+
+  it("F-31 AC-012 shows a message and no form when the list cannot be read", async () => {
+    const launch = await setLaunchContent();
+    const failed = () =>
+      Promise.resolve({
+        ok: false as const,
+        error: {
+          code: "unavailable" as const,
+          documentType: "portfolioFilters" as const,
+        },
+      });
+    setContentRepositories({
+      ...launch,
+      portfolioFilters: { get: failed, put: failed },
+    });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await renderNew();
+    expect(
+      screen.getByText(adminMessages.Admin.PortfolioFilters.unavailable),
+    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: form.create })).toBeNull();
+    expect(screen.queryByRole("checkbox")).toBeNull();
+  });
+
+  it("F-31 AC-012 shows Choose at least one filter when the route refuses an unknown key, and keeps the typed values", async () => {
+    await renderNew();
+    fillIn();
+    fetchMock.mockReturnValueOnce(
+      answer({ error: "filters_unknown", path: ["filters"] }, 400),
+    );
+    await submit();
+    expect(screen.getByText(form.missing.filters)).toBeTruthy();
+    expect((field("Description — English") as HTMLTextAreaElement).value).toBe(
+      "A beagle by a fireplace",
+    );
+    expect(
+      (screen.getByRole("checkbox", { name: "Dogs" }) as HTMLInputElement)
+        .checked,
+    ).toBe(true);
   });
 });
 

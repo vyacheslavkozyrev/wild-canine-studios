@@ -204,12 +204,6 @@
         "order": "Order"
       },
       "caption": "Caption: {caption}",
-      "filters": {
-        "dogs": "Dogs",
-        "pets-with-people": "Pets with People",
-        "holiday": "Holiday",
-        "gotcha-day": "Gotcha Day"
-      },
       "manageFilters": "Manage filters",
       "status": {
         "published": "Published",
