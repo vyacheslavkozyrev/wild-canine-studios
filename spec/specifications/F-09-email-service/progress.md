@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 32 criteria (30 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user: 9 screens; test sends the saved text, reload is the retry |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 18 tasks |
-| Build    | ⏳ Pending  |      | 0 of 18 tasks committed |
+| Build    | 🔄 In Progress |  | 1 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -25,6 +25,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
+| T001 | Architecture decisions: EmailTemplate document, email SDK and markdown-it in server, decision 38 | 0 findings | 177 files, 5117 passed |
 
 ---
 
