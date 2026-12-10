@@ -91,6 +91,7 @@ const reads: readonly [string, Read, DocumentType][] = [
   ["the active services", (r) => r.activeServices(), "service"],
   ["the pricing settings", (r) => r.pricingSettings(), "pricingSettings"],
   ["the featured photos", (r) => r.featuredPhotos(), "portfolioPhoto"],
+  ["the portfolio filters", (r) => r.portfolioFilters(), "portfolioFilters"],
   ["signature", (r) => r.policyVersionForSignature("release"), "policyVersion"],
 ];
 
@@ -223,6 +224,27 @@ describe("F-07 AC-011 read functions", () => {
     expect(await reader.currentPolicyVersion("release")).toEqual({
       ok: false,
       error: { code: "invalid_document", documentType: "policyVersion" },
+    });
+  });
+});
+
+describe("F-31 AC-005 portfolio filter read", () => {
+  it("F-31 AC-005 reads the filters in order", async () => {
+    const repositories = createMemoryRepositories();
+    await repositories.portfolioFilters.put(samples.portfolioFilters);
+    const result = await createContentReader(repositories).portfolioFilters();
+    expect(result).toEqual({
+      ok: true,
+      value: samples.portfolioFilters.filters,
+    });
+  });
+
+  it("F-31 AC-005 a list that is not stored is not_found", async () => {
+    expect(
+      await createContentReader(createMemoryRepositories()).portfolioFilters(),
+    ).toEqual({
+      ok: false,
+      error: { code: "not_found", documentType: "portfolioFilters" },
     });
   });
 });

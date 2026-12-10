@@ -4,6 +4,7 @@ import {
   currentPolicyVersion,
   type DocumentTime,
   type PageTextId,
+  type PortfolioFilterItem,
   type PolicyId,
   type PolicyVersionDocument,
   type PortfolioPhotoDocument,
@@ -57,6 +58,12 @@ export interface AdminPortfolioPhoto {
   readonly source: PortfolioPhotoSource;
 }
 
+/** A portfolio filter with the number of photos that use it (F-31 AC-006). */
+export interface AdminPortfolioFilter {
+  readonly filter: PortfolioFilterItem;
+  readonly photoCount: number;
+}
+
 export interface AdminContentReader
   extends AdminHolidayReader, AdminReferralReader {
   /** Every version of one policy, drafts included, newest first. */
@@ -73,6 +80,8 @@ export interface AdminContentReader
   pricingSettings(): Promise<ReadResult<PricingSettingsDocument>>;
   /** Every photo, published or not, in order, with its source (F-10 AC-018). */
   portfolioPhotos(): Promise<ReadResult<readonly AdminPortfolioPhoto[]>>;
+  /** The filters in order, each with its photo count, published or not. */
+  portfolioFilters(): Promise<ReadResult<readonly AdminPortfolioFilter[]>>;
 }
 
 /** The published and the draft version of one policy's versions. */
@@ -145,6 +154,25 @@ export function createAdminContentReader(
     services: () => guarded("service", () => services.list()),
     pricingSettings: () =>
       required("pricingSettings", () => pricingSettings.get()),
+    portfolioFilters: async () => {
+      const list = await required("portfolioFilters", () =>
+        repositories.portfolioFilters.get(),
+      );
+      if (!list.ok) return list;
+      const photos = await guarded("portfolioPhoto", () =>
+        repositories.portfolioPhotos.list(),
+      );
+      if (!photos.ok) return photos;
+      return {
+        ok: true,
+        value: list.value.filters.map((filter) => ({
+          filter,
+          photoCount: photos.value.filter((photo) =>
+            photo.filters.includes(filter.key),
+          ).length,
+        })),
+      };
+    },
     // The repository lists by order, then by id.
     portfolioPhotos: async () => {
       const stored = await guarded("portfolioPhoto", () =>

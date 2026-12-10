@@ -2,6 +2,7 @@ import {
   currentPolicyVersion,
   publishedPhotos,
   type PortfolioFilterChoice,
+  type PortfolioFilterItem,
   type PageTextDocument,
   type PageTextId,
   type PolicyId,
@@ -58,6 +59,12 @@ export interface ContentReader
   portfolioPhotos(
     filter?: PortfolioFilterChoice,
   ): Promise<ReadResult<readonly PortfolioPhotoDocument[]>>;
+  /**
+   * The portfolio filters, in order (F-31 AC-005). A list that is not stored
+   * is `not_found`; the page shows the unavailable state. Cached by the pages
+   * under the portfolio tag.
+   */
+  portfolioFilters(): Promise<ReadResult<readonly PortfolioFilterItem[]>>;
   /**
    * The version a signature records (F-15): the current published version of
    * the policy, one for both languages.
@@ -124,6 +131,12 @@ export function createContentReader(repositories: Repositories): ContentReader {
       );
       if (!result.ok) return result;
       return { ok: true, value: publishedPhotos(result.value, filter) };
+    },
+    portfolioFilters: async () => {
+      const result = await required("portfolioFilters", () =>
+        repositories.portfolioFilters.get(),
+      );
+      return result.ok ? { ok: true, value: result.value.filters } : result;
     },
     policyVersionForSignature: async (id) => {
       const result = await currentPolicy(id);

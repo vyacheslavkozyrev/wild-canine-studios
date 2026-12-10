@@ -312,3 +312,57 @@ describe("F-11 AC-004 AC-017 admin catalog reads", () => {
     });
   });
 });
+
+describe("F-31 AC-006 AC-011 admin filter read", () => {
+  it("F-31 AC-006 lists the filters in order with the photos that use each, drafts included", async () => {
+    const repositories = createMemoryRepositories();
+    await repositories.portfolioFilters.put(samples.portfolioFilters);
+    const [photo] = samples.portfolioPhotos;
+    if (!photo) throw new Error("a sample photo");
+    await repositories.portfolioPhotos.put({
+      ...photo,
+      id: "a",
+      filters: ["dogs"],
+    });
+    await repositories.portfolioPhotos.put({
+      ...photo,
+      id: "b",
+      published: false,
+      filters: ["dogs", "cats"],
+    });
+    const result =
+      await createAdminContentReader(repositories).portfolioFilters();
+    expect(
+      result.ok && result.value.map((f) => [f.filter.key, f.photoCount]),
+    ).toEqual([
+      ["dogs", 2],
+      ["cats", 1],
+    ]);
+  });
+
+  it("F-31 AC-006 a filter no photo uses has a count of zero", async () => {
+    const repositories = createMemoryRepositories();
+    await repositories.portfolioFilters.put(samples.portfolioFilters);
+    const result =
+      await createAdminContentReader(repositories).portfolioFilters();
+    expect(result.ok && result.value.map((f) => f.photoCount)).toEqual([0, 0]);
+  });
+
+  it("F-31 AC-011 a missing list is not_found and a throwing repository is unavailable", async () => {
+    expect(
+      await createAdminContentReader(
+        createMemoryRepositories(),
+      ).portfolioFilters(),
+    ).toEqual({
+      ok: false,
+      error: { code: "not_found", documentType: "portfolioFilters" },
+    });
+    const broken = createAdminContentReader(
+      brokenRepositories(() => Promise.reject(new Error("SDK failure"))),
+    );
+    expect(await broken.portfolioFilters()).toEqual({
+      ok: false,
+      error: { code: "unavailable", documentType: "portfolioFilters" },
+    });
+  });
+});
