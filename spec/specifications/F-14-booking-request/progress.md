@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 39 criteria (37 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 11 screens; usability review (5 findings fixed) and visual review (6 findings fixed); location hint shortened to "Never published." |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 16 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 10 of 16 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 11 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -37,12 +37,16 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T008 | Holiday mini path of `requestSession`: conditional hold, `slot_taken`, undo | no findings | 202 files, 5650 passed |
 | T009 | The request emails (`sendRequestEmails`) and the `onStored` hook of `requestSession`; the route in T011 wires them | 2 suggestions fixed | 203 files, 5662 passed |
 | T010 | `bookingFormData` and the rate-limited `checkReferralCode` | 1 suggestion fixed | 204 files, 5670 passed |
+| T011 | Routes `POST /api/book` and `POST /api/book/referral-code`, wired to the emails | 1 suggestion fixed, 2 deferred | 205 files, 5685 passed |
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- T011 `source/packages/core/src/booking-request.ts:28` (fingerprint): it matches AC-027's "same email, service and choices", but a repeat within 10 minutes that corrects the location, pets or notes gets the earlier receipt and the correction is dropped silently. Kept as the spec words it; revisit with the form (T015) if a visitor-facing message is wanted.
+- T011 `source/apps/web/app/api/book/book-endpoint.ts:50` (clientAddress): a request with no `X-Forwarded-For` shares one `unknown` bucket. Container Apps ingress always sets the header; recheck at the first Azure deployment.
 
 ---
 
