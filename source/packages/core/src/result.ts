@@ -80,6 +80,9 @@ export const ERROR_CODES = [
   "date_taken",
   "has_held_or_booked_slots",
   "slot_not_closable",
+  "duplicate_name",
+  "last_filter",
+  "filter_in_use",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
