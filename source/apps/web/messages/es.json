@@ -163,7 +163,27 @@
     "unavailableTitle": "No se pudo cargar el formulario de reserva.",
     "unavailableText": "No se perdió nada. Vuelva a intentarlo en un momento.",
     "retry": "Intentar de nuevo",
-    "unavailableEmail": "o escríbanos a <link>{email}</link>"
+    "unavailableEmail": "o escríbanos a <link>{email}</link>",
+    "datesLegend": "Fechas y horarios preferidos",
+    "datesHint": "Una a tres opciones; acordamos la hora.",
+    "choiceNumber": "{n}.",
+    "dateLabel": "Fecha",
+    "bandLegend": "Momento del día",
+    "band": {
+      "morning": "Mañana",
+      "midday": "Mediodía",
+      "afternoon": "Tarde",
+      "golden_hour": "Hora dorada"
+    },
+    "addChoice": "+ Agregar otra opción",
+    "removeChoice": "Quitar",
+    "removeChoiceLabel": "Quitar la opción {n}",
+    "slotsLegend": "Horarios del mini de temporada",
+    "slotsNone": "Ahora no hay horarios libres del mini de temporada. Vuelva pronto o elija otro servicio.",
+    "slotWhen": "{date} · {start}–{end}",
+    "slotDelivery": "Fotos listas el {date}",
+    "send": "Enviar solicitud",
+    "sendDisabledNoSlots": "Elija otro servicio para enviar una solicitud."
   },
   "NotFound": {
     "tag": "Error 404",

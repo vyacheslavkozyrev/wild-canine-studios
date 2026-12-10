@@ -163,7 +163,27 @@
     "unavailableTitle": "The booking form could not be loaded.",
     "unavailableText": "Nothing was lost. Please try again in a moment.",
     "retry": "Try again",
-    "unavailableEmail": "or email <link>{email}</link>"
+    "unavailableEmail": "or email <link>{email}</link>",
+    "datesLegend": "Preferred dates and times",
+    "datesHint": "One to three choices; we agree the time.",
+    "choiceNumber": "{n}.",
+    "dateLabel": "Date",
+    "bandLegend": "Time of day",
+    "band": {
+      "morning": "Morning",
+      "midday": "Midday",
+      "afternoon": "Afternoon",
+      "golden_hour": "Golden hour"
+    },
+    "addChoice": "+ Add another choice",
+    "removeChoice": "Remove",
+    "removeChoiceLabel": "Remove choice {n}",
+    "slotsLegend": "Holiday mini times",
+    "slotsNone": "No holiday times are free right now. Check back soon, or choose another service.",
+    "slotWhen": "{date} · {start}–{end}",
+    "slotDelivery": "Photos by {date}",
+    "send": "Send request",
+    "sendDisabledNoSlots": "Choose another service to send a request."
   },
   "NotFound": {
     "tag": "Error 404",

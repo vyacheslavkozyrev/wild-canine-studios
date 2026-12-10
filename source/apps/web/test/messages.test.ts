@@ -10,6 +10,8 @@ type Flat = Map<string, unknown>;
 // Instagram handle, the language codes and names, and texts made only of those.
 const sameInBothLanguages = new Set([
   "Brand.name",
+  "Booking.choiceNumber",
+  "Booking.slotWhen",
   "Brand.logoName",
   "Brand.logoSub",
   "Metadata.title",

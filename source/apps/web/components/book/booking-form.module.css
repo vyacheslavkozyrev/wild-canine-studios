@@ -55,8 +55,210 @@
   accent-color: var(--rust);
 }
 
+.hint {
+  margin: 0 0 calc(var(--space) * 1.5);
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}
+
+.choices {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.choice {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+  padding: calc(var(--space) * 2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.choiceHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.choiceNumber {
+  font-weight: 800;
+}
+
+.field {
+  display: grid;
+  gap: calc(var(--space) / 2);
+}
+
+.label {
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.input {
+  min-height: 44px;
+  padding: var(--space) calc(var(--space) * 1.5);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-md);
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.bandGroup {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.bands {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space);
+  margin-top: calc(var(--space) / 2);
+}
+
+.band {
+  position: relative;
+  display: flex;
+}
+
+/* The radio is visually hidden; the pill carries the look and the focus ring. */
+.bandInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bandText {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 calc(var(--space) * 2);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.bandInput:checked + .bandText {
+  border-color: var(--bark);
+  background: var(--bark);
+  color: var(--paper);
+}
+
+.bandInput:focus-visible + .bandText {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.linkButton {
+  min-height: 44px;
+  padding: 0 var(--space);
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.addButton {
+  justify-self: start;
+  min-height: 44px;
+  margin-top: calc(var(--space) * 1.5);
+  padding: 0 calc(var(--space) * 2.5);
+  border: 1.5px solid var(--rust);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rust);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.linkButton:focus-visible,
+.addButton:focus-visible,
+.send:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.slotText {
+  display: grid;
+}
+
+.slotDelivery {
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.none {
+  margin: 0;
+  padding: calc(var(--space) * 2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+.send {
+  min-height: 44px;
+  padding: 0 calc(var(--space) * 4);
+  border: 0;
+  border-radius: 999px;
+  background: var(--rust);
+  color: var(--paper);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.send:hover:not(:disabled) {
+  background: var(--rust-dark);
+}
+
+.send:disabled {
+  background: var(--disabled-fill);
+  color: var(--disabled);
+  cursor: not-allowed;
+}
+
+.reason {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
 @media (min-width: 1024px) {
   .cards {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bands {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
