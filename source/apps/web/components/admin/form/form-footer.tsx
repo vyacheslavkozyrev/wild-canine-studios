@@ -11,10 +11,14 @@ export function FormFooter(props: {
   backHref: string;
   backLabel: string;
   aside?: ReactNode;
+  /** The actions are full-width rows on a phone, Back after them (F-09 screen 09). */
+  stacked?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <div className={`${styles.footer} ${props.aside ? styles.withAside : ""}`}>
+    <div
+      className={`${styles.footer} ${props.aside ? styles.withAside : ""} ${props.stacked ? styles.stacked : ""}`}
+    >
       <LeaveLink className={styles.back} href={props.backHref}>
         {props.backLabel}
       </LeaveLink>

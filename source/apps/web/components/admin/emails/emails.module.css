@@ -284,3 +284,93 @@
     column-gap: calc(var(--space) * 4);
   }
 }
+
+/* Preview and test send (F-09 screens 05, 06, 07 and 09). */
+.footerActions {
+  display: grid;
+  gap: var(--space);
+  justify-items: stretch;
+}
+
+/* Phone: Save first, then Preview, then the test (screen 09); the DOM order is
+   the desktop one, right to left. */
+.buttons {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: calc(var(--space) * 1.5);
+}
+
+.buttons button {
+  width: 100%;
+}
+
+.testHint {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}
+
+.bandLines {
+  display: grid;
+}
+
+.preview {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.previewTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem; /* The 22 px section title. */
+  font-weight: 600;
+}
+
+.previewNote {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+.previews {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.previewCard {
+  display: grid;
+  gap: var(--space);
+  min-width: 0;
+}
+
+.previewSubject {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.previewFrame {
+  width: 100%;
+  height: 420px; /* A sandboxed frame cannot size itself to the email. */
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+@media (min-width: 1024px) {
+  .buttons {
+    flex-direction: row;
+  }
+
+  .buttons button {
+    width: auto;
+  }
+
+  .testHint {
+    text-align: right;
+  }
+
+  .previews {
+    grid-template-columns: repeat(2, minmax(0, 448px));
+    column-gap: calc(var(--space) * 4);
+  }
+}

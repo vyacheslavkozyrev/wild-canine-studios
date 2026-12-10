@@ -3,6 +3,7 @@
 import type { EmailMessageDefinition, EmailTemplateDocument } from "@wcs/core";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import formStyles from "../form/form.module.css";
 import { AdminField } from "../form/field";
 import { FormFooter } from "../form/form-footer";
 import { MessageBand } from "../form/message-band";
@@ -10,6 +11,8 @@ import { SaveButton } from "../form/save-button";
 import { useUnsavedChanges } from "../form/unsaved-changes";
 import { useAdminSave } from "../form/use-admin-save";
 import { emailProblems } from "./email-messages";
+import { EmailPreview } from "./email-preview";
+import type { PreviewedEmail } from "./email-preview";
 import styles from "./emails.module.css";
 import { PlaceholderCard } from "./placeholder-card";
 
@@ -18,7 +21,7 @@ import { PlaceholderCard } from "./placeholder-card";
 // Spanish at the right from 1024 px, stacked below; a studio message has
 // English only. Every rule is `core`'s, through the admin route; the form
 // shows what it answers and keeps the typed text. Preview and the test send
-// join the footer in T017.
+// (screens 05 to 07) sit in the footer.
 
 export const emailUrl = (key: string) => `/api/admin/emails/${key}`;
 
@@ -74,18 +77,86 @@ export function EmailEditor({
       [section]: { ...current[section], [language]: v },
     }));
 
+  const sendBody = () => ({
+    key: message.key,
+    subject: body("subject"),
+    body: body("body"),
+  });
+  // The preview and the test send go through the same hook as the save: the
+  // admin's one way to call its routes.
+  const previewing = useAdminSave<
+    Partial<Record<Language, { subject: string; html: string }>>
+  >({
+    url: `${emailUrl(message.key)}/preview`,
+    method: "POST",
+    fields,
+    refusals: (answer) => emailProblems(t, answer),
+  });
+  const testing = useAdminSave<{ ok: true }>({
+    url: `${emailUrl(message.key)}/test`,
+    method: "POST",
+    fields: [],
+    refusedStatuses: [502],
+    refusals: (answer) => [
+      {
+        field: "test",
+        message: t(
+          `Emails.editor.testReasons.${
+            answer.reason === "not_configured" ||
+            answer.reason === "unavailable"
+              ? answer.reason
+              : "other"
+          }`,
+        ),
+      },
+    ],
+  });
+  const [shown, setShown] = useState<readonly PreviewedEmail[]>([]);
+  async function showPreview() {
+    setShown([]);
+    const answer = await previewing.save(sendBody());
+    if (answer === null) return;
+    setShown(
+      languages.flatMap((language) => {
+        const entry = answer[language];
+        return entry === undefined ? [] : [{ language, ...entry }];
+      }),
+    );
+  }
+  const previewLines = previewing.problems.map((p) => p.summary ?? p.message);
+  const previewFailed =
+    previewing.state === "failed" ||
+    (previewing.state === "refused" && previewLines.length === 0);
+
   return (
     <form
       className={styles.form}
       onSubmit={(event) => {
         event.preventDefault();
-        void saving.save({
-          key: message.key,
-          subject: body("subject"),
-          body: body("body"),
-        });
+        void saving.save(sendBody());
       }}
     >
+      {testing.state === "saved" ? (
+        <MessageBand tone="success">
+          <span className={styles.bandLines}>
+            <span>{t("Emails.editor.testSent")}</span>
+            {message.recipient === "client" ? (
+              <span>{t("Emails.editor.testSentBoth")}</span>
+            ) : null}
+          </span>
+        </MessageBand>
+      ) : null}
+      {testing.state === "refused" || testing.state === "failed" ? (
+        <MessageBand tone="error">
+          <span className={styles.bandLines}>
+            <span>{t("Emails.editor.testFailed")}</span>
+            <span>
+              {testing.problems[0]?.message ??
+                t("Emails.editor.testReasons.other")}
+            </span>
+          </span>
+        </MessageBand>
+      ) : null}
       {saving.state === "saved" && !dirty ? (
         <MessageBand tone="success">{t("Emails.editor.saved")}</MessageBand>
       ) : null}
@@ -158,11 +229,55 @@ export function EmailEditor({
       {saving.formError === null ? null : (
         <MessageBand tone="error">{saving.formError}</MessageBand>
       )}
+      {shown.length > 0 ? <EmailPreview emails={shown} /> : null}
+      {previewLines.length > 0 ? (
+        <div className={styles.summary} role="alert">
+          <MessageBand tone="error">
+            {t("Emails.editor.previewRefused")}
+          </MessageBand>
+          <ul>
+            {previewLines.map((line, index) => (
+              <li key={`${index}:${line}`}>{line}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {previewFailed ? (
+        <MessageBand tone="error">
+          {t("Emails.editor.previewFailed")}
+        </MessageBand>
+      ) : null}
       <FormFooter
+        stacked
         backHref="/admin/content/emails"
         backLabel={t("Emails.editor.back")}
       >
-        <SaveButton saving={saving.saving} />
+        <div className={styles.footerActions}>
+          <div className={styles.buttons}>
+            <button
+              type="button"
+              className={formStyles.secondary}
+              disabled={testing.saving}
+              onClick={() => void testing.save(undefined)}
+            >
+              {testing.saving
+                ? t("Emails.editor.sendingTest")
+                : t("Emails.editor.sendTest")}
+            </button>
+            <button
+              type="button"
+              className={formStyles.secondary}
+              disabled={previewing.saving}
+              onClick={() => void showPreview()}
+            >
+              {previewing.saving
+                ? t("Emails.editor.previewing")
+                : t("Emails.editor.preview")}
+            </button>
+            <SaveButton saving={saving.saving} />
+          </div>
+          <p className={styles.testHint}>{t("Emails.editor.testHint")}</p>
+        </div>
       </FormFooter>
     </form>
   );

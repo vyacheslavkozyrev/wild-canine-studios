@@ -297,6 +297,21 @@
   order: 1;
 }
 
+/* The phone footer of F-09 screen 09: the actions full width, Back last. */
+.stacked {
+  display: grid;
+}
+
+.stacked .actions {
+  display: grid;
+  order: -1;
+  margin-left: 0;
+}
+
+.stacked .back {
+  order: 1;
+}
+
 @media (min-width: 1024px) {
   .primary,
   .secondary,
@@ -317,6 +332,20 @@
   }
 
   .withAside .back {
+    order: 0;
+  }
+
+  .stacked {
+    display: flex;
+  }
+
+  .stacked .actions {
+    display: block;
+    order: 0;
+    margin-left: auto;
+  }
+
+  .stacked .back {
     order: 0;
   }
 }

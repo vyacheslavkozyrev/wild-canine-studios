@@ -39,6 +39,8 @@ export function useAdminSave<Doc>(options: {
   /** The form's field keys, paths joined with ".". */
   readonly fields: readonly string[];
   readonly onSaved?: (document: Doc) => void;
+  /** Statuses, besides the usual ones, that are a refusal with an answer to read. */
+  readonly refusedStatuses?: readonly number[];
   /** The values of the messages that take some (`version_not_greater`). */
   readonly messageValues?: Readonly<Record<string, string>>;
   /**
@@ -96,7 +98,10 @@ export function useAdminSave<Doc>(options: {
       options.onSaved?.(answer as Doc);
       return answer as Doc;
     }
-    if (!REFUSALS.includes(response.status)) {
+    if (
+      !REFUSALS.includes(response.status) &&
+      !options.refusedStatuses?.includes(response.status)
+    ) {
       setState("failed");
       setFormError(t("Form.failed"));
       return null;
