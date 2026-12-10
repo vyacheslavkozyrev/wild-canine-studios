@@ -1,6 +1,8 @@
 import type { EmailTemplateInput } from "@wcs/core";
+import { CLIENT_TEMPLATES_PART_TWO } from "./email-templates-clients";
 
-// The launch texts of the email messages (F-09 D3, AC-005), first part: the
+// The launch texts of the email messages (F-09 D3, AC-005), first part (the
+// second part is in `email-templates-clients.ts`): the
 // three studio messages (English only) and four client messages in English and
 // Spanish ("usted"). A text is Markdown with `{placeholder}` names from the
 // catalog in `core`; it states no price, deposit or period itself, the
@@ -190,7 +192,11 @@ const CLIENT_TEMPLATES: readonly EmailTemplateInput[] = [
   },
 ];
 
-/** The launch templates of this part. */
+/** All 15 launch templates. */
 export function launchEmailTemplates(): readonly EmailTemplateInput[] {
-  return [...CLIENT_TEMPLATES, ...STUDIO_TEMPLATES];
+  return [
+    ...CLIENT_TEMPLATES,
+    ...CLIENT_TEMPLATES_PART_TWO,
+    ...STUDIO_TEMPLATES,
+  ];
 }

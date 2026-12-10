@@ -24,17 +24,12 @@ const texts = templates.flatMap((template) =>
   ),
 );
 
-describe("F-09 AC-005 the launch texts, first part", () => {
-  it("F-09 AC-005 covers the 3 studio messages and 4 client messages", () => {
-    expect(templates.map((t) => t.key).sort()).toEqual([
-      "booking-approved",
-      "booking-confirmed-studio",
-      "booking-received",
-      "new-booking-request",
-      "release-copy",
-      "release-signing-request",
-      "review-submitted",
-    ]);
+describe("F-09 AC-005 the launch texts", () => {
+  it("F-09 AC-005 covers all 15 catalog keys, once each", () => {
+    expect(templates.map((t) => t.key).sort()).toEqual(
+      EMAIL_MESSAGES.map((m) => m.key).sort(),
+    );
+    expect(templates).toHaveLength(15);
   });
 
   it.each(templates.map((t) => [t.key, t] as const))(
