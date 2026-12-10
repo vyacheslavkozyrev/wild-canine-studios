@@ -11,11 +11,11 @@ import LocaleLayout from "../app/[locale]/layout";
 import HomePage from "../app/[locale]/page";
 import GlobalError from "../app/global-error";
 import sitemap from "../app/sitemap";
-import { ContentReadError } from "../site/content";
+import { ContentReadError, setContentRepositories } from "../site/content";
 import { pageMetadata } from "../site/metadata";
 import { homePage } from "../site/pages";
 import { instagramHref, phoneHref } from "../site/studio-links";
-import { launchStudio, setLaunchContent } from "./content-helpers";
+import { failingRead, launchStudio, setLaunchContent } from "./content-helpers";
 import { renderInFrame } from "./frame-helpers";
 import { renderInLocale } from "./intl-helpers";
 
@@ -115,11 +115,19 @@ describe("F-06 studio settings in the frame", () => {
   });
 
   it.each(["en", "es"] as const)(
-    "F-06 AC-019 the booking page in %s links the email of the studio settings",
+    "F-06 AC-019 the booking page's error in %s links the email of the studio settings",
     async (locale) => {
+      const launch = await setLaunchContent();
+      setContentRepositories({
+        ...launch,
+        ...failingRead("services", "unavailable"),
+      });
       renderInLocale(
         locale,
-        await BookPage({ params: Promise.resolve({ locale }) }),
+        await BookPage({
+          params: Promise.resolve({ locale }),
+          searchParams: Promise.resolve({}),
+        }),
       );
       const link = screen.getByRole("link", { name: STUDIO.email });
       expect(link.getAttribute("href")).toBe(`mailto:${STUDIO.email}`);
@@ -165,8 +173,13 @@ describe("F-07 studio settings from the database", () => {
     async (locale) => {
       await storeOther();
       const params = Promise.resolve({ locale });
-      for (const Page of [HomePage, ContactPage, BookPage]) {
-        const page = await Page({ params });
+      const pages = [
+        () => HomePage({ params }),
+        () => ContactPage({ params }),
+        () => BookPage({ params, searchParams: Promise.resolve({}) }),
+      ];
+      for (const read of pages) {
+        const page = await read();
         const { container } = await renderInFrame(locale, page);
         const html = container.innerHTML;
         expect(html).toContain("mailto:hello@other.example");

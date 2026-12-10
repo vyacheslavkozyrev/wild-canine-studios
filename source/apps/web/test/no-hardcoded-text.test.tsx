@@ -288,7 +288,7 @@ describe("F-05 F-06 no text written in the code", () => {
         "Close",
         "Contact",
         "Coming soon: this page is being written.",
-        "Until booking opens, write to",
+        "Request a session",
         "Page not found",
       ]),
     );

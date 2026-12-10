@@ -22,6 +22,8 @@ const sameInBothLanguages = new Set([
   "Contact.instagramLabel",
   "Contact.instagramHandle",
   "HolidayOffer.windowRange",
+  "Booking.requiredMark",
+  "Booking.serviceOption",
   "Pages.home",
   "NotFound.tag",
   "ServerError.tag",
@@ -113,14 +115,6 @@ describe("F-05 message files", () => {
 
   it("F-05 AC-028 every value uses the same arguments in both files", () => {
     expect(argumentMismatches(en, es)).toEqual([]);
-  });
-
-  it("F-05 AC-024 the booking line names the studio email as an argument inside the link tag", () => {
-    for (const messages of [en, es]) {
-      expect(messages.get("Stub.bookingLine")).toContain(
-        "<link>{email}</link>",
-      );
-    }
   });
 });
 

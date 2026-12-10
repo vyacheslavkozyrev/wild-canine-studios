@@ -1,5 +1,6 @@
 import type { PageTextId, PolicyId, PolicyVersionDocument } from "@wcs/core";
 import {
+  bookingFormData,
   CATALOG_TAG,
   HOLIDAY_TAG,
   createAdminContentReader,
@@ -13,6 +14,7 @@ import {
   PORTFOLIO_TAG,
   repositoriesFromEnv,
   STUDIO_TAG,
+  type BookingFormResult,
   type ContentReader,
   type PortfolioImageResult,
   type PortfolioImageStore,
@@ -275,6 +277,15 @@ export async function holidayOffer(): Promise<PublicHolidayOffer | null> {
   } catch {
     return null;
   }
+}
+
+/**
+ * The data of the booking form (F-14 AC-002, AC-004), read fresh on every
+ * request, never cached: the free holiday slots must be current. An unreadable
+ * store is `{ ok: false }`, never a throw; the page shows the error.
+ */
+export function bookingForm(): Promise<BookingFormResult> {
+  return bookingFormData(contentRepositories(), new Date());
 }
 
 let imageStore: PortfolioImageStore | undefined;

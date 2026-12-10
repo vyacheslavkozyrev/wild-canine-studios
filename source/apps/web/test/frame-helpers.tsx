@@ -51,7 +51,10 @@ const routes: Record<string, [Route, RouteMetadata]> = {
   reviews: [ReviewsPage, reviewsMetadata],
   faq: [FaqPage, faqMetadata],
   contact: [ContactPage, contactMetadata],
-  book: [BookPage, bookMetadata],
+  book: [
+    ({ params }) => BookPage({ params, searchParams: Promise.resolve({}) }),
+    bookMetadata,
+  ],
 };
 
 /** The route of a D1 page in a language: its content and its metadata. */

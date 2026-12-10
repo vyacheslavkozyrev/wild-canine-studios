@@ -151,8 +151,19 @@
   },
   "Stub": {
     "placeholderTag": "Placeholder",
-    "comingSoon": "Coming soon: this page is being written.",
-    "bookingLine": "Until booking opens, write to <link>{email}</link>"
+    "comingSoon": "Coming soon: this page is being written."
+  },
+  "Booking": {
+    "eyebrow": "Book a session",
+    "title": "Request a session",
+    "intro": "Tell us about you and your pet. This is a request, not a confirmed booking: we reply by email.",
+    "requiredMark": "*",
+    "serviceLegend": "Service",
+    "serviceOption": "{name} · {price}",
+    "unavailableTitle": "The booking form could not be loaded.",
+    "unavailableText": "Nothing was lost. Please try again in a moment.",
+    "retry": "Try again",
+    "unavailableEmail": "or email <link>{email}</link>"
   },
   "NotFound": {
     "tag": "Error 404",

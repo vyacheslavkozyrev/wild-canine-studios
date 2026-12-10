@@ -5,9 +5,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import AboutPage, {
   generateMetadata as aboutMetadata,
 } from "../app/[locale]/about/page";
-import BookPage, {
-  generateMetadata as bookMetadata,
-} from "../app/[locale]/book/page";
 import ContactPage, {
   generateMetadata as contactMetadata,
 } from "../app/[locale]/contact/page";
@@ -45,7 +42,6 @@ const simpleRoutes: Record<string, [SimpleRoute, SimpleMetadata]> = {
   reviews: [ReviewsPage, reviewsMetadata],
   faq: [FaqPage, faqMetadata],
   contact: [ContactPage, contactMetadata],
-  book: [BookPage, bookMetadata],
 };
 
 function routeFor(id: PageId, locale: string): Route {
@@ -72,11 +68,6 @@ const placeholder = {
 
 const placeholderTag = { en: "Placeholder", es: "Pendiente" } as const;
 
-const bookingLine = {
-  en: "Until booking opens, write to info@wildcaninestudios.com",
-  es: "Mientras tanto, escríbanos a info@wildcaninestudios.com",
-} as const;
-
 /** The pages F-06 has written so far are no longer stubs. */
 const written: readonly PageId[] = [
   "home",
@@ -85,6 +76,7 @@ const written: readonly PageId[] = [
   "faq",
   "contact",
   "portfolio",
+  "book",
   ...policyIds.map((id) => `policies/${id}` as const),
 ];
 
@@ -96,7 +88,7 @@ const cases = (["en", "es"] as const).flatMap((locale) =>
 
 describe("F-05 stub routes", () => {
   it("F-05 AC-016 covers every page of the D1 list not yet written", () => {
-    expect(stubPages.map((page) => page.id)).toEqual(["reviews", "book"]);
+    expect(stubPages.map((page) => page.id)).toEqual(["reviews"]);
   });
 
   it.each(cases)(
@@ -122,28 +114,11 @@ describe("F-05 stub routes", () => {
         locale,
         await routeFor(id, locale).render(),
       );
-      const extra = id === "book" ? bookingLine[locale] : "";
       expect(container.textContent).toBe(
-        `${String(messageAt(locale, messageKey))}${placeholder[locale]}${extra}`,
+        `${String(messageAt(locale, messageKey))}${placeholder[locale]}`,
       );
       expect(container.querySelectorAll("img, form, svg")).toHaveLength(0);
-      expect(container.querySelectorAll("a")).toHaveLength(
-        id === "book" ? 1 : 0,
-      );
-    },
-  );
-
-  it.each(["en", "es"] as const)(
-    "F-05 AC-024 the booking page in %s adds the line with the studio email as a mailto: link",
-    async (locale) => {
-      renderInLocale(locale, await routeFor("book", locale).render());
-      const link = screen.getByRole("link", {
-        name: "info@wildcaninestudios.com",
-      });
-      expect(link.getAttribute("href")).toBe(
-        "mailto:info@wildcaninestudios.com",
-      );
-      expect(link.closest("p")?.textContent).toBe(bookingLine[locale]);
+      expect(container.querySelectorAll("a")).toHaveLength(0);
     },
   );
 

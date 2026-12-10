@@ -1,0 +1,77 @@
+/* The booking page (F-14 screens 01, 02 and 11). */
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding-block: calc(var(--space) * 5) calc(var(--space) * 9);
+  /* The side margins of the other pages: 18 px on a phone, up to 24 px. */
+  padding-inline: clamp(18px, 4.6vw, calc(var(--space) * 3));
+}
+
+.eyebrow {
+  margin: 0 0 var(--space);
+  color: var(--rust);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(2.25rem, 2rem + 1.05vw, 2.5rem);
+}
+
+.intro {
+  max-width: 60ch;
+  margin: 0 0 calc(var(--space) * 4);
+  color: var(--bark-soft);
+}
+
+.unavailable {
+  max-width: 640px;
+  padding: calc(var(--space) * 3);
+  border: 1.5px solid var(--error);
+  border-radius: var(--radius);
+  background: var(--error-tint);
+}
+
+.unavailableTitle {
+  margin: 0 0 var(--space);
+  color: var(--error);
+  font-weight: 800;
+}
+
+.unavailableText {
+  margin: 0 0 calc(var(--space) * 2);
+  color: var(--bark);
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  /* 46 px high filled pill (screen 11). */
+  min-height: 46px;
+  margin-bottom: calc(var(--space) * 2);
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--rust);
+  color: var(--paper);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.retry:hover {
+  background: var(--rust-dark);
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-top: calc(var(--space) * 7);
+  }
+
+  .title {
+    font-size: var(--text-2xl);
+  }
+}

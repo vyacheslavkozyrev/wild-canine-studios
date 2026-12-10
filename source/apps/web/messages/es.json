@@ -151,8 +151,19 @@
   },
   "Stub": {
     "placeholderTag": "Pendiente",
-    "comingSoon": "Próximamente: estamos preparando esta página.",
-    "bookingLine": "Mientras tanto, escríbanos a <link>{email}</link>"
+    "comingSoon": "Próximamente: estamos preparando esta página."
+  },
+  "Booking": {
+    "eyebrow": "Reserve una sesión",
+    "title": "Solicite una sesión",
+    "intro": "Cuéntenos sobre usted y su mascota. Es una solicitud, no una reserva confirmada: le respondemos por correo.",
+    "requiredMark": "*",
+    "serviceLegend": "Servicio",
+    "serviceOption": "{name} · {price}",
+    "unavailableTitle": "No se pudo cargar el formulario de reserva.",
+    "unavailableText": "No se perdió nada. Vuelva a intentarlo en un momento.",
+    "retry": "Intentar de nuevo",
+    "unavailableEmail": "o escríbanos a <link>{email}</link>"
   },
   "NotFound": {
     "tag": "Error 404",

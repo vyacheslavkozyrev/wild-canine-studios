@@ -1,0 +1,62 @@
+/* The booking form (F-14 screens 01 and 02). */
+
+.form {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: var(--space);
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.cards {
+  display: grid;
+  gap: var(--space);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  /* 44 px touch target below 1024 px. */
+  min-height: 44px;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-size: var(--text-md);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.card:has(.radio:checked) {
+  border-color: var(--rust);
+  background: var(--sand);
+}
+
+.card:has(.radio:focus-visible) {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.radio {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--rust);
+}
+
+@media (min-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
