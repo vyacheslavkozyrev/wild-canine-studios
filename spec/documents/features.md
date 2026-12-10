@@ -167,7 +167,7 @@ _Superseded on 2026-12-05 by F-07: the written text, the policies and the studio
 
 ### F-31 — Portfolio filters managed in the admin area
 
-**Scope:** the photographer adds, renames (English and Spanish), reorders and removes portfolio filters without a deploy; the four launch filters (Dogs, Pets with People, Holiday, Gotcha Day, F-10 decision D4) are the initial data; the photo forms and the public filter links read the list from the database; a filter still used by a photo cannot be removed. Replaces the fixed filter list of F-10 (owner, 2026-12-07).
+**Scope:** the photographer adds, renames (English and Spanish), reorders and removes portfolio filters without a deploy; the four launch filters (Dogs, Pets with People, Holiday, Gotcha Day, F-10 decision D4) are the initial data; the photo forms and the public filter links read the list from the database; a filter still used by a photo cannot be removed. Replaces the fixed filter list of F-10 (owner, 2026-12-07); recorded in `architecture.md` decision 36.
 **Where:** `web` (admin and public), `server`, `core`.
 
 ## 4. Order
