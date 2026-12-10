@@ -2,6 +2,7 @@ import type {
   BookingStatus,
   DocumentTime,
   DomainError,
+  EmailTemplateDocument,
   HolidayDateDocument,
   PageTextDocument,
   PageTextId,
@@ -38,7 +39,8 @@ export type DocumentType =
   | "referrer"
   | "referralShare"
   | "payout"
-  | "referredBooking";
+  | "referredBooking"
+  | "emailTemplate";
 
 /**
  * Why a read or a write failed. It names the document type and a code, never
@@ -103,6 +105,10 @@ export interface PortfolioPhotoRepository extends CollectionRepository<Portfolio
   /** Deletes the photo; one that is not stored is not an error (F-10 AC-029). */
   delete(id: string): Promise<RepositoryResult<null>>;
 }
+
+/** Lists in the order of the message catalog (F-09), keyed by the message key. */
+export type EmailTemplateRepository =
+  CollectionRepository<EmailTemplateDocument>;
 
 /** Lists by date, then by id. */
 export interface HolidayDateRepository extends CollectionRepository<HolidayDateDocument> {
@@ -216,4 +222,5 @@ export interface Repositories {
   readonly referralShares: ReferralShareRepository;
   readonly payouts: PayoutRepository;
   readonly referredBookings: ReferredBookingReader;
+  readonly emailTemplates: EmailTemplateRepository;
 }

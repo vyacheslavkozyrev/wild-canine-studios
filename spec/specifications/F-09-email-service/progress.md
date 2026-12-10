@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 32 criteria (30 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user: 9 screens; test sends the saved text, reload is the retry |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |  | 4 of 18 tasks committed |
+| Build    | 🔄 In Progress |  | 5 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -31,6 +31,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T002 | Message catalog in core: 15 messages, placeholders, sample data | 0 findings | 178 files, 5136 passed |
 | T003 | Template schemas and the placeholder check in core | 1 suggestion fixed | 180 files, 5162 passed |
 | T004 | Email data rules, language choice and placeholder substitution in core | 0 findings | 181 files, 5191 passed |
+| T005 | Email-template repository: memory and Cosmos DB, contract tests | 0 findings | 181 files, 5203 passed |
 
 ---
 

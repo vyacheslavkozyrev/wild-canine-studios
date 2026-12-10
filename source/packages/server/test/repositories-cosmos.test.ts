@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  createCosmosEmailTemplateRepository as emailTemplates,
   createCosmosHolidayDateRepository as holidayDates,
   createCosmosPageTextRepository as pageTexts,
   createCosmosPayoutRepository as payouts,
@@ -118,6 +119,7 @@ describe("F-07 AC-005 Cosmos DB repositories pass the contract suites on a fake 
   contracts.portfolioPhotoContract(on(photos));
   contracts.portfolioFilterListContract(on(portfolioFilters));
   contracts.holidayDateContract(on(holidayDates));
+  contracts.emailTemplateContract(on(emailTemplates));
   contracts.referrerContract(on(referrers));
   contracts.referralShareContract(on(referralShares));
   contracts.payoutContract(on(payouts));
@@ -321,6 +323,47 @@ describe("F-07 AC-007 Cosmos DB repositories", () => {
       expect(JSON.stringify(result)).not.toContain("detail");
     },
   );
+});
+
+describe("F-09 AC-004 the Cosmos DB email template repository", () => {
+  const [template] = samples.emailTemplates;
+  if (template === undefined) throw new Error("no samples");
+
+  it("F-09 AC-004 stores a template in the emailTemplate partition of content, keyed by its message key", async () => {
+    const { database, calls } = fakeDatabase();
+    await emailTemplates(database).put(template);
+    await emailTemplates(database).get(template.key);
+    expect(calls).toEqual([
+      { upsert: "content" },
+      { read: ["content", template.key, "emailTemplate"] },
+    ]);
+  });
+
+  it("F-09 AC-004 reads a stored template that fails its schema as invalid_document", async () => {
+    const { database } = fakeDatabase();
+    await database
+      .container("content")
+      .items.upsert({ ...template, updatedAt: "not a time" });
+    const invalid = { code: "invalid_document", documentType: "emailTemplate" };
+    expect(await emailTemplates(database).get(template.key)).toEqual({
+      ok: false,
+      error: invalid,
+    });
+    expect(await emailTemplates(database).list()).toEqual({
+      ok: false,
+      error: invalid,
+    });
+  });
+
+  it("F-09 AC-004 maps an SDK error to unavailable without its detail", async () => {
+    const down = fakeDatabase(new Error("secret detail")).database;
+    const result = await emailTemplates(down).list();
+    expect(result).toEqual({
+      ok: false,
+      error: { code: "unavailable", documentType: "emailTemplate" },
+    });
+    expect(JSON.stringify(result)).not.toContain("secret detail");
+  });
 });
 
 describe("F-12 AC-002 the Cosmos DB holiday date delete", () => {

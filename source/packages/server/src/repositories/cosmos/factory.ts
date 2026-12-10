@@ -2,6 +2,7 @@ import { CosmosClient } from "@azure/cosmos";
 import { AzureCliCredential, ManagedIdentityCredential } from "@azure/identity";
 import type { Repositories } from "../types";
 import {
+  createCosmosEmailTemplateRepository,
   createCosmosHolidayDateRepository,
   createCosmosPageTextRepository,
   createCosmosPayoutRepository,
@@ -137,6 +138,7 @@ export function repositoriesFromEnv(env: Environment): CosmosRepositories {
       referralShares: createCosmosReferralShareRepository(db),
       payouts: createCosmosPayoutRepository(db),
       referredBookings: createCosmosReferredBookingReader(),
+      emailTemplates: createCosmosEmailTemplateRepository(db),
     },
     ensureContainers: async () => {
       const created = await client.databases.createIfNotExists({

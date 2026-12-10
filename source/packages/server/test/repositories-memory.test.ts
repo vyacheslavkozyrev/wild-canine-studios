@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  validateEmailTemplateDocument,
   validateHolidayDateDocument,
   validatePageTextDocument,
   validatePayoutDocument,
@@ -13,6 +14,7 @@ import {
 } from "@wcs/core";
 import {
   createEmptyReferredBookingReader,
+  createMemoryEmailTemplateRepository,
   createMemoryHolidayDateRepository,
   createMemoryPageTextRepository,
   createMemoryPayoutRepository,
@@ -27,6 +29,7 @@ import {
   createMemoryStudioSettingsRepository,
 } from "../src/index";
 import {
+  emailTemplateContract,
   holidayDateContract,
   pageTextContract,
   payoutContract,
@@ -50,6 +53,7 @@ describe("F-07 AC-005 in-memory repositories", () => {
   portfolioFilterListContract(createMemoryPortfolioFilterListRepository);
   policyVersionContract(createMemoryPolicyVersionRepository);
   holidayDateContract(createMemoryHolidayDateRepository);
+  emailTemplateContract(createMemoryEmailTemplateRepository);
   referrerContract(createMemoryReferrerRepository);
   referralShareContract(createMemoryReferralShareRepository);
   payoutContract(createMemoryPayoutRepository);
@@ -139,6 +143,7 @@ describe("F-07 AC-006 contract samples", () => {
       [samples.portfolioFilters],
       validatePortfolioFilterListDocument,
     ],
+    ["email template", samples.emailTemplates, validateEmailTemplateDocument],
     ["page text", samples.pageTexts, validatePageTextDocument],
     [
       "service",

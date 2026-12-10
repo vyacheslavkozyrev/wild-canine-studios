@@ -5,6 +5,7 @@ import {
   PORTFOLIO_FILTERS_ID,
   PRICING_SETTINGS_ID,
   STUDIO_SETTINGS_ID,
+  type EmailTemplateDocument,
   type HolidayDateDocument,
   type PageTextDocument,
   type PayoutDocument,
@@ -137,6 +138,25 @@ export const holidayDates: readonly HolidayDateDocument[] = [
 export const tiedHolidayDates: readonly HolidayDateDocument[] = [
   holidayDate("holiday-tied-0", "2026-12-12"),
   holidayDate("holiday-tied-1", "2026-12-12"),
+];
+
+const emailTemplate = (
+  key: string,
+  spanish: boolean,
+): EmailTemplateDocument => ({
+  id: key,
+  type: "emailTemplate",
+  key,
+  subject: spanish ? { en: "Subject", es: "Asunto" } : { en: "Subject" },
+  body: spanish ? { en: "Body", es: "Cuerpo" } : { en: "Body" },
+  updatedAt,
+});
+
+/** In catalog order; the keys sort differently. */
+export const emailTemplates: readonly EmailTemplateDocument[] = [
+  emailTemplate("booking-received", true),
+  emailTemplate("release-copy", true),
+  emailTemplate("new-booking-request", false),
 ];
 
 const referrer = (id: string, name: string): ReferrerDocument => ({

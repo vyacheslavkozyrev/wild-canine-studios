@@ -1,8 +1,10 @@
 import {
+  EMAIL_MESSAGES,
   PAGE_TEXT_IDS,
   PORTFOLIO_FILTERS_ID,
   PRICING_SETTINGS_ID,
   STUDIO_SETTINGS_ID,
+  validateEmailTemplateDocument,
   validateHolidayDateDocument,
   validatePageTextDocument,
   validatePayoutDocument,
@@ -19,6 +21,7 @@ import type {
   AppendOnlyRepository,
   CollectionRepository,
   DocumentType,
+  EmailTemplateRepository,
   Found,
   HolidayDateRepository,
   PageTextRepository,
@@ -283,6 +286,18 @@ export const createCosmosHolidayDateRepository = (
     delete: documents.delete,
   };
 };
+
+const emailOrder = (document: { readonly key: string }) =>
+  EMAIL_MESSAGES.findIndex(({ key }) => key === document.key);
+
+/** The email templates, one per message key, in the `content` container. */
+export const createCosmosEmailTemplateRepository = (
+  db: CosmosDatabase,
+): EmailTemplateRepository =>
+  collection(
+    stored(db, "content", "emailTemplate", validateEmailTemplateDocument),
+    (a, b) => emailOrder(a) - emailOrder(b) || byId(a, b),
+  );
 
 export const createCosmosReferrerRepository = (
   db: CosmosDatabase,

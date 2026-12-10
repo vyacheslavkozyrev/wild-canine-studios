@@ -31,11 +31,17 @@ export interface SeedCount {
 
 /**
  * The seed writes no holiday dates (the photographer adds them, F-12) and no
- * referral documents (the photographer adds referrers, F-13).
+ * referral documents (the photographer adds referrers, F-13). The email
+ * templates are seeded from F-09 T006.
  */
 type SeededType = Exclude<
   DocumentType,
-  "holidayDate" | "referrer" | "referralShare" | "payout" | "referredBooking"
+  | "holidayDate"
+  | "referrer"
+  | "referralShare"
+  | "payout"
+  | "referredBooking"
+  | "emailTemplate"
 >;
 
 export type SeedReport = Readonly<Record<SeededType, SeedCount>>;

@@ -70,6 +70,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
     referralShares: { listByReferrer: answer, append: answer },
     payouts: { listByReferrer: answer, append: answer },
     referredBookings: { listByReferrer: answer },
+    emailTemplates: collection,
   };
 }
 

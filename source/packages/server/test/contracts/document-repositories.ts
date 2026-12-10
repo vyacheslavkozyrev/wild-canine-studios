@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type {
   AppendOnlyRepository,
   CollectionRepository,
+  EmailTemplateRepository,
   HolidayDateRepository,
   PageTextRepository,
   PayoutRepository,
@@ -280,6 +281,14 @@ export const holidayDateContract = (make: Make<HolidayDateRepository>) => {
     });
   });
 };
+
+export const emailTemplateContract = (make: Make<EmailTemplateRepository>) =>
+  collectionContract(
+    "email template",
+    make,
+    samples.emailTemplates,
+    "booking-approved",
+  );
 
 export const referrerContract = (make: Make<ReferrerRepository>) =>
   collectionContract(

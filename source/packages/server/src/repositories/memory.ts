@@ -1,5 +1,7 @@
 import {
+  EMAIL_MESSAGES,
   PAGE_TEXT_IDS,
+  type EmailTemplateDocument,
   type HolidayDateDocument,
   type PageTextDocument,
   type PayoutDocument,
@@ -11,6 +13,7 @@ import {
 import type {
   AppendOnlyRepository,
   CollectionRepository,
+  EmailTemplateRepository,
   HolidayDateRepository,
   PageTextRepository,
   PayoutRepository,
@@ -67,6 +70,9 @@ function memoryCollection<Doc extends { readonly id: Id }, Id extends string>(
 const byId = (a: { id: string }, b: { id: string }) =>
   a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 
+const emailOrder = (document: EmailTemplateDocument) =>
+  EMAIL_MESSAGES.findIndex(({ key }) => key === document.key);
+
 export const createMemoryStudioSettingsRepository =
   (): StudioSettingsRepository => memorySingleton();
 
@@ -114,6 +120,12 @@ export const createMemoryHolidayDateRepository = (): HolidayDateRepository =>
   memoryCollection<HolidayDateDocument, string>(
     (a, b) => byId({ id: a.date }, { id: b.date }) || byId(a, b),
   );
+
+export const createMemoryEmailTemplateRepository =
+  (): EmailTemplateRepository =>
+    memoryCollection<EmailTemplateDocument, string>(
+      (a, b) => emailOrder(a) - emailOrder(b) || byId(a, b),
+    );
 
 const byName = (a: ReferrerDocument, b: ReferrerDocument) =>
   byId({ id: a.name.toLowerCase() }, { id: b.name.toLowerCase() }) ||
@@ -188,4 +200,5 @@ export const createMemoryRepositories = (): Repositories => ({
   referralShares: createMemoryReferralShareRepository(),
   payouts: createMemoryPayoutRepository(),
   referredBookings: createEmptyReferredBookingReader(),
+  emailTemplates: createMemoryEmailTemplateRepository(),
 });
