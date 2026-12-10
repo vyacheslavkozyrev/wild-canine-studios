@@ -24,3 +24,4 @@ export * from "./content/email-changes";
 export * from "./email/sender";
 export * from "./email/sender-memory";
 export * from "./email/sender-acs";
+export * from "./email/send";
