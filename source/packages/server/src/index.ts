@@ -29,3 +29,4 @@ export * from "./email/send";
 export * from "./email/admin";
 export * from "./booking/request-guard";
 export * from "./booking/request-session";
+export * from "./booking/request-emails";

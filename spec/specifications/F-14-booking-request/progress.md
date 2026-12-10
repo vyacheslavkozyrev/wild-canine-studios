@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 39 criteria (37 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 11 screens; usability review (5 findings fixed) and visual review (6 findings fixed); location hint shortened to "Never published." |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 16 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 8 of 16 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 9 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -35,6 +35,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T006 | The request guard: rate limit and duplicate window | 1 warning, 2 suggestions fixed | 200 files, 5620 passed |
 | T007 | `requestSession` for date choices (honeypot, validate, duplicate, referral, store) | 1 suggestion fixed | 201 files, 5636 passed |
 | T008 | Holiday mini path of `requestSession`: conditional hold, `slot_taken`, undo | no findings | 202 files, 5650 passed |
+| T009 | The request emails (`sendRequestEmails`) and the `onStored` hook of `requestSession`; the route in T011 wires them | 2 suggestions fixed | 203 files, 5662 passed |
 
 ---
 

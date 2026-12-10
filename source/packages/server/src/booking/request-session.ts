@@ -47,6 +47,11 @@ export interface RequestSessionContext {
   readonly newId?: () => string;
   /** Refreshes the holiday pages after a slot is held or freed (AC-032). */
   readonly revalidate?: Revalidate;
+  /**
+   * Called once after the booking is stored (F-14 AC-025, AC-026). A throw or
+   * rejection is swallowed and never changes the result.
+   */
+  readonly onStored?: (booking: BookingDocument) => void | Promise<void>;
 }
 
 const unavailable: RequestSessionResult = {
@@ -130,6 +135,11 @@ export async function requestSession(
     }
     const receipt = { bookingId: built.value.id };
     guard.rememberReceipt(built.value.fingerprint, receipt);
+    try {
+      await context.onStored?.(built.value);
+    } catch {
+      // The request is stored; a failed follow-up never reaches the visitor.
+    }
     return { ok: true, value: receipt };
   } catch {
     return unavailable;

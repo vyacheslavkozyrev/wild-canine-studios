@@ -280,4 +280,61 @@ describe("requestSession", () => {
     for (const spy of spies) expect(spy).not.toHaveBeenCalled();
     vi.restoreAllMocks();
   });
+
+  describe("onStored", () => {
+    it("F-14 AC-025 is called once with the stored booking", async () => {
+      const { repositories, context } = await setup();
+      const onStored = vi.fn();
+      await requestSession(valid(), { ...context(), onStored });
+      const stored = await repositories.bookings.get("id-1");
+      expect(onStored).toHaveBeenCalledTimes(1);
+      expect(onStored).toHaveBeenCalledWith(
+        stored.ok ? stored.value : undefined,
+      );
+    });
+
+    it("F-14 AC-025 is not called for a honeypot hit, a duplicate or a refusal", async () => {
+      const { context } = await setup();
+      const onStored = vi.fn();
+      await requestSession(valid({ [HONEYPOT_FIELD]: "x" }), {
+        ...context("203.0.113.1"),
+        onStored,
+      });
+      await requestSession(valid({ serviceId: "nope" }), {
+        ...context("203.0.113.2"),
+        onStored,
+      });
+      expect(onStored).not.toHaveBeenCalled();
+      await requestSession(valid(), { ...context("203.0.113.3"), onStored });
+      await requestSession(valid(), { ...context("203.0.113.3"), onStored });
+      expect(onStored).toHaveBeenCalledTimes(1);
+    });
+
+    it("F-14 AC-025 is not called when the write fails", async () => {
+      const { repositories, context } = await setup();
+      vi.spyOn(repositories.bookings, "put").mockResolvedValue({
+        ok: false,
+        error: { code: "unavailable", documentType: "booking" },
+      });
+      const onStored = vi.fn();
+      await requestSession(valid(), { ...context(), onStored });
+      expect(onStored).not.toHaveBeenCalled();
+    });
+
+    it("F-14 AC-026 a throwing or rejecting hook does not fail the request", async () => {
+      const { context } = await setup();
+      const thrown = await requestSession(valid(), {
+        ...context("203.0.113.4"),
+        onStored: () => {
+          throw new Error("boom");
+        },
+      });
+      const rejected = await requestSession(valid({ location: "Oak Park" }), {
+        ...context("203.0.113.5"),
+        onStored: () => Promise.reject(new Error("boom")),
+      });
+      expect(thrown.ok).toBe(true);
+      expect(rejected.ok).toBe(true);
+    });
+  });
 });
