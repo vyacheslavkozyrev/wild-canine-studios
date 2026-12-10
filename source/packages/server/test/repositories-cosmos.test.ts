@@ -3,6 +3,7 @@ import {
   createCosmosHolidayDateRepository as holidayDates,
   createCosmosPageTextRepository as pageTexts,
   createCosmosPayoutRepository as payouts,
+  createCosmosPortfolioFilterListRepository as portfolioFilters,
   createCosmosPortfolioPhotoRepository as photos,
   createCosmosPricingSettingsRepository as pricingSettings,
   createCosmosReferralShareRepository as referralShares,
@@ -115,6 +116,7 @@ describe("F-07 AC-005 Cosmos DB repositories pass the contract suites on a fake 
   contracts.serviceContract(on(services));
   contracts.pricingSettingsContract(on(pricingSettings));
   contracts.portfolioPhotoContract(on(photos));
+  contracts.portfolioFilterListContract(on(portfolioFilters));
   contracts.holidayDateContract(on(holidayDates));
   contracts.referrerContract(on(referrers));
   contracts.referralShareContract(on(referralShares));
@@ -227,6 +229,7 @@ const broken: Record<string, object> = {
   service: { ...service, id: "s" },
   pricingSettings: samples.pricingSettings,
   portfolioPhoto: { ...photo, id: "p" },
+  portfolioFilters: samples.portfolioFilters,
   holidayDate: { ...holiday, id: "h" },
 };
 async function storeBroken(
@@ -252,6 +255,11 @@ describe("F-07 AC-007 Cosmos DB repositories", () => {
       "pricingSettings",
       "catalog|pricingSettings|pricingSettings",
       (db) => pricingSettings(db).get(),
+    ],
+    [
+      "portfolioFilters",
+      "portfolio|portfolioFilters|portfolioFilters",
+      (db) => portfolioFilters(db).get(),
     ],
     ["portfolioPhoto", "portfolio|p|p", (db) => photos(db).get("p")],
     ["holidayDate", "catalog|h|holidayDate", (db) => holidayDates(db).get("h")],

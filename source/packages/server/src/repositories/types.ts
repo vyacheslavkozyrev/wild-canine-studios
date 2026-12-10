@@ -9,6 +9,7 @@ import type {
   PolicyId,
   PolicyVersionDocument,
   PortfolioPhotoDocument,
+  PortfolioFilterListDocument,
   PricingSettingsDocument,
   PayoutDocument,
   PublishedPolicyVersion,
@@ -31,6 +32,7 @@ export type DocumentType =
   | "service"
   | "pricingSettings"
   | "portfolioPhoto"
+  | "portfolioFilters"
   | "policyVersion"
   | "holidayDate"
   | "referrer"
@@ -91,6 +93,10 @@ export interface ServiceRepository extends CollectionRepository<ServiceDocument>
 
 export type PricingSettingsRepository =
   SingletonRepository<PricingSettingsDocument>;
+
+/** The one list of portfolio filters (F-31). */
+export type PortfolioFilterListRepository =
+  SingletonRepository<PortfolioFilterListDocument>;
 
 /** Lists by order, then by id. */
 export interface PortfolioPhotoRepository extends CollectionRepository<PortfolioPhotoDocument> {
@@ -203,6 +209,7 @@ export interface Repositories {
   readonly services: ServiceRepository;
   readonly pricingSettings: PricingSettingsRepository;
   readonly portfolioPhotos: PortfolioPhotoRepository;
+  readonly portfolioFilters: PortfolioFilterListRepository;
   readonly policyVersions: PolicyVersionRepository;
   readonly holidayDates: HolidayDateRepository;
   readonly referrers: ReferrerRepository;

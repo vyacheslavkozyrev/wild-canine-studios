@@ -1,10 +1,12 @@
 import {
   PAGE_TEXT_IDS,
+  PORTFOLIO_FILTERS_ID,
   PRICING_SETTINGS_ID,
   STUDIO_SETTINGS_ID,
   validateHolidayDateDocument,
   validatePageTextDocument,
   validatePayoutDocument,
+  validatePortfolioFilterListDocument,
   validatePortfolioPhotoDocument,
   validatePricingSettingsDocument,
   validateReferralShareDocument,
@@ -21,6 +23,7 @@ import type {
   HolidayDateRepository,
   PageTextRepository,
   PayoutRepository,
+  PortfolioFilterListRepository,
   PortfolioPhotoRepository,
   PricingSettingsRepository,
   ReferralShareRepository,
@@ -186,6 +189,19 @@ export const createCosmosPricingSettingsRepository = (
   singleton(
     stored(db, "catalog", "pricingSettings", validatePricingSettingsDocument),
     PRICING_SETTINGS_ID,
+  );
+
+export const createCosmosPortfolioFilterListRepository = (
+  db: CosmosDatabase,
+): PortfolioFilterListRepository =>
+  singleton(
+    stored(
+      db,
+      "portfolio",
+      "portfolioFilters",
+      validatePortfolioFilterListDocument,
+    ),
+    PORTFOLIO_FILTERS_ID,
   );
 
 export const createCosmosPageTextRepository = (

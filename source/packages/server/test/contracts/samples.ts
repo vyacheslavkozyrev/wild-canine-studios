@@ -2,12 +2,14 @@ import {
   DEFAULT_PRICING_SETTINGS,
   LAUNCH_SERVICES,
   PAGE_TEXT_IDS,
+  PORTFOLIO_FILTERS_ID,
   PRICING_SETTINGS_ID,
   STUDIO_SETTINGS_ID,
   type HolidayDateDocument,
   type PageTextDocument,
   type PayoutDocument,
   type PortfolioPhotoDocument,
+  type PortfolioFilterListDocument,
   type PricingSettingsDocument,
   type ReferralShareDocument,
   type ReferrerDocument,
@@ -42,6 +44,16 @@ export const pricingSettings: PricingSettingsDocument = {
   ...DEFAULT_PRICING_SETTINGS,
   id: PRICING_SETTINGS_ID,
   type: "pricingSettings",
+  updatedAt,
+};
+
+export const portfolioFilters: PortfolioFilterListDocument = {
+  id: PORTFOLIO_FILTERS_ID,
+  type: "portfolioFilters",
+  filters: [
+    { key: "dogs", name: { en: "Dogs", es: "Perros" } },
+    { key: "cats", name: { en: "Cats", es: "Gatos" } },
+  ],
   updatedAt,
 };
 

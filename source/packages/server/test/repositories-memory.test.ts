@@ -4,6 +4,7 @@ import {
   validatePageTextDocument,
   validatePayoutDocument,
   validatePortfolioPhotoDocument,
+  validatePortfolioFilterListDocument,
   validatePricingSettingsDocument,
   validateReferralShareDocument,
   validateReferrerDocument,
@@ -17,6 +18,7 @@ import {
   createMemoryPayoutRepository,
   createMemoryPolicyVersionRepository,
   createMemoryPortfolioPhotoRepository,
+  createMemoryPortfolioFilterListRepository,
   createMemoryPricingSettingsRepository,
   createMemoryReferralShareRepository,
   createMemoryReferrerRepository,
@@ -28,6 +30,7 @@ import {
   holidayDateContract,
   pageTextContract,
   payoutContract,
+  portfolioFilterListContract,
   portfolioPhotoContract,
   pricingSettingsContract,
   referralShareContract,
@@ -44,6 +47,7 @@ describe("F-07 AC-005 in-memory repositories", () => {
   serviceContract(createMemoryServiceRepository);
   pricingSettingsContract(createMemoryPricingSettingsRepository);
   portfolioPhotoContract(createMemoryPortfolioPhotoRepository);
+  portfolioFilterListContract(createMemoryPortfolioFilterListRepository);
   policyVersionContract(createMemoryPolicyVersionRepository);
   holidayDateContract(createMemoryHolidayDateRepository);
   referrerContract(createMemoryReferrerRepository);
@@ -129,6 +133,11 @@ describe("F-07 AC-006 contract samples", () => {
       "pricing settings",
       [samples.pricingSettings],
       validatePricingSettingsDocument,
+    ],
+    [
+      "portfolio filters",
+      [samples.portfolioFilters],
+      validatePortfolioFilterListDocument,
     ],
     ["page text", samples.pageTexts, validatePageTextDocument],
     [

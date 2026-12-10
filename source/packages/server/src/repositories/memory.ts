@@ -15,6 +15,7 @@ import type {
   PageTextRepository,
   PayoutRepository,
   PortfolioPhotoRepository,
+  PortfolioFilterListRepository,
   PricingSettingsRepository,
   ReferralShareRepository,
   ReferredBookingReader,
@@ -71,6 +72,9 @@ export const createMemoryStudioSettingsRepository =
 
 export const createMemoryPricingSettingsRepository =
   (): PricingSettingsRepository => memorySingleton();
+
+export const createMemoryPortfolioFilterListRepository =
+  (): PortfolioFilterListRepository => memorySingleton();
 
 export const createMemoryPageTextRepository = (): PageTextRepository =>
   memoryCollection<PageTextDocument, PageTextDocument["id"]>(
@@ -177,6 +181,7 @@ export const createMemoryRepositories = (): Repositories => ({
   services: createMemoryServiceRepository(),
   pricingSettings: createMemoryPricingSettingsRepository(),
   portfolioPhotos: createMemoryPortfolioPhotoRepository(),
+  portfolioFilters: createMemoryPortfolioFilterListRepository(),
   policyVersions: createMemoryPolicyVersionRepository(),
   holidayDates: createMemoryHolidayDateRepository(),
   referrers: createMemoryReferrerRepository(),

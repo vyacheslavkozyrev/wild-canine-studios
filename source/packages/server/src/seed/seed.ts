@@ -35,7 +35,12 @@ export interface SeedCount {
  */
 type SeededType = Exclude<
   DocumentType,
-  "holidayDate" | "referrer" | "referralShare" | "payout" | "referredBooking"
+  | "holidayDate"
+  | "referrer"
+  | "referralShare"
+  | "payout"
+  | "referredBooking"
+  | "portfolioFilters"
 >;
 
 export type SeedReport = Readonly<Record<SeededType, SeedCount>>;

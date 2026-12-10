@@ -6,6 +6,7 @@ import type {
   PageTextRepository,
   PayoutRepository,
   PortfolioPhotoRepository,
+  PortfolioFilterListRepository,
   PricingSettingsRepository,
   ReferralShareRepository,
   ReferrerRepository,
@@ -125,6 +126,10 @@ export const studioSettingsContract = (make: Make<StudioSettingsRepository>) =>
 export const pricingSettingsContract = (
   make: Make<PricingSettingsRepository>,
 ) => singletonContract("pricing settings", make, samples.pricingSettings);
+
+export const portfolioFilterListContract = (
+  make: Make<PortfolioFilterListRepository>,
+) => singletonContract("portfolio filters", make, samples.portfolioFilters);
 
 export const pageTextContract = (make: Make<PageTextRepository>) => {
   const [missing, ...present] = samples.pageTexts;
