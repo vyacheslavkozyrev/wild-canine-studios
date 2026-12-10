@@ -41,8 +41,11 @@ const HEADING_SIZES: Readonly<Record<string, string>> = {
 
 const LINK = /^(?:https:\/\/|mailto:)[^\s]+$/i;
 
-const md = markdownIt("zero", { html: false, breaks: true, linkify: false });
+const md = markdownIt("zero", { html: false, breaks: true, linkify: true });
+// A bare https address becomes a link; a bare "www." or email address does not.
+md.linkify.set({ fuzzyLink: false, fuzzyEmail: false, fuzzyIP: false });
 md.enable([
+  "linkify",
   "heading",
   "list",
   "emphasis",

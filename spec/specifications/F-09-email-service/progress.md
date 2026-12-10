@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 32 criteria (30 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user: 9 screens; test sends the saved text, reload is the retry |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |  | 9 of 18 tasks committed |
+| Build    | 🔄 In Progress |  | 10 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -36,6 +36,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T007 | Launch email texts part 2 (8 client messages); all 15 seeded | 0 findings | 182 files, 5276 passed |
 | T008 | Read and change functions for email templates | 0 findings | 184 files, 5290 passed |
 | T009 | Email Markdown subset, HTML layout and plain-text part; markdown-it in server | 1 warning fixed (nested list text) | 186 files, 5319 passed |
+| T010 | renderEmail: validated data, token substitution, subject, HTML and text | 1 warning fixed (token collision) | 187 files, 5360 passed |
 
 ---
 
