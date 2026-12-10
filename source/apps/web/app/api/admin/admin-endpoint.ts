@@ -14,6 +14,7 @@ import {
   createContentChanges,
   createContentReader,
   createHolidayChanges,
+  createPortfolioFilterChanges,
   createPortfolioChanges,
   createReferralChanges,
   type NewPhotoFields,
@@ -69,6 +70,8 @@ const CONFLICTS: readonly string[] = [
   "draft_exists",
   "not_a_draft",
   "version_not_greater",
+  "filter_in_use",
+  "last_filter",
 ];
 
 /**
@@ -330,6 +333,12 @@ export function holidayFields(body: Readonly<Record<string, unknown>>) {
     published: body.published,
     windows: body.windows,
   };
+}
+
+/** The change functions of the portfolio filter list (F-31 AC-007 to
+ * AC-010). */
+export function portfolioFilterChanges() {
+  return createPortfolioFilterChanges(contentRepositories(), revalidateContent);
 }
 
 /** The change functions of the referrers and their payouts (F-13 AC-007);

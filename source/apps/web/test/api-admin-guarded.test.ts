@@ -120,6 +120,15 @@ describe("F-08 AC-009 every admin route is guarded", () => {
     );
   });
 
+  it("F-31 AC-007 finds the portfolio filter routes", () => {
+    expect(routeFiles.map((file) => file.replaceAll("\\", "/"))).toEqual(
+      expect.arrayContaining([
+        "portfolio/filters/route.ts",
+        "portfolio/filters/order/route.ts",
+      ]),
+    );
+  });
+
   it.each(routeFiles)(
     "F-08 AC-009 %s answers 401 to every method without a session and changes nothing",
     async (file) => {
