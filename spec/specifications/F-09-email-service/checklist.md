@@ -4,7 +4,7 @@ One entry per `[device]` criterion in `stories.md`. Fill in the result line afte
 
 ## AC-031 — The email editor on a phone-width and a desktop window
 
-**Setup** (`CLAUDE.md` Setup): Cosmos DB emulator running in Docker, `source/apps/web/.env.local` filled in (emulator and admin sign-in values), launch content seeded (`npm run seed -w @wcs/server`), web app running (`npm run dev -w @wcs/web`, http://localhost:3000). `EMAIL_CONNECTION` is not needed. Check with the photographer.
+**Setup** (`CLAUDE.md` Setup): Cosmos DB emulator running in Docker, `source/apps/web/.env.local` filled in (emulator and admin sign-in values), launch content seeded (`npm run seed -w @wcs/server`; rerun it on a database seeded before F-09, so the 15 email templates exist), web app running (`npm run dev -w @wcs/web`, http://localhost:3000). `EMAIL_CONNECTION` is not needed. Check with the photographer.
 
 **Steps**
 
@@ -19,9 +19,11 @@ One entry per `[device]` criterion in `stories.md`. Fill in the result line afte
 
 **Expected result:** the editor is usable on both widths: stacked languages on the narrow screen, visible labels, keyboard-reachable actions, readable preview.
 
-**Result:** Pass / Fail:  Date:  Notes:
+**Result:** Pass. Date: 2026-12-10. Notes: confirmed by the user; the first run showed the list error because the email templates were not yet seeded, fixed by rerunning the seed.
 
 ## AC-032 — A real inbox through the verified domain
+
+**Moved to F-32 on 2026-12-10** (its checklist, after AC-012): it needs the deployed site and the verified email domain. Not run in F-09.
 
 **Depends on:** F-32 (the email domain verified and linked, the deployed `web` app). Locally the same check needs a real connection string in `.env.local` and is optional.
 

@@ -16,7 +16,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 | F-06 | Public pages: home, services and prices, about, FAQ, contact, policy pages, local search setup | ✅ Complete | F-04, F-05 |
 | F-07 | Content in the database: studio settings, page texts, policy versions, services and prices, featured photos in Cosmos DB, with the data, API and presentation layers | ✅ Complete | F-03, F-06 |
 | F-08 | Admin sign-in and admin frame | ✅ Complete | F-03, F-05, F-07 |
-| F-09 | Email service: bilingual templates, sending from the studio's domain | ⏳ Pending | F-03, F-04 |
+| F-09 | Email service: bilingual templates, sending from the studio's domain | ✅ Complete | F-03, F-04 |
 | F-10 | Portfolio: admin management and the public portfolio with filters | ✅ Complete | F-07, F-08 |
 | F-11 | Service and price settings in the admin area | ✅ Complete | F-07, F-08 |
 | F-12 | Holiday mini sessions: dates and slots in the admin area, the holiday offer on the home page | ✅ Complete | F-06, F-11 |

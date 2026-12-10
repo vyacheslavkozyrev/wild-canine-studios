@@ -140,7 +140,7 @@ Every automated test names the feature and criterion it covers (`F-09 AC-003`).
 
 #### Acceptance Criteria
 
-- [ ] AC-032 `[device]`: With the email domain verified and linked (F-32) and `EMAIL_CONNECTION` set in the deployed `web` app: in the admin area send the test of `booking-received` and `new-booking-request`; the first arrives in a Gmail inbox other than the studio's, not in spam, from "Wild Canine Studios <info@wildcaninestudios.com>", with the SPF and DKIM of the message shown as passed ("Show original"), the Spanish copy reads correctly, and a reply to it reaches the studio inbox; the second arrives in the studio inbox. Locally the same check needs a real connection string and is optional.
+- [ ] AC-032 `[device]`: With the email domain verified and linked (F-32) and `EMAIL_CONNECTION` set in the deployed `web` app: in the admin area send the test of `booking-received` and `new-booking-request`; a test always goes to the studio inbox, where the first arrives in English and Spanish, not in spam, with `[Test] ` before the subject, from "Wild Canine Studios <info@wildcaninestudios.com>", with the SPF and DKIM of the message shown as passed ("Show original"), the Spanish copy reads correctly, and a reply to it reaches the studio inbox; the second also arrives there. Checked in F-32's checklist (moved there 2026-12-10, as F-03 did with its device criteria); locally the same check needs a real connection string and is optional.
 
 ---
 

@@ -104,6 +104,19 @@ Checks that also settle an open deferred finding from F-03's `progress.md` are m
 **Deferred finding:** after this, every later Deploy must keep `linkEmailDomain = true` (T008). On the next push (Part E), check the domain is still connected.
 **Result:** ____
 
+### F-09 AC-032 — A real email through the verified domain (moved here from F-09, 2026-12-10)
+
+Follows AC-012 and needs `EMAIL_CONNECTION` in the Key Vault secret `email-connection` and the `web` app running on the domain. The email texts must be seeded in the production database (`emailTemplate`, 15 documents).
+
+1. Open `/admin` on the live site, sign in, go to **Content → Emails** and open `booking-received`.
+2. Click **Send a test to the studio inbox**. Observe "Test sent to the studio inbox." (one English and one Spanish email).
+3. In the studio inbox: both arrived, not in spam, with `[Test] ` before the subject, from "Wild Canine Studios <info@wildcaninestudios.com>". In Gmail → **Show original**: SPF and DKIM show PASS.
+4. Read the Spanish copy: it reads correctly, in "usted". Reply to it: the reply reaches the studio inbox.
+5. Open `new-booking-request` and send its test: it arrives in the studio inbox.
+
+**Expected:** all five as described.
+**Result:** ____
+
 ---
 
 ## Part E — Staging and promote (runbook: Deploy and promote)

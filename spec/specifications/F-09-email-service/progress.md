@@ -1,5 +1,7 @@
 # Progress — Email service (F-09)
 
+**Feature status: ✅ Complete (2026-12-10)**
+
 ## Phase Status
 
 | Phase    | Status     | Date | Notes |
@@ -8,8 +10,8 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 32 criteria (30 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user: 9 screens; test sends the saved text, reload is the retry |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 18 tasks |
-| Build    | ✅ Complete |  | 18 of 18 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Build    | ✅ Complete | 2026-12-10 | 18 of 18 tasks committed |
+| Verify   | ✅ Complete | 2026-12-10 | 30 `[auto]` criteria pass (196 files, 5508 tests); AC-031 confirmed PASS by the user; AC-032 moved to F-32's checklist (needs the deployed domain) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -58,7 +60,44 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-_Criteria coverage matrix and manual checklist outcome._
+Verify run 2026-12-10: `source/scripts/task-check.sh` PASS, 196 files, 5508 tests passed. Plan 18 of 18 ticked, Current Task None, branch main, tree clean.
+
+| Criterion | Covering tests (in `test/`) |
+| --- | --- |
+| AC-001 | core email-catalog.test.ts |
+| AC-002 | core email-documents.test.ts |
+| AC-003 | core email-placeholders.test.ts |
+| AC-004 | server repositories-cosmos.test.ts (the memory repository is covered by repositories-memory.test.ts without the criterion tag) |
+| AC-005 | server seed-email-templates.test.ts |
+| AC-006 | server email-read.test.ts |
+| AC-007 | email-render.test.ts |
+| AC-008 | email-data.test.ts, email-render.test.ts |
+| AC-009 | email-data.test.ts |
+| AC-010 | email-data.test.ts, email-render.test.ts |
+| AC-011 | email-layout.test.ts, email-markdown.test.ts |
+| AC-012 | email-markdown.test.ts |
+| AC-013 | email-send.test.ts, email-admin.test.ts |
+| AC-014 | email-sender.test.ts |
+| AC-015 | email-send.test.ts |
+| AC-016 | email-send.test.ts |
+| AC-017 | email-send.test.ts |
+| AC-018 | email-send-logging.test.ts |
+| AC-019 | email-send.test.ts |
+| AC-020 | email-boundary.test.ts |
+| AC-021 | email-changes.test.ts |
+| AC-022 | email-changes.test.ts |
+| AC-023 | email-admin.test.ts |
+| AC-024 | email-admin.test.ts |
+| AC-025 | api-admin-emails.test.ts |
+| AC-026 | admin-emails-list.test.tsx |
+| AC-027 | admin-email-editor.test.tsx |
+| AC-028 | admin-email-editor.test.tsx |
+| AC-029 | admin-email-preview.test.tsx |
+| AC-030 | admin-email-editor.test.tsx, admin-emails-list.test.tsx |
+| AC-031 | [device] checklist.md |
+| AC-032 | [device] checklist.md (depends on F-32 and the deployed domain) |
+
+Gaps: none. Manual checklist: AC-031 PASS (user, 2026-12-10). AC-032 moved to F-32's checklist (`F-09 AC-032`, after AC-012) because it needs the deployed site and the verified email domain; the user asked to complete the feature on 2026-12-10.
 
 ---
 
