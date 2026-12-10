@@ -93,7 +93,7 @@ _Superseded on 2026-12-05 by F-07: the written text, the policies and the studio
 
 ### F-09 — Email service
 
-**Scope:** sending through Communication Services Email from info@wildcaninestudios.com with the domain verified; templates in English and Spanish, chosen by the client's language; attachments (the signed copy of a release, F-15); a template for each message the MVP sends (listed by the features that send them); photographer notifications to the same inbox; no email content or address in logs; a fake sender for tests.
+**Scope:** sending through Communication Services Email from info@wildcaninestudios.com with the domain verified; templates in English and Spanish, chosen by the client's language; attachments (the signed copy of a release, F-15); a template for each message the MVP sends (listed by the features that send them); photographer notifications to the same inbox; no email content or address in logs; a fake sender for tests. Setup of `EMAIL_CONNECTION` and the check of the verified domain: `infra/README.md`, "Email sending".
 **Where:** `server`, `infra`.
 
 ### F-10 — Portfolio

@@ -126,6 +126,15 @@ jobs=$(az functionapp show -g <rg> -n "$(az deployment group show -g <rg> -n mai
 az rest --method post --url "$jobs/config/configreferences/appsettings/refresh?api-version=2022-03-01"
 ```
 
+## Email sending
+
+The site sends its emails (F-09) through Azure Communication Services Email, from `Wild Canine Studios <info@wildcaninestudios.com>`. Both `web` and `jobs` read the connection string from the variable `EMAIL_CONNECTION`.
+
+- **In Azure,** `EMAIL_CONNECTION` comes from the Key Vault secret `email-connection` ([Secrets](#secrets)). Set the real value from a hidden prompt (the connection string of the Communication Services resource, portal: Keys), replacing the placeholder, and make `jobs` read it now (command under Secrets). Sending works only once the email domain is verified and linked ([DNS records](#dns-records)).
+- **Locally,** put the value in `source/apps/web/.env.local` (git-ignored; `.env.example` lists it, empty). It is optional: without it the app runs, and a send answers `not_configured`. A local test needs a real connection string, so a local run sends real email.
+- **The texts** are not in code. Each email's subject and body (English and Spanish) are policy-style content in Cosmos DB, seeded once from `source/packages/server/seed/content/` and edited at **Content → Emails** in the admin area, with no deploy.
+- **Check the verified domain.** In the admin area open **Content → Emails**, pick `booking-received` and click **Send a test to the studio inbox**. The test sends the saved text. "Test sent to the studio inbox." means the connection string works. Then confirm in the inbox that the message arrived, not in spam, from `info@wildcaninestudios.com`, with SPF and DKIM passed ("Show original" in Gmail). If it was refused as `not_configured`, the secret is missing or a placeholder; if the send fails, check that the domain shows as verified under the Email Communication Service (Provision domains).
+
 ## GitHub setup
 
 GitHub Actions signs in to Azure with OpenID Connect (OIDC). No client secret is stored anywhere.

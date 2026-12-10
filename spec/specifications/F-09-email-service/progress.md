@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 32 criteria (30 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user: 9 screens; test sends the saved text, reload is the retry |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |  | 17 of 18 tasks committed |
+| Build    | ✅ Complete |  | 18 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -44,6 +44,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T015 | Emails row on Content and the Emails list page | 1 suggestion fixed | 194 files, 5462 passed |
 | T016 | The email editor: placeholders, two languages, save, refusals in words | 1 suggestion fixed | 195 files, 5494 passed |
 | T017 | Preview in a sandboxed iframe and test send in the editor; phone action layout | 1 suggestion fixed | 196 files, 5508 passed |
+| T018 | Runbook, setup note and the manual checklist | 3 suggestions fixed | 196 files, 5508 passed |
 
 ---
 
