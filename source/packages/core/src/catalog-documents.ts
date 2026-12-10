@@ -26,7 +26,10 @@ export interface PricingSettingsDocument extends PricingSettings {
   readonly updatedAt: DocumentTime;
 }
 
-/** The filters of the portfolio page, in their order (F-10 D5). */
+/**
+ * The launch filters of the portfolio page (F-10 D5). Kept until the pages
+ * read the list of F-31; a photo now holds any keys of that list.
+ */
 export const PORTFOLIO_FILTERS = [
   "dogs",
   "pets-with-people",
@@ -34,7 +37,8 @@ export const PORTFOLIO_FILTERS = [
   "gotcha-day",
 ] as const;
 
-export type PortfolioPhotoFilter = (typeof PORTFOLIO_FILTERS)[number];
+/** The key of a filter in the portfolio filter list (F-31). */
+export type PortfolioPhotoFilter = string;
 
 /** The record of a portfolio photo; the image stays a file until F-10 T012. */
 export interface PortfolioPhotoDocument {
@@ -62,9 +66,6 @@ export interface PortfolioPhotoDocument {
 }
 
 const pixels = z.custom<number>(isPositiveWhole, "invalid_count");
-const filter = z.enum(PORTFOLIO_FILTERS, {
-  error: missingOr("invalid_input"),
-});
 const flag = z.boolean({ error: missingOr("invalid_input") });
 
 export const serviceDocumentSchema = serviceSchema.extend({
@@ -90,7 +91,7 @@ export const portfolioPhotoDocumentSchema = z.object(
       "required",
     ),
     filters: z
-      .array(filter, { error: missingOr("invalid_input") })
+      .array(text, { error: missingOr("invalid_input") })
       .min(1, "required")
       .refine((list) => new Set(list).size === list.length, "invalid_input"),
     imageVersion: text,

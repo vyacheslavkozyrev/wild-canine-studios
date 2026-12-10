@@ -83,6 +83,7 @@ export const ERROR_CODES = [
   "duplicate_name",
   "last_filter",
   "filter_in_use",
+  "filters_unknown",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

@@ -4,6 +4,7 @@ import {
   type PortfolioPhotoFilter,
 } from "./catalog-documents";
 import type { Id } from "./entities";
+import type { PortfolioFilterItem } from "./portfolio-filters";
 import { err, ok, type Result } from "./result";
 
 /** The portfolio page shows every photo for this value (F-10 D5). */
@@ -58,6 +59,39 @@ export function checkUpload(upload: UploadCandidate): Result<UploadType> {
 /** An unknown or missing value is `all`. */
 export function parseFilter(value: unknown): PortfolioFilterChoice {
   return PORTFOLIO_FILTERS.find((filter) => filter === value) ?? "all";
+}
+
+/** A key of the list, or `all` for an unknown or missing value (F-31). */
+export function parseFilterChoice(
+  value: unknown,
+  list: readonly PortfolioFilterItem[],
+): PortfolioFilterChoice {
+  return list.find((item) => item.key === value)?.key ?? "all";
+}
+
+/**
+ * A photo's filters against the current list: at least one (`required`),
+ * no repeats (`invalid_input`), every key in the list (`filters_unknown`).
+ * The error path is `["filters"]`; it never holds a value.
+ */
+export function checkPhotoFilters(
+  filters: unknown,
+  list: readonly PortfolioFilterItem[],
+): Result<readonly string[]> {
+  if (!Array.isArray(filters) || filters.length === 0) {
+    return err("required", ["filters"]);
+  }
+  if (!filters.every((key): key is string => typeof key === "string")) {
+    return err("invalid_input", ["filters"]);
+  }
+  if (new Set(filters).size !== filters.length) {
+    return err("invalid_input", ["filters"]);
+  }
+  const known = new Set(list.map((item) => item.key));
+  if (!filters.every((key) => known.has(key))) {
+    return err("filters_unknown", ["filters"]);
+  }
+  return ok(filters);
 }
 
 function byOrder(

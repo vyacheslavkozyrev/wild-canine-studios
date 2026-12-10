@@ -2,7 +2,6 @@ import {
   PORTFOLIO_FILTERS,
   type PortfolioFilterChoice,
   type PortfolioPhotoDocument,
-  type PortfolioPhotoFilter,
 } from "@wcs/core";
 import Image from "next/image";
 import { hasLocale, useLocale, useTranslations } from "next-intl";
@@ -14,7 +13,7 @@ import { LargerView } from "./larger-view";
 import styles from "./portfolio.module.css";
 
 /** The filter's message key under `Portfolio`. */
-const FILTER_KEYS: Record<PortfolioPhotoFilter, string> = {
+const FILTER_KEYS: Record<(typeof PORTFOLIO_FILTERS)[number], string> = {
   dogs: "filterDogs",
   "pets-with-people": "filterPetsWithPeople",
   holiday: "filterHoliday",

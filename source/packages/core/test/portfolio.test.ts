@@ -4,10 +4,12 @@ import {
   MAX_UPLOAD_BYTES,
   MIN_UPLOAD_LONG_EDGE,
   bestPhotos,
+  checkPhotoFilters,
   checkPortfolioOrder,
   checkUpload,
   detectImageType,
   parseFilter,
+  parseFilterChoice,
   placeNewPhoto,
   publishedPhotos,
 } from "../src/index";
@@ -179,5 +181,47 @@ describe("F-10 AC-003 placeNewPhoto", () => {
 
   it("starts at 1 for an empty portfolio", () => {
     expect(placeNewPhoto([], "first")).toEqual({ id: "first", order: 1 });
+  });
+});
+
+const list = [
+  { key: "dogs", name: { en: "Dogs", es: "Perros" } },
+  { key: "cats", name: { en: "Cats", es: "Gatos" } },
+];
+
+describe("F-31 AC-003 photo filters and the list", () => {
+  it.each([
+    [["dogs"], { ok: true, value: ["dogs"] }],
+    [["dogs", "cats"], { ok: true, value: ["dogs", "cats"] }],
+    [["birds"], fail("filters_unknown", ["filters"])],
+    [["dogs", "birds"], fail("filters_unknown", ["filters"])],
+    [["dogs", "dogs"], fail("invalid_input", ["filters"])],
+    [[], fail("required", ["filters"])],
+    [undefined, fail("required", ["filters"])],
+    [[1], fail("invalid_input", ["filters"])],
+  ])("checkPhotoFilters(%j)", (filters, expected) => {
+    expect(checkPhotoFilters(filters, list)).toEqual(expected);
+  });
+
+  it.each([
+    ["dogs", "dogs"],
+    ["cats", "cats"],
+    ["holiday", "all"],
+    ["all", "all"],
+    [undefined, "all"],
+    [["dogs"], "all"],
+  ])("parseFilterChoice(%j) is %s", (value, expected) => {
+    expect(parseFilterChoice(value, list)).toBe(expected);
+  });
+
+  it("selects photos by a key of the list", () => {
+    const cat = {
+      ...photos[0],
+      filters: ["cats"],
+      published: true,
+      bestPhoto: true,
+    } as PortfolioPhotoDocument;
+    expect(ids(publishedPhotos([cat], "cats"))).toEqual([cat.id]);
+    expect(ids(bestPhotos([cat]))).toEqual([cat.id]);
   });
 });

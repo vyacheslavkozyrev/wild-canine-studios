@@ -178,14 +178,22 @@ describe("F-07 portfolio photo document", () => {
     },
   );
 
-  it("F-10 AC-001 refuses an unknown filter with the path of the entry", () => {
+  it("F-31 AC-003 accepts any distinct non-empty keys, not a fixed set", () => {
     expect(
       validatePortfolioPhotoDocument(
         withField(photo, ["filters"], ["dogs", "cats"]),
+      ).ok,
+    ).toBe(true);
+  });
+
+  it("F-31 AC-003 refuses an empty key with the path of the entry", () => {
+    expect(
+      validatePortfolioPhotoDocument(
+        withField(photo, ["filters"], ["dogs", " "]),
       ),
     ).toEqual({
       ok: false,
-      error: { code: "invalid_input", path: ["filters", 1] },
+      error: { code: "required", path: ["filters", 1] },
     });
   });
 
