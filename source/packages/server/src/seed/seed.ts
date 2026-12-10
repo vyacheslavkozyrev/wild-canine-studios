@@ -1,4 +1,4 @@
-import type { DocumentTime } from "@wcs/core";
+import { buildEmailTemplateDocument, type DocumentTime } from "@wcs/core";
 import { createContentChanges } from "../content/change";
 import {
   repositoriesFromEnv,
@@ -12,6 +12,7 @@ import type {
   Repositories,
   RepositoryResult,
 } from "../repositories/types";
+import { launchEmailTemplates } from "./email-templates";
 import { launchDocuments } from "./launch";
 import {
   createPortfolioImageStore,
@@ -32,16 +33,11 @@ export interface SeedCount {
 /**
  * The seed writes no holiday dates (the photographer adds them, F-12) and no
  * referral documents (the photographer adds referrers, F-13). The email
- * templates are seeded from F-09 T006.
+ * templates are seeded from F-09 (D3).
  */
 type SeededType = Exclude<
   DocumentType,
-  | "holidayDate"
-  | "referrer"
-  | "referralShare"
-  | "payout"
-  | "referredBooking"
-  | "emailTemplate"
+  "holidayDate" | "referrer" | "referralShare" | "payout" | "referredBooking"
 >;
 
 export type SeedReport = Readonly<Record<SeededType, SeedCount>>;
@@ -91,6 +87,7 @@ export async function seedContent(
     service: { created: 0, kept: 0 },
     portfolioFilters: { created: 0, kept: 0 },
     portfolioPhoto: { created: 0, kept: 0 },
+    emailTemplate: { created: 0, kept: 0 },
   };
 
   async function seed(
@@ -176,6 +173,19 @@ export async function seedContent(
           await seedPhotoFiles(images, photo.id, photo.imageVersion);
         }
         return changes.savePortfolioPhoto(photo, now);
+      },
+    );
+  }
+  // Each template only when its key has none: an edited text is kept.
+  for (const input of launchEmailTemplates()) {
+    await seed(
+      "emailTemplate",
+      input.key,
+      isFound(await repositories.emailTemplates.get(input.key)),
+      async () => {
+        const document = buildEmailTemplateDocument(input, new Date(now));
+        if (!document.ok) return document;
+        return repositories.emailTemplates.put(document.value);
       },
     );
   }

@@ -4,6 +4,7 @@ import {
   createMemoryRepositories,
   type Repositories,
 } from "../src/index";
+import { launchEmailTemplates } from "../src/seed/email-templates";
 import { launchDocuments } from "../src/seed/launch";
 import { readPhotoAsset as readAsset } from "../src/seed/photo-assets";
 import { runSeed, seedContent } from "../src/seed/seed";
@@ -22,6 +23,7 @@ const allCreated = {
   service: { created: launch.services.length, kept: 0 },
   portfolioFilters: { created: 1, kept: 0 },
   portfolioPhoto: { created: 6, kept: 0 },
+  emailTemplate: { created: launchEmailTemplates().length, kept: 0 },
 };
 
 async function contents(repositories: Repositories) {
@@ -212,6 +214,7 @@ describe("F-07 AC-026 the seed run prints the host and counts only", () => {
       `service: ${launch.services.length} created, 0 kept`,
       "portfolioFilters: 1 created, 0 kept",
       "portfolioPhoto: 6 created, 0 kept",
+      `emailTemplate: ${launchEmailTemplates().length} created, 0 kept`,
     ]);
     const output = lines.join("\n");
     const { email, ownerFirstName, siteUrl } = launch.studioSettings;
