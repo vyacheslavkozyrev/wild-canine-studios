@@ -5,6 +5,7 @@ import {
   PORTFOLIO_FILTERS_ID,
   PRICING_SETTINGS_ID,
   STUDIO_SETTINGS_ID,
+  type BookingDocument,
   type EmailTemplateDocument,
   type HolidayDateDocument,
   type PageTextDocument,
@@ -124,6 +125,7 @@ const holidayDate = (id: string, date: string): HolidayDateDocument => ({
     { startTime: "10:00", endTime: "10:30", status: "free" },
     { startTime: "10:30", endTime: "11:00", status: "closed" },
   ],
+  version: 0,
   updatedAt,
 });
 
@@ -240,3 +242,52 @@ export const otherPayout = payout(
   "2026-12-05",
   "2026-12-05T09:00:00.000Z",
 );
+
+const booking = (
+  id: string,
+  createdAt: string,
+  fingerprint: string,
+  referrerId?: string,
+): BookingDocument => ({
+  id,
+  type: "booking",
+  client: { name: "Sample Client", email: "client@example.com", phone: "555" },
+  pets: [{ name: "Rex", breed: "Lab", age: "3" }],
+  childrenFirstNames: [],
+  otherAdults: [],
+  location: "Buffalo Grove",
+  preferredTimes: [],
+  preferredChoices: [{ date: "2026-12-30", band: "morning" }],
+  serviceId: "service-1",
+  terms: {
+    serviceId: "service-1",
+    name: { en: "Standard session", es: "Sesion estandar" },
+    sessionMinutes: 60,
+    photoCount: 10,
+    priceCents: 20000,
+    depositCents: 2000,
+    extraPhotoCents: 1500,
+    referralDiscountPercent: 0,
+    deliveryDays: 14,
+  },
+  ...(referrerId === undefined
+    ? {}
+    : { referral: { referrerId, discountPercent: 10 } }),
+  language: "en",
+  status: "requested",
+  reschedules: [],
+  fingerprint,
+  createdAt,
+  updatedAt: createdAt,
+});
+
+/**
+ * Newest first, then by id. Bookings 3 and 2 share a fingerprint; 3 and 1
+ * carry referrer-1, and 0 carries referrer-2.
+ */
+export const bookings: readonly BookingDocument[] = [
+  booking("booking-3", "2026-12-10T12:00:00.000Z", "fp-a", "referrer-1"),
+  booking("booking-2", "2026-12-10T11:00:00.000Z", "fp-a"),
+  booking("booking-0", "2026-12-10T10:00:00.000Z", "fp-c", "referrer-2"),
+  booking("booking-1", "2026-12-10T10:00:00.000Z", "fp-b", "referrer-1"),
+];

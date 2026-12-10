@@ -1,6 +1,7 @@
 import {
   EMAIL_MESSAGES,
   PAGE_TEXT_IDS,
+  type BookingDocument,
   type EmailTemplateDocument,
   type HolidayDateDocument,
   type PageTextDocument,
@@ -12,6 +13,7 @@ import {
 } from "@wcs/core";
 import type {
   AppendOnlyRepository,
+  BookingRepository,
   CollectionRepository,
   EmailTemplateRepository,
   HolidayDateRepository,
@@ -21,7 +23,6 @@ import type {
   PortfolioFilterListRepository,
   PricingSettingsRepository,
   ReferralShareRepository,
-  ReferredBookingReader,
   ReferrerRepository,
   Repositories,
   ServiceRepository,
@@ -29,6 +30,7 @@ import type {
   StudioSettingsRepository,
 } from "./types";
 import { createMemoryPolicyVersionRepository } from "./memory-policies";
+import { createReferredBookingReader } from "./referred-bookings";
 
 // The in-memory repositories, for the tests and for local work without the
 // emulator (architecture decision 30). Each keeps its own copies, so a caller
@@ -116,10 +118,45 @@ export const createMemoryPortfolioPhotoRepository =
       (a, b) => a.order - b.order || byId(a, b),
     );
 
-export const createMemoryHolidayDateRepository = (): HolidayDateRepository =>
-  memoryCollection<HolidayDateDocument, string>(
+export function createMemoryHolidayDateRepository(): HolidayDateRepository {
+  const collection = memoryCollection<HolidayDateDocument, string>(
     (a, b) => byId({ id: a.date }, { id: b.date }) || byId(a, b),
   );
+  return {
+    ...collection,
+    putIfVersion: async (document, expectedVersion) => {
+      const found = await collection.get(document.id);
+      if (!found.ok) return found;
+      if (found.value?.version !== expectedVersion) {
+        return {
+          ok: false,
+          error: { code: "conflict", documentType: "holidayDate" },
+        };
+      }
+      return collection.put({ ...document, version: expectedVersion + 1 });
+    },
+  };
+}
+
+export function createMemoryBookingRepository(): BookingRepository {
+  const collection = memoryCollection<BookingDocument, string>(
+    (a, b) => newestFirst(a.createdAt, b.createdAt) || byId(a, b),
+  );
+  const matching = async (keep: (booking: BookingDocument) => boolean) => {
+    const listed = await collection.list();
+    return listed.ok
+      ? { ok: true as const, value: listed.value.filter(keep) }
+      : listed;
+  };
+  return {
+    get: collection.get,
+    put: collection.put,
+    listRecentByFingerprint: (fingerprint, since) =>
+      matching((b) => b.fingerprint === fingerprint && b.createdAt >= since),
+    listByReferrer: (referrerId) =>
+      matching((b) => b.referral?.referrerId === referrerId),
+  };
+}
 
 export const createMemoryEmailTemplateRepository =
   (): EmailTemplateRepository =>
@@ -181,24 +218,23 @@ export const createMemoryPayoutRepository = (): PayoutRepository =>
       byId(a, b),
   );
 
-/** No referred bookings until F-14 and F-19 fill the port (F-13 D1). */
-export const createEmptyReferredBookingReader = (): ReferredBookingReader => ({
-  listByReferrer: () => succeed([]),
-});
-
 /** A set of empty in-memory repositories, one per document type. */
-export const createMemoryRepositories = (): Repositories => ({
-  studioSettings: createMemoryStudioSettingsRepository(),
-  pageTexts: createMemoryPageTextRepository(),
-  services: createMemoryServiceRepository(),
-  pricingSettings: createMemoryPricingSettingsRepository(),
-  portfolioPhotos: createMemoryPortfolioPhotoRepository(),
-  portfolioFilters: createMemoryPortfolioFilterListRepository(),
-  policyVersions: createMemoryPolicyVersionRepository(),
-  holidayDates: createMemoryHolidayDateRepository(),
-  referrers: createMemoryReferrerRepository(),
-  referralShares: createMemoryReferralShareRepository(),
-  payouts: createMemoryPayoutRepository(),
-  referredBookings: createEmptyReferredBookingReader(),
-  emailTemplates: createMemoryEmailTemplateRepository(),
-});
+export function createMemoryRepositories(): Repositories {
+  const bookings = createMemoryBookingRepository();
+  return {
+    studioSettings: createMemoryStudioSettingsRepository(),
+    pageTexts: createMemoryPageTextRepository(),
+    services: createMemoryServiceRepository(),
+    pricingSettings: createMemoryPricingSettingsRepository(),
+    portfolioPhotos: createMemoryPortfolioPhotoRepository(),
+    portfolioFilters: createMemoryPortfolioFilterListRepository(),
+    policyVersions: createMemoryPolicyVersionRepository(),
+    holidayDates: createMemoryHolidayDateRepository(),
+    referrers: createMemoryReferrerRepository(),
+    referralShares: createMemoryReferralShareRepository(),
+    payouts: createMemoryPayoutRepository(),
+    bookings,
+    referredBookings: createReferredBookingReader(bookings),
+    emailTemplates: createMemoryEmailTemplateRepository(),
+  };
+}

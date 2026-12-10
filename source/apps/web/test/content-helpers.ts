@@ -177,6 +177,7 @@ export async function setHolidayContent(
     await launch.holidayDates.put({
       ...built.value,
       type: "holidayDate",
+      version: 0,
       updatedAt: now,
     });
   }
@@ -193,7 +194,13 @@ export function failingHolidayDates(): Pick<Repositories, "holidayDates"> {
       },
     });
   return {
-    holidayDates: { get: failed, list: failed, put: failed, delete: failed },
+    holidayDates: {
+      get: failed,
+      list: failed,
+      put: failed,
+      putIfVersion: failed,
+      delete: failed,
+    },
   };
 }
 

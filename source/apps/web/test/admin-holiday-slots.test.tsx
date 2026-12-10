@@ -106,6 +106,7 @@ async function store(
   const document: HolidayDateDocument = {
     ...date,
     type: "holidayDate",
+    version: 0,
     updatedAt: "2026-12-01T00:00:00.000Z",
   };
   await repositories.holidayDates.put(document);

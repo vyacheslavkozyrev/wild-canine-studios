@@ -4,6 +4,7 @@ import {
   PORTFOLIO_FILTERS_ID,
   PRICING_SETTINGS_ID,
   STUDIO_SETTINGS_ID,
+  validateBookingDocument,
   validateEmailTemplateDocument,
   validateHolidayDateDocument,
   validatePageTextDocument,
@@ -15,10 +16,12 @@ import {
   validateReferrerDocument,
   validateServiceDocument,
   validateStudioSettingsDocument,
+  type BookingDocument,
   type Result,
 } from "@wcs/core";
 import type {
   AppendOnlyRepository,
+  BookingRepository,
   CollectionRepository,
   DocumentType,
   EmailTemplateRepository,
@@ -30,7 +33,6 @@ import type {
   PortfolioPhotoRepository,
   PricingSettingsRepository,
   ReferralShareRepository,
-  ReferredBookingReader,
   ReferrerRepository,
   RepositoryResult,
   ServiceRepository,
@@ -116,6 +118,7 @@ export function stored<Doc extends object>(
         : checked;
     },
     documentType,
+    check,
     query,
     list: () =>
       query({
@@ -278,12 +281,78 @@ export const createCosmosHolidayDateRepository = (
     "holidayDate",
     validateHolidayDateDocument,
   );
+  const container = db.container(COSMOS_CONTAINERS.catalog.id);
+  const fail = (code: "unavailable" | "conflict") =>
+    ({ ok: false, error: { code, documentType: "holidayDate" } }) as const;
   return {
     ...collection(
       documents,
       (a, b) => byId({ id: a.date }, { id: b.date }) || byId(a, b),
     ),
     delete: documents.delete,
+    // One conditional replace on the etag read with the version just checked:
+    // a write between the read and the replace is refused too (F-14 D5).
+    async putIfVersion(document, expectedVersion) {
+      const item = container.item(document.id, "holidayDate");
+      let resource: unknown;
+      try {
+        ({ resource } = await item.read());
+      } catch (error) {
+        return isNotFound(error) ? fail("conflict") : fail("unavailable");
+      }
+      if (resource === undefined) return fail("conflict");
+      const checked = documents.check([resource]);
+      const current = checked.ok ? checked.value[0] : undefined;
+      const etag = (resource as { _etag?: unknown } | undefined)?._etag;
+      if (current?.version !== expectedVersion || typeof etag !== "string") {
+        return fail(checked.ok ? "conflict" : "unavailable");
+      }
+      const written = { ...document, version: expectedVersion + 1 };
+      try {
+        await item.replace(written, etag);
+        return { ok: true, value: written };
+      } catch (error) {
+        const code = (error as { code?: unknown } | null)?.code;
+        return fail(code === 412 || code === 404 ? "conflict" : "unavailable");
+      }
+    },
+  };
+};
+
+export const createCosmosBookingRepository = (
+  db: CosmosDatabase,
+): BookingRepository => {
+  const documents = stored(db, "catalog", "booking", validateBookingDocument);
+  const newest = (a: BookingDocument, b: BookingDocument) =>
+    newestFirst(a.createdAt, b.createdAt) || byId(a, b);
+  const sorted = async (query: CosmosQuery) => {
+    const listed = await documents.query(query);
+    return listed.ok
+      ? { ok: true as const, value: listed.value.sort(newest) }
+      : listed;
+  };
+  return {
+    get: documents.get,
+    put: documents.put,
+    listRecentByFingerprint: (fingerprint, since) =>
+      sorted({
+        query:
+          "SELECT * FROM c WHERE c.type = @type AND c.fingerprint = @fingerprint AND c.createdAt >= @since",
+        parameters: [
+          { name: "@type", value: "booking" },
+          { name: "@fingerprint", value: fingerprint },
+          { name: "@since", value: since },
+        ],
+      }),
+    listByReferrer: (referrerId) =>
+      sorted({
+        query:
+          "SELECT * FROM c WHERE c.type = @type AND c.referral.referrerId = @referrerId",
+        parameters: [
+          { name: "@type", value: "booking" },
+          { name: "@referrerId", value: referrerId },
+        ],
+      }),
   };
 };
 
@@ -354,8 +423,3 @@ export const createCosmosPayoutRepository = (
       newestFirst(a.updatedAt, b.updatedAt) ||
       byId(a, b),
   );
-
-/** No referred bookings are stored until F-14 and F-19 fill the port (F-13 D1). */
-export const createCosmosReferredBookingReader = (): ReferredBookingReader => ({
-  listByReferrer: () => Promise.resolve({ ok: true, value: [] }),
-});

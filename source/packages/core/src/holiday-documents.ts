@@ -18,6 +18,8 @@ import { parseWith } from "./validate";
 
 export interface HolidayDateDocument extends HolidayDate {
   readonly type: "holidayDate";
+  /** Raised by every write, so a hold is a conditional write (F-14 D5). */
+  readonly version: number;
   readonly updatedAt: DocumentTime;
 }
 
@@ -31,6 +33,12 @@ export interface HolidayDateEntry {
 
 const flag = z.boolean({ error: missingOr("invalid_input") });
 const raw = z.string("required");
+// A date stored before F-14 has no counter: it starts at 0.
+const version = z
+  .number({ error: "invalid_input" })
+  .int("invalid_input")
+  .nonnegative("invalid_input")
+  .default(0);
 
 function checkDates(
   value: { readonly date: string; readonly deliveryDate: string },
@@ -100,6 +108,7 @@ export const holidayDateDocumentSchema = z
       deliveryDate: raw,
       published: flag,
       slots: z.array(slotSchema, { error: missingOr("invalid_input") }),
+      version,
       updatedAt: documentTime,
     },
     "required",
@@ -188,6 +197,7 @@ function fromLegacy(
         status: slot.status,
       };
     }),
+    version: 0,
     updatedAt: old.updatedAt,
   };
 }
@@ -255,7 +265,7 @@ export function planHolidayDateSave(
   if (stored === null) {
     const built = buildHolidayDate({ ...entry, id });
     if (!built.ok) return built;
-    return ok({ ...built.value, type: "holidayDate", updatedAt });
+    return ok({ ...built.value, type: "holidayDate", version: 0, updatedAt });
   }
   const sameWindow = (
     slot: { readonly startTime: string; readonly endTime: string },
@@ -290,6 +300,7 @@ export function planHolidayDateSave(
     deliveryDate: entry.deliveryDate,
     published: entry.published,
     slots,
+    version: stored.version + 1,
     updatedAt,
   });
 }
@@ -299,7 +310,12 @@ function withSlot(
   changed: HolidayDate,
   now: Date,
 ): HolidayDateDocument {
-  return { ...holiday, slots: changed.slots, updatedAt: now.toISOString() };
+  return {
+    ...holiday,
+    slots: changed.slots,
+    version: holiday.version + 1,
+    updatedAt: now.toISOString(),
+  };
 }
 
 /** Closes a free slot. A held or booked slot cannot be closed. */

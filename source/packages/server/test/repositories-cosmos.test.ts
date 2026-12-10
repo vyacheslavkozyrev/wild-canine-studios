@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  createCosmosBookingRepository as bookings,
   createCosmosEmailTemplateRepository as emailTemplates,
   createCosmosHolidayDateRepository as holidayDates,
   createCosmosPageTextRepository as pageTexts,
@@ -8,7 +9,6 @@ import {
   createCosmosPortfolioPhotoRepository as photos,
   createCosmosPricingSettingsRepository as pricingSettings,
   createCosmosReferralShareRepository as referralShares,
-  createCosmosReferredBookingReader as referredBookings,
   createCosmosReferrerRepository as referrers,
   createCosmosServiceRepository as services,
   createCosmosStudioSettingsRepository as studioSettings,
@@ -48,23 +48,40 @@ function fakeDatabase(failWith?: unknown) {
             throw Object.assign(new Error("gone"), { code: 404 });
           }
         },
+        replace: async (body, etag) => {
+          calls.push({ replace: [container, id, partitionKey, etag] });
+          await fail();
+          if (!stored.has(`${container}/${id}`)) {
+            throw Object.assign(new Error("gone"), { code: 404 });
+          }
+          if (etag !== "e") {
+            throw Object.assign(new Error("moved"), { code: 412 });
+          }
+          stored.set(`${container}/${id}`, structuredClone(body));
+        },
       }),
       items: {
         query: (query, options) => ({
           fetchAll: async () => {
             calls.push({ query: [container, query, options] });
             await fail();
-            const [type, referrerId] = query.parameters.map(
-              ({ value }) => value,
-            );
+            const matches = (doc: object) =>
+              query.parameters.every(({ name, value }) => {
+                const field = name.slice(1);
+                if (field === "since") {
+                  return (doc as { createdAt: string }).createdAt >= value;
+                }
+                if (field === "referrerId" && !("referrerId" in doc)) {
+                  return (
+                    (doc as { referral?: { referrerId?: string } }).referral
+                      ?.referrerId === value
+                  );
+                }
+                return (doc as Record<string, unknown>)[field] === value;
+              });
             const resources = [...stored]
               .filter(
-                ([key, doc]) =>
-                  key.startsWith(`${container}/`) &&
-                  doc.type === type &&
-                  (referrerId === undefined ||
-                    (doc as { referrerId?: unknown }).referrerId ===
-                      referrerId),
+                ([key, doc]) => key.startsWith(`${container}/`) && matches(doc),
               )
               .map(([, document]) => returned(document));
             return { resources };
@@ -119,6 +136,8 @@ describe("F-07 AC-005 Cosmos DB repositories pass the contract suites on a fake 
   contracts.portfolioPhotoContract(on(photos));
   contracts.portfolioFilterListContract(on(portfolioFilters));
   contracts.holidayDateContract(on(holidayDates));
+  contracts.holidayDateVersionContract(on(holidayDates));
+  contracts.bookingContract(on(bookings));
   contracts.emailTemplateContract(on(emailTemplates));
   contracts.referrerContract(on(referrers));
   contracts.referralShareContract(on(referralShares));
@@ -206,13 +225,6 @@ describe("F-13 AC-002 the Cosmos DB referral repositories", () => {
       { ok: false, error: { code: "unavailable", documentType: "payout" } },
       { ok: false, error: { code: "unavailable", documentType: "referrer" } },
     ]);
-  });
-
-  it("F-13 AC-002 the referred booking reader makes no request and is empty", async () => {
-    expect(await referredBookings().listByReferrer("r-1")).toEqual({
-      ok: true,
-      value: [],
-    });
   });
 });
 
@@ -430,5 +442,51 @@ describe("F-11 AC-016 AC-022 Cosmos DB service order", () => {
       value: [],
     });
     expect(fake.calls).toEqual([]);
+  });
+});
+
+describe("F-14 AC-031 the Cosmos DB conditional write of a holiday date", () => {
+  it("F-14 AC-031 replaces with the etag it read, in the holidayDate partition of catalog", async () => {
+    const { database, calls } = fakeDatabase();
+    await holidayDates(database).put(holiday);
+    await holidayDates(database).putIfVersion(holiday, holiday.version);
+    expect(calls.slice(1)).toEqual([
+      { read: ["catalog", holiday.id, "holidayDate"] },
+      { replace: ["catalog", holiday.id, "holidayDate", "e"] },
+    ]);
+  });
+
+  it("F-14 AC-031 refuses as a conflict when the document changes between the read and the replace", async () => {
+    const { database } = fakeDatabase();
+    await holidayDates(database).put(holiday);
+    const racing: CosmosDatabase = {
+      container: (id) => {
+        const container = database.container(id);
+        return {
+          ...container,
+          item: (itemId, partitionKey) => ({
+            ...container.item(itemId, partitionKey),
+            replace: (body) =>
+              container.item(itemId, partitionKey).replace(body, "stale"),
+          }),
+        };
+      },
+    };
+    expect(await holidayDates(racing).putIfVersion(holiday, 0)).toEqual({
+      ok: false,
+      error: { code: "conflict", documentType: "holidayDate" },
+    });
+  });
+
+  it("F-14 AC-031 maps an SDK error to unavailable without its detail", async () => {
+    const error = Object.assign(new Error("detail"), { code: 503 });
+    const result = await holidayDates(
+      fakeDatabase(error).database,
+    ).putIfVersion(holiday, 0);
+    expect(result).toEqual({
+      ok: false,
+      error: { code: "unavailable", documentType: "holidayDate" },
+    });
+    expect(JSON.stringify(result)).not.toContain("detail");
   });
 });

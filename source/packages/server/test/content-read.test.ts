@@ -74,10 +74,16 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
       publish: answer,
       deleteDraft: answer,
     },
-    holidayDates: { ...collection, delete: answer },
+    holidayDates: { ...collection, delete: answer, putIfVersion: answer },
     referrers: collection,
     referralShares: { listByReferrer: answer, append: answer },
     payouts: { listByReferrer: answer, append: answer },
+    bookings: {
+      get: answer,
+      put: answer,
+      listRecentByFingerprint: answer,
+      listByReferrer: answer,
+    },
     referredBookings: { listByReferrer: answer },
     emailTemplates: collection,
   };

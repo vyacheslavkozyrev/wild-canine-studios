@@ -2,6 +2,7 @@ import { CosmosClient } from "@azure/cosmos";
 import { AzureCliCredential, ManagedIdentityCredential } from "@azure/identity";
 import type { Repositories } from "../types";
 import {
+  createCosmosBookingRepository,
   createCosmosEmailTemplateRepository,
   createCosmosHolidayDateRepository,
   createCosmosPageTextRepository,
@@ -10,12 +11,12 @@ import {
   createCosmosPortfolioPhotoRepository,
   createCosmosPricingSettingsRepository,
   createCosmosReferralShareRepository,
-  createCosmosReferredBookingReader,
   createCosmosReferrerRepository,
   createCosmosServiceRepository,
   createCosmosStudioSettingsRepository,
 } from "./documents";
 import { createCosmosPolicyVersionRepository } from "./policy-versions";
+import { createReferredBookingReader } from "../referred-bookings";
 import { COSMOS_CONTAINERS, cosmosDatabase } from "./sdk";
 
 // The one place that builds the repositories from the environment (F-07
@@ -123,6 +124,7 @@ export function repositoriesFromEnv(env: Environment): CosmosRepositories {
               : new ManagedIdentityCredential({ clientId: auth.clientId }),
         });
   const db = cosmosDatabase(client.database(database));
+  const bookings = createCosmosBookingRepository(db);
   return {
     host,
     repositories: {
@@ -137,7 +139,8 @@ export function repositoriesFromEnv(env: Environment): CosmosRepositories {
       referrers: createCosmosReferrerRepository(db),
       referralShares: createCosmosReferralShareRepository(db),
       payouts: createCosmosPayoutRepository(db),
-      referredBookings: createCosmosReferredBookingReader(),
+      bookings,
+      referredBookings: createReferredBookingReader(bookings),
       emailTemplates: createCosmosEmailTemplateRepository(db),
     },
     ensureContainers: async () => {

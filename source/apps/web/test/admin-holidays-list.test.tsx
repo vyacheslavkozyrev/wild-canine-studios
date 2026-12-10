@@ -54,6 +54,7 @@ const holiday = (
   values: Partial<HolidayDateDocument> = {},
 ): HolidayDateDocument => ({
   type: "holidayDate",
+  version: 0,
   id,
   date,
   deliveryDate: "2026-12-19",
@@ -102,7 +103,13 @@ async function failingDates() {
     });
   setContentRepositories({
     ...repositories,
-    holidayDates: { get: failed, list: failed, put: failed, delete: failed },
+    holidayDates: {
+      get: failed,
+      list: failed,
+      put: failed,
+      putIfVersion: failed,
+      delete: failed,
+    },
   });
 }
 

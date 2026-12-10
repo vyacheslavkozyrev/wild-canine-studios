@@ -32,6 +32,7 @@ function fakeDatabase(
           stored.delete(`${container}/${id}`);
           return {};
         },
+        replace: async () => ({}),
       }),
       items: {
         query: (query, options) => ({

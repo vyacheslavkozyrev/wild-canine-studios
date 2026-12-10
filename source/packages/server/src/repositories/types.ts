@@ -1,4 +1,5 @@
 import type {
+  BookingDocument,
   BookingStatus,
   DocumentTime,
   DomainError,
@@ -36,6 +37,7 @@ export type DocumentType =
   | "portfolioFilters"
   | "policyVersion"
   | "holidayDate"
+  | "booking"
   | "referrer"
   | "referralShare"
   | "payout"
@@ -48,7 +50,9 @@ export type DocumentType =
  */
 export type RepositoryError =
   | { readonly code: "unavailable"; readonly documentType: DocumentType }
-  | { readonly code: "invalid_document"; readonly documentType: DocumentType };
+  | { readonly code: "invalid_document"; readonly documentType: DocumentType }
+  /** A conditional write found the stored document changed (`putIfVersion`). */
+  | { readonly code: "conflict"; readonly documentType: DocumentType };
 
 export type RepositoryResult<T> =
   | { readonly ok: true; readonly value: T }
@@ -114,6 +118,16 @@ export type EmailTemplateRepository =
 export interface HolidayDateRepository extends CollectionRepository<HolidayDateDocument> {
   /** Deletes the date; one that is not stored is not an error. */
   delete(id: string): Promise<RepositoryResult<null>>;
+  /**
+   * Writes the date only when the stored `version` is `expectedVersion`
+   * (F-14 D5), and stores it with the version raised by one. A date whose
+   * stored version moved, or that is gone, is refused as `conflict` and
+   * nothing is written.
+   */
+  putIfVersion(
+    document: HolidayDateDocument,
+    expectedVersion: number,
+  ): Promise<RepositoryResult<HolidayDateDocument>>;
 }
 
 /** Lists by name (ignoring case), then by id. */
@@ -147,9 +161,25 @@ export interface ReferredBooking {
   readonly serviceName: string;
 }
 
+/** The booking requests (F-14), listed newest first, then by id. */
+export interface BookingRepository {
+  get(id: string): Promise<Found<BookingDocument>>;
+  /** Creates or replaces the booking with the same id. */
+  put(document: BookingDocument): Promise<RepositoryResult<BookingDocument>>;
+  /** The bookings with this fingerprint created at or after `since` (F-14 D4). */
+  listRecentByFingerprint(
+    fingerprint: string,
+    since: DocumentTime,
+  ): Promise<RepositoryResult<readonly BookingDocument[]>>;
+  /** The bookings that carry a referral of this referrer. */
+  listByReferrer(
+    referrerId: string,
+  ): Promise<RepositoryResult<readonly BookingDocument[]>>;
+}
+
 /**
- * The bookings that used a referrer's code. Empty in production until F-14
- * (requests) and F-19 (balance payment) fill it (F-13 D1); F-13 only reads.
+ * The bookings that used a referrer's code, read from the bookings with a
+ * referral (F-14); F-19 fills the shares (F-13 D1). F-13 only reads.
  */
 export interface ReferredBookingReader {
   listByReferrer(
@@ -218,6 +248,7 @@ export interface Repositories {
   readonly portfolioFilters: PortfolioFilterListRepository;
   readonly policyVersions: PolicyVersionRepository;
   readonly holidayDates: HolidayDateRepository;
+  readonly bookings: BookingRepository;
   readonly referrers: ReferrerRepository;
   readonly referralShares: ReferralShareRepository;
   readonly payouts: PayoutRepository;

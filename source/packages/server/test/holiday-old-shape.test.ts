@@ -20,6 +20,7 @@ const old = {
 const converted = {
   id: "h1",
   type: "holidayDate",
+  version: 0,
   date: "2026-12-12",
   deliveryDate: "2026-12-19",
   published: true,
@@ -36,6 +37,7 @@ const databaseWith = (document: object): CosmosDatabase => ({
     item: () => ({
       read: async () => ({ resource: { ...document, _etag: "e", _ts: 1 } }),
       delete: async () => ({}),
+      replace: async () => ({}),
     }),
     items: {
       query: () => ({

@@ -13,7 +13,7 @@ import {
   validateStudioSettingsDocument,
 } from "@wcs/core";
 import {
-  createEmptyReferredBookingReader,
+  createMemoryBookingRepository,
   createMemoryEmailTemplateRepository,
   createMemoryHolidayDateRepository,
   createMemoryPageTextRepository,
@@ -29,8 +29,10 @@ import {
   createMemoryStudioSettingsRepository,
 } from "../src/index";
 import {
+  bookingContract,
   emailTemplateContract,
   holidayDateContract,
+  holidayDateVersionContract,
   pageTextContract,
   payoutContract,
   portfolioFilterListContract,
@@ -53,18 +55,41 @@ describe("F-07 AC-005 in-memory repositories", () => {
   portfolioFilterListContract(createMemoryPortfolioFilterListRepository);
   policyVersionContract(createMemoryPolicyVersionRepository);
   holidayDateContract(createMemoryHolidayDateRepository);
+  holidayDateVersionContract(createMemoryHolidayDateRepository);
+  bookingContract(createMemoryBookingRepository);
   emailTemplateContract(createMemoryEmailTemplateRepository);
   referrerContract(createMemoryReferrerRepository);
   referralShareContract(createMemoryReferralShareRepository);
   payoutContract(createMemoryPayoutRepository);
 
-  it("F-13 AC-002 the referred booking reader is empty until F-14 and F-19 fill it", async () => {
+  it("F-14 AC-022 the referred booking reader lists the bookings that carry the referrer's code", async () => {
+    const repositories = createMemoryRepositories();
+    expect(await repositories.referredBookings.listByReferrer("r")).toEqual({
+      ok: true,
+      value: [],
+    });
+    for (const booking of samples.bookings) {
+      await repositories.bookings.put(booking);
+    }
     expect(
-      await createEmptyReferredBookingReader().listByReferrer("referrer-1"),
-    ).toEqual({ ok: true, value: [] });
-    expect(
-      await createMemoryRepositories().referredBookings.listByReferrer("r"),
-    ).toEqual({ ok: true, value: [] });
+      await repositories.referredBookings.listByReferrer("referrer-1"),
+    ).toEqual({
+      ok: true,
+      value: [
+        {
+          id: "booking-3",
+          status: "requested",
+          requestedAt: "2026-12-10T12:00:00.000Z",
+          serviceName: "Standard session",
+        },
+        {
+          id: "booking-1",
+          status: "requested",
+          requestedAt: "2026-12-10T10:00:00.000Z",
+          serviceName: "Standard session",
+        },
+      ],
+    });
   });
 
   it("F-07 AC-005 gives a set of empty repositories, one per document type", async () => {

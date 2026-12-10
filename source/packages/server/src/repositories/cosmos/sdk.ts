@@ -20,6 +20,11 @@ export interface CosmosContainer {
     read(): Promise<{ readonly resource?: unknown }>;
     /** A point delete; throws when it fails. */
     delete(): Promise<unknown>;
+    /**
+     * Replaces the document only if its `_etag` still is `etag`; throws code
+     * 412 when it moved, and 404 when the document is gone.
+     */
+    replace(body: object, etag: string): Promise<unknown>;
   };
   readonly items: {
     query(
@@ -81,8 +86,17 @@ export const cosmosDatabase = (database: Database): CosmosDatabase => ({
     const container = database.container(id);
     const { items } = container;
     return {
-      item: (itemId, partitionKeyValue) =>
-        container.item(itemId, partitionKeyValue),
+      item: (itemId, partitionKeyValue) => {
+        const item = container.item(itemId, partitionKeyValue);
+        return {
+          read: () => item.read(),
+          delete: () => item.delete(),
+          replace: (body, etag) =>
+            item.replace(body, {
+              accessCondition: { type: "IfMatch", condition: etag },
+            }),
+        };
+      },
       items: {
         query: (query, options) => items.query(query, options),
         upsert: (body) => items.upsert(body),

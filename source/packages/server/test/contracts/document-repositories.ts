@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type {
   AppendOnlyRepository,
+  BookingRepository,
   CollectionRepository,
   EmailTemplateRepository,
   HolidayDateRepository,
@@ -277,6 +278,129 @@ export const holidayDateContract = (make: Make<HolidayDateRepository>) => {
       expect(await repository.delete("holiday-missing")).toEqual({
         ok: true,
         value: null,
+      });
+    });
+  });
+};
+
+export const holidayDateVersionContract = (
+  make: Make<HolidayDateRepository>,
+) => {
+  const [first] = samples.holidayDates;
+  if (first === undefined) throw new Error("no sample documents");
+
+  describe("F-14 holiday date repository contract: conditional write", () => {
+    it("F-14 AC-031 writes when the stored version is the expected one, and raises it by one", async () => {
+      const repository = await make();
+      await repository.put(first);
+      const held = { ...first, published: false };
+      expect(await repository.putIfVersion(held, first.version)).toEqual({
+        ok: true,
+        value: { ...held, version: first.version + 1 },
+      });
+      expect(await repository.get(first.id)).toEqual({
+        ok: true,
+        value: { ...held, version: first.version + 1 },
+      });
+    });
+
+    it("F-14 AC-031 refuses as a conflict, and writes nothing, when the stored version moved", async () => {
+      const repository = await make();
+      await repository.put(first);
+      await repository.putIfVersion(first, first.version);
+      const refused = await repository.putIfVersion(
+        { ...first, published: false },
+        first.version,
+      );
+      expect(refused).toEqual({
+        ok: false,
+        error: { code: "conflict", documentType: "holidayDate" },
+      });
+      expect(await repository.get(first.id)).toEqual({
+        ok: true,
+        value: { ...first, version: first.version + 1 },
+      });
+    });
+
+    it("F-14 AC-031 refuses as a conflict a date that is not stored", async () => {
+      const repository = await make();
+      expect(await repository.putIfVersion(first, 0)).toEqual({
+        ok: false,
+        error: { code: "conflict", documentType: "holidayDate" },
+      });
+    });
+  });
+};
+
+export const bookingContract = (make: Make<BookingRepository>) => {
+  const putAll = async (repository: BookingRepository) => {
+    for (const booking of [...samples.bookings].reverse()) {
+      await repository.put(booking);
+    }
+  };
+
+  describe("F-14 booking repository contract", () => {
+    it("F-14 AC-022 reads a missing booking as not found, and a written one back equal", async () => {
+      const repository = await make();
+      await putAll(repository);
+      expect(await repository.get("booking-missing")).toEqual({
+        ok: true,
+        value: null,
+      });
+      for (const booking of samples.bookings) {
+        expect(await repository.get(booking.id)).toEqual({
+          ok: true,
+          value: booking,
+        });
+      }
+    });
+
+    it("F-14 AC-022 replaces the booking with the same id", async () => {
+      const repository = await make();
+      await putAll(repository);
+      const [first] = samples.bookings;
+      if (first === undefined) throw new Error("no sample documents");
+      const changed = { ...first, status: "declined" as const };
+      await repository.put(changed);
+      expect(await repository.get(first.id)).toEqual({
+        ok: true,
+        value: changed,
+      });
+    });
+
+    it("F-14 AC-022 lists the recent bookings of a fingerprint, newest first", async () => {
+      const repository = await make();
+      await putAll(repository);
+      expect(
+        await repository.listRecentByFingerprint(
+          "fp-a",
+          "2026-12-10T11:00:00.000Z",
+        ),
+      ).toEqual({ ok: true, value: samples.bookings.slice(0, 2) });
+      expect(
+        await repository.listRecentByFingerprint(
+          "fp-a",
+          "2026-12-10T11:00:00.001Z",
+        ),
+      ).toEqual({ ok: true, value: samples.bookings.slice(0, 1) });
+      expect(
+        await repository.listRecentByFingerprint(
+          "fp-none",
+          "2026-12-10T00:00:00.000Z",
+        ),
+      ).toEqual({ ok: true, value: [] });
+    });
+
+    it("F-14 AC-022 lists the bookings of a referrer, newest first, and none for another", async () => {
+      const repository = await make();
+      await putAll(repository);
+      expect(await repository.listByReferrer("referrer-1")).toEqual({
+        ok: true,
+        value: [samples.bookings[0], samples.bookings[3]],
+      });
+      expect(await repository.listByReferrer("referrer-9")).toEqual({
+        ok: true,
+        value: [],
       });
     });
   });

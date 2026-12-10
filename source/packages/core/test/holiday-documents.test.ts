@@ -178,6 +178,7 @@ describe("reading a date saved in the old shape", () => {
       value: {
         id: "h1",
         type: "holidayDate",
+        version: 0,
         date: "2026-12-12",
         deliveryDate: "2026-12-19",
         published: true,

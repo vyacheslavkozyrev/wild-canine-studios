@@ -422,7 +422,7 @@ type EmailOutcome =
       readonly ok: false;
       readonly error:
         | { readonly code: "not_found" }
-        | { readonly code: "unavailable" | "invalid_document" }
+        | { readonly code: "unavailable" | "invalid_document" | "conflict" }
         | {
             readonly code: "invalid_input";
             readonly errors: readonly unknown[];

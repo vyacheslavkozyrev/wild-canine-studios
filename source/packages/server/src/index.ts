@@ -1,5 +1,6 @@
 export * from "./repositories/types";
 export * from "./repositories/memory";
+export * from "./repositories/referred-bookings";
 export * from "./repositories/memory-policies";
 export * from "./repositories/cosmos/factory";
 export * from "./content/read";
