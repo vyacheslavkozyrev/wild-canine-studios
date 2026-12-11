@@ -35,6 +35,7 @@ export const ERROR_CODES = [
   "partner_name_required",
   "partner_name_not_allowed",
   "already_signed",
+  "link_closed",
   "transition_not_allowed",
   "actor_not_allowed",
   "client_release_missing",

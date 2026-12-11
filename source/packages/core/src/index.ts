@@ -17,6 +17,7 @@ export * from "./holiday-documents";
 export * from "./holiday-offer";
 export * from "./release";
 export * from "./release-documents";
+export * from "./release-build";
 export * from "./booking-state";
 export * from "./booking-transitions";
 export * from "./delivery";
