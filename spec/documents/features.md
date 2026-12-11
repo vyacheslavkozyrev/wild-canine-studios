@@ -33,6 +33,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 | F-23 | Admin dashboard: bookings, due dates, signatures, orders, payments, referral shares and reviews at a glance | ⏳ Pending | F-16, F-19, F-22 |
 | F-31 | Portfolio filters managed in the admin area | ✅ Complete | F-10 |
 | F-32 | Production deployment: the production resources from the runbook, the launch content, the studio's domain with HTTPS, the email domain, the staging and promote pipeline on the live site | ⏳ Pending | F-03 |
+| F-33 | One Cosmos DB container per entity: `services`, `bookings`, `referrers`, `settings`, `holidays` (owner, 2026-12-10); replaces the shared `catalog` container | ⏳ Pending | F-03, F-14 |
 
 ## 2. Post MVP
 
@@ -175,6 +176,11 @@ _Superseded on 2026-12-05 by F-07: the written text, the policies and the studio
 
 **Scope:** the one environment, `prod` (`architecture.md` decisions 25 and 37): the base deployment into `wcs-rg-prod` and its secrets, the GitHub identity and variables (done by hand on 2026-12-10, after the first deployment as `dev` was deleted and redone), the first push that creates the `web` app, the seed of the launch content and photos, the custom domain `wildcaninestudios.com` with `www` and managed certificates, the email domain verified and linked, the Google sign-in client for the admin area, and the manual checks that F-03, F-07, F-08 and F-10 deferred until Azure existed (the checklist is `spec/specifications/F-32-production-deployment/checklist.md`). An open question: whether promotion should become automatic later (F-32 D3).
 **Where:** `infra`.
+
+### F-33 — One container per entity
+
+**Scope:** the documents of the shared `catalog` container move into their own containers, and the `content` container keeps only the editable texts: `services` (the service documents), `bookings` (booking requests and bookings), `referrers` (referrers, with their shares and payouts), `settings` (the pricing settings, the studio settings and other site settings), `holidays` (the holiday dates and their slots); `content` keeps the page texts, policies and email templates, and `portfolio` is unchanged. The Bicep templates and their tests, the container list and the Cosmos factory, the seed, the repositories and their contract tests, `architecture.md` (§3, §4, a new decision) and the runbook follow. No data is migrated: nothing is deployed and the Cosmos DB emulator holds only test data. Done before the first deployment (F-32), so production starts with the final layout. Owner request while verifying F-14, 2026-12-10.
+**Where:** `infra`, `server`, `core`.
 
 ## 4. Order
 
