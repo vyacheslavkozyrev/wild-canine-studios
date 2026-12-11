@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 24 of 27 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 25 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -51,6 +51,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T022 | The receipt shows the release, the copy and the other adults | 1 round, 0 blockers, 1 suggestion deferred | 234 files, 6110 passed |
 | T023 | The signing page for other adults | 1 round, 0 blockers, 2 suggestions fixed | 235 files, 6126 passed |
 | T024 | Admin list and request page for releases | 1 round, 0 findings, Link sent date deferred to T025 | 236 files, 6145 passed |
+| T025 | Admin actions: resend link, resend copy, record a written change | 1 round, 0 blockers, 1 warning and 1 suggestion fixed | 237 files, 6169 passed |
 
 ---
 
@@ -63,7 +64,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 
 ## Deferred Findings
 
-- **T024 "Link sent <date>" line (screen 15) not shown:** a missing signer has no release, so the date is the pending signature request's `createdAt`/`updatedAt`, which `admin-read.ts` does not expose. It belongs with the "Resend link" button, so T025 (plan: resend-buttons.tsx) adds the read of the request time and the line together; no criterion (AC-030) needs the date.
+- **T025 "Link sent <date>" is the request's `updatedAt` (accepted):** a resend stores the new token before it sends, so after a `send_failed` the date shows that attempt although no mail arrived. The admin sees `send_failed` at once and the old link is already dead, so the date misleads only until the next resend. A dedicated field would change the core schema and the signing write for no criterion; revisit if the studio reports confusion.
 
 - **T023 minor points (not fixed):** `signing-form.tsx` casts `choice` and `partnerSharing` from our own 200 response without validating them. If `studioSettings()` fails, the closed page text reads "contact the studio at ." (empty address).
 

@@ -7,6 +7,7 @@ import {
   type ReleaseChangeDocument,
   type ReleaseChoice,
   type ReleaseDocument,
+  type SignatureRequestDocument,
   type SignerRole,
 } from "@wcs/core";
 import type { AgreementStore } from "./agreement-store";
@@ -45,6 +46,12 @@ export interface SignerView {
   readonly name: string;
   readonly email: string;
   readonly signed: boolean;
+  /**
+   * For an adult who has not signed: when the pending request's link was last
+   * made (the first send, or the latest resend); absent when no request is
+   * stored.
+   */
+  readonly linkSentAt?: string;
   /** Present for a signed release. */
   readonly release?: {
     readonly id: string;
@@ -95,6 +102,7 @@ function signerView(
   booking: BookingDocument,
   signer: ReturnType<typeof requiredSigners>[number],
   releases: readonly ReleaseDocument[],
+  requests: readonly SignatureRequestDocument[] = [],
 ): SignerView {
   const adult =
     signer.role === "other_adult"
@@ -113,7 +121,20 @@ function signerView(
     name: person.name,
     email: person.email,
   };
-  if (found === undefined) return { ...base, signed: false };
+  if (found === undefined) {
+    const pending =
+      adult === undefined
+        ? undefined
+        : requests.find(
+            (r) =>
+              r.status === "pending" && sameEmail(r.adult.email, adult.email),
+          );
+    return {
+      ...base,
+      signed: false,
+      ...(pending !== undefined && { linkSentAt: pending.updatedAt }),
+    };
+  }
   const inForce = releaseChoiceInForce(found);
   return {
     ...base,
@@ -207,13 +228,14 @@ export async function bookingDetail(
     if (!found.ok) return unavailable;
     const booking = found.value;
     if (booking === null) return { ok: false, error: "not_found" };
-    const [releases, names] = await Promise.all([
+    const [releases, requests, names] = await Promise.all([
       repositories.releases.listByBooking(booking.id),
+      repositories.signatureRequests.listByBooking(booking.id),
       serviceNames(repositories),
     ]);
-    if (!releases.ok || names === null) return unavailable;
+    if (!releases.ok || !requests.ok || names === null) return unavailable;
     const signers = requiredSigners(booking).map((s) =>
-      signerView(booking, s, releases.value),
+      signerView(booking, s, releases.value, requests.value),
     );
     const copyLinks: Record<string, string> = {};
     for (const signer of signers) {

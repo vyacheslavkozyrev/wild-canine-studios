@@ -770,7 +770,10 @@
         "copySent": "Copy sent {date}",
         "copyPending": "Copy pending",
         "openCopy": "Open copy (PDF)",
-        "pdfNotMade": "PDF not made yet"
+        "pdfNotMade": "PDF not made yet",
+        "link": "Link",
+        "linkSent": "Link sent {date}",
+        "linkNotSent": "No link on record"
       },
       "choice": {
         "private": "Private",
@@ -787,6 +790,49 @@
         "none": "No changes recorded.",
         "line": "{name}: {from} → {to}, received {received} (future use only)",
         "recorded": "Recorded {date}"
+      },
+      "actions": {
+        "resendLink": "Resend link",
+        "resendLinkLabel": "Resend the signing link to {name}",
+        "linkSending": "Sending…",
+        "linkResent": "A new link was sent to {email}. The old link no longer works.",
+        "resendCopy": "Resend copy",
+        "resendCopyLabel": "Resend the signed copy to {name}",
+        "copySentDisabled": "Copy already sent",
+        "copySending": "Queuing…",
+        "copyQueued": "The copy is queued and will be emailed shortly.",
+        "errors": {
+          "link_closed": "This request is closed, so no new link can be sent.",
+          "send_failed": "The email could not be sent. The old link no longer works: press Resend link to try again.",
+          "unavailable": "Couldn't do that right now. Please try again.",
+          "not_found": "This signer was not found. Reload the page."
+        }
+      },
+      "change": {
+        "open": "Record a change…",
+        "title": "Record a change received in writing",
+        "lead": "Use this when the signer asked by email. It applies to future use only; the signed release is never edited.",
+        "signer": "Signer",
+        "choice": "New choice",
+        "choose": "Choose…",
+        "receivedOn": "Date received",
+        "share": "Partner or shelter sharing",
+        "partnerName": "Partner or shelter name",
+        "record": "Record change",
+        "recording": "Recording…",
+        "notSaved": "Not saved until recorded.",
+        "cancel": "Cancel",
+        "recorded": "The change was recorded. It applies to future use only.",
+        "refused": "The change was not recorded. Fix the fields marked above.",
+        "failed": "The change was not recorded. Please try again.",
+        "errors": {
+          "release_choice_required": "Choose one option.",
+          "invalid_date": "The date cannot be in the future or before the signing.",
+          "required": "Enter the date received.",
+          "partner_name_required": "Enter the partner or shelter name.",
+          "invalid_text": "The name is too long. Please shorten it.",
+          "not_found": "This signer was not found. Reload the page."
+        }
       }
     },
     "Markdown": {

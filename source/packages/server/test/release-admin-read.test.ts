@@ -199,6 +199,17 @@ describe("bookingDetail", () => {
     expect(detail.value.releaseSummary).toBe("2 of 3 signed");
   });
 
+  it("F-15 AC-033 shows when the link of an adult who has not signed was last sent, and nothing for a signed one", async () => {
+    const { ctx, booking, context, bob } = await signed();
+    await signRelease(bob.token, signing(), context());
+    const detail = await bookingDetail(booking.id, ctx);
+    if (!detail.ok) throw new Error("detail");
+    const [client, signedAdult, missing] = detail.value.signers;
+    expect(client?.linkSentAt).toBeUndefined();
+    expect(signedAdult?.linkSentAt).toBeUndefined();
+    expect(missing?.linkSentAt).toBe(at);
+  });
+
   it("F-15 AC-030 matches another adult's release by email regardless of case, as core does", async () => {
     const { repositories, ctx, booking, context, bob } = await signed();
     await signRelease(bob.token, signing(), context());
@@ -217,6 +228,17 @@ describe("bookingDetail", () => {
       false,
     ]);
     expect(detail.value.releaseSummary).toBe("2 of 3 signed");
+  });
+
+  it("F-15 AC-030 answers unavailable when the signature requests cannot be read", async () => {
+    const { repositories, ctx, booking } = await signed();
+    vi.spyOn(repositories.signatureRequests, "listByBooking").mockResolvedValue(
+      { ok: false, error: "unavailable" } as never,
+    );
+    expect(await bookingDetail(booking.id, ctx)).toEqual({
+      ok: false,
+      error: "unavailable",
+    });
   });
 
   it("F-15 AC-030 answers unavailable when the releases cannot be read", async () => {

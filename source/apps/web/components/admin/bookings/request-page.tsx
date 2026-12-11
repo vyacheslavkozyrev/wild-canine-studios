@@ -9,11 +9,14 @@ import {
   formatAdminDate,
 } from "../../../site/format";
 import styles from "./bookings.module.css";
+import { ReleaseChangeForm } from "./release-change-form";
+import { ResendCopyButton, ResendLinkButton } from "./resend-buttons";
 
 // One request (F-15 AC-030, AC-031, AC-032, screen 15): the details, then each
 // required signer with signed or missing, the choice in force, the versions
-// and the copy, then the changes received in writing. The actions of the
-// screen (resend, record a change) are added by their own task.
+// and the copy, then the changes received in writing. The actions (F-15
+// AC-033: resend a link or a copy; AC-035: record a change) are the client
+// components beside it.
 
 type Translator = ReturnType<typeof adminTranslator>;
 
@@ -38,9 +41,11 @@ function Signer({
   signer,
   childNames,
   copyLinks,
+  bookingId,
 }: {
   t: Translator;
   signer: SignerView;
+  bookingId: string;
   childNames: readonly string[];
   copyLinks: BookingDetail["copyLinks"];
 }) {
@@ -58,7 +63,25 @@ function Signer({
         </p>
       </div>
       {release === undefined ? (
-        <p className={styles.missing}>{t("Bookings.signer.missing")}</p>
+        <div className={styles.signerBody}>
+          <p className={styles.missing}>{t("Bookings.signer.missing")}</p>
+          <p>
+            <span className={styles.label}>{t("Bookings.signer.link")}</span>{" "}
+            {signer.linkSentAt === undefined
+              ? t("Bookings.signer.linkNotSent")
+              : t("Bookings.signer.linkSent", {
+                  date: formatAdminDateTime(signer.linkSentAt),
+                })}
+          </p>
+          {signer.adultIndex === undefined ? null : (
+            <ResendLinkButton
+              bookingId={bookingId}
+              adultIndex={signer.adultIndex}
+              name={signer.name}
+              email={signer.email}
+            />
+          )}
+        </div>
       ) : (
         <div className={styles.signerBody}>
           <p className={styles.signed}>
@@ -79,6 +102,12 @@ function Signer({
             })}
           </p>
           <CopyState t={t} signer={signer} copyLinks={copyLinks} />
+          <ResendCopyButton
+            bookingId={bookingId}
+            releaseId={release.id}
+            name={signer.name}
+            copySent={release.copySent}
+          />
         </div>
       )}
     </li>
@@ -249,6 +278,7 @@ export function RequestPage({ detail }: { detail: BookingDetail }) {
             signer={signer}
             childNames={booking.childrenFirstNames}
             copyLinks={copyLinks}
+            bookingId={booking.id}
           />
         ))}
       </ul>
@@ -266,6 +296,14 @@ export function RequestPage({ detail }: { detail: BookingDetail }) {
             ))}
           </ul>
         )}
+        <ReleaseChangeForm
+          bookingId={booking.id}
+          signers={signers.flatMap((signer) =>
+            signer.release === undefined
+              ? []
+              : [{ releaseId: signer.release.id, name: signer.name }],
+          )}
+        />
       </section>
     </>
   );
