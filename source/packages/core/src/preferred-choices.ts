@@ -1,5 +1,5 @@
-import { addDays, studioDateOf, type CalendarDate } from "./calendar";
-import { err, ok, type FieldPath, type Result } from "./result";
+import { addDays, studioDateOf, type CalendarDate } from "./calendar.js";
+import { err, ok, type FieldPath, type Result } from "./result.js";
 
 /** The times of day a client can prefer (F-14 D1). */
 export const TIME_BANDS = [

@@ -44,13 +44,13 @@ import type {
   SignatureRequestRepository,
   SingletonRepository,
   StudioSettingsRepository,
-} from "../types";
+} from "../types.js";
 import {
   batchSucceeded,
   containerOf,
   type CosmosDatabase,
   type CosmosQuery,
-} from "./sdk";
+} from "./sdk.js";
 
 // The Cosmos DB repositories of the five simple document types (F-07 AC-005,
 // AC-007): the containers and partition keys of F-33 D1, point reads where the id

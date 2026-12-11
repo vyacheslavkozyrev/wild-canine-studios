@@ -1,15 +1,15 @@
 import { z } from "zod";
-import type { DocumentTime } from "./content-documents";
+import type { DocumentTime } from "./content-documents.js";
 import {
   documentTime,
   documentType,
   markdown,
   missingOr,
   text,
-} from "./document-schema";
-import type { LocalizedText } from "./entities";
-import { err, ok, type Result } from "./result";
-import { parseWith } from "./validate";
+} from "./document-schema.js";
+import type { LocalizedText } from "./entities.js";
+import { err, ok, type Result } from "./result.js";
+import { parseWith } from "./validate.js";
 
 // The policy versions of F-07 (architecture decision 30, D2). A published
 // version is never edited: a change is a new draft, and publishing it retires

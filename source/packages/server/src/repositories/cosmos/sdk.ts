@@ -110,7 +110,6 @@ export const COSMOS_CONTAINERS = {
 
 /** A document type that is in no container, or in two: nothing is written. */
 export class CosmosContainerMapError extends Error {
-  // Explicit fields, not parameter properties: the seed runs this file with Node's type stripping.
   readonly documentType: string;
   readonly reason: "unmapped" | "ambiguous";
 

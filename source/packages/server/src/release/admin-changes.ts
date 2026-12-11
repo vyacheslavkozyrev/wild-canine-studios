@@ -5,11 +5,11 @@ import {
   type DomainError,
   type ReleaseDocument,
 } from "@wcs/core";
-import { signingLink } from "../booking/request-emails";
-import type { EmailService } from "../email/send";
-import type { Repositories } from "../repositories/types";
-import type { ReleaseCopyQueue } from "./queue";
-import { newSigningToken } from "./token";
+import { signingLink } from "../booking/request-emails.js";
+import type { EmailService } from "../email/send.js";
+import type { Repositories } from "../repositories/types.js";
+import type { ReleaseCopyQueue } from "./queue.js";
+import { newSigningToken } from "./token.js";
 
 // The admin's change functions for the releases of a booking (F-15 AC-033,
 // AC-035 to AC-038). The routes that call them admit only the signed-in admin.

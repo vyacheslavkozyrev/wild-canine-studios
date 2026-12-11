@@ -3,10 +3,10 @@ import type {
   LocalizedText,
   ServiceAvailability,
 } from "@wcs/core";
-import { createContentReader } from "../content/read";
-import type { Repositories } from "../repositories/types";
-import { releaseTexts, type ReleaseText } from "../release/texts";
-import type { RequestGuard } from "./request-guard";
+import { createContentReader } from "../content/read.js";
+import type { Repositories } from "../repositories/types.js";
+import { releaseTexts, type ReleaseText } from "../release/texts.js";
+import type { RequestGuard } from "./request-guard.js";
 
 // The read function behind the booking form and the public referral-code check
 // (F-14 AC-002, AC-004, AC-007, AC-008, AC-021, AC-032). It returns no slot

@@ -4,7 +4,7 @@ import {
   type PolicyId,
   type PolicyVersionDocument,
 } from "@wcs/core";
-import type { Repositories } from "../repositories/types";
+import type { Repositories } from "../repositories/types.js";
 
 // The published session rules and photo release texts (F-15 AC-002, AC-004).
 // Both functions never throw: an unreadable store is `unavailable`.

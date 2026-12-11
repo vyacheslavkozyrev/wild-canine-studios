@@ -24,7 +24,7 @@ import {
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FEATURED_PHOTOS } from "./featured-photos";
+import { FEATURED_PHOTOS } from "./featured-photos.js";
 
 // The launch content of F-06 as the documents of F-07 (AC-023): the seed
 // script writes them once, and the tests use them as fixtures. The texts are

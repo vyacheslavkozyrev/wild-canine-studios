@@ -2,18 +2,18 @@ import {
   isTime,
   type BookingChange,
   type BookingEffect,
-} from "./booking-transitions";
-import { studioInstant } from "./calendar";
-import { deliveryDueDate } from "./delivery";
+} from "./booking-transitions.js";
+import { studioInstant } from "./calendar.js";
+import { deliveryDueDate } from "./delivery.js";
 import type {
   Booking,
   HolidayDate,
   Instant,
   RescheduleReason,
   TimeOfDay,
-} from "./entities";
-import { holdSlot } from "./holiday";
-import { err, ok, type Result } from "./result";
+} from "./entities.js";
+import { holdSlot } from "./holiday.js";
+import { err, ok, type Result } from "./result.js";
 
 /** A client reschedule needs 48 hours' notice before the agreed time. */
 const CLIENT_NOTICE_MS = 48 * 3_600_000;

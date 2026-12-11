@@ -1,6 +1,6 @@
-import { studioDateOf, studioInstant, type CalendarDate } from "./calendar";
-import type { HolidayDate } from "./entities";
-import { ok, type Result } from "./result";
+import { studioDateOf, studioInstant, type CalendarDate } from "./calendar.js";
+import type { HolidayDate } from "./entities.js";
+import { ok, type Result } from "./result.js";
 
 // The public offer of F-12: the published holiday dates not yet past, and the
 // free slots a client can still choose. The caller passes the time; nothing

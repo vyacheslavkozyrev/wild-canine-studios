@@ -1,10 +1,15 @@
 import { z } from "zod";
-import type { BookingTerms, Cents, PricingSettings, Service } from "./entities";
-import { isWholeCents, isWholePercent } from "./money";
-import { pricingSettingsSchema } from "./pricing";
-import { err, ok, type Result } from "./result";
-import { serviceSchema } from "./services";
-import { isPositiveWhole, parseWith } from "./validate";
+import type {
+  BookingTerms,
+  Cents,
+  PricingSettings,
+  Service,
+} from "./entities.js";
+import { isWholeCents, isWholePercent } from "./money.js";
+import { pricingSettingsSchema } from "./pricing.js";
+import { err, ok, type Result } from "./result.js";
+import { serviceSchema } from "./services.js";
+import { isPositiveWhole, parseWith } from "./validate.js";
 
 const text = z.custom<string>(
   (value) => typeof value === "string" && value.trim() !== "",

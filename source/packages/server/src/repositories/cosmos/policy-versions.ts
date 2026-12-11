@@ -9,14 +9,14 @@ import {
   type PolicyId,
   type PolicyVersionDocument,
 } from "@wcs/core";
-import type { PolicyVersionRepository, RepositoryResult } from "../types";
-import { stored } from "./documents";
+import type { PolicyVersionRepository, RepositoryResult } from "../types.js";
+import { stored } from "./documents.js";
 import {
   containerOf,
   batchSucceeded,
   type CosmosDatabase,
   type CosmosReplaceOperation,
-} from "./sdk";
+} from "./sdk.js";
 
 // The Cosmos DB policy version repository (F-07 AC-005, AC-007). Like the
 // in-memory one, it reads the policy's versions, applies the `core` rule and

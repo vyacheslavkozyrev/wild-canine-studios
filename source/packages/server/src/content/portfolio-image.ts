@@ -1,9 +1,9 @@
-import type { Repositories } from "../repositories/types";
+import type { Repositories } from "../repositories/types.js";
 import {
   IMAGE_KINDS,
   type ImageKind,
   type PortfolioImageStore,
-} from "../portfolio/image-store";
+} from "../portfolio/image-store.js";
 
 // The public image read (F-10 AC-008): the bytes of a published photo's web
 // size or thumbnail, for the photo's current image version only. Nothing else

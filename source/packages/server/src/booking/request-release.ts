@@ -5,9 +5,9 @@ import {
   type SessionRequest,
   type SignatureRequestDocument,
 } from "@wcs/core";
-import type { Repositories } from "../repositories/types";
-import type { ReleaseCopyQueue } from "../release/queue";
-import { newSigningToken } from "../release/token";
+import type { Repositories } from "../repositories/types.js";
+import type { ReleaseCopyQueue } from "../release/queue.js";
+import { newSigningToken } from "../release/token.js";
 
 // The release records stored with a requested booking (F-15 AC-011, AC-014,
 // AC-024, AC-039). Nothing here logs: the records carry client data and the

@@ -1,6 +1,6 @@
 import { emailMessage, type EmailTemplateDocument } from "@wcs/core";
-import type { Repositories } from "../repositories/types";
-import { fail, guarded, required, type ReadResult } from "./read-result";
+import type { Repositories } from "../repositories/types.js";
+import { fail, guarded, required, type ReadResult } from "./read-result.js";
 
 // The read functions of the email templates (F-09 AC-006). Each returns the
 // data or a typed error and never throws; a failed read gives `unavailable`,

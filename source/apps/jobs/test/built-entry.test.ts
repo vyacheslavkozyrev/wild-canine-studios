@@ -1,0 +1,62 @@
+import { execSync, spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { beforeAll, describe, expect, it } from "vitest";
+
+const jobsDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const sourceDir = resolve(jobsDir, "../..");
+const entry = join(jobsDir, "dist", "index.js");
+const stub = join(jobsDir, "test", "fixtures", "functions-core-stub.mjs");
+
+// Vitest reads `@wcs/core` and `@wcs/server` from source, which hides what a
+// built app does under Node.js (decision 42). This test builds `core`,
+// `server` and `jobs` and loads the compiled entry in a plain `node` process,
+// with no network and no host.
+describe("jobs built entry under Node.js", () => {
+  beforeAll(() => {
+    execSync("npm run build:packages && npm run build -w @wcs/jobs", {
+      cwd: sourceDir,
+      stdio: "pipe",
+      timeout: 240_000,
+    });
+    if (!existsSync(entry)) {
+      throw new Error(`the build left no ${entry}: the jobs app cannot load`);
+    }
+  }, 300_000);
+
+  it("F-15 AC-024 loads dist/index.js and registers the release-copy queue trigger", () => {
+    const result = spawnSync(process.execPath, ["--import", stub, entry], {
+      cwd: jobsDir,
+      env: { PATH: process.env["PATH"] ?? "" },
+      encoding: "utf8",
+      timeout: 30_000,
+    });
+
+    expect(result.error, String(result.stderr)).toBeUndefined();
+    expect(result.status, `${result.stderr}`.slice(-600)).toBe(0);
+    const registered = result.stdout
+      .split("\n")
+      .filter((line) => line.startsWith("REGISTERED "))
+      .map(
+        (line) =>
+          JSON.parse(line.slice("REGISTERED ".length)) as {
+            name: string;
+            bindings: Record<string, { type: string; queueName?: string }>;
+          },
+      );
+    const trigger = registered.find((fn) => fn.name === "release-copy");
+    expect(
+      trigger,
+      "the release-copy function was not registered",
+    ).toBeDefined();
+    const bindings = Object.values(trigger?.bindings ?? {});
+    expect(
+      bindings.some(
+        (b) =>
+          b.type.toLowerCase() === "queuetrigger" &&
+          b.queueName === "release-copies",
+      ),
+    ).toBe(true);
+  });
+});

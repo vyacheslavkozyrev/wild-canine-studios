@@ -1,9 +1,14 @@
 import { z } from "zod";
-import type { DocumentTime } from "./content-documents";
-import { documentTime, documentType, missingOr, text } from "./document-schema";
-import type { LocalizedText } from "./entities";
-import { err, ok, type Result } from "./result";
-import { parseWith } from "./validate";
+import type { DocumentTime } from "./content-documents.js";
+import {
+  documentTime,
+  documentType,
+  missingOr,
+  text,
+} from "./document-schema.js";
+import type { LocalizedText } from "./entities.js";
+import { err, ok, type Result } from "./result.js";
+import { parseWith } from "./validate.js";
 
 // The portfolio filter list of F-31 (architecture decision 30): one document
 // holding the ordered filters of the portfolio page. An error names the field

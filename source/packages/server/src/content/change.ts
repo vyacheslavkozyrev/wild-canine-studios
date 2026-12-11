@@ -30,15 +30,15 @@ import type {
   PolicyChangeResult,
   Repositories,
   RepositoryResult,
-} from "../repositories/types";
-import { checkStoredPhotoFilters } from "./portfolio-changes";
+} from "../repositories/types.js";
+import { checkStoredPhotoFilters } from "./portfolio-changes.js";
 import {
   CATALOG_TAG,
   PORTFOLIO_TAG,
   STUDIO_TAG,
   pageTag,
   policyTag,
-} from "./tags";
+} from "./tags.js";
 
 // The change functions of the content (F-07 AC-012, AC-013; architecture
 // decision 30): with the read functions and the seed script, the only callers

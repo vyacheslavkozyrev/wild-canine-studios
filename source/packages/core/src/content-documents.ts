@@ -1,14 +1,14 @@
 import { z } from "zod";
-import type { LocalizedText } from "./entities";
+import type { LocalizedText } from "./entities.js";
 import {
   documentTime,
   documentType,
   markdown,
   missingOr,
   text,
-} from "./document-schema";
-import type { Result } from "./result";
-import { parseWith, isPositiveWhole } from "./validate";
+} from "./document-schema.js";
+import type { Result } from "./result.js";
+import { parseWith, isPositiveWhole } from "./validate.js";
 
 // The content documents of F-07 (architecture decision 30). They are stored
 // as JSON, so `updatedAt` is an ISO 8601 time with its offset. An error names

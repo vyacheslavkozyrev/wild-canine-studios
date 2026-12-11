@@ -32,9 +32,9 @@ import type {
   SignatureRequestRepository,
   SingletonRepository,
   StudioSettingsRepository,
-} from "./types";
-import { createMemoryPolicyVersionRepository } from "./memory-policies";
-import { createReferredBookingReader } from "./referred-bookings";
+} from "./types.js";
+import { createMemoryPolicyVersionRepository } from "./memory-policies.js";
+import { createReferredBookingReader } from "./referred-bookings.js";
 
 // The in-memory repositories, for the tests and for local work without the
 // emulator (architecture decision 30). Each keeps its own copies, so a caller

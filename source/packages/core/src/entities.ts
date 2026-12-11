@@ -1,5 +1,5 @@
-import type { CalendarDate } from "./calendar";
-import type { PreferredChoice } from "./preferred-choices";
+import type { CalendarDate } from "./calendar.js";
+import type { PreferredChoice } from "./preferred-choices.js";
 
 // The records of architecture.md §3. Money is integer cents; times are passed
 // in; days and times of day are Chicago; ids, blobs and hashes are opaque.

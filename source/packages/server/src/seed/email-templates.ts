@@ -1,5 +1,5 @@
 import type { EmailTemplateInput } from "@wcs/core";
-import { CLIENT_TEMPLATES_PART_TWO } from "./email-templates-clients";
+import { CLIENT_TEMPLATES_PART_TWO } from "./email-templates-clients.js";
 
 // The launch texts of the email messages (F-09 D3, AC-005), first part (the
 // second part is in `email-templates-clients.ts`): the

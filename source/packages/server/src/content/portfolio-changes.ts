@@ -9,15 +9,15 @@ import {
   type PortfolioPhotoDocument,
   type PortfolioPhotoFilter,
 } from "@wcs/core";
-import type { Revalidate } from "./change";
-import { PORTFOLIO_TAG } from "./tags";
+import type { Revalidate } from "./change.js";
+import { PORTFOLIO_TAG } from "./tags.js";
 import type {
   PolicyChangeResult,
   Repositories,
   RepositoryResult,
-} from "../repositories/types";
-import type { PortfolioImageStore } from "../portfolio/image-store";
-import { processPhoto } from "../portfolio/process-photo";
+} from "../repositories/types.js";
+import type { PortfolioImageStore } from "../portfolio/image-store.js";
+import { processPhoto } from "../portfolio/process-photo.js";
 
 // Adding and deleting a photo (F-10 AC-024, AC-029, AC-030, AC-031): the record
 // and its two stored files change together. The record is saved last when

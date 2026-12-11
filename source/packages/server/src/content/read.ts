@@ -12,22 +12,22 @@ import {
   type ServiceDocument,
   type StudioSettingsDocument,
 } from "@wcs/core";
-import type { Repositories } from "../repositories/types";
+import type { Repositories } from "../repositories/types.js";
 import {
   fail,
   guarded,
   required,
   type ReadError,
   type ReadResult,
-} from "./read-result";
+} from "./read-result.js";
 import {
   createPublicHolidayReader,
   type PublicHolidayReader,
-} from "./holiday-read";
+} from "./holiday-read.js";
 import {
   createPublicReferralReader,
   type PublicReferralReader,
-} from "./referral-read";
+} from "./referral-read.js";
 
 // The read functions of the public content (F-07 AC-011, AC-017; architecture
 // decision 30): the only readers of the repositories besides the admin read

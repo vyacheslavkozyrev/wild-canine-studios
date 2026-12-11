@@ -16,7 +16,8 @@
     "lint": "eslint . --max-warnings=0",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "build": "npm run build --workspaces"
+    "build": "npm run build:packages && npm run build -w @wcs/web && npm run build -w @wcs/jobs",
+    "build:packages": "npm run build -w @wcs/core && npm run build -w @wcs/server"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

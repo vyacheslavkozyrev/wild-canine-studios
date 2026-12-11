@@ -1,5 +1,5 @@
-import type { Booking, BookingStatus } from "./entities";
-import { err, ok, type Result } from "./result";
+import type { Booking, BookingStatus } from "./entities.js";
+import { err, ok, type Result } from "./result.js";
 
 export const BOOKING_STATUSES = [
   "requested",

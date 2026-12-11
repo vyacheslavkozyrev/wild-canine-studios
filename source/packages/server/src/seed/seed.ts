@@ -1,24 +1,24 @@
 import { buildEmailTemplateDocument, type DocumentTime } from "@wcs/core";
-import { createContentChanges } from "../content/change";
+import { createContentChanges } from "../content/change.js";
 import {
   repositoriesFromEnv,
   type CosmosRepositories,
   type Environment,
-} from "../repositories/cosmos/factory";
+} from "../repositories/cosmos/factory.js";
 import type {
   DocumentType,
   Found,
   PolicyChangeResult,
   Repositories,
   RepositoryResult,
-} from "../repositories/types";
-import { launchEmailTemplates } from "./email-templates";
-import { launchDocuments } from "./launch";
+} from "../repositories/types.js";
+import { launchEmailTemplates } from "./email-templates.js";
+import { launchDocuments } from "./launch.js";
 import {
   createPortfolioImageStore,
   type PortfolioImageStore,
-} from "../portfolio/image-store";
-import { processPhoto } from "../portfolio/process-photo";
+} from "../portfolio/image-store.js";
+import { processPhoto } from "../portfolio/process-photo.js";
 
 // The seed script (F-07 AC-023, AC-024, AC-026; D3): writes each launch
 // document through the change functions only when it is missing, so the

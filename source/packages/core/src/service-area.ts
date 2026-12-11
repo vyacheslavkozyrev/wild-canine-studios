@@ -1,4 +1,4 @@
-import type { LocalizedText } from "./entities";
+import type { LocalizedText } from "./entities.js";
 
 export interface ServiceArea {
   /** Town and state of the base; never a street address. */

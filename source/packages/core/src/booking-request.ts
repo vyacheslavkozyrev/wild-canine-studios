@@ -1,10 +1,10 @@
-import { bookingTerms } from "./booking-terms";
-import type { BookingDocument } from "./booking-documents";
-import type { PricingSettings, Service } from "./entities";
-import type { ResolvedReferral } from "./referral";
-import { err, ok, type Result } from "./result";
-import { checkServiceRequest } from "./services";
-import type { SessionRequest } from "./schemas/session-request";
+import { bookingTerms } from "./booking-terms.js";
+import type { BookingDocument } from "./booking-documents.js";
+import type { PricingSettings, Service } from "./entities.js";
+import type { ResolvedReferral } from "./referral.js";
+import { err, ok, type Result } from "./result.js";
+import { checkServiceRequest } from "./services.js";
+import type { SessionRequest } from "./schemas/session-request.js";
 
 /**
  * Identifies a request for the duplicate window (F-14 D4): the service, the

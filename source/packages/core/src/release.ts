@@ -9,9 +9,9 @@ import type {
   ReleaseChoice,
   SignatureRequest,
   SignerRole,
-} from "./entities";
-import { err, ok, type Result } from "./result";
-import { parseWith } from "./validate";
+} from "./entities.js";
+import { err, ok, type Result } from "./result.js";
+import { parseWith } from "./validate.js";
 
 export const RELEASE_CHOICES = [
   "private",

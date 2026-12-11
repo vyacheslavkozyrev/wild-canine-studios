@@ -8,8 +8,8 @@ import {
   type ReferrerDocument,
   type ReferrerSummary,
 } from "@wcs/core";
-import type { ReferredBooking, Repositories } from "../repositories/types";
-import { guarded, required, type ReadError } from "./read-result";
+import type { ReferredBooking, Repositories } from "../repositories/types.js";
+import { guarded, required, type ReadError } from "./read-result.js";
 
 // The read functions of the Referrals section (F-13 AC-006, AC-009, AC-010,
 // AC-011) and the public code check. Each returns the data or a typed error

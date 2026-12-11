@@ -1,5 +1,5 @@
-import { isTime } from "./booking-transitions";
-import { endOfStudioDayAfter } from "./calendar";
+import { isTime } from "./booking-transitions.js";
+import { endOfStudioDayAfter } from "./calendar.js";
 import type {
   BookingStatus,
   Cents,
@@ -7,10 +7,10 @@ import type {
   Instant,
   PricingSettings,
   SessionGallery,
-} from "./entities";
-import { isWholeCents } from "./money";
-import { err, ok, type FieldPath, type Result } from "./result";
-import { isPositiveWhole } from "./validate";
+} from "./entities.js";
+import { isWholeCents } from "./money.js";
+import { err, ok, type FieldPath, type Result } from "./result.js";
+import { isPositiveWhole } from "./validate.js";
 
 type GalleryDates = Pick<
   SessionGallery,

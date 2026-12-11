@@ -1,6 +1,6 @@
-import type { BookingTerms, OrderTotals } from "./entities";
-import { isWholeCents, percentOfCents } from "./money";
-import { err, ok, type Result } from "./result";
+import type { BookingTerms, OrderTotals } from "./entities.js";
+import { isWholeCents, percentOfCents } from "./money.js";
+import { err, ok, type Result } from "./result.js";
 
 export interface OrderTotalsInput {
   /** The booking's terms: the prices in force when it was requested. */

@@ -15,7 +15,7 @@ import type {
   DocumentType,
   PolicyChangeResult,
   Repositories,
-} from "../repositories/types";
+} from "../repositories/types.js";
 
 // The change functions of the referrers and their payouts (F-13 AC-003,
 // AC-004): each applies the `core` rules before writing through the

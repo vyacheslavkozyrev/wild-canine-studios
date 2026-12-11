@@ -1,10 +1,10 @@
 import { emailMessage, resolveEmailLanguage } from "@wcs/core";
 import type { EmailLanguage } from "@wcs/core";
-import type { EmailTemplateReader } from "../content/email-read";
-import type { ContentReader } from "../content/read";
-import { renderEmail } from "./render";
-import type { EmailAttachment, EmailSender } from "./sender";
-import { createAcsEmailSenderFromConnection } from "./sender-acs";
+import type { EmailTemplateReader } from "../content/email-read.js";
+import type { ContentReader } from "../content/read.js";
+import { renderEmail } from "./render.js";
+import type { EmailAttachment, EmailSender } from "./sender.js";
+import { createAcsEmailSenderFromConnection } from "./sender-acs.js";
 
 // sendEmail (F-09 AC-013 to AC-019): reads the stored template, renders it and
 // sends it through the sender port. It never throws for a send problem and

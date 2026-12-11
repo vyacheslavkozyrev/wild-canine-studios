@@ -1,7 +1,7 @@
 import { z } from "zod";
-import type { Id } from "../entities";
-import type { Result } from "../result";
-import { parseWith } from "../validate";
+import type { Id } from "../entities.js";
+import type { Result } from "../result.js";
+import { parseWith } from "../validate.js";
 
 /**
  * The client's photo selection: unique ids of photos in the gallery, at least

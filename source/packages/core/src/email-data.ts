@@ -1,5 +1,5 @@
-import { STUDIO_PLACEHOLDERS, emailMessage } from "./email-catalog";
-import type { EmailLanguage } from "./email-documents";
+import { STUDIO_PLACEHOLDERS, emailMessage } from "./email-catalog.js";
+import type { EmailLanguage } from "./email-documents.js";
 
 // The data rules of F-09: what a send may carry, which language it uses, and
 // how a value goes into a stored text. A problem names the placeholder, never

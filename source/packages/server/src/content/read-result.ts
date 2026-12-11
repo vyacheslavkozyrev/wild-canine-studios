@@ -3,7 +3,7 @@ import type {
   Found,
   RepositoryError,
   RepositoryResult,
-} from "../repositories/types";
+} from "../repositories/types.js";
 
 // The result of a read function, shared by the public and the admin read
 // functions (F-07 AC-011, F-08 AC-040): the data or a typed error, never a

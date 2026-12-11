@@ -1,6 +1,6 @@
 import { CosmosClient } from "@azure/cosmos";
 import { AzureCliCredential, ManagedIdentityCredential } from "@azure/identity";
-import type { Repositories } from "../types";
+import type { Repositories } from "../types.js";
 import {
   createCosmosBookingRepository,
   createCosmosEmailTemplateRepository,
@@ -16,10 +16,10 @@ import {
   createCosmosServiceRepository,
   createCosmosSignatureRequestRepository,
   createCosmosStudioSettingsRepository,
-} from "./documents";
-import { createCosmosPolicyVersionRepository } from "./policy-versions";
-import { createReferredBookingReader } from "../referred-bookings";
-import { COSMOS_CONTAINERS, cosmosDatabase } from "./sdk";
+} from "./documents.js";
+import { createCosmosPolicyVersionRepository } from "./policy-versions.js";
+import { createReferredBookingReader } from "../referred-bookings.js";
+import { COSMOS_CONTAINERS, cosmosDatabase } from "./sdk.js";
 
 // The one place that builds the repositories from the environment (F-07
 // AC-009, D1): Cosmos DB with the app's managed identity in Azure, and with a

@@ -7,7 +7,7 @@ import {
   type EmailTemplateDocument,
   type ErrorCode,
 } from "@wcs/core";
-import type { RepositoryError, Repositories } from "../repositories/types";
+import type { RepositoryError, Repositories } from "../repositories/types.js";
 
 // The change function of the email templates (F-09 AC-021, AC-022): it checks
 // the input with the schema and the placeholder check of `core` before the

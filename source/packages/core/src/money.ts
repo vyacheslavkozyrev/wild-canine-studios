@@ -1,4 +1,4 @@
-import { err, ok, type FieldPath, type Result } from "./result";
+import { err, ok, type FieldPath, type Result } from "./result.js";
 
 /** A whole, non-negative number of cents that integer arithmetic keeps exact. */
 export function isWholeCents(value: unknown): value is number {

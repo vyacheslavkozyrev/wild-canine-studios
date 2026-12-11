@@ -1,7 +1,7 @@
 import { z } from "zod";
-import type { CalendarDate } from "./calendar";
-import type { Result } from "./result";
-import { parseWith } from "./validate";
+import type { CalendarDate } from "./calendar.js";
+import type { Result } from "./result.js";
+import { parseWith } from "./validate.js";
 
 export const POLICY_STATUSES = ["draft", "reviewed"] as const;
 export type PolicyStatus = (typeof POLICY_STATUSES)[number];

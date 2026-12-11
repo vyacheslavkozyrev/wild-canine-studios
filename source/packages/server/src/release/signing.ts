@@ -9,12 +9,12 @@ import {
   type ReleaseChoice,
   type SignatureRequestDocument,
 } from "@wcs/core";
-import type { RequestGuard } from "../booking/request-guard";
-import type { EmailService } from "../email/send";
-import type { Repositories } from "../repositories/types";
-import type { ReleaseCopyQueue } from "./queue";
-import { hashSigningToken } from "./token";
-import { releaseTexts, type ReleaseText } from "./texts";
+import type { RequestGuard } from "../booking/request-guard.js";
+import type { EmailService } from "../email/send.js";
+import type { Repositories } from "../repositories/types.js";
+import type { ReleaseCopyQueue } from "./queue.js";
+import { hashSigningToken } from "./token.js";
+import { releaseTexts, type ReleaseText } from "./texts.js";
 
 // The signing page and the signing of another adult (F-15 AC-018 to AC-023).
 // Nothing here logs and no error carries a value: the token is a secret and

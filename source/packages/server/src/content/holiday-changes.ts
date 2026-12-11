@@ -8,9 +8,12 @@ import {
   type HolidayDateDocument,
   type Id,
 } from "@wcs/core";
-import type { Revalidate } from "./change";
-import { HOLIDAY_TAG } from "./tags";
-import type { PolicyChangeResult, Repositories } from "../repositories/types";
+import type { Revalidate } from "./change.js";
+import { HOLIDAY_TAG } from "./tags.js";
+import type {
+  PolicyChangeResult,
+  Repositories,
+} from "../repositories/types.js";
 
 // The change functions of the holiday dates (F-12 AC-003 to AC-006, AC-023):
 // each applies the `core` rules to the stored date and writes through the

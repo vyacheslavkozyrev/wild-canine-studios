@@ -1,7 +1,7 @@
 import { z } from "zod";
-import type { Instant, ReviewSubmission } from "../entities";
-import type { Result } from "../result";
-import { parseWith } from "../validate";
+import type { Instant, ReviewSubmission } from "../entities.js";
+import type { Result } from "../result.js";
+import { parseWith } from "../validate.js";
 
 export const REVIEW_TEXT_MAX = 2000;
 export const REVIEW_NAME_MAX = 60;

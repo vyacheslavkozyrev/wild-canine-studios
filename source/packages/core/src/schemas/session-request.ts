@@ -1,10 +1,10 @@
 import { z } from "zod";
-import { PARTNER_NAME_MAX, RELEASE_CHOICES } from "../release";
-import { validatePreferredChoices } from "../preferred-choices";
-import { normalizeReferralCode, validateReferralCode } from "../referral";
-import type { Result } from "../result";
-import { parseWith } from "../validate";
-import { signatureSchema, TEXT_VERSION_MAX } from "./signature";
+import { PARTNER_NAME_MAX, RELEASE_CHOICES } from "../release.js";
+import { validatePreferredChoices } from "../preferred-choices.js";
+import { normalizeReferralCode, validateReferralCode } from "../referral.js";
+import type { Result } from "../result.js";
+import { parseWith } from "../validate.js";
+import { signatureSchema, TEXT_VERSION_MAX } from "./signature.js";
 
 /** Field limits of the F-14 session request (F-14 D4). */
 export const SESSION_REQUEST_LIMITS = {

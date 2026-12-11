@@ -1,9 +1,9 @@
 import { z } from "zod";
-import type { DocumentTime } from "./content-documents";
-import { documentTime, documentType } from "./document-schema";
-import { STUDIO_PLACEHOLDERS, emailMessage } from "./email-catalog";
-import { err, ok, type Result } from "./result";
-import { parseWith } from "./validate";
+import type { DocumentTime } from "./content-documents.js";
+import { documentTime, documentType } from "./document-schema.js";
+import { STUDIO_PLACEHOLDERS, emailMessage } from "./email-catalog.js";
+import { err, ok, type Result } from "./result.js";
+import { parseWith } from "./validate.js";
 
 // The email template document of F-09 (architecture decision 30): one stored
 // text per message of the catalog, a subject and a body per language. An error

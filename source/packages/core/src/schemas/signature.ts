@@ -1,7 +1,7 @@
 import { z } from "zod";
-import type { SignerRole } from "../entities";
-import type { Result } from "../result";
-import { parseWith } from "../validate";
+import type { SignerRole } from "../entities.js";
+import type { Result } from "../result.js";
+import { parseWith } from "../validate.js";
 
 export const SIGNATURE_NAME_MIN = 2;
 export const SIGNATURE_NAME_MAX = 100;

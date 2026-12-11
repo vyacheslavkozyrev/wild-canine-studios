@@ -1,11 +1,21 @@
 import { z } from "zod";
-import type { DocumentTime } from "./content-documents";
-import { documentTime, documentType, missingOr, text } from "./document-schema";
-import type { Id, LocalizedText, PricingSettings, Service } from "./entities";
-import { pricingSettingsSchema } from "./pricing";
-import type { Result } from "./result";
-import { serviceSchema } from "./services";
-import { isPositiveWhole, parseWith } from "./validate";
+import type { DocumentTime } from "./content-documents.js";
+import {
+  documentTime,
+  documentType,
+  missingOr,
+  text,
+} from "./document-schema.js";
+import type {
+  Id,
+  LocalizedText,
+  PricingSettings,
+  Service,
+} from "./entities.js";
+import { pricingSettingsSchema } from "./pricing.js";
+import type { Result } from "./result.js";
+import { serviceSchema } from "./services.js";
+import { isPositiveWhole, parseWith } from "./validate.js";
 
 // The catalog and portfolio documents of F-07 (architecture decision 30). The
 // service and pricing settings documents are the F-04 schemas with the

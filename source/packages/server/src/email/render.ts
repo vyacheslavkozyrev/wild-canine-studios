@@ -11,8 +11,8 @@ import type {
   EmailTemplateInput,
   StudioSettings,
 } from "@wcs/core";
-import { renderEmailLayout } from "./layout";
-import { renderMarkdownEmail } from "./markdown";
+import { renderEmailLayout } from "./layout.js";
+import { renderMarkdownEmail } from "./markdown.js";
 
 // Renders one email (F-09 AC-007, AC-008, AC-010): checks the data with
 // `core`, then fills the stored text. A value is never read as Markdown: the

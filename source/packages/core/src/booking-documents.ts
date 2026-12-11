@@ -1,12 +1,17 @@
 import { z } from "zod";
-import { addDays } from "./calendar";
-import { bookingTermsSchema } from "./booking-terms";
-import type { DocumentTime } from "./content-documents";
-import { documentTime, documentType, missingOr, text } from "./document-schema";
-import type { Booking, Reschedule } from "./entities";
-import { TIME_BANDS } from "./preferred-choices";
-import type { Result } from "./result";
-import { parseWith } from "./validate";
+import { addDays } from "./calendar.js";
+import { bookingTermsSchema } from "./booking-terms.js";
+import type { DocumentTime } from "./content-documents.js";
+import {
+  documentTime,
+  documentType,
+  missingOr,
+  text,
+} from "./document-schema.js";
+import type { Booking, Reschedule } from "./entities.js";
+import { TIME_BANDS } from "./preferred-choices.js";
+import type { Result } from "./result.js";
+import { parseWith } from "./validate.js";
 
 // The booking document of F-14 (architecture decision 30): the F-04 `Booking`
 // with the document's `type` and `updatedAt`, its instants stored as ISO text.

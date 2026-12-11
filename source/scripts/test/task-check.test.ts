@@ -18,6 +18,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 const allScripts = {
+  "build:packages": "tsc -b packages",
   typecheck: "tsc",
   lint: "eslint .",
   "format:check": "prettier --check .",
@@ -110,6 +111,7 @@ describe("task-check.sh", () => {
 
     expect(result.status).toBe(0);
     expect(result.steps).toEqual([
+      "build:packages",
       "typecheck",
       "lint",
       "format:check",
@@ -120,6 +122,7 @@ describe("task-check.sh", () => {
       .split("\n")
       .filter((line) => line.startsWith("==> "));
     expect(headings).toEqual([
+      "==> packages",
       "==> typecheck",
       "==> lint",
       "==> format",
@@ -129,11 +132,24 @@ describe("task-check.sh", () => {
   });
 
   it.each([
-    ["typecheck", "typecheck", ["typecheck"]],
-    ["lint", "lint", ["typecheck", "lint"]],
-    ["format:check", "format", ["typecheck", "lint", "format:check"]],
-    ["test", "test", ["typecheck", "lint", "format:check", "test"]],
-    ["build", "build", ["typecheck", "lint", "format:check", "test", "build"]],
+    ["build:packages", "packages", ["build:packages"]],
+    ["typecheck", "typecheck", ["build:packages", "typecheck"]],
+    ["lint", "lint", ["build:packages", "typecheck", "lint"]],
+    [
+      "format:check",
+      "format",
+      ["build:packages", "typecheck", "lint", "format:check"],
+    ],
+    [
+      "test",
+      "test",
+      ["build:packages", "typecheck", "lint", "format:check", "test"],
+    ],
+    [
+      "build",
+      "build",
+      ["build:packages", "typecheck", "lint", "format:check", "test", "build"],
+    ],
   ])(
     "F-01 AC-023 stops, exits non-zero and names the step when %s fails",
     (script, step, ran) => {
@@ -147,6 +163,7 @@ describe("task-check.sh", () => {
   );
 
   it.each([
+    ["build:packages", "packages"],
     ["typecheck", "typecheck"],
     ["lint", "lint"],
     ["format:check", "format"],

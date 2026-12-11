@@ -2,13 +2,13 @@ import {
   NO_SHARE_STATUSES,
   computeAmountOwed,
   type ReferralShareInput,
-} from "./referral";
+} from "./referral.js";
 import type {
   PayoutDocument,
   ReferralShareDocument,
   ReferrerDocument,
-} from "./referral-documents";
-import { ok, type Result } from "./result";
+} from "./referral-documents.js";
+import { ok, type Result } from "./result.js";
 
 // The summaries the Referrals section shows (F-13): what a referrer earned,
 // was paid and is owed, and one line per referred booking.

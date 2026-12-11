@@ -15,17 +15,17 @@ import {
 import {
   noReleaseReader,
   type ReleaseChoiceReader,
-} from "../portfolio/release-reader";
-import type { Repositories } from "../repositories/types";
+} from "../portfolio/release-reader.js";
+import type { Repositories } from "../repositories/types.js";
 import {
   createAdminHolidayReader,
   type AdminHolidayReader,
-} from "./holiday-read";
+} from "./holiday-read.js";
 import {
   createAdminReferralReader,
   type AdminReferralReader,
-} from "./referral-read";
-import { fail, guarded, required, type ReadResult } from "./read-result";
+} from "./referral-read.js";
+import { fail, guarded, required, type ReadResult } from "./read-result.js";
 
 // The read functions of the admin area (F-08 AC-040; architecture decision
 // 30). Unlike the public read functions, they return drafts: the owner edits

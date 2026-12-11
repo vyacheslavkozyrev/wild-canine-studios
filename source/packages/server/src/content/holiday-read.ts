@@ -5,8 +5,8 @@ import {
   type FreeHolidayDate,
   type HolidayDateDocument,
 } from "@wcs/core";
-import type { Repositories } from "../repositories/types";
-import { fail, guarded, required, type ReadResult } from "./read-result";
+import type { Repositories } from "../repositories/types.js";
+import { fail, guarded, required, type ReadResult } from "./read-result.js";
 
 // The read functions of the holiday dates (F-12 AC-009, AC-019, AC-024). The
 // caller passes the time; nothing here reads a clock. The public readers

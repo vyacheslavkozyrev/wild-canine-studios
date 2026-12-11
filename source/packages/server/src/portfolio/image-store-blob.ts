@@ -7,7 +7,7 @@ import {
   type ImageKey,
   type ImageKind,
   type PortfolioImageStore,
-} from "./image-store";
+} from "./image-store.js";
 
 // The Blob Storage image store (F-10 AC-007, AC-037): the `portfolio` container,
 // blob names `<id>/<version>/web.jpg` and `thumb.jpg`. An error carries only a

@@ -10,8 +10,8 @@ import {
   type SignatureRequestDocument,
   type SignerRole,
 } from "@wcs/core";
-import type { AgreementStore } from "./agreement-store";
-import type { Repositories } from "../repositories/types";
+import type { AgreementStore } from "./agreement-store.js";
+import type { Repositories } from "../repositories/types.js";
 
 // The admin's read functions for the releases of a booking (F-15 AC-029 to
 // AC-032). The route that calls them admits only the signed-in admin. Nothing

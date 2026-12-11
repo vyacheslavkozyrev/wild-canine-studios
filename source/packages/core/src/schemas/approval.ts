@@ -1,8 +1,8 @@
 import { z } from "zod";
-import type { Instant } from "../entities";
-import type { Result } from "../result";
-import { parseWith } from "../validate";
-import { BOOKING_LIMITS } from "./booking-request";
+import type { Instant } from "../entities.js";
+import type { Result } from "../result.js";
+import { parseWith } from "../validate.js";
+import { BOOKING_LIMITS } from "./booking-request.js";
 
 /**
  * The approval of a booking received at `now`: an any-date booking needs an

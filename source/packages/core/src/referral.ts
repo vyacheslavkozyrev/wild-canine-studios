@@ -6,11 +6,11 @@ import type {
   ReferralShare,
   Referrer,
   Service,
-} from "./entities";
-import { priceAfterReferralDiscount } from "./catalog-admin";
-import { isWholeCents, isWholePercent, percentOfCents } from "./money";
-import { err, ok, type Result } from "./result";
-import { isPositiveWhole } from "./validate";
+} from "./entities.js";
+import { priceAfterReferralDiscount } from "./catalog-admin.js";
+import { isWholeCents, isWholePercent, percentOfCents } from "./money.js";
+import { err, ok, type Result } from "./result.js";
+import { isPositiveWhole } from "./validate.js";
 
 const CODE_FORMAT = /^[A-Z0-9-]{3,20}$/;
 

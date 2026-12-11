@@ -1,7 +1,7 @@
-import type { Language, ReleaseChoice } from "./entities";
-import { studioDateOf } from "./calendar";
-import type { ReleaseDocument } from "./release-documents";
-import { RELEASE_CHOICES } from "./release";
+import type { Language, ReleaseChoice } from "./entities.js";
+import { studioDateOf } from "./calendar.js";
+import type { ReleaseDocument } from "./release-documents.js";
+import { RELEASE_CHOICES } from "./release.js";
 
 // The content of a signed copy (F-15 AC-025, AC-028) as data: the lines of the
 // PDF in order. The renderer in `server` only draws them, so a layout change

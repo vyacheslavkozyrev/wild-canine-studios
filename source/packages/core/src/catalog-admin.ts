@@ -1,6 +1,6 @@
-import type { Cents, Id, PricingSettings, Service } from "./entities";
-import { percentOfCents } from "./money";
-import { err, ok, type FieldPath, type Result } from "./result";
+import type { Cents, Id, PricingSettings, Service } from "./entities.js";
+import { percentOfCents } from "./money.js";
+import { err, ok, type FieldPath, type Result } from "./result.js";
 
 // The catalog rules of the admin area (F-11 D2–D6, architecture decision 32).
 // An error names the field in its path and a code, never the value.

@@ -1,7 +1,9 @@
 import react from "@vitejs/plugin-react";
 import { defineProject } from "vitest/config";
+import { workspaceAlias } from "../../vitest.alias.js";
 
 export default defineProject({
+  resolve: { alias: workspaceAlias },
   plugins: [react()],
   test: {
     name: "web",

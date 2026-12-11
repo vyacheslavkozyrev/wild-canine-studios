@@ -1,4 +1,4 @@
-import type { DomainError } from "../result";
+import type { DomainError } from "../result.js";
 
 /**
  * The text of an error for a log or a response: the field path and the code

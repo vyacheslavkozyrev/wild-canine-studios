@@ -1,16 +1,21 @@
 import { z } from "zod";
-import { addDays, minutesOfDay } from "./calendar";
-import type { DocumentTime } from "./content-documents";
-import { documentTime, documentType, missingOr, text } from "./document-schema";
-import type { HolidayDate } from "./entities";
+import { addDays, minutesOfDay } from "./calendar.js";
+import type { DocumentTime } from "./content-documents.js";
+import {
+  documentTime,
+  documentType,
+  missingOr,
+  text,
+} from "./document-schema.js";
+import type { HolidayDate } from "./entities.js";
 import {
   buildHolidayDate,
   checkWindows,
   setSlotStatus,
   type HolidayWindow,
-} from "./holiday";
-import { err, ok, type Result } from "./result";
-import { parseWith } from "./validate";
+} from "./holiday.js";
+import { err, ok, type Result } from "./result.js";
+import { parseWith } from "./validate.js";
 
 // The holiday date document of F-12 (architecture decision 30): the F-04
 // `HolidayDate` with the document's `type` and `updatedAt`, and the rules that

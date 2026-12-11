@@ -106,6 +106,12 @@ describe("F-03 web container image (apps/web/Dockerfile)", () => {
     );
     expect(ci).toBeGreaterThanOrEqual(0);
     expect(webBuild).toBeGreaterThan(ci);
+    // F-15 decision 42: `core` and `server` are compiled before the web build reads them.
+    const run = runs[webBuild] ?? "";
+    expect(run.indexOf("npm run build:packages")).toBeGreaterThanOrEqual(0);
+    expect(run.indexOf("npm run build:packages")).toBeLessThan(
+      run.indexOf("npm run build -w @wcs/web"),
+    );
     expect(runs.some((run) => /\bnpm install\b/.test(run))).toBe(false);
   });
 

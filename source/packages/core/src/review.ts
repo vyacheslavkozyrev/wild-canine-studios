@@ -3,8 +3,8 @@ import type {
   Review,
   ReviewRemovalReason,
   ReviewSubmission,
-} from "./entities";
-import { err, ok, type Result } from "./result";
+} from "./entities.js";
+import { err, ok, type Result } from "./result.js";
 
 /** The removal reasons of the review policy (F-04 AC-038). */
 export const REVIEW_REMOVAL_REASONS = [

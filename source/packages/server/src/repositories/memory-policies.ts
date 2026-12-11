@@ -8,7 +8,7 @@ import {
   type PolicyId,
   type PolicyVersionDocument,
 } from "@wcs/core";
-import type { PolicyVersionRepository } from "./types";
+import type { PolicyVersionRepository } from "./types.js";
 
 // The in-memory policy version repository (architecture decision 30). It
 // applies the `core` rules to the stored versions of the policy and writes

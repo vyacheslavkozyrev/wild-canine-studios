@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ErrorCode } from "./result";
+import type { ErrorCode } from "./result.js";
 
 // Schema parts shared by the F-07 document schemas. Internal to `core`: not
 // exported from `index.ts`, so they are not part of its public API.

@@ -12,13 +12,16 @@ import {
   type HolidayDateDocument,
   type ReleaseChoice,
 } from "@wcs/core";
-import type { Revalidate } from "../content/change";
-import { HOLIDAY_TAG } from "../content/tags";
-import type { Repositories } from "../repositories/types";
-import type { ReleaseCopyQueue } from "../release/queue";
-import { assertCurrentTexts } from "../release/texts";
-import type { RequestGuard } from "./request-guard";
-import { storeReleaseRecords, type AdultSigningLink } from "./request-release";
+import type { Revalidate } from "../content/change.js";
+import { HOLIDAY_TAG } from "../content/tags.js";
+import type { Repositories } from "../repositories/types.js";
+import type { ReleaseCopyQueue } from "../release/queue.js";
+import { assertCurrentTexts } from "../release/texts.js";
+import type { RequestGuard } from "./request-guard.js";
+import {
+  storeReleaseRecords,
+  type AdultSigningLink,
+} from "./request-release.js";
 
 // The change function of a session request (F-14 AC-020, AC-022, AC-023,
 // AC-027, AC-029, AC-034). Nothing here logs: a request carries client data.

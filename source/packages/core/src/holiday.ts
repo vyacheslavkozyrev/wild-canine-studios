@@ -1,6 +1,6 @@
-import { addDays, minutesOfDay, studioInstant } from "./calendar";
-import type { HolidayDate, HolidaySlotStatus } from "./entities";
-import { err, ok, type Result } from "./result";
+import { addDays, minutesOfDay, studioInstant } from "./calendar.js";
+import type { HolidayDate, HolidaySlotStatus } from "./entities.js";
+import { err, ok, type Result } from "./result.js";
 
 /** One time window of a holiday date; each window is one session. */
 export interface HolidayWindow {

@@ -1,16 +1,21 @@
 import { z } from "zod";
-import { addDays, studioDateOf, type CalendarDate } from "./calendar";
-import type { DocumentTime } from "./content-documents";
-import { documentTime, documentType, missingOr, text } from "./document-schema";
-import type { Release, SignatureRequest } from "./entities";
+import { addDays, studioDateOf, type CalendarDate } from "./calendar.js";
+import type { DocumentTime } from "./content-documents.js";
+import {
+  documentTime,
+  documentType,
+  missingOr,
+  text,
+} from "./document-schema.js";
+import type { Release, SignatureRequest } from "./entities.js";
 import {
   partnerSharingSchema,
   RELEASE_CHOICES,
   validateReleaseChoices,
   type ReleaseChoices,
-} from "./release";
-import { err, ok, type Result } from "./result";
-import { parseWith } from "./validate";
+} from "./release.js";
+import { err, ok, type Result } from "./result.js";
+import { parseWith } from "./validate.js";
 
 // The release documents of F-15 (architecture §3, decision 41): the F-04
 // `Release` and `SignatureRequest` with the document's `type`, their instants

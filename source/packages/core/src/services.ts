@@ -1,8 +1,8 @@
 import { z } from "zod";
-import type { Booking, PricingSettings, Service } from "./entities";
-import { percentOfCents } from "./money";
-import { err, ok, type Result } from "./result";
-import { isPositiveWhole, parseWith } from "./validate";
+import type { Booking, PricingSettings, Service } from "./entities.js";
+import { percentOfCents } from "./money.js";
+import { err, ok, type Result } from "./result.js";
+import { isPositiveWhole, parseWith } from "./validate.js";
 
 function localized(en: string, es: string) {
   return { en, es };

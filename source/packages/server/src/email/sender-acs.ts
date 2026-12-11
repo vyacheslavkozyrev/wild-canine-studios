@@ -1,5 +1,9 @@
 import { EmailClient } from "@azure/communication-email";
-import type { EmailSender, EmailSendErrorKind, OutgoingEmail } from "./sender";
+import type {
+  EmailSender,
+  EmailSendErrorKind,
+  OutgoingEmail,
+} from "./sender.js";
 
 // The Azure Communication Services Email sender (F-09 AC-014, decision 38):
 // the only file that imports the SDK (AC-020). It sends through the SDK's

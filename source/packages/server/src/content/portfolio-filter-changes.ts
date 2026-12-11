@@ -10,9 +10,12 @@ import {
   type PortfolioFilterItem,
   type PortfolioFilterListDocument,
 } from "@wcs/core";
-import type { Revalidate } from "./change";
-import { PORTFOLIO_TAG } from "./tags";
-import type { PolicyChangeResult, Repositories } from "../repositories/types";
+import type { Revalidate } from "./change.js";
+import { PORTFOLIO_TAG } from "./tags.js";
+import type {
+  PolicyChangeResult,
+  Repositories,
+} from "../repositories/types.js";
 
 // The change functions of the portfolio filter list (F-31 AC-005, AC-007 to
 // AC-011): each applies the `core` rules to the stored list and writes it

@@ -3,7 +3,7 @@ import type {
   EmailSendErrorKind,
   EmailSendOutcome,
   OutgoingEmail,
-} from "./sender";
+} from "./sender.js";
 
 // The in-memory sender for tests (F-09 AC-014): records each email it accepts.
 // `failNext` makes the next sends fail with the given kinds, one kind per send.

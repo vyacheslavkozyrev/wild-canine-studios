@@ -17,7 +17,8 @@ COPY packages/server/package.json packages/server/
 RUN npm ci --no-audit --no-fund
 
 COPY . .
-RUN npm run build -w @wcs/web \
+RUN npm run build:packages \
+  && npm run build -w @wcs/web \
   && mkdir -p apps/web/public
 
 FROM node:24.23.0-bookworm-slim AS runtime

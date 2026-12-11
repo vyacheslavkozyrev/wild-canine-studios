@@ -1,10 +1,10 @@
 import { z } from "zod";
-import type { Instant } from "../entities";
-import { validateReferralCode, normalizeReferralCode } from "../referral";
-import { releaseChoicesSchema } from "../release";
-import type { Result } from "../result";
-import { parseWith } from "../validate";
-import { clientSignatureSchema } from "./signature";
+import type { Instant } from "../entities.js";
+import { validateReferralCode, normalizeReferralCode } from "../referral.js";
+import { releaseChoicesSchema } from "../release.js";
+import type { Result } from "../result.js";
+import { parseWith } from "../validate.js";
+import { clientSignatureSchema } from "./signature.js";
 
 export const BOOKING_LIMITS = {
   id: 100,

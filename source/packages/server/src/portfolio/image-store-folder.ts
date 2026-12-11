@@ -7,7 +7,7 @@ import {
   type ImageKey,
   type ImageKind,
   type PortfolioImageStore,
-} from "./image-store";
+} from "./image-store.js";
 
 // The folder store for local runs (F-10 AC-007): `<dir>/<id>/<version>/web.jpg`
 // and `thumb.jpg`, the same names as the blobs. The folder is git-ignored.

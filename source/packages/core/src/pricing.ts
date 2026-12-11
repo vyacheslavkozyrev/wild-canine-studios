@@ -1,8 +1,8 @@
 import { z } from "zod";
-import type { PricingSettings } from "./entities";
-import { isWholeCents, isWholePercent } from "./money";
-import type { Result } from "./result";
-import { isPositiveWhole, parseWith } from "./validate";
+import type { PricingSettings } from "./entities.js";
+import { isWholeCents, isWholePercent } from "./money.js";
+import type { Result } from "./result.js";
+import { isPositiveWhole, parseWith } from "./validate.js";
 
 /** The launch prices and periods (architecture.md §3). */
 export const DEFAULT_PRICING_SETTINGS: PricingSettings = {

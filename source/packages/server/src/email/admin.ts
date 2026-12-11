@@ -5,11 +5,11 @@ import {
   validateEmailTemplateInput,
 } from "@wcs/core";
 import type { EmailLanguage } from "@wcs/core";
-import type { EmailFieldError } from "../content/email-changes";
-import type { ContentReader } from "../content/read";
-import { renderEmail } from "./render";
-import type { RenderedEmail } from "./render";
-import type { EmailService, SendEmailResult } from "./send";
+import type { EmailFieldError } from "../content/email-changes.js";
+import type { ContentReader } from "../content/read.js";
+import { renderEmail } from "./render.js";
+import type { RenderedEmail } from "./render.js";
+import type { EmailService, SendEmailResult } from "./send.js";
 
 // The admin helpers of the email templates (F-09 AC-023, AC-024). A preview
 // renders the given, possibly unsaved, text through the same function as a

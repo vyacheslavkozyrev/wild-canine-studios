@@ -1,9 +1,9 @@
 import { releaseCopyContent, signedCopyBlobName } from "@wcs/core";
 import type { PolicyId, ReleaseDocument, SignedText } from "@wcs/core";
-import type { EmailService } from "../email/send";
-import type { Repositories } from "../repositories/types";
-import type { AgreementStore } from "./agreement-store";
-import { renderReleaseCopy } from "./render-pdf";
+import type { EmailService } from "../email/send.js";
+import type { Repositories } from "../repositories/types.js";
+import type { AgreementStore } from "./agreement-store.js";
+import { renderReleaseCopy } from "./render-pdf.js";
 
 // The delivery of a signed copy (F-15 AC-025, AC-026, AC-027, AC-041): load the
 // release and its booking, draw the PDF, store it under the release's blob

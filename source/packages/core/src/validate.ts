@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import { ERROR_CODES, err, ok, type ErrorCode, type Result } from "./result";
+import { ERROR_CODES, err, ok, type ErrorCode, type Result } from "./result.js";
 
 function isErrorCode(message: string): message is ErrorCode {
   return (ERROR_CODES as readonly string[]).includes(message);

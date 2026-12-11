@@ -1,12 +1,17 @@
 import { z } from "zod";
-import { addDays } from "./calendar";
-import type { DocumentTime } from "./content-documents";
-import { documentTime, documentType, missingOr, text } from "./document-schema";
-import type { Payout, ReferralShare, Referrer } from "./entities";
-import { isWholeCents, isWholePercent } from "./money";
-import { validateReferralCode } from "./referral";
-import type { Result } from "./result";
-import { isPositiveWhole, parseWith } from "./validate";
+import { addDays } from "./calendar.js";
+import type { DocumentTime } from "./content-documents.js";
+import {
+  documentTime,
+  documentType,
+  missingOr,
+  text,
+} from "./document-schema.js";
+import type { Payout, ReferralShare, Referrer } from "./entities.js";
+import { isWholeCents, isWholePercent } from "./money.js";
+import { validateReferralCode } from "./referral.js";
+import type { Result } from "./result.js";
+import { isPositiveWhole, parseWith } from "./validate.js";
 
 // The referral documents of F-13 (architecture decision 30): the F-04
 // `Referrer`, `ReferralShare` and `Payout` with the document's `type` and

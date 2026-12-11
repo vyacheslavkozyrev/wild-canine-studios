@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 29 of 30 tasks committed |
+| Build    | ✅ Complete | 2026-12-10 | 30 of 30 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -56,6 +56,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T027 | Documentation: setup, runbook and manual checklist | 1 round, 0 blockers, 2 warnings and 1 suggestion fixed | 237 files, 6173 passed |
 | T028 | Jobs entry import fix (partial; the server and core runtime follows in T029) | 1 round, 0 blockers, 2 warnings and 1 suggestion fixed | 237 files, 6175 passed |
 | T029 | Decision 42: compile core and server to dist | 1 round, 0 blockers, 4 warnings fixed | 237 files, 6175 passed |
+| T030 | Compile core and server to dist so the built jobs app loads | 1 round, 0 blockers, 2 suggestions fixed | 238 files, 6178 passed |
 
 ---
 

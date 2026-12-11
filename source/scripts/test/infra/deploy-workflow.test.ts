@@ -88,6 +88,11 @@ describe("F-03 deploy workflow", () => {
       .steps.map((step) => step.run)
       .join("\n");
     expect(deploy).toContain("npm run build -w @wcs/jobs");
+    // F-15 decision 42: `core` and `server` are compiled before the jobs build.
+    expect(deploy.indexOf("npm run build:packages")).toBeGreaterThanOrEqual(0);
+    expect(deploy.indexOf("npm run build:packages")).toBeLessThan(
+      deploy.indexOf("npm run build -w @wcs/jobs"),
+    );
     expect(deploy).toContain("npm ci --omit=dev -w @wcs/jobs");
     expect(deploy).toContain('cp -RL node_modules "$pkg/"');
     expect(deploy).toContain("az functionapp deployment source config-zip");

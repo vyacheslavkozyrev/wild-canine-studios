@@ -1,6 +1,6 @@
 import { escapeHtml } from "@wcs/core";
 import type { EmailLanguage, StudioSettings } from "@wcs/core";
-import { EMAIL_COLORS } from "./markdown";
+import { EMAIL_COLORS } from "./markdown.js";
 
 // The one layout of every email (F-09 AC-011): the studio name as the logo
 // text, the body, and a footer with the studio's email, phone when set and

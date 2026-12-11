@@ -5,9 +5,9 @@ import type {
   ServiceDocument,
   TimeBand,
 } from "@wcs/core";
-import type { EmailService } from "../email/send";
-import type { Repositories } from "../repositories/types";
-import type { AdultSigningLink } from "./request-release";
+import type { EmailService } from "../email/send.js";
+import type { Repositories } from "../repositories/types.js";
+import type { AdultSigningLink } from "./request-release.js";
 
 // The emails of a stored request: the receipt and the studio notice (F-14
 // AC-025, AC-026, AC-028) and the signing link of each other adult (F-15

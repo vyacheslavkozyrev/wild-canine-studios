@@ -16,10 +16,13 @@ if [[ ! -d node_modules ]]; then
   fail "dependencies are not installed: run \`npm ci\` in source/"
 fi
 
-steps=(typecheck lint format test build)
+# `packages` builds `core` and `server` to `dist` first: the type check reads them through
+# their `exports`, and a stale or missing `dist` must fail here (architecture.md decision 42).
+steps=(packages typecheck lint format test build)
 
 script_for() {
   case "$1" in
+    packages) echo "build:packages" ;;
     format) echo "format:check" ;;
     *) echo "$1" ;;
   esac

@@ -1,4 +1,4 @@
-import type { BookingRepository, ReferredBookingReader } from "./types";
+import type { BookingRepository, ReferredBookingReader } from "./types.js";
 
 /** The referred bookings of F-13, read from the bookings that carry a referral (F-14). */
 export const createReferredBookingReader = (

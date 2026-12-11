@@ -99,12 +99,12 @@ export async function createPortfolioImageStore(
       throw new Error("PORTFOLIO_BLOB_ENDPOINT is not a URL");
     }
     const { createBlobImageStoreFromEndpoint } =
-      await import("./image-store-blob");
+      await import("./image-store-blob.js");
     return createBlobImageStoreFromEndpoint(endpoint, clientId);
   }
   const dir = value("PORTFOLIO_IMAGE_DIR");
   if (dir !== undefined) {
-    const { createFolderImageStore } = await import("./image-store-folder");
+    const { createFolderImageStore } = await import("./image-store-folder.js");
     return createFolderImageStore(dir);
   }
   throw new Error("PORTFOLIO_IMAGE_DIR or PORTFOLIO_BLOB_ENDPOINT is not set");

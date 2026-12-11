@@ -1,6 +1,6 @@
-import { nextState } from "./booking-state";
-import type { BookingActor, BookingEvent } from "./booking-state";
-import { studioInstant } from "./calendar";
+import { nextState } from "./booking-state.js";
+import type { BookingActor, BookingEvent } from "./booking-state.js";
+import { studioInstant } from "./calendar.js";
 import type {
   Booking,
   HolidayDate,
@@ -9,10 +9,10 @@ import type {
   Payment,
   PricingSettings,
   Release,
-} from "./entities";
-import { releaseStatus } from "./release";
-import { err, ok, type Result } from "./result";
-import { isPositiveWhole } from "./validate";
+} from "./entities.js";
+import { releaseStatus } from "./release.js";
+import { err, ok, type Result } from "./result.js";
+import { isPositiveWhole } from "./validate.js";
 
 const HOUR_MS = 3_600_000;
 

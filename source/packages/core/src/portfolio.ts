@@ -1,10 +1,10 @@
 import type {
   PortfolioPhotoDocument,
   PortfolioPhotoFilter,
-} from "./catalog-documents";
-import type { Id } from "./entities";
-import type { PortfolioFilterItem } from "./portfolio-filters";
-import { err, ok, type Result } from "./result";
+} from "./catalog-documents.js";
+import type { Id } from "./entities.js";
+import type { PortfolioFilterItem } from "./portfolio-filters.js";
+import { err, ok, type Result } from "./result.js";
 
 /** The portfolio page shows every photo for this value (F-10 D5). */
 export type PortfolioFilterChoice = PortfolioPhotoFilter | "all";

@@ -1,14 +1,14 @@
-import type { BookingDocument } from "./booking-documents";
-import { studioDateOf } from "./calendar";
+import type { BookingDocument } from "./booking-documents.js";
+import { studioDateOf } from "./calendar.js";
 import {
   signedCopyBlobName,
   type ReleaseDocument,
   type SignatureRequestDocument,
-} from "./release-documents";
-import { signSignatureRequest, validateReleaseChoices } from "./release";
-import { err, ok, type Result } from "./result";
-import type { SessionRequest } from "./schemas/session-request";
-import { validateSignature } from "./schemas/signature";
+} from "./release-documents.js";
+import { signSignatureRequest, validateReleaseChoices } from "./release.js";
+import { err, ok, type Result } from "./result.js";
+import type { SessionRequest } from "./schemas/session-request.js";
+import { validateSignature } from "./schemas/signature.js";
 
 // The records of the release (F-15 AC-011, AC-014, AC-019, AC-020). Pure: the
 // time, the ids and the token hashes come in as arguments, and the text

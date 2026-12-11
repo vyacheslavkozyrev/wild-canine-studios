@@ -1,19 +1,19 @@
-import { isTime } from "./booking-transitions";
+import { isTime } from "./booking-transitions.js";
 import {
   addDays,
   endOfStudioDay,
   studioDateOf,
   type CalendarDate,
-} from "./calendar";
+} from "./calendar.js";
 import type {
   Booking,
   BookingTerms,
   HolidayDate,
   Instant,
   SessionGallery,
-} from "./entities";
-import { err, ok, type Result } from "./result";
-import { isPositiveWhole } from "./validate";
+} from "./entities.js";
+import { err, ok, type Result } from "./result.js";
+import { isPositiveWhole } from "./validate.js";
 
 /**
  * Session date (Chicago) + the delivery days of the booking's terms (F-11 D1),

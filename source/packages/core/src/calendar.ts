@@ -1,4 +1,4 @@
-import { err, ok, type FieldPath, type Result } from "./result";
+import { err, ok, type FieldPath, type Result } from "./result.js";
 
 /** The studio's time zone; every calendar rule uses it (architecture.md §3). */
 export const STUDIO_TIME_ZONE = "America/Chicago";
