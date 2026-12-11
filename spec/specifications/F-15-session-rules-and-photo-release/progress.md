@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | ✅ Complete | 2026-12-10 | 28 of 28 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 28 of 30 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -63,6 +63,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 - **A1 (2026-12-11, T004):** the staged diff is 458 lines, over the 400-line guard. The user chose to waive the guard for T004 rather than split it. The plan's path `booking-request-build.ts` is corrected to `booking-request.ts` (where `buildRequestedBooking` lives) and `buildSignatureRequests` takes a fourth argument `now`. T004 also adds the error code `link_closed`.
 - **A2 (2026-12-11, T006 onward):** T006 is 792 changed lines in 17 files, over the 400-line guard. The user chose to waive the guard for T006 and for every remaining task of F-15 rather than split them. Reviewers still check each diff in full.
 - **A3 (2026-12-11, after T027):** the review of T027 found that the built jobs entry cannot load: `dist/index.js` imports `./release-copy` with no `.js` extension in a `"type": "module"` package, and `node` answers `ERR_MODULE_NOT_FOUND` (reproduced). Task T018 introduced it and Vitest does not see it. New task T028 [Jobs] added at the end of `plan.md`; Build goes back to in progress (27 of 28). Impact: T028 only.
+- **A4 (2026-12-11, after T028):** T028 fixed the extensionless import, and the load then fails inside `packages/server/src`, because `@wcs/core` and `@wcs/server` export TypeScript source (`"exports": "./src/index.ts"`) with extensionless imports; the built jobs app, and so the Functions host, cannot start. The user chose to compile `core` and `server` to `dist`. New tasks at the end of `plan.md`: T029 [Docs] the decision in `architecture.md` (before code depends on it), T030 [Build] the compiled packages, the build order and a test that loads the built jobs entry. Build goes back to in progress (28 of 30). Impact: T029, T030, then Verify.
 
 ---
 
