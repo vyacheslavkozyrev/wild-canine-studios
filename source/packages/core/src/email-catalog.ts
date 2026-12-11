@@ -54,6 +54,8 @@ const SAMPLE: Readonly<Record<string, string>> = {
   petName: "Biscuit",
   serviceName: "Standard session",
   preferredDates: "Saturday, March 14 or Sunday, March 15",
+  releaseSummary: "Photos of your pet only",
+  adultsCount: "2",
   sessionDate: "Saturday, March 14, 2026",
   sessionTime: "10:00 AM",
   location: "Deerfield Park, Buffalo Grove",
@@ -104,6 +106,8 @@ export const EMAIL_MESSAGES: readonly EmailMessageDefinition[] = [
       text("petName"),
       text("serviceName"),
       text("preferredDates"),
+      text("releaseSummary"),
+      text("adultsCount"),
     ],
   ),
   message(

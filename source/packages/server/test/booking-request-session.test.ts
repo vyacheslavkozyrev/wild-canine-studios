@@ -306,6 +306,7 @@ describe("requestSession", () => {
       expect(onStored).toHaveBeenCalledWith(
         stored.ok ? stored.value : undefined,
         [],
+        "pet_only",
       );
     });
 

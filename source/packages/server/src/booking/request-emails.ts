@@ -1,20 +1,50 @@
 import type {
   BookingDocument,
+  ReleaseChoice,
   Service,
   ServiceDocument,
   TimeBand,
 } from "@wcs/core";
 import type { EmailService } from "../email/send";
 import type { Repositories } from "../repositories/types";
+import type { AdultSigningLink } from "./request-release";
 
-// The two emails of a stored request (F-14 AC-025, AC-026, AC-028). A send
-// never fails the request; the email service logs the message key and the
-// outcome only, and nothing here logs.
+// The emails of a stored request: the receipt and the studio notice (F-14
+// AC-025, AC-026, AC-028) and the signing link of each other adult (F-15
+// AC-015, AC-016). A send never fails the request; the email service logs the
+// message key and the outcome only, and nothing here logs: the link carries a
+// secret token.
 
 export interface RequestEmailContext {
   readonly email: Pick<EmailService, "sendEmail">;
   /** Needed to write the date of a holiday slot. */
-  readonly repositories: Pick<Repositories, "holidayDates">;
+  readonly repositories: Pick<Repositories, "holidayDates" | "studioSettings">;
+}
+
+/** What the client chose in the release, for the receipt (F-15 AC-017). */
+const CHOICES: Record<"en" | "es", Record<ReleaseChoice, string>> = {
+  en: {
+    private: "Private: no photos shared",
+    pet_only: "Photos of your pet only",
+    portfolio_only: "Photos in the portfolio only",
+    full_promotion: "Photos in the portfolio and in promotion",
+  },
+  es: {
+    private: "Privado: no se comparten fotos",
+    pet_only: "Solo fotos de su mascota",
+    portfolio_only: "Fotos solo en el portafolio",
+    full_promotion: "Fotos en el portafolio y en la promoción",
+  },
+};
+
+/** The page the adult opens: the Spanish site has its own path (F-15 AC-015). */
+function signingLink(
+  siteUrl: string,
+  language: "en" | "es",
+  token: string,
+): string {
+  const base = siteUrl.replace(/\/+$/, "");
+  return `${base}${language === "es" ? "/es" : ""}/release/${token}`;
 }
 
 const BANDS: Record<"en" | "es", Record<TimeBand, string>> = {
@@ -81,14 +111,46 @@ async function preferredDates(
   return holidayText(booking, context);
 }
 
+/** One signing request per adult; each send is independent and never throws. */
+async function sendSigningRequests(
+  booking: BookingDocument,
+  adults: readonly AdultSigningLink[],
+  context: RequestEmailContext,
+): Promise<void> {
+  if (adults.length === 0) return;
+  const studio = await context.repositories.studioSettings.get();
+  const siteUrl = studio.ok ? studio.value?.siteUrl : undefined;
+  if (siteUrl === undefined) return;
+  const petName = booking.pets[0]?.name;
+  await Promise.allSettled(
+    adults.map((adult) =>
+      context.email.sendEmail({
+        key: "release-signing-request",
+        language: booking.language,
+        to: adult.request.adult.email,
+        data: {
+          clientName: booking.client.name,
+          ...(petName !== undefined && { petName }),
+          signingLink: signingLink(siteUrl, booking.language, adult.token),
+        },
+      }),
+    ),
+  );
+}
+
 /**
- * Sends the receipt to the client and the notification to the studio. Call it
- * after the booking is stored; it never throws and returns nothing.
+ * Sends the receipt to the client, the notification to the studio and the
+ * signing link to each other adult. Call it after the booking is stored; it
+ * never throws and returns nothing.
  */
 export async function sendRequestEmails(
   booking: BookingDocument,
   services: readonly Pick<ServiceDocument | Service, "id" | "name">[],
   context: RequestEmailContext,
+  release?: {
+    readonly choice: ReleaseChoice;
+    readonly adults: readonly AdultSigningLink[];
+  },
 ): Promise<void> {
   try {
     const service = services.find((s) => s.id === booking.serviceId);
@@ -109,6 +171,10 @@ export async function sendRequestEmails(
         data: {
           ...common,
           ...(dates !== undefined && { preferredDates: dates }),
+          ...(release !== undefined && {
+            releaseSummary: CHOICES[booking.language][release.choice],
+            adultsCount: String(release.adults.length),
+          }),
         },
       }),
       context.email.sendEmail({
@@ -116,6 +182,7 @@ export async function sendRequestEmails(
         language: "en",
         data: common,
       }),
+      sendSigningRequests(booking, release?.adults ?? [], context),
     ]);
   } catch {
     // The request is stored; a missing email is never shown to the visitor.

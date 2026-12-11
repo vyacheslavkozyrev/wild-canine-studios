@@ -1,3 +1,4 @@
+import type { ReleaseChoice } from "@wcs/core";
 import {
   createContentReader,
   createEmailService,
@@ -5,6 +6,7 @@ import {
   createReleaseCopyQueue,
   createRequestGuard,
   sendRequestEmails,
+  type AdultSigningLink,
   type RequestGuard,
   type RequestSessionResult,
   type SessionReceipt,
@@ -129,12 +131,18 @@ export function sessionContext(address: string) {
     queue: createReleaseCopyQueue(process.env),
     address,
     now: new Date(),
-    onStored: async (booking: Parameters<typeof sendRequestEmails>[0]) => {
+    onStored: async (
+      booking: Parameters<typeof sendRequestEmails>[0],
+      adults: readonly AdultSigningLink[],
+      choice: ReleaseChoice,
+    ) => {
       const services = await createContentReader(repositories).activeServices();
-      await sendRequestEmails(booking, services.ok ? services.value : [], {
-        email: emailService(),
-        repositories,
-      });
+      await sendRequestEmails(
+        booking,
+        services.ok ? services.value : [],
+        { email: emailService(), repositories },
+        { choice, adults },
+      );
     },
   };
 }

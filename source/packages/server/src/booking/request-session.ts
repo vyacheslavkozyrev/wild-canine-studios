@@ -10,6 +10,7 @@ import {
   type BookingDocument,
   type DomainError,
   type HolidayDateDocument,
+  type ReleaseChoice,
 } from "@wcs/core";
 import type { Revalidate } from "../content/change";
 import { HOLIDAY_TAG } from "../content/tags";
@@ -62,6 +63,7 @@ export interface RequestSessionContext {
   readonly onStored?: (
     booking: BookingDocument,
     adults: readonly AdultSigningLink[],
+    choice: ReleaseChoice,
   ) => void | Promise<void>;
 }
 
@@ -168,7 +170,11 @@ export async function requestSession(
     const receipt = { bookingId: built.value.id };
     guard.rememberReceipt(built.value.fingerprint, receipt);
     try {
-      await context.onStored?.(built.value, records.adults);
+      await context.onStored?.(
+        built.value,
+        records.adults,
+        request.value.release.choice,
+      );
     } catch {
       // The request is stored; a failed follow-up never reaches the visitor.
     }
