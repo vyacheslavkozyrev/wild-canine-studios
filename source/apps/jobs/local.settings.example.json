@@ -1,0 +1,13 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "RELEASE_QUEUE": "UseDevelopmentStorage=true",
+    "COSMOS_ENDPOINT": "http://localhost:8081",
+    "COSMOS_DATABASE": "wcs",
+    "COSMOS_KEY": "",
+    "EMAIL_CONNECTION": "",
+    "AGREEMENTS_DIR": ""
+  }
+}

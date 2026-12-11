@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 17 of 27 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 18 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -44,6 +44,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T015 | The signing functions for other adults | 1 round, 0 blockers, 1 warning fixed | 227 files, 6022 passed |
 | T016 | Admin read functions for requests and releases | 1 round, 0 blockers, 3 suggestions fixed | 228 files, 6030 passed |
 | T017 | Admin change functions: resend link, resend copy, record a written change | 1 round, 1 blocker and 1 warning fixed, concurrent release write deferred | 229 files, 6040 passed |
+| T018 | The release-copy queue trigger in the jobs app | 1 round, 0 blockers, 3 suggestions fixed | 230 files, 6051 passed |
 
 ---
 
