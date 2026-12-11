@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="880" viewBox="0 0 1280 880" role="img" aria-labelledby="t d">
+<title id="t">F-15 06 Desktop 1280, English: the full release text</title>
+<desc id="d">The full photo release opened from the section, with its version, and a close control.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="1280" height="880" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="76" rx="0" fill="#FBF6EE"/>
+<line x1="0" y1="76.5" x2="1280" y2="76.5" stroke="#E2D4C1" stroke-width="1"/>
+<use href="#mark" xlink:href="#mark" x="74" y="14" width="48" height="48"/>
+<text x="134" y="41" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="135" y="57" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="3.3">STUDIOS</text>
+<rect x="1042" y="14" width="164" height="48" rx="24" fill="#A4471F"/>
+<text x="1124" y="43" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Book a session</text>
+<rect x="946" y="23" width="72" height="30" rx="15" fill="none" stroke="#E2D4C1" stroke-width="1"/>
+<rect x="946" y="23" width="36" height="30" rx="15" fill="#2B2118"/>
+<text x="964" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">EN</text>
+<text x="1000" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">ES</text>
+<text x="504" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Portfolio</text>
+<text x="592" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Services</text>
+<text x="669" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">About</text>
+<text x="746" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Reviews</text>
+<text x="815" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">FAQ</text>
+<text x="883" y="44" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="middle">Contact</text>
+<rect x="0" y="77" width="1280" height="800" rx="0" fill="#2B211866"/>
+<rect x="240" y="110" width="800" height="700" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="272" y="160" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" fill="#2B2118" text-anchor="start">Photo release</text>
+<rect x="272" y="176" width="124" height="26" rx="13" fill="#EFE3D2" stroke="#B9A894" stroke-width="1.2"/>
+<text x="334.0" y="194" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5E4D40" text-anchor="middle">Version v0.1</text>
+<rect x="940" y="128" width="68" height="40" rx="20" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="974" y="153" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="middle">Close</text>
+<text x="272" y="230" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">How may Wild Canine Studios use photos from this session? (choose one)</text>
+<text x="272" y="264" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Private. Do not publish any photo.</text>
+<text x="272" y="298" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Pet only. Photos of my pet may be published, but no photo that shows a person, and no</text>
+<text x="272" y="320" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">family names.</text>
+<text x="272" y="354" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Portfolio only. Selected photos may be shown on the Wild Canine Studios website.</text>
+<text x="272" y="388" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Full promotion. Selected photos may be used on the website, on social media, in ads and</text>
+<text x="272" y="410" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">in print.</text>
+<text x="272" y="444" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Always, whatever I choose: no home address is published; I am not paid for the use of the</text>
+<text x="272" y="466" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">photos; the photos and their copyright belong to Wild Canine Studios; I can change my</text>
+<text x="272" y="488" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">choice by writing to info@wildcaninestudios.com, and a change applies to future use only.</text>
+<text x="272" y="522" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Signature. I am 18 or older. I have read this release and the session rules. Typing my</text>
+<text x="272" y="544" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">name is my electronic signature.</text>
+<text x="404" y="757" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">The text scrolls inside this box; Escape or Close returns to the form.</text>
+</svg>
