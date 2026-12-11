@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 8 of 27 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 9 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -35,6 +35,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T006 | Repositories for releases and signature requests | 1 round, 0 blockers, 1 suggestion deferred | 219 files, 5895 passed |
 | T007 | Signing tokens and the published texts | 1 round, 0 blockers, 1 suggestion fixed | 220 files, 5907 passed |
 | T008 | The release copy queue | 1 round, 0 blockers, 1 warning fixed | 221 files, 5924 passed |
+| T009 | The agreement store | 1 round, 0 blockers, 3 warnings and 1 suggestion fixed | 222 files, 5944 passed |
 
 ---
 

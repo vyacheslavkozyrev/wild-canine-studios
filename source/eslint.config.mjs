@@ -230,11 +230,12 @@ export default tseslint.config(
     rules: boundary({ ...serverBoundary, sdk: false }),
   },
   {
-    // The Blob image store and the copy queue sign in with the managed
+    // The Blob image store, the copy queue and the agreement store sign in with the managed
     // identity, like the Cosmos DB factory, but must not use the database SDK.
     files: [
       "packages/server/src/portfolio/image-store-blob.ts",
       "packages/server/src/release/queue.ts",
+      "packages/server/src/release/agreement-store.ts",
     ],
     rules: boundary({
       ...serverBoundary,
