@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 39 criteria (37 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 11 screens; usability review (5 findings fixed) and visual review (6 findings fixed); location hint shortened to "Never published." |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 16 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 16 of 17 tasks committed |
+| Build    | ✅ Complete | 2026-12-10 | 17 of 17 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -16,6 +16,8 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 ---
 
 ## Current Task
+
+_None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
 _None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
@@ -43,6 +45,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T014 | The form, part two: location, details, pets, referral field, notes, 18+ box | 1 warning fixed | 208 files, 5712 passed |
 | T015 | The form, part three: send, errors, honeypot, receipt | 3 warnings, 1 suggestion fixed | 209 files, 5738 passed |
 | T016 | The manual checklist (AC-038, AC-039) and the CLAUDE.md note | 3 warnings fixed (+ container name corrected) | 209 files, 5738 passed |
+| T017 | The AC-017 focus move in a layout effect (flaky test fix) | no findings (review report not received; diff read by the orchestrator) | 209 files, 5738 passed (9 full runs green) |
 
 ---
 

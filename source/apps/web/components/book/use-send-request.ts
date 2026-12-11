@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import type { FieldErrors } from "./field-error";
 import type { BookingFormState, FormService, FormSlot } from "./form-types";
 import { slotKey } from "./form-types";
@@ -214,7 +214,8 @@ export function useSendRequest({
   // One send at a time, also between two clicks before the button re-renders.
   const busy = useRef(false);
 
-  useEffect(() => {
+  // A layout effect, so the focus lands in the same commit as the messages.
+  useLayoutEffect(() => {
     if (focus === null) return;
     form.current?.querySelector<HTMLElement>(`[name="${focus.name}"]`)?.focus();
   }, [focus, form]);
