@@ -125,6 +125,9 @@ _Superseded on 2026-12-05 by F-07: the written text, the policies and the studio
 ### F-15 — Session rules and photo release
 
 **Scope:** in the booking form: accepting the session rules (linked to the booking policies), the release choice (Private, Pet only, Portfolio only, Full promotion; nothing preselected), the optional partner or shelter sharing checkbox with the partner's name, the signer's role when a child is in the photos (parent or guardian), the names and emails of other adults in the photos, and the electronic signature (typed full name and consent); for each other adult, an emailed link to a signing page with the same choices; a dated copy of each signed form (the exact text, the choices, name, date and text version) stored as a PDF and emailed to the signer; the admin sees each booking's release choices and which signatures are missing, and records a change received in writing (with its date, for future use only). Signed copies are kept for legal reasons after the photos are deleted (idea decision 32).
+
+**Decisions:** `architecture.md` decision 41 (the job and queue for the copies, one-time signing links, minimal admin pages `/admin/bookings`, limits of 5 children and 5 adults, signed text versions, rollback, written changes, retention); the new studio message `release-signed-notice`.
+
 **Where:** `web`, `server`, `core`, `jobs`.
 
 ### F-16 — Booking approval and deposit
