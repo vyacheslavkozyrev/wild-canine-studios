@@ -91,7 +91,8 @@ describe("F-15 request emails to the other adults", () => {
     expect(mails).toHaveLength(2);
     for (const [index, mail] of mails.entries()) {
       const token = adultsSeen[index]?.token ?? "missing";
-      expect(mail.text).toContain("Ann Lee");
+      expect(mail.text).toContain(`Hello ${index === 0 ? "Bob" : "Cy"} Lee,`);
+      expect(mail.text).toContain("Ann Lee booked");
       expect(mail.text).toContain("Rex");
       expect(mail.text).toMatch(
         new RegExp(`https://[^\\s/]+/release/${token}`),
@@ -104,7 +105,7 @@ describe("F-15 request emails to the other adults", () => {
   it("F-15 AC-015 writes the email and the link in Spanish for a Spanish request", async () => {
     const { sender, adultsSeen } = await run("es");
     const mail = sender.sent.find((m) => m.to === "bob@x.com");
-    expect(mail?.text).toContain("Hola Ann Lee");
+    expect(mail?.text).toContain("Hola Bob Lee");
     expect(mail?.text).toContain(`/es/release/${adultsSeen[0]?.token}`);
   });
 

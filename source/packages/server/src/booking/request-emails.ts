@@ -129,6 +129,7 @@ async function sendSigningRequests(
         language: booking.language,
         to: adult.request.adult.email,
         data: {
+          adultName: adult.request.adult.name,
           clientName: booking.client.name,
           ...(petName !== undefined && { petName }),
           signingLink: signingLink(siteUrl, booking.language, adult.token),

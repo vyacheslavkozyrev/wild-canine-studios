@@ -20,9 +20,9 @@ const cases = EMAIL_MESSAGES.flatMap((m) =>
 );
 
 describe("F-09 AC-007 rendering every message with its sample data", () => {
-  it("F-09 AC-007 covers 15 messages in English and the 12 client ones in Spanish", () => {
-    expect(EMAIL_MESSAGES).toHaveLength(15);
-    expect(cases.length).toBeGreaterThanOrEqual(15);
+  it("F-09 AC-007 covers 16 messages in English and the 12 client ones in Spanish", () => {
+    expect(EMAIL_MESSAGES).toHaveLength(16);
+    expect(cases.length).toBeGreaterThanOrEqual(16);
   });
 
   it.each(cases)(

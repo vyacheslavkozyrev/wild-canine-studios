@@ -25,11 +25,11 @@ const texts = templates.flatMap((template) =>
 );
 
 describe("F-09 AC-005 the launch texts", () => {
-  it("F-09 AC-005 covers all 15 catalog keys, once each", () => {
+  it("F-09 AC-005 covers all 16 catalog keys, once each", () => {
     expect(templates.map((t) => t.key).sort()).toEqual(
       EMAIL_MESSAGES.map((m) => m.key).sort(),
     );
-    expect(templates).toHaveLength(15);
+    expect(templates).toHaveLength(16);
   });
 
   it.each(templates.map((t) => [t.key, t] as const))(
@@ -96,4 +96,51 @@ describe("F-09 AC-005 the launch texts", () => {
       value: edited.value,
     });
   });
+});
+
+describe("F-15 AC-017 AC-023 the release email texts", () => {
+  const byKey = (key: string) => {
+    const found = templates.find((t) => t.key === key);
+    if (found === undefined) throw new Error(`no template ${key}`);
+    return found;
+  };
+
+  it("F-15 AC-017 the studio notice names the signer and role and carries no choice", () => {
+    const notice = byKey("release-signed-notice");
+    expect(emailMessage("release-signed-notice")?.recipient).toBe("studio");
+    expect(notice.body.es).toBeUndefined();
+    expect(notice.body.en).toContain("{signerName}");
+    expect(notice.body.en).toContain("{signerRole}");
+    expect(notice.body.en).not.toMatch(/choice|releaseSummary|consent/i);
+  });
+
+  it.each(["en", "es"] as const)(
+    "F-15 AC-023 booking-received says the other adults must sign before the session (%s)",
+    (language) => {
+      const body = byKey("booking-received").body[language] ?? "";
+      expect(body).toContain("{releaseSummary}");
+      expect(body).toContain("{adultsCount}");
+    },
+  );
+
+  it.each(["en", "es"] as const)(
+    "F-15 AC-023 release-signing-request asks for the signature before the session (%s)",
+    (language) => {
+      const body = byKey("release-signing-request").body[language] ?? "";
+      expect(body).toContain("{signingLink}");
+      expect(body).toMatch(
+        language === "en" ? /before the session/ : /antes de la sesión/,
+      );
+    },
+  );
+
+  it.each(["en", "es"] as const)(
+    "F-15 AC-015 release-signing-request greets the adult and names the client as the inviter (%s)",
+    (language) => {
+      const body = byKey("release-signing-request").body[language] ?? "";
+      expect(body.split("\n")[0]).toContain("{adultName}");
+      expect(body.split("\n")[0]).not.toContain("{clientName}");
+      expect(body).toContain("{clientName}");
+    },
+  );
 });

@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 13 of 27 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 14 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -40,6 +40,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T011 | Delivering the signed copy | 1 round, 0 blockers, 1 suggestion fixed | 224 files, 5965 passed |
 | T012 | Storing the request with its releases and rollback | 1 round, 0 blockers, 2 warnings fixed | 225 files, 5986 passed |
 | T013 | Signing emails to the adults and the receipt data | 1 round, 0 blockers, 1 suggestion fixed | 226 files, 5992 passed |
+| T014 | Email texts and the release-signed-notice message | 1 round, 1 blocker and 1 suggestion fixed, stored-template reseed deferred | 226 files, 6005 passed |
 
 ---
 
@@ -55,6 +56,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 _Review suggestions intentionally not applied, with the reason._
 
 - T006 `source/packages/server/src/repositories/cosmos/documents.ts` (`markCopySent`): a read then an upsert, not an etag-conditional replace, so two concurrent marks could overwrite the first time; the mark only records a copy already sent, so a conditional write waits until the sender can run twice.
+- T014 `source/packages/server/src/seed/seed.ts` (email templates): the seed only adds a template whose key has none, so a database seeded before F-15 keeps the old `booking-received` and `release-signing-request` texts (the old signing text greets `{clientName}`); the new `release-signed-notice` is added on rerun. Overwriting would erase edited texts (F-09 rule); the owner must re-save those two texts at Content → Emails or reset the emulator. Note it in the F-15 deployment steps at Verify; no Amendment, as nothing is deployed yet.
 - T010 `source/packages/server/src/release/render-pdf.ts`: a name in a non-Latin script is drawn as "?" with a note on the copy (the stored record keeps the exact name); drawing it needs an embedded Unicode font (`@pdf-lib/fontkit` and a licensed font file), a decision for the user, not part of the plan.
 
 ---

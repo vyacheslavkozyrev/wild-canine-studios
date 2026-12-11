@@ -95,8 +95,8 @@ describe("F-09 AC-003 the placeholder check", () => {
       checkEmailPlaceholders("release-signing-request", {
         subject: { en: "Sign {signingLink}", es: "Firme" },
         body: {
-          en: "{clientName} {signingLink}",
-          es: "{clientName} {signingLink}",
+          en: "{adultName} {clientName} {signingLink}",
+          es: "{adultName} {clientName} {signingLink}",
         },
       }),
     ).toEqual([

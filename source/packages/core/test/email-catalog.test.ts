@@ -18,14 +18,15 @@ const CLIENT_KEYS = [
 const STUDIO_KEYS = [
   "new-booking-request",
   "booking-confirmed-studio",
+  "release-signed-notice",
   "review-submitted",
 ];
 
 describe("F-09 AC-001 the message catalog", () => {
-  it("F-09 AC-001 lists the 15 messages with unique keys", () => {
+  it("F-09 AC-001 lists the 16 messages with unique keys", () => {
     const keys = EMAIL_MESSAGES.map((m) => m.key);
-    expect(keys).toHaveLength(15);
-    expect(new Set(keys).size).toBe(15);
+    expect(keys).toHaveLength(16);
+    expect(new Set(keys).size).toBe(16);
     expect(keys.filter((k) => CLIENT_KEYS.includes(k))).toEqual(CLIENT_KEYS);
     expect(keys.filter((k) => STUDIO_KEYS.includes(k))).toEqual(STUDIO_KEYS);
   });

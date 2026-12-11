@@ -49,17 +49,17 @@ describe("F-09 AC-026 the list of emails", () => {
     await renderInAdmin(ContentPage());
     const row = screen.getByRole("link", { name: /Emails/ });
     expect(row.getAttribute("href")).toBe("/admin/content/emails");
-    expect(row.textContent).toContain("15 emails");
+    expect(row.textContent).toContain("16 emails");
   });
 
-  it("F-09 AC-026 lists the 15 messages in two groups, each name linking to its page, with when it is sent and its language tags", async () => {
+  it("F-09 AC-026 lists the 16 messages in two groups, each name linking to its page, with when it is sent and its language tags", async () => {
     await renderInAdmin(EmailsPage());
     const clients = screen.getByRole("table", { name: texts.Emails.toClients });
     const studio = screen.getByRole("table", { name: texts.Emails.toStudio });
     const rows = (table: HTMLElement) =>
       within(table).getAllByRole("row").slice(1);
     expect(rows(clients)).toHaveLength(12);
-    expect(rows(studio)).toHaveLength(3);
+    expect(rows(studio)).toHaveLength(4);
     const first = EMAIL_MESSAGES[0];
     if (first === undefined) throw new Error("catalog is empty");
     const [firstRow] = rows(clients);

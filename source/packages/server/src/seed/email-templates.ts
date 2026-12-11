@@ -37,6 +37,17 @@ const STUDIO_TEMPLATES: readonly EmailTemplateInput[] = [
     },
   },
   {
+    key: "release-signed-notice",
+    subject: { en: "Photo release signed by {signerName}" },
+    body: {
+      en: [
+        "{signerName} ({signerRole}) signed the photo release for the booking of {clientName}, for {petName}.",
+        "",
+        "Open the booking: {adminLink}",
+      ].join("\n"),
+    },
+  },
+  {
     key: "review-submitted",
     subject: { en: "New review from {clientName}" },
     body: {
@@ -66,6 +77,10 @@ const CLIENT_TEMPLATES: readonly EmailTemplateInput[] = [
         "",
         "Preferred dates: {preferredDates}",
         "",
+        "Photo release: {releaseSummary}",
+        "",
+        "Adults on the release: {adultsCount}. Each other adult was sent a link by email and must sign the release before the session.",
+        "",
         "We will write to you soon to say whether we can offer a session. Nothing is charged until we approve your request.",
         "",
         "{studioName}",
@@ -80,6 +95,10 @@ const CLIENT_TEMPLATES: readonly EmailTemplateInput[] = [
         "Servicio: {serviceName}",
         "",
         "Fechas preferidas: {preferredDates}",
+        "",
+        "Autorización de fotografías: {releaseSummary}",
+        "",
+        "Adultos en la autorización: {adultsCount}. A cada uno de los demás adultos se le envió un enlace por correo y debe firmar la autorización antes de la sesión.",
         "",
         "Le escribiremos pronto para decirle si podemos ofrecerle una sesión. No se cobra nada hasta que aprobemos su solicitud.",
         "",
@@ -124,9 +143,9 @@ const CLIENT_TEMPLATES: readonly EmailTemplateInput[] = [
     },
     body: {
       en: [
-        "Hello {clientName},",
+        "Hello {adultName},",
         "",
-        "To go ahead with the session for {petName}, the photo release must be signed. Please open the link below, read the release and sign it:",
+        "{clientName} booked a photo session for {petName} and named you as an adult who may be in the photos. The photo release must be signed by every adult named on it. Please open the link below, read the release and sign it before the session:",
         "",
         "{signingLink}",
         "",
@@ -135,9 +154,9 @@ const CLIENT_TEMPLATES: readonly EmailTemplateInput[] = [
         "{studioName}",
       ].join("\n"),
       es: [
-        "Hola {clientName}:",
+        "Hola {adultName}:",
         "",
-        "Para seguir adelante con la sesión de {petName}, es necesario firmar la autorización de fotografías. Por favor, abra el enlace siguiente, lea la autorización y fírmela:",
+        "{clientName} reservó una sesión de fotos para {petName} y lo indicó a usted como un adulto que puede aparecer en las fotografías. La autorización de fotografías debe ser firmada por cada adulto que figura en ella. Por favor, abra el enlace siguiente, lea la autorización y fírmela antes de la sesión:",
         "",
         "{signingLink}",
         "",
@@ -192,7 +211,7 @@ const CLIENT_TEMPLATES: readonly EmailTemplateInput[] = [
   },
 ];
 
-/** All 15 launch templates. */
+/** All 16 launch templates. */
 export function launchEmailTemplates(): readonly EmailTemplateInput[] {
   return [
     ...CLIENT_TEMPLATES,

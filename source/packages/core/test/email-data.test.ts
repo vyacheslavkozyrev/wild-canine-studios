@@ -15,7 +15,12 @@ describe("F-09 AC-009 the data rules", () => {
     expect(
       validateEmailData(
         "release-signing-request",
-        { clientName: "Jo", signingLink: link, studioName: "WCS" },
+        {
+          adultName: "Al",
+          clientName: "Jo",
+          signingLink: link,
+          studioName: "WCS",
+        },
         prod,
       ),
     ).toEqual([]);
@@ -23,12 +28,16 @@ describe("F-09 AC-009 the data rules", () => {
 
   it("F-09 AC-009 names a missing required value, absent or blank", () => {
     expect(
-      validateEmailData("release-signing-request", { signingLink: link }, prod),
+      validateEmailData(
+        "release-signing-request",
+        { adultName: "Al", signingLink: link },
+        prod,
+      ),
     ).toEqual([{ code: "missing_data", name: "clientName" }]);
     expect(
       validateEmailData(
         "release-signing-request",
-        { clientName: "  ", signingLink: link },
+        { adultName: "Al", clientName: "  ", signingLink: link },
         prod,
       ),
     ).toEqual([{ code: "missing_data", name: "clientName" }]);
@@ -38,7 +47,7 @@ describe("F-09 AC-009 the data rules", () => {
     expect(
       validateEmailData(
         "release-signing-request",
-        { clientName: "Jo", signingLink: link, bogus: "x" },
+        { adultName: "Al", clientName: "Jo", signingLink: link, bogus: "x" },
         prod,
       ),
     ).toEqual([{ code: "unknown_data", name: "bogus" }]);
@@ -57,7 +66,7 @@ describe("F-09 AC-009 the data rules", () => {
     expect(
       validateEmailData(
         "release-signing-request",
-        { clientName: "Jo", signingLink: value },
+        { adultName: "Al", clientName: "Jo", signingLink: value },
         prod,
       ),
     ).toEqual([{ code: "invalid_data", name: "signingLink" }]);
@@ -67,14 +76,22 @@ describe("F-09 AC-009 the data rules", () => {
     expect(
       validateEmailData(
         "release-signing-request",
-        { clientName: "Jo", signingLink: "http://localhost:3000/x" },
+        {
+          adultName: "Al",
+          clientName: "Jo",
+          signingLink: "http://localhost:3000/x",
+        },
         { allowLocalhost: true },
       ),
     ).toEqual([]);
     expect(
       validateEmailData(
         "release-signing-request",
-        { clientName: "Jo", signingLink: "http://localhost.evil.example/x" },
+        {
+          adultName: "Al",
+          clientName: "Jo",
+          signingLink: "http://localhost.evil.example/x",
+        },
         { allowLocalhost: true },
       ),
     ).toEqual([{ code: "invalid_data", name: "signingLink" }]);

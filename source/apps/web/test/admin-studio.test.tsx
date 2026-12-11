@@ -108,7 +108,7 @@ describe("F-08 AC-025 the Content section", () => {
       "Studio settings: Changed Dec 5, 2026",
       "Page texts: 6 texts",
       "Policies: 8 under legal review",
-      "Emails: 15 emails",
+      "Emails: 16 emails",
     ]);
   });
 
@@ -146,7 +146,7 @@ describe("F-08 AC-025 the Content section", () => {
       "Studio settings: Changed Dec 6, 2026",
       "Page texts: 6 texts",
       "Policies: 7 under legal review",
-      "Emails: 15 emails",
+      "Emails: 16 emails",
     ]);
   });
 
