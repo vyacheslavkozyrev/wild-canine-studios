@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 10 of 27 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 11 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -37,6 +37,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T008 | The release copy queue | 1 round, 0 blockers, 1 warning fixed | 221 files, 5924 passed |
 | T009 | The agreement store | 1 round, 0 blockers, 3 warnings and 1 suggestion fixed | 222 files, 5944 passed |
 | T010 | The signed copy PDF | 1 round, 0 blockers, 1 warning fixed, Unicode font deferred | 223 files, 5951 passed |
+| T011 | Delivering the signed copy | 1 round, 0 blockers, 1 suggestion fixed | 224 files, 5965 passed |
 
 ---
 
