@@ -359,7 +359,7 @@ describe("F-11 AC-001 AC-002 the documents record the booking terms before code 
 });
 
 describe("F-12 AC-002 the documents record the holiday date decisions before code depends on them", () => {
-  it("F-12 AC-002 architecture.md §3 stores HolidayDate in the catalog container", () => {
+  it("F-12 AC-002 architecture.md §3 stores HolidayDate in the holidays container", () => {
     const holiday = row(
       section(architecture, "3. Domain model"),
       "`HolidayDate`",
@@ -367,10 +367,9 @@ describe("F-12 AC-002 the documents record the holiday date decisions before cod
     expect(
       missingStatements(holiday, [
         "published",
-        "`catalog` container, partition `/type`",
+        "`holidays` container, partition `/type`",
         '`type: "holidayDate"`',
         "`updatedAt`",
-        "`infra` is unchanged",
         "F-14",
       ]),
     ).toEqual([]);
@@ -396,6 +395,61 @@ describe("F-12 AC-002 the documents record the holiday date decisions before cod
         "`/admin/holidays/new`",
         "`holidays`",
         "F-12",
+      ]),
+    ).toEqual([]);
+  });
+});
+
+describe("F-33 AC-015 the documents record the container split before code depends on it", () => {
+  it("F-33 AC-015 architecture.md §3 names the container of each entity", () => {
+    const domain = section(architecture, "3. Domain model");
+    const expected: [string, string][] = [
+      ["`Service`", "`services` container"],
+      ["`PricingSettings`", "`settings` container"],
+      ["`StudioSettings`", "`settings` container"],
+      ["`Referrer`", "`referrers` container"],
+      ["`ReferralShare`", "`referrers`"],
+      ["`Payout`", "`referrers`"],
+      ["`HolidayDate`", "`holidays` container"],
+      ["`Booking`", "`bookings` container"],
+    ];
+    for (const [entity, container] of expected) {
+      expect(missingStatements(row(domain, entity), [container])).toEqual([]);
+    }
+    expect(domain).not.toContain("`catalog`");
+  });
+
+  it("F-33 AC-015 architecture.md §4 Database lists the seven containers", () => {
+    expect(
+      missingStatements(
+        row(section(architecture, "4. External services"), "**Database**"),
+        [
+          "seven containers",
+          "`content`",
+          "`portfolio`",
+          "`services`",
+          "`bookings`",
+          "`referrers`",
+          "`settings`",
+          "`holidays`",
+        ],
+      ),
+    ).toEqual([]);
+  });
+
+  it("F-33 AC-015 architecture.md §6 has decision 40 for F-33 D1–D7 replacing F-07 D7", () => {
+    const entry = decision(section(architecture, "6. Decisions"), 40);
+    expect(
+      missingStatements(entry, [
+        "D1:",
+        "D2:",
+        "D3:",
+        "D4:",
+        "D5:",
+        "D6:",
+        "D7:",
+        "F-33",
+        "replaces decision 30 D7",
       ]),
     ).toEqual([]);
   });
