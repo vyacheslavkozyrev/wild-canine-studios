@@ -141,7 +141,7 @@ describe("F-08 AC-019 the one list of sections", () => {
   it.each([
     ["/admin", "dashboard"],
     ["/admin/", "dashboard"],
-    ["/admin/requests", "requests"],
+    ["/admin/bookings", "requests"],
     ["/admin/content", "content"],
     ["/admin/content/policies/privacy", "content"],
     ["/admin/contents", null],

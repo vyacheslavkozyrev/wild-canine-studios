@@ -114,3 +114,17 @@ const CHICAGO_DAY = new Intl.DateTimeFormat("en-CA", {
 export function formatAdminInstantDay(instant: string): string {
   return formatAdminDay(CHICAGO_DAY.format(new Date(instant)));
 }
+
+const CHICAGO_TIME = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "America/Chicago",
+});
+
+/** An instant at the studio as the booking lists show it (`Dec 10, 4:12 PM`,
+ * Chicago time). */
+export function formatAdminDateTime(instant: string): string {
+  return CHICAGO_TIME.format(new Date(instant));
+}

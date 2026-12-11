@@ -702,6 +702,93 @@
         "lastActive": "At least one service must stay active."
       }
     },
+    "Bookings": {
+      "lead": "Booking requests, newest first. Approving and declining come with the deposit feature.",
+      "empty": "No booking requests yet.",
+      "emptyHint": "Requests appear here as clients send them.",
+      "unavailable": "Couldn't load the booking requests. Please try again.",
+      "unavailableOne": "Couldn't load this request. Please try again.",
+      "count": "Showing {count} of {count} requests.",
+      "open": "Open",
+      "openLabel": "Open the request of {name}",
+      "back": "← Requests",
+      "breadcrumb": "Breadcrumb",
+      "columns": {
+        "client": "Client",
+        "service": "Service",
+        "received": "Received",
+        "status": "Status",
+        "release": "Release"
+      },
+      "summary": "{signed} of {required} signed",
+      "status": {
+        "requested": "Requested",
+        "awaiting_deposit": "Awaiting deposit",
+        "declined": "Declined",
+        "confirmed": "Confirmed",
+        "cancelled_by_client": "Cancelled by client",
+        "cancelled_by_studio": "Cancelled by studio",
+        "in_editing": "In editing",
+        "gallery_open": "Gallery open",
+        "delivered": "Delivered",
+        "closed": "Closed",
+        "expired": "Expired"
+      },
+      "detail": {
+        "title": "{client} · {service}",
+        "preferredTimes": "Preferred times",
+        "location": "Location",
+        "contact": "Contact",
+        "pets": "Pets",
+        "children": "Children",
+        "concerns": "Concerns",
+        "notes": "Notes",
+        "photoRelease": "Photo release",
+        "textsSigned": "Texts signed: photo release {release} · session rules {rules}. {summary}.",
+        "textsNone": "Nothing is signed yet. {summary}.",
+        "petAge": "{name} ({breed}, {age})",
+        "contactLine": "{email} · {phone}"
+      },
+      "bands": {
+        "morning": "morning",
+        "midday": "midday",
+        "afternoon": "afternoon",
+        "golden_hour": "golden hour"
+      },
+      "signer": {
+        "role": {
+          "client": "Client",
+          "parent_or_guardian": "Parent or guardian",
+          "other_adult": "Other adult"
+        },
+        "roleChild": "Parent or guardian (child: {children})",
+        "line": "{role} · {email}",
+        "signed": "Signed {date}",
+        "missing": "Missing",
+        "choiceInForce": "Choice in force",
+        "versions": "Release {release} · rules {rules}",
+        "copySent": "Copy sent {date}",
+        "copyPending": "Copy pending",
+        "openCopy": "Open copy (PDF)",
+        "pdfNotMade": "PDF not made yet"
+      },
+      "choice": {
+        "private": "Private",
+        "pet_only": "Pet only",
+        "portfolio_only": "Portfolio only",
+        "full_promotion": "Full promotion"
+      },
+      "partner": {
+        "shared": "partner: {name}",
+        "withdrawn": "partner sharing withdrawn"
+      },
+      "changes": {
+        "title": "Changes received in writing",
+        "none": "No changes recorded.",
+        "line": "{name}: {from} → {to}, received {received} (future use only)",
+        "recorded": "Recorded {date}"
+      }
+    },
     "Markdown": {
       "write": "Write",
       "preview": "Preview",
