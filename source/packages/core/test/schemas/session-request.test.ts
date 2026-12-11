@@ -17,6 +17,16 @@ const base = {
   preferredChoices: choices,
   language: "es",
   adultConfirmed: true,
+  rulesAccepted: true,
+  rulesTextVersion: "1",
+  release: {
+    choice: "pet_only",
+    partnerSharing: { share: false },
+    releaseTextVersion: "1",
+  },
+  signature: { fullName: "Ann Lee", consent: true },
+  childrenFirstNames: [],
+  otherAdults: [],
 };
 const slot = { holidayDateId: "h1", startTime: "09:20" };
 const noChoices = { ...base, preferredChoices: undefined };

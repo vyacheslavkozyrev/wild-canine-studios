@@ -1,8 +1,10 @@
 import { z } from "zod";
+import { PARTNER_NAME_MAX, RELEASE_CHOICES } from "../release";
 import { validatePreferredChoices } from "../preferred-choices";
 import { normalizeReferralCode, validateReferralCode } from "../referral";
 import type { Result } from "../result";
 import { parseWith } from "../validate";
+import { signatureSchema, TEXT_VERSION_MAX } from "./signature";
 
 /** Field limits of the F-14 session request (F-14 D4). */
 export const SESSION_REQUEST_LIMITS = {
@@ -18,6 +20,9 @@ export const SESSION_REQUEST_LIMITS = {
   petBreed: 60,
   petAge: 40,
   longText: 1000,
+  childrenFirstNames: 5,
+  childFirstName: 60,
+  otherAdults: 5,
 } as const;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -79,6 +84,56 @@ const referralCode = z
     return normalizeReferralCode(code);
   });
 
+const textVersion = z
+  .string("required")
+  .trim()
+  .min(1, "required")
+  .max(TEXT_VERSION_MAX, "too_long");
+
+// The release section (F-15): never defaulted, never trusted from the client.
+const partnerSharing = z.discriminatedUnion("share", [
+  z.strictObject(
+    {
+      share: z.literal(true),
+      partnerName: z
+        .string("partner_name_required")
+        .trim()
+        .min(1, "partner_name_required")
+        .max(PARTNER_NAME_MAX, "invalid_text"),
+    },
+    { error: unknownField },
+  ),
+  z.strictObject(
+    {
+      share: z.literal(false),
+      partnerName: z.never("partner_name_not_allowed").optional(),
+    },
+    { error: unknownField },
+  ),
+]);
+
+const release = z.strictObject(
+  {
+    choice: z.enum(RELEASE_CHOICES, "release_choice_required"),
+    partnerSharing,
+    releaseTextVersion: textVersion,
+  },
+  { error: unknownField },
+);
+
+const signature = z.strictObject(
+  {
+    fullName: signatureSchema.shape.fullName,
+    consent: signatureSchema.shape.consent,
+  },
+  { error: unknownField },
+);
+
+const otherAdult = z.strictObject(
+  { name: text(SESSION_REQUEST_LIMITS.name), email },
+  { error: unknownField },
+);
+
 function unknownField(issue: { code: string }): string | undefined {
   return issue.code === "unrecognized_keys" ? "unknown_field" : undefined;
 }
@@ -135,6 +190,16 @@ export function sessionRequestSchema(now: Date) {
           .optional(),
         language: z.enum(["en", "es"], "invalid_language"),
         adultConfirmed: z.literal(true, "age_not_confirmed"),
+        rulesAccepted: z.literal(true, "rules_not_accepted"),
+        rulesTextVersion: textVersion,
+        release,
+        signature,
+        childrenFirstNames: z
+          .array(text(SESSION_REQUEST_LIMITS.childFirstName), "invalid_input")
+          .max(SESSION_REQUEST_LIMITS.childrenFirstNames, "invalid_count"),
+        otherAdults: z
+          .array(otherAdult, "invalid_input")
+          .max(SESSION_REQUEST_LIMITS.otherAdults, "invalid_count"),
       },
       { error: unknownField },
     )
@@ -148,6 +213,18 @@ export function sessionRequestSchema(now: Date) {
           path: ["preferredChoices"],
         });
       }
+      const seen = new Set([request.client.email.toLowerCase()]);
+      request.otherAdults.forEach((adult, index) => {
+        const key = adult.email.toLowerCase();
+        if (seen.has(key)) {
+          ctx.addIssue({
+            code: "custom",
+            message: "duplicate_email",
+            path: ["otherAdults", index, "email"],
+          });
+        }
+        seen.add(key);
+      });
     });
 }
 

@@ -48,6 +48,7 @@ export const ERROR_CODES = [
   "too_long",
   "invalid_email",
   "invalid_phone",
+  "duplicate_email",
   "invalid_language",
   "time_in_past",
   "date_choice_required",

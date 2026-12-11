@@ -113,6 +113,16 @@ const valid = (extra: object = {}) => ({
   preferredChoices: [{ date: "2026-12-20", band: "morning" }],
   language: "en",
   adultConfirmed: true,
+  rulesAccepted: true,
+  rulesTextVersion: "1",
+  release: {
+    choice: "pet_only",
+    partnerSharing: { share: false },
+    releaseTextVersion: "1",
+  },
+  signature: { fullName: "Ann Lee", consent: true },
+  childrenFirstNames: [],
+  otherAdults: [],
   ...extra,
 });
 
