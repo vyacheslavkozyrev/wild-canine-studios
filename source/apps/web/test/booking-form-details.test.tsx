@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { BookingForm } from "../components/book/booking-form";
 import type { FormData } from "../components/book/form-types";
 import { messageAt, renderInLocale } from "./intl-helpers";
+import { formTexts } from "./release-fixtures";
 
 vi.mock("next/navigation", async (original) => ({
   ...(await original<typeof import("next/navigation")>()),
@@ -29,6 +30,7 @@ const data: FormData = {
     en: "Sessions take place near Buffalo Grove.",
     es: "Las sesiones son cerca de Buffalo Grove.",
   },
+  texts: formTexts,
 };
 
 const text = (locale: string, key: string) =>

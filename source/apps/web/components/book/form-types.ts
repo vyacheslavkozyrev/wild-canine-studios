@@ -1,4 +1,9 @@
-import type { LocalizedText, ServiceAvailability, TimeBand } from "@wcs/core";
+import type {
+  LocalizedText,
+  ReleaseChoice,
+  ServiceAvailability,
+  TimeBand,
+} from "@wcs/core";
 
 // What the booking form reads of the data the page passes down (the page's
 // `BookingFormData` has these fields and more), and the one state object the
@@ -21,6 +26,19 @@ export interface FormSlot {
   readonly deliveryDate: string;
 }
 
+/** One published text in each language (F-15 AC-002, AC-007); `body` is Markdown. */
+export interface FormText {
+  readonly version: string;
+  readonly title: LocalizedText;
+  readonly body: LocalizedText;
+}
+
+/** The rules and release the section shows, and whose versions a request names. */
+export interface FormTexts {
+  readonly rules: FormText;
+  readonly release: FormText;
+}
+
 export interface FormData {
   readonly services: readonly FormService[];
   readonly holidaySlots: readonly FormSlot[];
@@ -28,6 +46,8 @@ export interface FormData {
   readonly discountPercent: number;
   /** The service-area statement, in each language. */
   readonly serviceArea: LocalizedText;
+  /** `null` when the policy texts cannot be read: the section shows an error and no send. */
+  readonly texts: FormTexts | null;
 }
 
 /** One pet's fields; `id` keeps a card's identity when another is removed. */
@@ -68,6 +88,13 @@ export interface BookingFormState {
   readonly notes: string;
   /** The "I am 18 or older" box; never preticked. */
   readonly adult: boolean;
+  /** The rules box; never preticked (F-15 AC-003). */
+  readonly rulesAccepted: boolean;
+  /** The release choice; none when the form opens (F-15 AC-005). */
+  readonly releaseChoice: ReleaseChoice | "";
+  /** The partner or shelter box; never preticked (F-15 AC-006). */
+  readonly partnerShare: boolean;
+  readonly partnerName: string;
 }
 
 export function slotKey(slot: FormSlot): string {

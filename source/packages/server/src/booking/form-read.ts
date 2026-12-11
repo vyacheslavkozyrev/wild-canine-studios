@@ -5,6 +5,7 @@ import type {
 } from "@wcs/core";
 import { createContentReader } from "../content/read";
 import type { Repositories } from "../repositories/types";
+import { releaseTexts, type ReleaseText } from "../release/texts";
 import type { RequestGuard } from "./request-guard";
 
 // The read function behind the booking form and the public referral-code check
@@ -29,6 +30,20 @@ export interface BookingFormSlot {
   readonly deliveryDate: CalendarDate;
 }
 
+/** One published text in each language, with its version (F-15 AC-002, AC-007). */
+export interface BookingFormText {
+  readonly version: string;
+  readonly title: LocalizedText;
+  /** Markdown. */
+  readonly body: LocalizedText;
+}
+
+/** The session rules and the photo release the form shows and names by version. */
+export interface BookingFormTexts {
+  readonly rules: BookingFormText;
+  readonly release: BookingFormText;
+}
+
 export interface BookingFormData {
   /** The active services, in their sort order. */
   readonly services: readonly BookingFormService[];
@@ -38,6 +53,11 @@ export interface BookingFormData {
   readonly discountPercent: number;
   /** The service-area statement, in each language. */
   readonly serviceArea: LocalizedText;
+  /**
+   * The published rules and release; `null` when they cannot be read, which
+   * the form's section shows as an error with a retry and no send (F-15 AC-002).
+   */
+  readonly texts: BookingFormTexts | null;
 }
 
 export type BookingFormResult =
@@ -46,17 +66,40 @@ export type BookingFormResult =
 
 const unavailable = { ok: false, error: { code: "unavailable" } } as const;
 
+function both(en: ReleaseText, es: ReleaseText): BookingFormText {
+  return {
+    version: en.version,
+    title: { en: en.title, es: es.title },
+    body: { en: en.body, es: es.body },
+  };
+}
+
+async function formTexts(
+  repositories: Repositories,
+): Promise<BookingFormTexts | null> {
+  const [en, es] = await Promise.all([
+    releaseTexts(repositories, "en"),
+    releaseTexts(repositories, "es"),
+  ]);
+  if (!en.ok || !es.ok) return null;
+  return {
+    rules: both(en.value.rules, es.value.rules),
+    release: both(en.value.release, es.value.release),
+  };
+}
+
 export async function bookingFormData(
   repositories: Repositories,
   now: Date,
 ): Promise<BookingFormResult> {
   const reader = createContentReader(repositories);
-  const [services, offer, free, pricing, studio] = await Promise.all([
+  const [services, offer, free, pricing, studio, texts] = await Promise.all([
     reader.activeServices(),
     reader.currentHolidayOffer(now),
     reader.freeHolidaySlots(now),
     reader.pricingSettings(),
     reader.studioSettings(),
+    formTexts(repositories),
   ]);
   if (!services.ok || !offer.ok || !free.ok || !pricing.ok || !studio.ok) {
     return unavailable;
@@ -90,6 +133,7 @@ export async function bookingFormData(
       holidaySlots,
       discountPercent: pricing.value.referralDiscountPercent,
       serviceArea: studio.value.serviceArea.statement,
+      texts,
     },
   };
 }

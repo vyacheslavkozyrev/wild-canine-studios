@@ -47,6 +47,12 @@ const active = LAUNCH_SERVICES.filter((s) => s.active).sort(
   (a, b) => a.sortOrder - b.sortOrder,
 );
 
+/** The service choices; the release choices are radios too (F-15). */
+const serviceRadios = () =>
+  screen
+    .getAllByRole("radio")
+    .filter((radio) => radio.getAttribute("name") === "service");
+
 describe("F-14 the booking page", () => {
   it.each(locales)(
     "F-14 AC-001 %s: the heading, intro and page title come from the message files",
@@ -73,7 +79,7 @@ describe("F-14 the booking page", () => {
     "F-14 AC-002 %s: the services are listed with name and price in the page language and the sort order",
     async (locale) => {
       await renderBook(locale);
-      const radios = screen.getAllByRole("radio");
+      const radios = serviceRadios();
       expect(radios.map((r) => r.getAttribute("value"))).toEqual(
         active.map((s) => s.id),
       );
@@ -92,9 +98,10 @@ describe("F-14 the booking page", () => {
       services: [first, { ...second, active: false }, third],
     });
     await renderBook("en");
-    expect(
-      screen.getAllByRole("radio").map((r) => r.getAttribute("value")),
-    ).toEqual([first.id, third.id]);
+    expect(serviceRadios().map((r) => r.getAttribute("value"))).toEqual([
+      first.id,
+      third.id,
+    ]);
   });
 
   it("F-14 AC-003 ?service=<id> preselects that active service", async () => {

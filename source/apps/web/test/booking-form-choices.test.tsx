@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { BookingForm } from "../components/book/booking-form";
 import type { FormData, FormSlot } from "../components/book/form-types";
 import { messageAt, renderInLocale } from "./intl-helpers";
+import { formTexts } from "./release-fixtures";
 
 vi.mock("next/navigation", async (original) => ({
   ...(await original<typeof import("next/navigation")>()),
@@ -54,6 +55,7 @@ const data = (holidaySlots: readonly FormSlot[]): FormData => ({
   holidaySlots,
   discountPercent: 10,
   serviceArea: { en: "Area", es: "Zona" },
+  texts: formTexts,
 });
 
 function text(locale: string, key: string): string {

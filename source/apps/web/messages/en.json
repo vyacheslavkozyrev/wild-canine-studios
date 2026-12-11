@@ -300,6 +300,44 @@
           "any": "Confirm that you are 18 or older."
         }
       }
+    },
+    "release": {
+      "heading": "Rules and photo release",
+      "intro": "Please read, choose and sign. Nothing is chosen for you.",
+      "rulesTitle": "Session rules and safety",
+      "rulesSummary": "You stay with your pet and keep control of them. Tell us about aggression or illness. Keep dogs leashed where required. A session may stop for safety.",
+      "readRules": "Read the full session rules",
+      "policyLinks": "<booking>Booking policies</booking> · <liability>Liability</liability>",
+      "rulesAccept": "I have read and accept the session rules",
+      "choiceLegend": "How may Wild Canine Studios use photos from this session?",
+      "choices": {
+        "private": {
+          "title": "Private",
+          "description": "Do not publish any photo."
+        },
+        "pet_only": {
+          "title": "Pet only",
+          "description": "Photos of my pet, no person and no family names."
+        },
+        "portfolio_only": {
+          "title": "Portfolio only",
+          "description": "Selected photos on the Wild Canine Studios website."
+        },
+        "full_promotion": {
+          "title": "Full promotion",
+          "description": "Website, social media, ads and print."
+        }
+      },
+      "readRelease": "Read the full photo release",
+      "partnerLabel": "Also share selected photos with a partner or shelter (optional)",
+      "partnerNameLabel": "Partner or shelter name",
+      "version": "Version {version}",
+      "close": "Close",
+      "dialogNote": "The text scrolls inside this box; Escape or Close returns to the form.",
+      "unavailable": "We could not load the session rules and the photo release. Check your connection and try again. You cannot send the request without them.",
+      "retry": "Try again",
+      "sendDisabledNoTexts": "Disabled: the rules and release did not load.",
+      "versionTag": "(version {version})"
     }
   },
   "NotFound": {

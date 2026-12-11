@@ -4,7 +4,12 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import type { FieldErrors } from "./field-error";
-import type { BookingFormState, FormService, FormSlot } from "./form-types";
+import type {
+  BookingFormState,
+  FormService,
+  FormSlot,
+  FormTexts,
+} from "./form-types";
 import { slotKey } from "./form-types";
 
 // Sending the booking request (F-14 AC-017, AC-024, AC-027, AC-029, AC-031,
@@ -157,6 +162,7 @@ export function buildRequestBody(
   service: FormService | undefined,
   slots: readonly FormSlot[],
   honeypot: string,
+  texts: FormTexts | null,
 ): Record<string, unknown> {
   const slot =
     service?.kind === "holiday"
@@ -184,6 +190,20 @@ export function buildRequestBody(
     notes: state.notes,
     referralCode: state.referralCode,
     adultConfirmed: state.adult,
+    // The versions the client was shown (F-15 AC-004); a choice not made is
+    // left out, and the route refuses the request with its field's code.
+    rulesAccepted: state.rulesAccepted,
+    ...(texts !== null && { rulesTextVersion: texts.rules.version }),
+    ...(texts !== null &&
+      state.releaseChoice !== "" && {
+        release: {
+          choice: state.releaseChoice,
+          partnerSharing: state.partnerShare
+            ? { share: true, partnerName: state.partnerName }
+            : { share: false },
+          releaseTextVersion: texts.release.version,
+        },
+      }),
     language,
     [HONEYPOT_FIELD]: honeypot,
   };
@@ -194,6 +214,7 @@ export function useSendRequest({
   language,
   service,
   slots,
+  texts,
   form,
   onSlotTaken,
 }: {
@@ -201,6 +222,7 @@ export function useSendRequest({
   language: string;
   service: FormService | undefined;
   slots: readonly FormSlot[];
+  texts: FormTexts | null;
   form: RefObject<HTMLFormElement | null>;
   /** The chosen slot is gone: the form clears its choice. */
   onSlotTaken: () => void;
@@ -252,6 +274,7 @@ export function useSendRequest({
             service,
             slots,
             honeypot?.value ?? "",
+            texts,
           ),
         ),
       }).catch(() => null);

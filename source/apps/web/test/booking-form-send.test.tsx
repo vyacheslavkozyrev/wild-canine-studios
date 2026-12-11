@@ -9,6 +9,7 @@ import {
   HONEYPOT_FIELD,
 } from "../components/book/use-send-request";
 import { messageAt, renderInLocale } from "./intl-helpers";
+import { formTexts } from "./release-fixtures";
 
 const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }));
 
@@ -49,6 +50,7 @@ const data: FormData = {
   ],
   discountPercent: 10,
   serviceArea: { en: "Near Buffalo Grove.", es: "Cerca de Buffalo Grove." },
+  texts: formTexts,
 };
 
 const text = (
@@ -138,6 +140,8 @@ describe("F-14 booking form, sending", () => {
       notes: "",
       referralCode: "",
       adultConfirmed: true,
+      rulesAccepted: false,
+      rulesTextVersion: "v0.1",
       language: "en",
       website: "",
     });
@@ -160,6 +164,10 @@ describe("F-14 booking form, sending", () => {
       referralStatus: "idle" as const,
       notes: "",
       adult: true,
+      rulesAccepted: true,
+      releaseChoice: "" as const,
+      partnerShare: false,
+      partnerName: "",
     };
     const body = buildRequestBody(
       state,
@@ -167,6 +175,7 @@ describe("F-14 booking form, sending", () => {
       data.services[0],
       data.holidaySlots,
       "",
+      formTexts,
     );
     expect(body.holidaySlot).toEqual({
       holidayDateId: "hd-1",

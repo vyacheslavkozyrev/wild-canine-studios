@@ -300,6 +300,44 @@
           "any": "Confirme que tiene 18 años o más."
         }
       }
+    },
+    "release": {
+      "heading": "Reglas y autorización de fotos",
+      "intro": "Lea, elija y firme. No elegimos nada por usted.",
+      "rulesTitle": "Reglas de la sesión y seguridad",
+      "rulesSummary": "Usted se queda con su mascota y la mantiene bajo control. Avísenos si hay agresividad o enfermedad. Use la correa donde se exija. Una sesión puede detenerse por seguridad.",
+      "readRules": "Leer las reglas completas de la sesión",
+      "policyLinks": "<booking>Políticas de reserva</booking> · <liability>Responsabilidad</liability>",
+      "rulesAccept": "He leído y acepto las reglas de la sesión",
+      "choiceLegend": "¿Cómo puede Wild Canine Studios usar las fotos de esta sesión?",
+      "choices": {
+        "private": {
+          "title": "Privado",
+          "description": "No publicar ninguna foto."
+        },
+        "pet_only": {
+          "title": "Solo la mascota",
+          "description": "Fotos de mi mascota, sin personas ni apellidos."
+        },
+        "portfolio_only": {
+          "title": "Solo portafolio",
+          "description": "Fotos seleccionadas en el sitio web de Wild Canine Studios."
+        },
+        "full_promotion": {
+          "title": "Promoción completa",
+          "description": "Sitio web, redes sociales, anuncios e impresos."
+        }
+      },
+      "readRelease": "Leer la autorización de fotos completa",
+      "partnerLabel": "Compartir también fotos seleccionadas con un socio o refugio (opcional)",
+      "partnerNameLabel": "Nombre del socio o refugio",
+      "version": "Versión {version}",
+      "close": "Cerrar",
+      "dialogNote": "El texto se desplaza dentro de este cuadro; Escape o Cerrar vuelve al formulario.",
+      "unavailable": "No pudimos cargar las reglas de la sesión ni la autorización de fotos. Revise su conexión e inténtelo de nuevo. No puede enviar la solicitud sin ellas.",
+      "retry": "Intentar de nuevo",
+      "sendDisabledNoTexts": "Desactivado: las reglas y la autorización no se cargaron.",
+      "versionTag": "(versión {version})"
     }
   },
   "NotFound": {

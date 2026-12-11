@@ -1,0 +1,213 @@
+/* The rules and photo release section of the booking form (F-15 screens 01,
+   02, 06 and 08). The fields reuse the form's own classes. */
+
+.section {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.intro,
+.text {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.intro {
+  color: var(--bark-soft);
+}
+
+.block {
+  display: grid;
+  gap: var(--space);
+  padding: calc(var(--space) * 2);
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+}
+
+.blockTitle {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.link,
+.textLink {
+  color: var(--forest);
+  text-decoration: underline;
+}
+
+.textLink {
+  justify-self: start;
+  /* 44 px touch target below 1024 px. */
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.link:focus-visible,
+.textLink:focus-visible,
+.retry:focus-visible,
+.close:focus-visible,
+.dialogText:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.choices {
+  display: grid;
+  gap: var(--space);
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--space) * 1.5);
+  /* 44 px touch target below 1024 px. */
+  min-height: 44px;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--rust);
+  background: var(--sand);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.choiceText {
+  display: grid;
+}
+
+.choiceTitle {
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+.choiceDescription {
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+.unavailable {
+  display: grid;
+  justify-items: start;
+  gap: var(--space);
+  padding: calc(var(--space) * 2);
+  border: 1.5px solid var(--error);
+  border-radius: var(--radius-sm);
+  background: var(--error-tint);
+}
+
+.unavailableText {
+  margin: 0;
+  color: var(--error);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.retry,
+.close {
+  min-height: 44px;
+  padding: 0 calc(var(--space) * 3);
+  border: 1.5px solid var(--bark);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.retry:hover,
+.close:hover {
+  background: var(--sand);
+}
+
+/* The full-text dialog (screen 06): the bark overlay at 60 %, the whole screen
+   on a phone and a panel on desktop. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bark) 60%, transparent);
+}
+
+.dialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: calc(var(--space) * 1.5);
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(var(--space) * 2);
+  background: var(--paper);
+  color: var(--bark);
+}
+
+.dialogHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2);
+}
+
+.dialogTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.dialogVersion {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}
+
+.dialogText {
+  overflow-y: auto;
+  padding: calc(var(--space) * 2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.dialogNote {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}
+
+@media (min-width: 1024px) {
+  .overlay {
+    align-items: center;
+  }
+
+  .dialog {
+    width: 800px;
+    height: min(720px, calc(100vh - 80px));
+    padding: calc(var(--space) * 3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+}

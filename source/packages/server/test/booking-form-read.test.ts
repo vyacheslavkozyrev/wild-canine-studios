@@ -141,6 +141,46 @@ describe("F-14 booking form read", () => {
     );
   });
 
+  it("F-15 AC-002 AC-007 returns the published rules and release in both languages with their versions", async () => {
+    const r = await setup();
+    for (const policyId of ["rules", "release"] as const) {
+      await r.policyVersions.createDraft(
+        {
+          policyId,
+          version: "v0.1",
+          legalReview: "pending",
+          title: { en: `${policyId} title`, es: `${policyId} título` },
+          body: { en: `${policyId} text`, es: `${policyId} texto` },
+        },
+        at,
+      );
+      await r.policyVersions.publish(policyId, "v0.1", "pending", at);
+    }
+    const result = await bookingFormData(r, now);
+    if (!result.ok) throw new Error("expected data");
+    expect(result.value.texts).toEqual({
+      rules: {
+        version: "v0.1",
+        title: { en: "rules title", es: "rules título" },
+        body: { en: "rules text", es: "rules texto" },
+      },
+      release: {
+        version: "v0.1",
+        title: { en: "release title", es: "release título" },
+        body: { en: "release text", es: "release texto" },
+      },
+    });
+  });
+
+  it("F-15 AC-002 gives no texts, and still the form, when the policy versions cannot be read", async () => {
+    const r = await setup();
+    const result = await bookingFormData(
+      { ...r, policyVersions: { ...r.policyVersions, list: down } },
+      now,
+    );
+    expect(result).toMatchObject({ ok: true, value: { texts: null } });
+  });
+
   it("F-14 AC-032 reports unreadable data as unavailable, never throwing", async () => {
     const r = await setup();
     const broken: Repositories[] = [

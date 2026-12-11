@@ -12,6 +12,7 @@ import { errorProps, FieldError } from "./field-error";
 import type { BookingFormState, FormData } from "./form-types";
 import { Pets } from "./pets";
 import { Receipt } from "./receipt";
+import { ReleaseSection } from "./release-section";
 import { ReferralField } from "./referral-field";
 import { HONEYPOT_FIELD, useSendRequest } from "./use-send-request";
 
@@ -57,11 +58,16 @@ export function BookingForm({
     referralStatus: "idle",
     notes: "",
     adult: false,
+    rulesAccepted: false,
+    releaseChoice: "",
+    partnerShare: false,
+    partnerName: "",
   });
   const change = (patch: Partial<BookingFormState>) =>
     setState((current) => ({ ...current, ...patch }));
   const service = data.services.find((s) => s.id === state.serviceId);
   const noSlots = service?.kind === "holiday" && data.holidaySlots.length === 0;
+  const noTexts = data.texts === null;
 
   const form = useRef<HTMLFormElement>(null);
   const { status, errors, send } = useSendRequest({
@@ -69,6 +75,7 @@ export function BookingForm({
     language,
     service,
     slots: data.holidaySlots,
+    texts: data.texts,
     form,
     onSlotTaken: () => change({ slotKey: "" }),
   });
@@ -190,6 +197,13 @@ export function BookingForm({
             />
             <FieldError errors={errors} name="notes" />
           </label>
+          <ReleaseSection
+            texts={data.texts}
+            language={language}
+            state={state}
+            errors={errors}
+            onChange={change}
+          />
           <label className={styles.consent}>
             <input
               type="checkbox"
@@ -249,14 +263,25 @@ export function BookingForm({
             <button
               type="submit"
               className={styles.send}
-              disabled={noSlots || sending}
-              aria-describedby={noSlots ? "send-reason" : undefined}
+              disabled={noSlots || noTexts || sending}
+              aria-describedby={
+                noSlots
+                  ? "send-reason"
+                  : noTexts
+                    ? "send-reason-texts"
+                    : undefined
+              }
             >
               {sending ? t("sending") : t("send")}
             </button>
             {sending ? (
               <p role="status" className={styles.reason}>
                 {t("sendingStatus")}
+              </p>
+            ) : null}
+            {noTexts ? (
+              <p id="send-reason-texts" className={styles.reason}>
+                {t("release.sendDisabledNoTexts")}
               </p>
             ) : null}
             {noSlots ? (
