@@ -80,6 +80,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
     releases: {
       get: answer,
       put: answer,
+      delete: answer,
       listByBooking: answer,
       markCopySent: answer,
     },

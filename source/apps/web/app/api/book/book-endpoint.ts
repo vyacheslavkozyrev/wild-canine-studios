@@ -2,6 +2,7 @@ import {
   createContentReader,
   createEmailService,
   createEmailTemplateReader,
+  createReleaseCopyQueue,
   createRequestGuard,
   sendRequestEmails,
   type RequestGuard,
@@ -125,6 +126,7 @@ export function sessionContext(address: string) {
   return {
     repositories,
     guard: requestGuard(),
+    queue: createReleaseCopyQueue(process.env),
     address,
     now: new Date(),
     onStored: async (booking: Parameters<typeof sendRequestEmails>[0]) => {

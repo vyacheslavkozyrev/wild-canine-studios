@@ -114,11 +114,11 @@ const valid = (extra: object = {}) => ({
   language: "en",
   adultConfirmed: true,
   rulesAccepted: true,
-  rulesTextVersion: "1",
+  rulesTextVersion: "v0.1",
   release: {
     choice: "pet_only",
     partnerSharing: { share: false },
-    releaseTextVersion: "1",
+    releaseTextVersion: "v0.1",
   },
   signature: { fullName: "Ann Lee", consent: true },
   childrenFirstNames: [],

@@ -14,7 +14,10 @@ import {
 import type { Revalidate } from "../content/change";
 import { HOLIDAY_TAG } from "../content/tags";
 import type { Repositories } from "../repositories/types";
+import type { ReleaseCopyQueue } from "../release/queue";
+import { assertCurrentTexts } from "../release/texts";
 import type { RequestGuard } from "./request-guard";
+import { storeReleaseRecords, type AdultSigningLink } from "./request-release";
 
 // The change function of a session request (F-14 AC-020, AC-022, AC-023,
 // AC-027, AC-029, AC-034). Nothing here logs: a request carries client data.
@@ -32,7 +35,9 @@ export type RequestSessionError =
   | { readonly code: "rate_limited" }
   | { readonly code: "unavailable" }
   /** The chosen holiday slot is no longer free (F-14 AC-009, AC-031). */
-  | { readonly code: "slot_taken" };
+  | { readonly code: "slot_taken" }
+  /** The rules or release text shown is no longer the published one (F-15 AC-004). */
+  | { readonly code: "text_changed" };
 
 export type RequestSessionResult =
   | { readonly ok: true; readonly value: SessionReceipt }
@@ -41,6 +46,8 @@ export type RequestSessionResult =
 export interface RequestSessionContext {
   readonly repositories: Repositories;
   readonly guard: RequestGuard<SessionReceipt>;
+  /** Receives the id of each stored release for its signed copy (F-15 AC-024). */
+  readonly queue: ReleaseCopyQueue;
   /** The visitor's address, used only for the rate limit. */
   readonly address: string;
   readonly now: Date;
@@ -48,10 +55,14 @@ export interface RequestSessionContext {
   /** Refreshes the holiday pages after a slot is held or freed (AC-032). */
   readonly revalidate?: Revalidate;
   /**
-   * Called once after the booking is stored (F-14 AC-025, AC-026). A throw or
-   * rejection is swallowed and never changes the result.
+   * Called once after the booking, its release and its signature requests are
+   * stored (F-14 AC-025, AC-026); `adults` carries the signing links to send.
+   * A throw or rejection is swallowed and never changes the result.
    */
-  readonly onStored?: (booking: BookingDocument) => void | Promise<void>;
+  readonly onStored?: (
+    booking: BookingDocument,
+    adults: readonly AdultSigningLink[],
+  ) => void | Promise<void>;
 }
 
 const unavailable: RequestSessionResult = {
@@ -93,6 +104,12 @@ export async function requestSession(
   if (duplicate) return { ok: true, value: duplicate };
 
   try {
+    const current = await assertCurrentTexts(repositories, {
+      rules: request.value.rulesTextVersion,
+      release: request.value.release.releaseTextVersion,
+    });
+    if (!current.ok) return current;
+
     const service = await repositories.services.get(request.value.serviceId);
     const settings = await repositories.pricingSettings.get();
     const referrers = await repositories.referrers.list();
@@ -129,20 +146,47 @@ export async function requestSession(
     } catch {
       stored = undefined;
     }
-    if (!stored?.ok) {
-      if (hold) await freeHeldSlot(hold, context);
+    const records = stored?.ok
+      ? await storeReleaseRecords(
+          request.value,
+          built.value,
+          repositories,
+          context.queue,
+          now,
+          newId,
+        )
+      : undefined;
+    if (!stored?.ok || !records?.ok) {
+      // A booking that cannot be removed keeps its slot: freeing it would let
+      // a second request take the slot of a record that is still stored.
+      const removed = stored?.ok
+        ? await removeBooking(repositories, built.value.id)
+        : true;
+      if (hold && removed) await freeHeldSlot(hold, context);
       return unavailable;
     }
     const receipt = { bookingId: built.value.id };
     guard.rememberReceipt(built.value.fingerprint, receipt);
     try {
-      await context.onStored?.(built.value);
+      await context.onStored?.(built.value, records.adults);
     } catch {
       // The request is stored; a failed follow-up never reaches the visitor.
     }
     return { ok: true, value: receipt };
   } catch {
     return unavailable;
+  }
+}
+
+/** Deletes a rolled-back booking; `false` when it may still be stored. */
+async function removeBooking(
+  repositories: Repositories,
+  id: string,
+): Promise<boolean> {
+  try {
+    return (await repositories.bookings.delete(id)).ok;
+  } catch {
+    return false;
   }
 }
 

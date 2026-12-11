@@ -8,10 +8,12 @@ import {
 } from "@wcs/core";
 import {
   createMemoryRepositories,
+  createInMemoryReleaseCopyQueue,
   createRequestGuard,
   requestSession,
   type SessionReceipt,
 } from "../src/index";
+import { publishReleaseTexts } from "./release-setup";
 
 const [holiday, , standard] = LAUNCH_SERVICES as [Service, Service, Service];
 const now = new Date("2026-12-03T18:00:00Z");
@@ -52,11 +54,14 @@ async function setup(date: HolidayDateDocument = dateDocument()) {
     updatedAt: at,
   });
   await repositories.holidayDates.put(date);
+  await publishReleaseTexts(repositories);
+  const queue = createInMemoryReleaseCopyQueue();
   const revalidate = vi.fn();
   let n = 0;
   const context = (guard = createRequestGuard<SessionReceipt>(() => now)) => ({
     repositories,
     guard,
+    queue,
     address: "203.0.113.9",
     now,
     revalidate,
@@ -78,11 +83,11 @@ const slotRequest = (
   language: "en",
   adultConfirmed: true,
   rulesAccepted: true,
-  rulesTextVersion: "1",
+  rulesTextVersion: "v0.1",
   release: {
     choice: "pet_only",
     partnerSharing: { share: false },
-    releaseTextVersion: "1",
+    releaseTextVersion: "v0.1",
   },
   signature: { fullName: "Ann Lee", consent: true },
   childrenFirstNames: [],
@@ -213,6 +218,51 @@ describe("requestSession, Holiday mini", () => {
     });
     expect(result).toEqual({ ok: false, error: { code: "unavailable" } });
     expect((await statuses(repositories))?.[0]).toBe("free");
+  });
+
+  it("F-15 AC-039 frees the slot and removes the booking when the release write fails", async () => {
+    const { repositories, context } = await setup();
+    const throwing = {
+      ...repositories,
+      releases: {
+        ...repositories.releases,
+        put: async () => {
+          throw new Error("down");
+        },
+      },
+    };
+    const result = await requestSession(slotRequest(), {
+      ...context(),
+      repositories: throwing,
+    });
+    expect(result).toEqual({ ok: false, error: { code: "unavailable" } });
+    expect((await statuses(repositories))?.[0]).toBe("free");
+    expect(await repositories.bookings.list()).toEqual({ ok: true, value: [] });
+  });
+
+  it("F-15 AC-039 keeps the slot held when the booking cannot be removed", async () => {
+    const { repositories, context } = await setup();
+    const throwing = {
+      ...repositories,
+      releases: {
+        ...repositories.releases,
+        put: async () => {
+          throw new Error("down");
+        },
+      },
+      bookings: {
+        ...repositories.bookings,
+        delete: async () => {
+          throw new Error("down");
+        },
+      },
+    };
+    const result = await requestSession(slotRequest(), {
+      ...context(),
+      repositories: throwing,
+    });
+    expect(result).toEqual({ ok: false, error: { code: "unavailable" } });
+    expect((await statuses(repositories))?.[0]).toBe("held");
   });
 
   it.each([

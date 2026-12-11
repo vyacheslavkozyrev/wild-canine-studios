@@ -181,6 +181,7 @@ export function createMemoryReleaseRepository(): ReleaseRepository {
   return {
     get: collection.get,
     put: collection.put,
+    delete: collection.delete,
     listByBooking: async (bookingId) => {
       const listed = await collection.list();
       return listed.ok

@@ -39,6 +39,27 @@ export const releaseContract = (make: Make<ReleaseRepository>) => {
       }
     });
 
+    it("F-15 AC-039 deletes a release, and a missing one is not an error", async () => {
+      const repository = await make();
+      await putAll(repository);
+      const [target, other] = samples.releases;
+      if (!target || !other) throw new Error("no sample documents");
+      for (let i = 0; i < 2; i++) {
+        expect(await repository.delete(target.id)).toEqual({
+          ok: true,
+          value: null,
+        });
+      }
+      expect(await repository.get(target.id)).toEqual({
+        ok: true,
+        value: null,
+      });
+      expect(await repository.get(other.id)).toEqual({
+        ok: true,
+        value: other,
+      });
+    });
+
     it("F-15 AC-011 lists the releases of a booking, oldest signed first, and none for another", async () => {
       const repository = await make();
       await putAll(repository);

@@ -190,6 +190,8 @@ export interface ReleaseRepository {
   get(id: string): Promise<Found<ReleaseDocument>>;
   /** Creates or replaces the release with the same id. */
   put(document: ReleaseDocument): Promise<RepositoryResult<ReleaseDocument>>;
+  /** Deletes the release (a rolled-back request); one not stored is no error. */
+  delete(id: string): Promise<RepositoryResult<null>>;
   /** The releases of a booking, oldest signed first, then by id. */
   listByBooking(
     bookingId: string,

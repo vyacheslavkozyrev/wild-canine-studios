@@ -10,10 +10,12 @@ import {
 import {
   HONEYPOT_FIELD,
   createMemoryRepositories,
+  createInMemoryReleaseCopyQueue,
   createRequestGuard,
   requestSession,
   type SessionReceipt,
 } from "../src/index";
+import { publishReleaseTexts } from "./release-setup";
 
 const [holiday, , standard] = LAUNCH_SERVICES as [Service, Service, Service];
 const now = new Date("2026-12-03T18:00:00Z");
@@ -47,11 +49,14 @@ async function setup(options: { services?: Service[] } = {}) {
     updatedAt: at,
   });
   await repositories.referrers.put(referrer());
+  await publishReleaseTexts(repositories);
+  const queue = createInMemoryReleaseCopyQueue();
   const guard = createRequestGuard<SessionReceipt>(() => now);
   let n = 0;
   const context = (address = "203.0.113.9") => ({
     repositories,
     guard,
+    queue,
     address,
     now,
     newId: () => `id-${++n}`,
@@ -69,11 +74,11 @@ const valid = (extra: object = {}) => ({
   language: "en",
   adultConfirmed: true,
   rulesAccepted: true,
-  rulesTextVersion: "1",
+  rulesTextVersion: "v0.1",
   release: {
     choice: "pet_only",
     partnerSharing: { share: false },
-    releaseTextVersion: "1",
+    releaseTextVersion: "v0.1",
   },
   signature: { fullName: "Ann Lee", consent: true },
   childrenFirstNames: [],
@@ -300,6 +305,7 @@ describe("requestSession", () => {
       expect(onStored).toHaveBeenCalledTimes(1);
       expect(onStored).toHaveBeenCalledWith(
         stored.ok ? stored.value : undefined,
+        [],
       );
     });
 

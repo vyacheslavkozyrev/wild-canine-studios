@@ -365,6 +365,7 @@ export const createCosmosReleaseRepository = (
   return {
     get: documents.get,
     put: documents.put,
+    delete: documents.delete,
     async listByBooking(bookingId) {
       const listed = await documents.query({
         query:
