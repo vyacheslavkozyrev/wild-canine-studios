@@ -14,10 +14,14 @@ import {
   validatePricingSettingsDocument,
   validateReferralShareDocument,
   validateReferrerDocument,
+  validateReleaseDocument,
+  validateSignatureRequestDocument,
   validateServiceDocument,
   validateStudioSettingsDocument,
   type BookingDocument,
+  type ReleaseDocument,
   type Result,
+  type SignatureRequestDocument,
 } from "@wcs/core";
 import type {
   AppendOnlyRepository,
@@ -34,8 +38,10 @@ import type {
   PricingSettingsRepository,
   ReferralShareRepository,
   ReferrerRepository,
+  ReleaseRepository,
   RepositoryResult,
   ServiceRepository,
+  SignatureRequestRepository,
   SingletonRepository,
   StudioSettingsRepository,
 } from "../types";
@@ -322,6 +328,12 @@ export const createCosmosBookingRepository = (
   return {
     get: documents.get,
     put: documents.put,
+    delete: documents.delete,
+    list: () =>
+      sorted({
+        query: "SELECT * FROM c WHERE c.type = @type",
+        parameters: [{ name: "@type", value: "booking" }],
+      }),
     listRecentByFingerprint: (fingerprint, since) =>
       sorted({
         query:
@@ -341,6 +353,113 @@ export const createCosmosBookingRepository = (
           { name: "@referrerId", value: referrerId },
         ],
       }),
+  };
+};
+
+const oldestFirst = (a: string, b: string) => newestFirst(b, a);
+
+export const createCosmosReleaseRepository = (
+  db: CosmosDatabase,
+): ReleaseRepository => {
+  const documents = stored(db, "release", validateReleaseDocument);
+  return {
+    get: documents.get,
+    put: documents.put,
+    async listByBooking(bookingId) {
+      const listed = await documents.query({
+        query:
+          "SELECT * FROM c WHERE c.type = @type AND c.bookingId = @bookingId",
+        parameters: [
+          { name: "@type", value: "release" },
+          { name: "@bookingId", value: bookingId },
+        ],
+      });
+      return listed.ok
+        ? {
+            ok: true,
+            value: listed.value.sort(
+              (a, b) => oldestFirst(a.signedAt, b.signedAt) || byId(a, b),
+            ),
+          }
+        : listed;
+    },
+    async markCopySent(id, sentAt) {
+      const found = await documents.get(id);
+      if (!found.ok || found.value === null) return found;
+      if (found.value.copySentAt !== undefined) return found;
+      const marked: ReleaseDocument = {
+        ...found.value,
+        copySentAt: sentAt,
+        updatedAt: sentAt,
+      };
+      return documents.put(marked);
+    },
+  };
+};
+
+export const createCosmosSignatureRequestRepository = (
+  db: CosmosDatabase,
+): SignatureRequestRepository => {
+  const documents = stored(
+    db,
+    "signatureRequest",
+    validateSignatureRequestDocument,
+  );
+  const container = db.container(containerOf("signatureRequest").id);
+  const fail = (code: "unavailable" | "conflict") =>
+    ({ ok: false, error: { code, documentType: "signatureRequest" } }) as const;
+  const where = async (field: "bookingId" | "tokenHash", value: string) =>
+    documents.query({
+      query: `SELECT * FROM c WHERE c.type = @type AND c.${field} = @${field}`,
+      parameters: [
+        { name: "@type", value: "signatureRequest" },
+        { name: `@${field}`, value },
+      ],
+    });
+  return {
+    get: documents.get,
+    put: documents.put,
+    delete: documents.delete,
+    async getByTokenHash(tokenHash) {
+      const listed = await where("tokenHash", tokenHash);
+      return listed.ok ? { ok: true, value: listed.value[0] ?? null } : listed;
+    },
+    async listByBooking(bookingId) {
+      const listed = await where("bookingId", bookingId);
+      return listed.ok
+        ? {
+            ok: true,
+            value: listed.value.sort(
+              (a, b) => oldestFirst(a.createdAt, b.createdAt) || byId(a, b),
+            ),
+          }
+        : listed;
+    },
+    // One conditional replace on the etag read with the status just checked:
+    // a second signing between the read and the replace is refused too.
+    async putIfPending(document: SignatureRequestDocument) {
+      const item = container.item(document.id, "signatureRequest");
+      let resource: unknown;
+      try {
+        ({ resource } = await item.read());
+      } catch (error) {
+        return isNotFound(error) ? fail("conflict") : fail("unavailable");
+      }
+      if (resource === undefined) return fail("conflict");
+      const checked = documents.check([resource]);
+      const current = checked.ok ? checked.value[0] : undefined;
+      const etag = (resource as { _etag?: unknown } | undefined)?._etag;
+      if (current?.status !== "pending" || typeof etag !== "string") {
+        return fail(checked.ok ? "conflict" : "unavailable");
+      }
+      try {
+        await item.replace(document, etag);
+        return { ok: true, value: document };
+      } catch (error) {
+        const code = (error as { code?: unknown } | null)?.code;
+        return fail(code === 412 || code === 404 ? "conflict" : "unavailable");
+      }
+    },
   };
 };
 

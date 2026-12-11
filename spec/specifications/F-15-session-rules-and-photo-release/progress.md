@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 5 of 27 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 6 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -32,18 +32,22 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T003 | The release section of the session request schema | no findings | 216 files, 5832 passed |
 | T004 | Building the release records and the signing link rule | no findings (size guard waived, A1) | 217 files, 5852 passed |
 | T005 | The content of a signed copy | 1 suggestion fixed | 218 files, 5863 passed |
+| T006 | Repositories for releases and signature requests | 1 round, 0 blockers, 1 suggestion deferred | 219 files, 5895 passed |
 
 ---
 
 ## Amendments
 
 - **A1 (2026-12-11, T004):** the staged diff is 458 lines, over the 400-line guard. The user chose to waive the guard for T004 rather than split it. The plan's path `booking-request-build.ts` is corrected to `booking-request.ts` (where `buildRequestedBooking` lives) and `buildSignatureRequests` takes a fourth argument `now`. T004 also adds the error code `link_closed`.
+- **A2 (2026-12-11, T006 onward):** T006 is 792 changed lines in 17 files, over the 400-line guard. The user chose to waive the guard for T006 and for every remaining task of F-15 rather than split them. Reviewers still check each diff in full.
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- T006 `source/packages/server/src/repositories/cosmos/documents.ts` (`markCopySent`): a read then an upsert, not an etag-conditional replace, so two concurrent marks could overwrite the first time; the mark only records a copy already sent, so a conditional write waits until the sender can run twice.
 
 ---
 

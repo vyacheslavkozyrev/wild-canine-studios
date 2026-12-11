@@ -14,6 +14,8 @@ import type {
   PortfolioFilterListDocument,
   PricingSettingsDocument,
   PayoutDocument,
+  ReleaseDocument,
+  SignatureRequestDocument,
   PublishedPolicyVersion,
   ReferralShareDocument,
   ReferrerDocument,
@@ -38,6 +40,8 @@ export type DocumentType =
   | "policyVersion"
   | "holidayDate"
   | "booking"
+  | "release"
+  | "signatureRequest"
   | "referrer"
   | "referralShare"
   | "payout"
@@ -166,6 +170,10 @@ export interface BookingRepository {
   get(id: string): Promise<Found<BookingDocument>>;
   /** Creates or replaces the booking with the same id. */
   put(document: BookingDocument): Promise<RepositoryResult<BookingDocument>>;
+  /** Deletes the booking; one that is not stored is not an error (F-15 AC-039). */
+  delete(id: string): Promise<RepositoryResult<null>>;
+  /** Every booking, newest first, then by id. */
+  list(): Promise<RepositoryResult<readonly BookingDocument[]>>;
   /** The bookings with this fingerprint created at or after `since` (F-14 D4). */
   listRecentByFingerprint(
     fingerprint: string,
@@ -175,6 +183,51 @@ export interface BookingRepository {
   listByReferrer(
     referrerId: string,
   ): Promise<RepositoryResult<readonly BookingDocument[]>>;
+}
+
+/** The signed releases (F-15), in the `bookings` container. */
+export interface ReleaseRepository {
+  get(id: string): Promise<Found<ReleaseDocument>>;
+  /** Creates or replaces the release with the same id. */
+  put(document: ReleaseDocument): Promise<RepositoryResult<ReleaseDocument>>;
+  /** The releases of a booking, oldest signed first, then by id. */
+  listByBooking(
+    bookingId: string,
+  ): Promise<RepositoryResult<readonly ReleaseDocument[]>>;
+  /**
+   * Records that the signed copy was emailed at `sentAt` and returns the
+   * release; one already marked keeps its first time, and a release that is
+   * not stored is `null`.
+   */
+  markCopySent(
+    id: string,
+    sentAt: DocumentTime,
+  ): Promise<Found<ReleaseDocument>>;
+}
+
+/** The signing links of the other adults (F-15), in the `bookings` container. */
+export interface SignatureRequestRepository {
+  get(id: string): Promise<Found<SignatureRequestDocument>>;
+  /** The request with this token hash, or `null`. */
+  getByTokenHash(tokenHash: string): Promise<Found<SignatureRequestDocument>>;
+  /** Creates or replaces the request with the same id. */
+  put(
+    document: SignatureRequestDocument,
+  ): Promise<RepositoryResult<SignatureRequestDocument>>;
+  /**
+   * Stores the signed request only while the stored one is still pending
+   * (F-15 AC-022): a request already signed, gone, or changed by a signing
+   * in between is refused as `conflict` and nothing is written.
+   */
+  putIfPending(
+    document: SignatureRequestDocument,
+  ): Promise<RepositoryResult<SignatureRequestDocument>>;
+  /** The requests of a booking, oldest first, then by id. */
+  listByBooking(
+    bookingId: string,
+  ): Promise<RepositoryResult<readonly SignatureRequestDocument[]>>;
+  /** Deletes the request; one that is not stored is not an error. */
+  delete(id: string): Promise<RepositoryResult<null>>;
 }
 
 /**
@@ -249,6 +302,8 @@ export interface Repositories {
   readonly policyVersions: PolicyVersionRepository;
   readonly holidayDates: HolidayDateRepository;
   readonly bookings: BookingRepository;
+  readonly releases: ReleaseRepository;
+  readonly signatureRequests: SignatureRequestRepository;
   readonly referrers: ReferrerRepository;
   readonly referralShares: ReferralShareRepository;
   readonly payouts: PayoutRepository;

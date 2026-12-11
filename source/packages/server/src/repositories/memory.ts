@@ -9,7 +9,9 @@ import {
   type PortfolioPhotoDocument,
   type ReferralShareDocument,
   type ReferrerDocument,
+  type ReleaseDocument,
   type ServiceDocument,
+  type SignatureRequestDocument,
 } from "@wcs/core";
 import type {
   AppendOnlyRepository,
@@ -24,8 +26,10 @@ import type {
   PricingSettingsRepository,
   ReferralShareRepository,
   ReferrerRepository,
+  ReleaseRepository,
   Repositories,
   ServiceRepository,
+  SignatureRequestRepository,
   SingletonRepository,
   StudioSettingsRepository,
 } from "./types";
@@ -161,10 +165,98 @@ export function createMemoryBookingRepository(): BookingRepository {
   return {
     get: collection.get,
     put: collection.put,
+    delete: collection.delete,
+    list: () => matching(() => true),
     listRecentByFingerprint: (fingerprint, since) =>
       matching((b) => b.fingerprint === fingerprint && b.createdAt >= since),
     listByReferrer: (referrerId) =>
       matching((b) => b.referral?.referrerId === referrerId),
+  };
+}
+
+const oldestFirst = (a: string, b: string) => newestFirst(b, a);
+
+export function createMemoryReleaseRepository(): ReleaseRepository {
+  const collection = memoryCollection<ReleaseDocument, string>(byId);
+  return {
+    get: collection.get,
+    put: collection.put,
+    listByBooking: async (bookingId) => {
+      const listed = await collection.list();
+      return listed.ok
+        ? {
+            ok: true as const,
+            value: listed.value
+              .filter((release) => release.bookingId === bookingId)
+              .sort(
+                (a, b) => oldestFirst(a.signedAt, b.signedAt) || byId(a, b),
+              ),
+          }
+        : listed;
+    },
+    markCopySent: async (id, sentAt) => {
+      const found = await collection.get(id);
+      if (!found.ok || found.value === null) return found;
+      if (found.value.copySentAt !== undefined) return found;
+      const marked = { ...found.value, copySentAt: sentAt, updatedAt: sentAt };
+      await collection.put(marked);
+      return succeed(marked);
+    },
+  };
+}
+
+export function createMemorySignatureRequestRepository(): SignatureRequestRepository {
+  const collection = memoryCollection<SignatureRequestDocument, string>(byId);
+  const matching = async (
+    keep: (request: SignatureRequestDocument) => boolean,
+  ) => {
+    const listed = await collection.list();
+    return listed.ok
+      ? { ok: true as const, value: listed.value.filter(keep) }
+      : listed;
+  };
+  // The check and the write run one at a time, as one conditional replace does.
+  let queue: Promise<unknown> = Promise.resolve();
+  return {
+    get: collection.get,
+    put: collection.put,
+    delete: collection.delete,
+    getByTokenHash: async (tokenHash) => {
+      const matches = await matching((r) => r.tokenHash === tokenHash);
+      return matches.ok
+        ? { ok: true as const, value: matches.value[0] ?? null }
+        : matches;
+    },
+    listByBooking: async (bookingId) => {
+      const matches = await matching((r) => r.bookingId === bookingId);
+      return matches.ok
+        ? {
+            ok: true as const,
+            value: matches.value.sort(
+              (a, b) => oldestFirst(a.createdAt, b.createdAt) || byId(a, b),
+            ),
+          }
+        : matches;
+    },
+    putIfPending: (document) => {
+      const run = async () => {
+        const found = await collection.get(document.id);
+        if (!found.ok) return found;
+        if (found.value?.status !== "pending") {
+          return {
+            ok: false as const,
+            error: {
+              code: "conflict" as const,
+              documentType: "signatureRequest" as const,
+            },
+          };
+        }
+        return collection.put(document);
+      };
+      const result = queue.then(run);
+      queue = result.catch(() => undefined);
+      return result;
+    },
   };
 }
 
@@ -244,6 +336,8 @@ export function createMemoryRepositories(): Repositories {
     referralShares: createMemoryReferralShareRepository(),
     payouts: createMemoryPayoutRepository(),
     bookings,
+    releases: createMemoryReleaseRepository(),
+    signatureRequests: createMemorySignatureRequestRepository(),
     referredBookings: createReferredBookingReader(bookings),
     emailTemplates: createMemoryEmailTemplateRepository(),
   };

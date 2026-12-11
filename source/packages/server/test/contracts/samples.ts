@@ -15,7 +15,9 @@ import {
   type PricingSettingsDocument,
   type ReferralShareDocument,
   type ReferrerDocument,
+  type ReleaseDocument,
   type ServiceDocument,
+  type SignatureRequestDocument,
   type StudioSettingsDocument,
 } from "@wcs/core";
 
@@ -290,4 +292,57 @@ export const bookings: readonly BookingDocument[] = [
   booking("booking-2", "2026-12-10T11:00:00.000Z", "fp-a"),
   booking("booking-0", "2026-12-10T10:00:00.000Z", "fp-c", "referrer-2"),
   booking("booking-1", "2026-12-10T10:00:00.000Z", "fp-b", "referrer-1"),
+];
+
+const release = (
+  id: string,
+  bookingId: string,
+  signedAt: string,
+): ReleaseDocument => ({
+  id,
+  type: "release",
+  bookingId,
+  signer: {
+    name: "Sample Signer",
+    email: "signer@example.com",
+    role: "client",
+  },
+  choice: "pet_only",
+  partnerSharing: { share: false },
+  rulesAccepted: true,
+  signedAt,
+  textVersion: "1.0",
+  rulesTextVersion: "1.0",
+  signedCopyBlob: `${id}.pdf`,
+  changes: [],
+  updatedAt: signedAt,
+});
+
+/** Oldest signed first, then by id. Releases 1 and 2 belong to booking-a. */
+export const releases: readonly ReleaseDocument[] = [
+  release("release-1", "booking-a", "2026-12-10T10:00:00.000Z"),
+  release("release-2", "booking-a", "2026-12-10T11:00:00.000Z"),
+  release("release-3", "booking-b", "2026-12-10T10:30:00.000Z"),
+];
+
+const signatureRequest = (
+  id: string,
+  bookingId: string,
+  createdAt: string,
+): SignatureRequestDocument => ({
+  id,
+  type: "signatureRequest",
+  bookingId,
+  adult: { name: "Sample Adult", email: "adult@example.com" },
+  tokenHash: `hash-${id}`,
+  status: "pending",
+  createdAt,
+  updatedAt: createdAt,
+});
+
+/** Oldest first, then by id. Requests 1 and 2 belong to booking-a. */
+export const signatureRequests: readonly SignatureRequestDocument[] = [
+  signatureRequest("request-1", "booking-a", "2026-12-10T10:00:00.000Z"),
+  signatureRequest("request-2", "booking-a", "2026-12-10T10:00:00.000Z"),
+  signatureRequest("request-3", "booking-b", "2026-12-10T09:00:00.000Z"),
 ];

@@ -43,6 +43,8 @@ type SeededType = Exclude<
   | "payout"
   | "referredBooking"
   | "booking"
+  | "release"
+  | "signatureRequest"
 >;
 
 export type SeedReport = Readonly<Record<SeededType, SeedCount>>;

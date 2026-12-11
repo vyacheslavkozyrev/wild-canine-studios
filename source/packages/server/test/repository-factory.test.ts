@@ -152,7 +152,9 @@ describe("F-07 AC-009 repositories from the environment", () => {
         "referralShares",
         "referredBookings",
         "referrers",
+        "releases",
         "services",
+        "signatureRequests",
         "studioSettings",
       ]);
     },

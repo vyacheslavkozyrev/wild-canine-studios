@@ -82,7 +82,7 @@ describe("F-33 AC-001 the container map", () => {
       ["content", "/type", ["emailTemplate", "pageText", "policyVersion"]],
       ["portfolio", "/id", ["portfolioFilters", "portfolioPhoto"]],
       ["services", "/type", ["service"]],
-      ["bookings", "/type", ["booking"]],
+      ["bookings", "/type", ["booking", "release", "signatureRequest"]],
       ["referrers", "/type", ["payout", "referralShare", "referrer"]],
       ["settings", "/type", ["pricingSettings", "studioSettings"]],
       ["holidays", "/type", ["holidayDate"]],

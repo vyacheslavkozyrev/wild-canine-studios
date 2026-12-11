@@ -12,7 +12,9 @@ import {
   createCosmosPricingSettingsRepository,
   createCosmosReferralShareRepository,
   createCosmosReferrerRepository,
+  createCosmosReleaseRepository,
   createCosmosServiceRepository,
+  createCosmosSignatureRequestRepository,
   createCosmosStudioSettingsRepository,
 } from "./documents";
 import { createCosmosPolicyVersionRepository } from "./policy-versions";
@@ -140,6 +142,8 @@ export function repositoriesFromEnv(env: Environment): CosmosRepositories {
       referralShares: createCosmosReferralShareRepository(db),
       payouts: createCosmosPayoutRepository(db),
       bookings,
+      releases: createCosmosReleaseRepository(db),
+      signatureRequests: createCosmosSignatureRequestRepository(db),
       referredBookings: createReferredBookingReader(bookings),
       emailTemplates: createCosmosEmailTemplateRepository(db),
     },

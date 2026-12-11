@@ -90,7 +90,11 @@ export const COSMOS_CONTAINERS = {
     types: ["portfolioPhoto", "portfolioFilters"],
   },
   services: { id: "services", partitionKey: "/type", types: ["service"] },
-  bookings: { id: "bookings", partitionKey: "/type", types: ["booking"] },
+  bookings: {
+    id: "bookings",
+    partitionKey: "/type",
+    types: ["booking", "release", "signatureRequest"],
+  },
   referrers: {
     id: "referrers",
     partitionKey: "/type",

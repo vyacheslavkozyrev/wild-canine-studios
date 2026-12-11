@@ -391,6 +391,38 @@ export const bookingContract = (make: Make<BookingRepository>) => {
       ).toEqual({ ok: true, value: [] });
     });
 
+    it("F-15 AC-039 deletes a booking, and a missing one is not an error", async () => {
+      const repository = await make();
+      await putAll(repository);
+      const [first, second] = samples.bookings;
+      if (first === undefined || second === undefined) {
+        throw new Error("no sample documents");
+      }
+      expect(await repository.delete(first.id)).toEqual({
+        ok: true,
+        value: null,
+      });
+      expect(await repository.delete(first.id)).toEqual({
+        ok: true,
+        value: null,
+      });
+      expect(await repository.get(first.id)).toEqual({ ok: true, value: null });
+      expect(await repository.get(second.id)).toEqual({
+        ok: true,
+        value: second,
+      });
+    });
+
+    it("F-15 AC-039 lists every booking, newest first", async () => {
+      const repository = await make();
+      expect(await repository.list()).toEqual({ ok: true, value: [] });
+      await putAll(repository);
+      expect(await repository.list()).toEqual({
+        ok: true,
+        value: samples.bookings,
+      });
+    });
+
     it("F-14 AC-022 lists the bookings of a referrer, newest first, and none for another", async () => {
       const repository = await make();
       await putAll(repository);
