@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 17 criteria (15 auto, 2 device); decisions D1–D7 |
 | UX       | ➖ Not needed | 2026-12-10 | Infrastructure and data layout only; no screens |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 5 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 4 of 5 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 5 of 5 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -29,6 +29,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T002 | Container map and Cosmos repositories | 1 warning fixed (ensureContainers test) | 211 files, 5761 passed |
 | T003 | Seed and leftovers | 3 suggestions fixed | 213 files, 5767 passed |
 | T004 | Bicep: the seven containers | no findings | 214 files, 5770 passed |
+| T005 | Runbook, setup and checklist | 1 suggestion fixed (F-14 checklist named `catalog`) | 214 files, 5772 passed |
 
 ---
 

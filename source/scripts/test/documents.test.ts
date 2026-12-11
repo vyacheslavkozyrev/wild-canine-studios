@@ -454,3 +454,40 @@ describe("F-33 AC-015 the documents record the container split before code depen
     ).toEqual([]);
   });
 });
+
+describe("F-33 AC-016 the runbook and the setup name the seven containers", () => {
+  const seven = [
+    "`content`",
+    "`portfolio`",
+    "`services`",
+    "`bookings`",
+    "`referrers`",
+    "`settings`",
+    "`holidays`",
+  ];
+
+  it("F-33 AC-016 infra/README.md names the seven containers and the removal of the old catalog container", () => {
+    expect(
+      missingStatements(runbook, [
+        ...seven,
+        "the seven containers",
+        "`catalog`",
+        "http://localhost:1234",
+        "npm run seed -w @wcs/server",
+      ]),
+    ).toEqual([]);
+    expect(runbook).not.toContain("`content`, `catalog` and `portfolio`");
+  });
+
+  it("F-33 AC-016 CLAUDE.md names the seven containers and the removal of the old catalog container", () => {
+    expect(
+      missingStatements(claude, [
+        ...seven,
+        "seven containers",
+        "`catalog`",
+        "http://localhost:1234",
+      ]),
+    ).toEqual([]);
+    expect(claude).not.toContain("`content`, `catalog` and `portfolio`");
+  });
+});

@@ -33,11 +33,11 @@ Use a desktop browser. `EMAIL_CONNECTION` is optional: without it the request is
 
 1. Open `http://localhost:3000/book`, choose a service with date choices, fill the form with test data and send.
    Expected: the receipt shows.
-2. Look at the stored booking without printing client data into a shared log: open the emulator's Data Explorer at `http://localhost:1234`, open the `catalog` container (database `wcs`) and the newest document with `type` `booking`. Do not paste or copy the document into a chat, a ticket or a log.
+2. Look at the stored booking without printing client data into a shared log: open the emulator's Data Explorer at `http://localhost:1234`, open the `bookings` container (database `wcs`) and the newest document with `type` `booking`. Do not paste or copy the document into a chat, a ticket or a log.
    Expected: `status` is `requested`; the service, the choices and the time of the request are there.
 3. With `EMAIL_CONNECTION` set, check the test inbox and the studio inbox.
    Expected: the receipt email reaches the address you entered, in the form's language; the studio notification reaches the studio address. Without it, none arrives and step 1 and 2 still pass.
-4. Holiday mini: in the form choose the Holiday mini, pick one free slot and send. Open the holiday date (`type` `holidayDate` in `catalog`) in the Data Explorer, or `/admin/holidays`, and look at the slot.
+4. Holiday mini: in the form choose the Holiday mini, pick one free slot and send. Open the holiday date (`type` `holidayDate` in `holidays`) in the Data Explorer, or `/admin/holidays`, and look at the slot.
    Expected: the slot is `held` for that booking; reloading `/book` no longer lists it.
 5. Delete the test booking and release the held slot, or reseed, so the data is clean.
 

@@ -41,7 +41,7 @@ The templates need things done in this order. A resource that is missing a step 
 
    Wait for each Deploy run to finish before the next step. Never set `customDomains` back. A lower value removes the host names or the certificates.
 7. **Email domain.** Add the email records (see [DNS records](#dns-records)) and verify each one in the portal: Email Communication Service → Provision domains → the domain. When the domain, SPF and DKIM all show *Verified*, set `param linkEmailDomain = true` in `infra/main.bicepparam`, commit and push. **Never set it back to `false`.** `false` unlinks the domain, and email stops.
-8. **Seed the database** (F-07). The deployment creates the `content`, `catalog` and `portfolio` containers empty, and the site shows its error page until the launch content is in them. The seed script creates only the documents that are missing, so running it again is safe and keeps the photographer's edits. Keys are off on the account, so the script signs in with your Azure CLI sign-in (`COSMOS_AUTH=azure-cli`), which needs a data role on the account for the length of the run:
+8. **Seed the database** (F-07). The deployment creates the seven containers (`content`, `portfolio`, `services`, `bookings`, `referrers`, `settings`, `holidays`) empty, and the site shows its error page until the launch content is in them. The seed script creates only the documents that are missing, so running it again is safe and keeps the photographer's edits. Keys are off on the account, so the script signs in with your Azure CLI sign-in (`COSMOS_AUTH=azure-cli`), which needs a data role on the account for the length of the run:
    ```
    account=$(az cosmosdb list -g <rg> --query "[0].name" -o tsv)
    me=$(az ad signed-in-user show --query id -o tsv)
@@ -63,6 +63,8 @@ The templates need things done in this order. A resource that is missing a step 
      az cosmosdb sql role assignment delete -g <rg> -a "$account" --yes --role-assignment-id "$id"
    done
    ```
+
+**Earlier local emulator.** An emulator that ran before F-33 still holds the old `catalog` container, which the code no longer reads and nothing migrates. Remove it in the Data Explorer (`http://localhost:1234`: the `wcs` database, `catalog`, Delete Container) or remove and re-create the emulator container, then run `npm run seed -w @wcs/server` again; the seed creates the seven containers by itself.
 
 **Portfolio images (F-10).** The `portfolio` blob container of the photo storage account is private and holds the processed portfolio photos (`<id>/<version>/web.jpg` and `thumb.jpg`). The web app reads and writes it with its own identity (Storage Blob Data Contributor), and serves the photos through the site's image route, so no storage address reaches a page. The web Container App gets the account's blob endpoint (the `storageBlobEndpoint` output) as the setting `PORTFOLIO_BLOB_ENDPOINT`; without it the portfolio has no image store and the app reports the missing variable. Locally, `PORTFOLIO_IMAGE_DIR` (a folder) is used instead.
 
