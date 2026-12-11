@@ -19,11 +19,16 @@ param databaseName string = 'wcs'
 
 // The free tier covers 1000 RU/s; the account limit keeps throughput from ever exceeding it.
 var freeThroughput = 1000
-// The containers of F-07 D7; none has throughput of its own, so all share the database's.
+// The containers of F-33 D1 and D2, one per entity group; none has throughput of its own,
+// so all share the database's. The ids and keys equal COSMOS_CONTAINERS in the server package.
 var containers = [
   { id: 'content', partitionKey: '/type' }
-  { id: 'catalog', partitionKey: '/type' }
   { id: 'portfolio', partitionKey: '/id' }
+  { id: 'services', partitionKey: '/type' }
+  { id: 'bookings', partitionKey: '/type' }
+  { id: 'referrers', partitionKey: '/type' }
+  { id: 'settings', partitionKey: '/type' }
+  { id: 'holidays', partitionKey: '/type' }
 ]
 // Built-in data-plane role "Cosmos DB Built-in Data Contributor": read and write items,
 // no account management and no keys.

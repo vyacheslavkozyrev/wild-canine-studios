@@ -84,11 +84,15 @@ describe("F-03 Cosmos DB", () => {
     });
   });
 
-  it("F-07 AC-028 the content, catalog and portfolio containers share the database's throughput", () => {
+  it("F-07 AC-028 F-33 AC-007 the seven containers (F-33) share the database's throughput", () => {
     expect(variables["containers"]).toEqual([
       { id: "content", partitionKey: "/type" },
-      { id: "catalog", partitionKey: "/type" },
       { id: "portfolio", partitionKey: "/id" },
+      { id: "services", partitionKey: "/type" },
+      { id: "bookings", partitionKey: "/type" },
+      { id: "referrers", partitionKey: "/type" },
+      { id: "settings", partitionKey: "/type" },
+      { id: "holidays", partitionKey: "/type" },
     ]);
     const containers = ofType(template, `${databaseType}/containers`);
     expect(containers).toHaveLength(1);
