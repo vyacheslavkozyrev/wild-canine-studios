@@ -445,3 +445,27 @@ export function emailResult(outcome: EmailOutcome): Response {
   console.error(`admin email error: ${error.code}`);
   return adminJson({ error: "unavailable" }, 503);
 }
+
+/** The answer to a resend or a recorded change of a release (F-15 AC-033,
+ * AC-038): 404 `not_found`; 409 `link_closed`; 502 `send_failed` (the old link
+ * is already dead, the admin resends); 503 `unavailable`; 400 with `core`'s
+ * code and field path, never the value. */
+export function releaseResult(
+  outcome:
+    | { readonly ok: true; readonly value: unknown }
+    | {
+        readonly ok: false;
+        readonly error: { readonly code: string; readonly path?: unknown };
+      },
+): Response {
+  if (outcome.ok) return adminJson(outcome.value);
+  const { code, path } = outcome.error;
+  if (code === "not_found") return adminJson({ error: code }, 404);
+  if (code === "link_closed") return adminJson({ error: code }, 409);
+  if (code === "send_failed") return adminJson({ error: code }, 502);
+  if (code === "unavailable") return adminJson({ error: code }, 503);
+  return adminJson(
+    { error: code, ...(path === undefined ? {} : { path }) },
+    400,
+  );
+}

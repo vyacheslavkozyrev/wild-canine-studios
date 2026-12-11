@@ -225,22 +225,24 @@ describe("resendCopy", () => {
       ? list.value.find((r) => r.signer.email === "bob@x.com")
       : undefined;
     if (release === undefined) throw new Error("setup");
-    expect(await resendCopy(release.id, { repositories, queue })).toEqual({
+    expect(
+      await resendCopy("id-1", release.id, { repositories, queue }),
+    ).toEqual({
       ok: true,
       value: null,
     });
     expect(queue.messages).toHaveLength(1);
     await repositories.releases.markCopySent(release.id, at);
     queue.messages.length = 0;
-    expect((await resendCopy(release.id, { repositories, queue })).ok).toBe(
-      true,
-    );
+    expect(
+      (await resendCopy("id-1", release.id, { repositories, queue })).ok,
+    ).toBe(true);
     expect(queue.messages).toHaveLength(0);
   });
 
   it("F-15 AC-033 answers not_found for a missing release", async () => {
     const { repositories, queue } = await setup();
-    expect(await resendCopy("nope", { repositories, queue })).toEqual({
+    expect(await resendCopy("id-1", "nope", { repositories, queue })).toEqual({
       ok: false,
       error: { code: "not_found" },
     });
@@ -269,6 +271,7 @@ describe("recordReleaseChange", () => {
   it("F-15 AC-035 AC-036 appends the change and leaves the signed release as it was", async () => {
     const { repositories, release, ctx } = await signedRelease();
     const result = await recordReleaseChange(
+      "id-1",
       release.id,
       change(),
       "2026-12-05",
@@ -301,6 +304,7 @@ describe("recordReleaseChange", () => {
     ];
     for (const [input, code] of cases) {
       const result = await recordReleaseChange(
+        "id-1",
         release.id,
         input,
         "2026-12-05",
@@ -313,10 +317,28 @@ describe("recordReleaseChange", () => {
     expect(stored.ok && stored.value?.changes).toEqual([]);
   });
 
+  it("F-15 AC-038 treats another booking's release as not found for a change and a resend", async () => {
+    const { repositories, release, ctx, queue } = await signedRelease();
+    expect(
+      await recordReleaseChange(
+        "other",
+        release.id,
+        change(),
+        "2026-12-05",
+        ctx,
+      ),
+    ).toEqual({ ok: false, error: { code: "not_found" } });
+    expect(
+      await resendCopy("other", release.id, { repositories, queue }),
+    ).toEqual({ ok: false, error: { code: "not_found" } });
+    const stored = await repositories.releases.get(release.id);
+    expect(stored.ok && stored.value?.changes).toEqual([]);
+  });
+
   it("F-15 AC-037 refuses a change on a missing release", async () => {
     const { ctx } = await setup();
     expect(
-      await recordReleaseChange("nope", change(), "2026-12-05", ctx),
+      await recordReleaseChange("id-1", "nope", change(), "2026-12-05", ctx),
     ).toEqual({ ok: false, error: { code: "not_found" } });
   });
 });

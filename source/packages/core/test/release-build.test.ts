@@ -196,6 +196,21 @@ describe("F-15 release records", () => {
     expect(built).toMatchObject({ ok: false, error: { code } });
   });
 
+  it("F-15 AC-042 refuses a field outside the signing body, naming only its path", () => {
+    const built = buildAdultRelease(
+      pending(),
+      { ...adultInput, role: "client" },
+      booking(),
+      texts,
+      now,
+      "r2",
+    );
+    expect(built).toEqual({
+      ok: false,
+      error: { code: "unknown_field", path: ["role"] },
+    });
+  });
+
   it("F-15 AC-020 a signed request, and a second signing, are closed", () => {
     const first = buildAdultRelease(
       pending(),

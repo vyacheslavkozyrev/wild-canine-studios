@@ -122,6 +122,15 @@ export function signingLinkState(
   return date !== undefined && date < today.value ? "closed" : "open";
 }
 
+/** The fields of the body an adult sends from the link; no other is accepted. */
+const ADULT_SIGNING_FIELDS: readonly string[] = [
+  "choice",
+  "partnerSharing",
+  "fullName",
+  "consent",
+  "textVersion",
+];
+
 /** What an adult sends from the link: the choice and the signature. */
 export interface AdultSigning {
   readonly release: ReleaseDocument;
@@ -131,7 +140,8 @@ export interface AdultSigning {
 /**
  * The adult's release and the request marked signed. The role is other adult;
  * name and email come from the request, the typed name is the signature. A
- * closed link stores nothing and answers `link_closed`.
+ * closed link stores nothing and answers `link_closed`; a field outside the
+ * body's five is refused as `unknown_field` (F-15 AC-042).
  */
 export function buildAdultRelease(
   signatureRequest: SignatureRequestDocument,
@@ -143,6 +153,12 @@ export function buildAdultRelease(
 ): Result<AdultSigning> {
   if (signingLinkState(booking, signatureRequest, now) === "closed") {
     return err("link_closed");
+  }
+  if (typeof input === "object" && input !== null) {
+    const unknown = Object.keys(input).find(
+      (key) => !ADULT_SIGNING_FIELDS.includes(key),
+    );
+    if (unknown !== undefined) return err("unknown_field", [unknown]);
   }
   const choices = validateReleaseChoices(input);
   if (!choices.ok) return choices;

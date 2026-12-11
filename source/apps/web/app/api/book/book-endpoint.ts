@@ -113,7 +113,7 @@ export async function readBookingBody(request: Request): Promise<JsonBody> {
 }
 
 /** The email service over the stored templates and the studio settings. */
-function emailService() {
+export function emailService() {
   const repositories = contentRepositories();
   return createEmailService({
     templates: createEmailTemplateReader(repositories),
@@ -149,7 +149,7 @@ export function sessionContext(address: string) {
 
 /**
  * The answer to a request: 200 with the receipt; 429 `rate_limited`; 409
- * `slot_taken`; 503 `unavailable`; 400 with `core`'s code and field path,
+ * `slot_taken` or `text_changed`; 503 `unavailable`; 400 with `core`'s code and field path,
  * never the value (AC-021, AC-035, AC-036).
  */
 export function sessionResponse(result: RequestSessionResult): Response {
@@ -162,6 +162,9 @@ export function sessionResponse(result: RequestSessionResult): Response {
   if (error.code === "unavailable") {
     return bookJson({ error: error.code }, 503);
   }
+  // The release text shown is no longer the published one (F-15 AC-042).
+  if (error.code === "text_changed")
+    return bookJson({ error: error.code }, 409);
   const path = "path" in error && error.path ? { path: error.path } : {};
   return bookJson({ error: error.code, ...path }, 400);
 }

@@ -110,10 +110,11 @@ export async function resendSigningLink(
 
 /**
  * Puts the signed copy of a release on the queue again. A release that is not
- * stored is `not_found`; one whose copy was already sent answers ok without a
+ * stored, or is not the booking's, is `not_found`; one whose copy was already sent answers ok without a
  * second send. Never throws.
  */
 export async function resendCopy(
+  bookingId: string,
   releaseId: string,
   context: {
     readonly repositories: Repositories;
@@ -123,7 +124,9 @@ export async function resendCopy(
   try {
     const release = await context.repositories.releases.get(releaseId);
     if (!release.ok) return fail("unavailable");
-    if (release.value === null) return fail("not_found");
+    if (release.value === null || release.value.bookingId !== bookingId) {
+      return fail("not_found");
+    }
     if (release.value.copySentAt !== undefined)
       return { ok: true, value: null };
     const queued = await context.queue.enqueue(releaseId);
@@ -134,11 +137,13 @@ export async function resendCopy(
 }
 
 /**
- * Records a change received in writing. `core` validates it (the date is today
+ * Records a change received in writing on a release of the booking (another
+ * booking's release is `not_found`). `core` validates it (the date is today
  * or earlier and not before the signing) and appends it to the history; the
  * signed release, its text version and its PDF are never edited. Never throws.
  */
 export async function recordReleaseChange(
+  bookingId: string,
   releaseId: string,
   input: unknown,
   today: CalendarDate,
@@ -150,7 +155,7 @@ export async function recordReleaseChange(
     if (!found.ok) return fail("unavailable");
     const changed = validateReleaseChange(
       input,
-      found.value ?? undefined,
+      found.value?.bookingId === bookingId ? found.value : undefined,
       today,
       now.toISOString(),
     );
