@@ -16,7 +16,7 @@ Do the steps once at `/book` (English has no prefix) and once at `/es/book`.
 
 1. Pick a service that takes date and band choices. Tap each field.
    Expected: the email field opens the email keyboard, the phone field the telephone pad; the location, names and notes open the normal keyboard.
-2. Choose up to three dates with a time of day (morning, afternoon, evening).
+2. Choose up to three dates with a time of day (morning, midday, afternoon or golden hour).
    Expected: the dates and the bands are easy to hit with a thumb (44 px targets) and nothing is cut off or needs sideways scrolling.
 3. Choose the Holiday mini.
    Expected: the slot list is easy to read and tap; the date, the time window and the delivery date are fully visible.

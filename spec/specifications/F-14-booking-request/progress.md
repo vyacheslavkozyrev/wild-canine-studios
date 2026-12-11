@@ -60,9 +60,9 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-Verify run 2026-12-10. `source/scripts/task-check.sh` FAILED twice (exit 1): 209 files, 5738 tests, 5737 passed, 1 failed. The failing test is in `source/apps/web/test/booking-form-send.test.tsx`, F-14 AC-017 (first run: `time_in_past` beside `preferredChoices.0.date`; second run: `required` beside `location`): the expectation that the first erroneous field has focus (`document.activeElement`) fails, and the focus is on `body`. It is intermittent: the file alone passes (26 of 26) in 3 of 3 runs, and fails under the full parallel run. Gap: AC-017 is not reliably green.
+Verify second run 2026-12-10 (after T017). `source/scripts/task-check.sh` PASSED twice (exit 0): 209 files, 5738 tests passed, 0 failed. The AC-017 focus test in `source/apps/web/test/booking-form-send.test.tsx` passed in both full runs. The earlier failure note (intermittent AC-017 focus) is closed.
 
-Coverage of the 37 `[auto]` criteria (files under the workspace `test/` folders; every criterion has at least one naming test):
+Coverage of the 37 `[auto]` criteria (files under the workspace `test/` folders; every criterion has at least one naming test, all passing):
 
 | AC | Tests |
 | -- | ----- |
@@ -76,7 +76,7 @@ Coverage of the 37 `[auto]` criteria (files under the workspace `test/` folders;
 | 009 | core schemas/session-request; server booking-request-holiday |
 | 010 | web booking-form-choices |
 | 011-016, 018 | core schemas/session-request; web booking-form-details |
-| 017 | web booking-form-send (FLAKY, failed in both full runs) |
+| 017 | web booking-form-send |
 | 019 | web booking-form-details |
 | 020 | core booking-request; server booking-request-session |
 | 021 | server booking-request-guard, booking-form-read; web api-book |
