@@ -2,15 +2,18 @@
 
 import { SESSION_REQUEST_LIMITS } from "@wcs/core";
 import { hasLocale, useLocale, useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { routing } from "../../i18n/routing";
 import { formatUsd } from "../../site/format";
 import styles from "./booking-form.module.css";
 import { DateChoices, HolidaySlots } from "./choices";
 import { Details } from "./details";
+import { errorProps, FieldError } from "./field-error";
 import type { BookingFormState, FormData } from "./form-types";
 import { Pets } from "./pets";
+import { Receipt } from "./receipt";
 import { ReferralField } from "./referral-field";
+import { HONEYPOT_FIELD, useSendRequest } from "./use-send-request";
 
 // The booking form's entry point (F-14 AC-002, AC-003, AC-010): the service
 // choice from the active services in the database, in their order and the
@@ -18,13 +21,20 @@ import { ReferralField } from "./referral-field";
 // below it the time part of the service chosen (date choices, or the free
 // holiday slots). All that is entered lives in one state object, so changing
 // the service keeps every field; the later parts of the form add their fields
-// to it and send it from `submit`.
+// to it. `submit` sends it (`useSendRequest`, screens 05 to 09); a stored
+// request replaces the form with the receipt (screen 10).
 export function BookingForm({
   data,
   initialServiceId,
+  email,
+  intro,
 }: {
   data: FormData;
   initialServiceId?: string;
+  /** The studio email, for the rate-limit message; none when it cannot be read. */
+  email?: string;
+  /** The page's intro text; it gives way to the receipt (screen 10). */
+  intro?: ReactNode;
 }) {
   const t = useTranslations("Booking");
   const locale = useLocale();
@@ -53,121 +63,214 @@ export function BookingForm({
   const service = data.services.find((s) => s.id === state.serviceId);
   const noSlots = service?.kind === "holiday" && data.holidaySlots.length === 0;
 
+  const form = useRef<HTMLFormElement>(null);
+  const { status, errors, send } = useSendRequest({
+    state,
+    language,
+    service,
+    slots: data.holidaySlots,
+    form,
+    onSlotTaken: () => change({ slotKey: "" }),
+  });
+  const sending = status === "sending";
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    void send();
+  }
+
+  if (status === "sent") {
+    return (
+      <div className={styles.layout}>
+        <Receipt
+          state={state}
+          service={service}
+          serviceName={service?.name[language] ?? ""}
+          slots={data.holidaySlots}
+        />
+        <aside className={styles.side}>
+          <h2 className={styles.sideTitle}>{t("serviceAreaTitle")}</h2>
+          <p className={styles.sideText}>{data.serviceArea[language]}</p>
+        </aside>
+      </div>
+    );
   }
 
   return (
-    <div className={styles.layout}>
-      <form className={styles.form} onSubmit={submit}>
-        <fieldset className={styles.group}>
-          <legend className={styles.legend}>
-            {t("serviceLegend")}{" "}
-            <span aria-hidden="true">{t("requiredMark")}</span>
-          </legend>
-          <div className={styles.cards}>
-            {data.services.map((option) => (
-              <label key={option.id} className={styles.card}>
-                <input
-                  type="radio"
-                  name="service"
-                  value={option.id}
-                  checked={option.id === state.serviceId}
-                  required
-                  className={styles.radio}
-                  onChange={() => change({ serviceId: option.id })}
-                />
-                {t("serviceOption", {
-                  name: option.name[language],
-                  price: formatUsd(option.priceCents),
-                })}
-              </label>
-            ))}
+    <>
+      {intro}
+      <div className={styles.layout}>
+        <form ref={form} className={styles.form} onSubmit={submit}>
+          <fieldset className={styles.group}>
+            <legend className={styles.legend}>
+              {t("serviceLegend")}{" "}
+              <span aria-hidden="true">{t("requiredMark")}</span>
+            </legend>
+            <FieldError errors={errors} name="serviceId" />
+            <div className={styles.cards}>
+              {data.services.map((option) => (
+                <label key={option.id} className={styles.card}>
+                  <input
+                    type="radio"
+                    name="service"
+                    value={option.id}
+                    checked={option.id === state.serviceId}
+                    required
+                    {...errorProps(errors, "serviceId")}
+                    className={styles.radio}
+                    onChange={() => change({ serviceId: option.id })}
+                  />
+                  {t("serviceOption", {
+                    name: option.name[language],
+                    price: formatUsd(option.priceCents),
+                  })}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          {service?.kind === "holiday" ? (
+            <HolidaySlots
+              slots={data.holidaySlots}
+              slotKey={state.slotKey}
+              errors={errors}
+              onChange={change}
+            />
+          ) : service !== undefined ? (
+            <DateChoices
+              choices={state.choices}
+              nextChoiceId={state.nextChoiceId}
+              errors={errors}
+              onChange={change}
+            />
+          ) : null}
+          <Details
+            state={state}
+            serviceArea={data.serviceArea[language]}
+            errors={errors}
+            onChange={change}
+          />
+          <Pets
+            pets={state.pets}
+            nextPetId={state.nextPetId}
+            errors={errors}
+            onChange={change}
+          />
+          <label className={styles.field}>
+            <span className={styles.label}>{t("concernsLabel")}</span>
+            <textarea
+              name="concerns"
+              rows={3}
+              maxLength={SESSION_REQUEST_LIMITS.longText}
+              {...errorProps(errors, "concerns")}
+              placeholder={t("concernsPlaceholder")}
+              value={state.concerns}
+              className={styles.textarea}
+              onChange={(event) => change({ concerns: event.target.value })}
+            />
+            <FieldError errors={errors} name="concerns" />
+          </label>
+          <ReferralField
+            code={state.referralCode}
+            status={state.referralStatus}
+            percent={data.discountPercent}
+            errors={errors}
+            onChange={change}
+          />
+          <label className={styles.field}>
+            <span className={styles.label}>{t("notesLabel")}</span>
+            <textarea
+              name="notes"
+              rows={3}
+              maxLength={SESSION_REQUEST_LIMITS.longText}
+              {...errorProps(errors, "notes")}
+              placeholder={t("notesPlaceholder")}
+              value={state.notes}
+              className={styles.textarea}
+              onChange={(event) => change({ notes: event.target.value })}
+            />
+            <FieldError errors={errors} name="notes" />
+          </label>
+          <label className={styles.consent}>
+            <input
+              type="checkbox"
+              name="adult"
+              checked={state.adult}
+              required
+              {...errorProps(errors, "adultConfirmed")}
+              className={styles.checkbox}
+              onChange={(event) => change({ adult: event.target.checked })}
+            />
+            <span>
+              {t("adultLabel")}{" "}
+              <span aria-hidden="true">{t("requiredMark")}</span>
+            </span>
+          </label>
+          <FieldError errors={errors} name="adultConfirmed" />
+          <div className={styles.trap} aria-hidden="true" inert>
+            <input
+              type="text"
+              name={HONEYPOT_FIELD}
+              tabIndex={-1}
+              autoComplete="off"
+              defaultValue=""
+            />
           </div>
-        </fieldset>
-        {service?.kind === "holiday" ? (
-          <HolidaySlots
-            slots={data.holidaySlots}
-            slotKey={state.slotKey}
-            onChange={change}
-          />
-        ) : service !== undefined ? (
-          <DateChoices
-            choices={state.choices}
-            nextChoiceId={state.nextChoiceId}
-            onChange={change}
-          />
-        ) : null}
-        <Details
-          state={state}
-          serviceArea={data.serviceArea[language]}
-          onChange={change}
-        />
-        <Pets pets={state.pets} nextPetId={state.nextPetId} onChange={change} />
-        <label className={styles.field}>
-          <span className={styles.label}>{t("concernsLabel")}</span>
-          <textarea
-            name="concerns"
-            rows={3}
-            maxLength={SESSION_REQUEST_LIMITS.longText}
-            placeholder={t("concernsPlaceholder")}
-            value={state.concerns}
-            className={styles.textarea}
-            onChange={(event) => change({ concerns: event.target.value })}
-          />
-        </label>
-        <ReferralField
-          code={state.referralCode}
-          status={state.referralStatus}
-          percent={data.discountPercent}
-          onChange={change}
-        />
-        <label className={styles.field}>
-          <span className={styles.label}>{t("notesLabel")}</span>
-          <textarea
-            name="notes"
-            rows={3}
-            maxLength={SESSION_REQUEST_LIMITS.longText}
-            placeholder={t("notesPlaceholder")}
-            value={state.notes}
-            className={styles.textarea}
-            onChange={(event) => change({ notes: event.target.value })}
-          />
-        </label>
-        <label className={styles.consent}>
-          <input
-            type="checkbox"
-            name="adult"
-            checked={state.adult}
-            required
-            className={styles.checkbox}
-            onChange={(event) => change({ adult: event.target.checked })}
-          />
-          <span>
-            {t("adultLabel")}{" "}
-            <span aria-hidden="true">{t("requiredMark")}</span>
-          </span>
-        </label>
-        <div className={styles.actions}>
-          <button
-            type="submit"
-            className={styles.send}
-            disabled={noSlots}
-            aria-describedby={noSlots ? "send-reason" : undefined}
-          >
-            {t("send")}
-          </button>
-          {noSlots ? (
-            <p id="send-reason" className={styles.reason}>
-              {t("sendDisabledNoSlots")}
+          {status === "refused" ? (
+            <p role="alert" className={styles.banner}>
+              {t("errorSummary")}
             </p>
           ) : null}
-        </div>
-      </form>
-      <aside className={styles.side}>
-        <h2 className={styles.sideTitle}>{t("serviceAreaTitle")}</h2>
-        <p className={styles.sideText}>{data.serviceArea[language]}</p>
-      </aside>
-    </div>
+          {status === "failed" ? (
+            <div role="alert" className={styles.banner}>
+              <p className={styles.bannerTitle}>{t("sendFailedTitle")}</p>
+              <p className={styles.bannerText}>{t("sendFailedText")}</p>
+            </div>
+          ) : null}
+          {status === "rate_limited" ? (
+            <div role="alert" className={styles.banner}>
+              <p className={styles.bannerTitle}>{t("rateLimitTitle")}</p>
+              <p className={styles.bannerText}>
+                {t("rateLimitText")}
+                {email !== undefined ? (
+                  <>
+                    {" "}
+                    {t.rich("rateLimitEmail", {
+                      email,
+                      link: (chunks) => (
+                        <a href={`mailto:${email}`}>{chunks}</a>
+                      ),
+                    })}
+                  </>
+                ) : null}
+              </p>
+            </div>
+          ) : null}
+          <div className={styles.actions}>
+            <button
+              type="submit"
+              className={styles.send}
+              disabled={noSlots || sending}
+              aria-describedby={noSlots ? "send-reason" : undefined}
+            >
+              {sending ? t("sending") : t("send")}
+            </button>
+            {sending ? (
+              <p role="status" className={styles.reason}>
+                {t("sendingStatus")}
+              </p>
+            ) : null}
+            {noSlots ? (
+              <p id="send-reason" className={styles.reason}>
+                {t("sendDisabledNoSlots")}
+              </p>
+            ) : null}
+          </div>
+        </form>
+        <aside className={styles.side}>
+          <h2 className={styles.sideTitle}>{t("serviceAreaTitle")}</h2>
+          <p className={styles.sideText}>{data.serviceArea[language]}</p>
+        </aside>
+      </div>
+    </>
   );
 }

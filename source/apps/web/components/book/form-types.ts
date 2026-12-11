@@ -14,6 +14,7 @@ export interface FormService {
 }
 
 export interface FormSlot {
+  readonly holidayDateId: string;
   readonly date: string;
   readonly startTime: string;
   readonly endTime: string;

@@ -387,3 +387,122 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Part three: errors, banners, the hidden trap and the receipt (screens 05 to 10). */
+
+.error {
+  margin: 0;
+  color: var(--error);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.banner {
+  margin: 0;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border: 1.5px solid var(--error);
+  border-radius: var(--radius-sm);
+  background: var(--error-tint);
+  color: var(--error);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.bannerTitle,
+.bannerText {
+  margin: 0;
+}
+
+.bannerText {
+  font-weight: 400;
+  color: var(--bark);
+}
+
+/* The honeypot (AC-034): out of sight and out of the tab order, not display: none, which bots skip. */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.receipt {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  align-content: start;
+  padding: calc(var(--space) * 3);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.receiptTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.receiptBanner {
+  margin: 0;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border-radius: var(--radius-sm);
+  background: var(--success-tint);
+  color: var(--success);
+  font-weight: 800;
+}
+
+.receiptHead {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.receiptList {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+  margin: 0;
+}
+
+.receiptRow {
+  display: grid;
+  gap: calc(var(--space) / 2);
+}
+
+.receiptTerm {
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.receiptValue {
+  display: grid;
+  margin: 0;
+}
+
+.receiptLine {
+  display: block;
+}
+
+.receiptNext {
+  margin: 0;
+}
+
+.receiptHome {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--forest);
+  font-weight: 800;
+}
+
+@media (min-width: 1024px) {
+  .receiptRow {
+    grid-template-columns: 160px 1fr;
+    gap: calc(var(--space) * 2);
+  }
+}

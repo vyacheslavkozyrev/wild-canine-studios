@@ -3,6 +3,7 @@
 import { TIME_BANDS, type TimeBand } from "@wcs/core";
 import { useFormatter, useTranslations } from "next-intl";
 import styles from "./booking-form.module.css";
+import { errorProps, FieldError, type FieldErrors } from "./field-error";
 import {
   slotKey,
   type BookingFormState,
@@ -22,10 +23,12 @@ type Change = (patch: Partial<BookingFormState>) => void;
 export function DateChoices({
   choices,
   nextChoiceId,
+  errors,
   onChange,
 }: {
   choices: readonly DateChoice[];
   nextChoiceId: number;
+  errors: FieldErrors;
   onChange: Change;
 }) {
   const t = useTranslations("Booking");
@@ -37,6 +40,7 @@ export function DateChoices({
     <fieldset className={styles.group}>
       <legend className={styles.legend}>{t("datesLegend")}</legend>
       <p className={styles.hint}>{t("datesHint")}</p>
+      <FieldError errors={errors} name="preferredChoices" />
       <div className={styles.choices}>
         {choices.map((choice, index) => (
           <div key={choice.id} className={styles.choice}>
@@ -69,10 +73,15 @@ export function DateChoices({
                 name={`choiceDate${choice.id}`}
                 value={choice.date}
                 required
+                {...errorProps(errors, `preferredChoices.${index}.date`)}
                 className={styles.input}
                 onChange={(event) =>
                   replace(choice.id, { date: event.target.value })
                 }
+              />
+              <FieldError
+                errors={errors}
+                name={`preferredChoices.${index}.date`}
               />
             </label>
             <fieldset className={styles.bandGroup}>
@@ -96,6 +105,10 @@ export function DateChoices({
                   </label>
                 ))}
               </div>
+              <FieldError
+                errors={errors}
+                name={`preferredChoices.${index}.band`}
+              />
             </fieldset>
           </div>
         ))}
@@ -121,10 +134,12 @@ export function DateChoices({
 export function HolidaySlots({
   slots,
   slotKey: chosen,
+  errors,
   onChange,
 }: {
   slots: readonly FormSlot[];
   slotKey: string;
+  errors: FieldErrors;
   onChange: Change;
 }) {
   const t = useTranslations("Booking");
@@ -150,6 +165,7 @@ export function HolidaySlots({
       <legend className={styles.legend}>
         {t("slotsLegend")} <span aria-hidden="true">{t("requiredMark")}</span>
       </legend>
+      <FieldError errors={errors} name="holidaySlot" />
       {slots.length === 0 ? (
         <p className={styles.none} role="status">
           {t("slotsNone")}
@@ -164,6 +180,7 @@ export function HolidaySlots({
                 value={slotKey(slot)}
                 checked={chosen === slotKey(slot)}
                 required
+                {...errorProps(errors, "holidaySlot")}
                 className={styles.radio}
                 onChange={() => onChange({ slotKey: slotKey(slot) })}
               />

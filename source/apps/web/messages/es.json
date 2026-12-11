@@ -208,7 +208,99 @@
     "notesLabel": "Notas",
     "notesPlaceholder": "Ej.: cotización de impresiones",
     "adultLabel": "Tengo 18 años o más",
-    "serviceAreaTitle": "Zona de servicio"
+    "serviceAreaTitle": "Zona de servicio",
+    "sending": "Enviando…",
+    "sendingStatus": "Enviando. Espere un momento.",
+    "errorSummary": "Corrija los campos marcados arriba.",
+    "slotTaken": "Ese horario acaba de ocuparse. Elija otro.",
+    "sendFailedTitle": "No pudimos enviar su solicitud.",
+    "sendFailedText": "No se guardó nada. Inténtelo de nuevo.",
+    "rateLimitTitle": "Demasiadas solicitudes desde su conexión.",
+    "rateLimitText": "Inténtelo de nuevo en una hora.",
+    "rateLimitEmail": "O escríbanos a <link>{email}</link>.",
+    "receiptThanks": "Gracias. Esto es una solicitud, aún no una reserva confirmada.",
+    "receiptSent": "Solicitud recibida. Enviamos un recibo a {email}.",
+    "receiptTitle": "Su solicitud",
+    "receiptService": "Servicio",
+    "receiptChoices": "Horarios preferidos",
+    "receiptSlot": "Su horario",
+    "receiptChoice": "{date} · {band}",
+    "receiptPets": "Mascotas",
+    "receiptLocation": "Lugar",
+    "receiptNextTitle": "Qué sigue",
+    "receiptNext": "Le respondemos por correo, normalmente en un día. Si podemos hacer la sesión, recibirá un enlace para el depósito; la sesión se confirma cuando se paga.",
+    "receiptHome": "Volver al inicio",
+    "errors": {
+      "generic": {
+        "invalid_input": "Revise este campo.",
+        "required": "Complete este campo.",
+        "too_long": "Es demasiado largo.",
+        "invalid_email": "Ingrese un correo electrónico válido.",
+        "invalid_phone": "Ingrese un teléfono de 7 a 20 dígitos.",
+        "invalid_language": "Vuelva a cargar la página e inténtelo de nuevo.",
+        "invalid_count": "Revise cuántos ha ingresado.",
+        "invalid_time": "Elija uno de los horarios de la lista.",
+        "invalid_date": "Ingrese una fecha válida.",
+        "time_in_past": "Elija una fecha desde hoy.",
+        "too_large": "Es demasiado grande.",
+        "date_choice_required": "Indique al menos una fecha y momento del día.",
+        "date_choice_conflict": "Elija fechas o un horario de temporada, no ambos.",
+        "age_not_confirmed": "Confirme que tiene 18 años o más.",
+        "unknown_field": "Vuelva a cargar la página e inténtelo de nuevo.",
+        "referral_code_invalid": "Este código no es válido.",
+        "service_inactive": "Este servicio no se ofrece ahora. Elija otro.",
+        "holiday_slot_required": "Elija uno de los horarios.",
+        "holiday_slot_not_allowed": "Este servicio usa fechas, no un horario de temporada.",
+        "preferred_times_required": "Indique al menos una fecha y momento del día.",
+        "preferred_times_not_allowed": "Este servicio usa un horario de temporada, no fechas.",
+        "not_found": "Ese horario ya no se ofrece. Elija otro.",
+        "holiday_date_not_published": "Ese horario ya no se ofrece. Elija otro.",
+        "slot_started": "Ese horario ya comenzó. Elija otro.",
+        "slot_not_free": "Ese horario acaba de ocuparse. Elija otro."
+      },
+      "field": {
+        "name": {
+          "any": "Ingrese su nombre."
+        },
+        "email": {
+          "any": "Ingrese un correo electrónico válido."
+        },
+        "phone": {
+          "any": "Ingrese un teléfono de 7 a 20 dígitos."
+        },
+        "location": {
+          "any": "Ingrese dónde será la sesión."
+        },
+        "petName": {
+          "any": "Ingrese el nombre de la mascota."
+        },
+        "petBreed": {
+          "any": "Ingrese la raza."
+        },
+        "petAge": {
+          "any": "Ingrese la edad."
+        },
+        "date": {
+          "any": "Elija una fecha desde hoy hasta 180 días adelante."
+        },
+        "band": {
+          "any": "Elija un momento del día."
+        },
+        "serviceId": {
+          "required": "Elija un servicio.",
+          "invalid_input": "Elija un servicio."
+        },
+        "holidaySlot": {
+          "any": "Elija uno de los horarios."
+        },
+        "referralCode": {
+          "any": "Este código no es válido."
+        },
+        "adultConfirmed": {
+          "any": "Confirme que tiene 18 años o más."
+        }
+      }
+    }
   },
   "NotFound": {
     "tag": "Error 404",

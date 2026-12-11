@@ -25,6 +25,7 @@ vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
   useParams: () => ({ locale: route.locale }),
   usePathname: () => "/",
+  useRouter: () => ({ refresh: () => undefined }),
   useSearchParams: () => new URLSearchParams(),
 }));
 

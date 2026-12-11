@@ -103,12 +103,14 @@ describe("F-14 booking form read", () => {
     if (!result.ok) throw new Error("expected data");
     expect(result.value.holidaySlots).toEqual([
       {
+        holidayDateId: "h2",
         date: "2026-12-12",
         startTime: "10:00",
         endTime: "10:30",
         deliveryDate: "2026-12-26",
       },
       {
+        holidayDateId: "h1",
         date: "2026-12-20",
         startTime: "10:00",
         endTime: "10:30",

@@ -208,7 +208,99 @@
     "notesLabel": "Notes",
     "notesPlaceholder": "E.g. a quote for prints",
     "adultLabel": "I am 18 or older",
-    "serviceAreaTitle": "Service area"
+    "serviceAreaTitle": "Service area",
+    "sending": "Sending…",
+    "sendingStatus": "Sending. Please wait a moment.",
+    "errorSummary": "Please fix the fields marked above.",
+    "slotTaken": "That time was just taken. Please choose another one.",
+    "sendFailedTitle": "We could not send your request.",
+    "sendFailedText": "Nothing was saved. Please try again.",
+    "rateLimitTitle": "Too many requests from your connection.",
+    "rateLimitText": "Please try again in an hour.",
+    "rateLimitEmail": "Or email <link>{email}</link>.",
+    "receiptThanks": "Thank you. This is a request, not yet a confirmed booking.",
+    "receiptSent": "Request received. We emailed a receipt to {email}.",
+    "receiptTitle": "Your request",
+    "receiptService": "Service",
+    "receiptChoices": "Preferred times",
+    "receiptSlot": "Your time",
+    "receiptChoice": "{date} · {band}",
+    "receiptPets": "Pets",
+    "receiptLocation": "Location",
+    "receiptNextTitle": "What happens next",
+    "receiptNext": "We reply by email, usually within a day. If we can take the session, you get a link for the deposit; it is confirmed once it is paid.",
+    "receiptHome": "Back to the home page",
+    "errors": {
+      "generic": {
+        "invalid_input": "Check this field.",
+        "required": "Fill in this field.",
+        "too_long": "This is too long.",
+        "invalid_email": "Enter a valid email address.",
+        "invalid_phone": "Enter a phone number with 7 to 20 digits.",
+        "invalid_language": "Reload the page and try again.",
+        "invalid_count": "Check how many you have entered.",
+        "invalid_time": "Choose one of the times listed.",
+        "invalid_date": "Enter a valid date.",
+        "time_in_past": "Choose a date from today on.",
+        "too_large": "This is too large.",
+        "date_choice_required": "Give at least one date and time of day.",
+        "date_choice_conflict": "Choose either dates or a holiday time, not both.",
+        "age_not_confirmed": "Confirm that you are 18 or older.",
+        "unknown_field": "Reload the page and try again.",
+        "referral_code_invalid": "This code is not valid.",
+        "service_inactive": "This service is not offered now. Choose another one.",
+        "holiday_slot_required": "Choose one of the times.",
+        "holiday_slot_not_allowed": "This service takes dates, not a holiday time.",
+        "preferred_times_required": "Give at least one date and time of day.",
+        "preferred_times_not_allowed": "This service takes a holiday time, not dates.",
+        "not_found": "That time is no longer offered. Choose another one.",
+        "holiday_date_not_published": "That time is no longer offered. Choose another one.",
+        "slot_started": "That time has already started. Choose another one.",
+        "slot_not_free": "That time was just taken. Please choose another one."
+      },
+      "field": {
+        "name": {
+          "any": "Enter your name."
+        },
+        "email": {
+          "any": "Enter a valid email address."
+        },
+        "phone": {
+          "any": "Enter a phone number with 7 to 20 digits."
+        },
+        "location": {
+          "any": "Enter where the session should take place."
+        },
+        "petName": {
+          "any": "Enter the pet's name."
+        },
+        "petBreed": {
+          "any": "Enter the breed."
+        },
+        "petAge": {
+          "any": "Enter the age."
+        },
+        "date": {
+          "any": "Choose a date from today to 180 days ahead."
+        },
+        "band": {
+          "any": "Choose a time of day."
+        },
+        "serviceId": {
+          "required": "Choose a service.",
+          "invalid_input": "Choose a service."
+        },
+        "holidaySlot": {
+          "any": "Choose one of the times."
+        },
+        "referralCode": {
+          "any": "This code is not valid."
+        },
+        "adultConfirmed": {
+          "any": "Confirm that you are 18 or older."
+        }
+      }
+    }
   },
   "NotFound": {
     "tag": "Error 404",

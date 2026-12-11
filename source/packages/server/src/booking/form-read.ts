@@ -21,6 +21,8 @@ export interface BookingFormService {
 }
 
 export interface BookingFormSlot {
+  /** The holiday date the slot belongs to; a request names it with the start time. */
+  readonly holidayDateId: string;
   readonly date: CalendarDate;
   readonly startTime: string;
   readonly endTime: string;
@@ -68,6 +70,7 @@ export async function bookingFormData(
     if (deliveryDate === undefined) return unavailable;
     for (const slot of day.slots) {
       holidaySlots.push({
+        holidayDateId: day.id,
         date: day.date,
         startTime: slot.startTime,
         endTime: slot.endTime,

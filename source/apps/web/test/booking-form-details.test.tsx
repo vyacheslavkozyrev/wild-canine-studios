@@ -4,6 +4,11 @@ import { BookingForm } from "../components/book/booking-form";
 import type { FormData } from "../components/book/form-types";
 import { messageAt, renderInLocale } from "./intl-helpers";
 
+vi.mock("next/navigation", async (original) => ({
+  ...(await original<typeof import("next/navigation")>()),
+  useRouter: () => ({ refresh: () => undefined }),
+}));
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();

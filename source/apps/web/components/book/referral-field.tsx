@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import styles from "./booking-form.module.css";
+import { errorId, FieldError, type FieldErrors } from "./field-error";
 import type { BookingFormState, ReferralStatus } from "./form-types";
 
 // The optional referral code (F-14 AC-016, AC-018, AC-019, screens 02 and 05):
@@ -20,11 +21,13 @@ export function ReferralField({
   code,
   status,
   percent,
+  errors,
   onChange,
 }: {
   code: string;
   status: ReferralStatus;
   percent: number;
+  errors: FieldErrors;
   onChange: (patch: Partial<BookingFormState>) => void;
 }) {
   const t = useTranslations("Booking");
@@ -84,8 +87,19 @@ export function ReferralField({
         autoCapitalize="characters"
         value={code}
         maxLength={100}
-        aria-invalid={status === "invalid" ? true : undefined}
-        aria-describedby={message !== "" ? "referral-status" : undefined}
+        aria-invalid={
+          status === "invalid" || errors.referralCode !== undefined
+            ? true
+            : undefined
+        }
+        aria-describedby={
+          [
+            message !== "" ? "referral-status" : "",
+            errors.referralCode !== undefined ? errorId("referralCode") : "",
+          ]
+            .filter((id) => id !== "")
+            .join(" ") || undefined
+        }
         className={styles.referralInput}
         onChange={(event) => {
           latest.current += 1;
@@ -111,6 +125,7 @@ export function ReferralField({
           {message}
         </p>
       ) : null}
+      <FieldError errors={errors} name="referralCode" />
     </div>
   );
 }

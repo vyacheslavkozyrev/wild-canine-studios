@@ -11,6 +11,11 @@ import {
   setLaunchContent,
 } from "./content-helpers";
 
+vi.mock("next/navigation", async (original) => ({
+  ...(await original<typeof import("next/navigation")>()),
+  useRouter: () => ({ refresh: () => undefined }),
+}));
+
 vi.mock(
   "next-intl/server",
   async () => (await import("./intl-helpers")).intlServer,

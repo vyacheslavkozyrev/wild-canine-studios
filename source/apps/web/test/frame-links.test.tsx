@@ -20,6 +20,7 @@ const request = vi.hoisted(() => ({ locale: "en" }));
 vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
   usePathname: () => navigation.pathname,
+  useRouter: () => ({ refresh: () => undefined }),
   useSearchParams: () => new URLSearchParams("ref=frame"),
 }));
 

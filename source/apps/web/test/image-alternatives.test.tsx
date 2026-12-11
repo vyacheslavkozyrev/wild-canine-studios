@@ -16,6 +16,7 @@ const navigation = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
   usePathname: () => navigation.pathname,
+  useRouter: () => ({ refresh: () => undefined }),
   useSearchParams: () => new URLSearchParams(),
 }));
 

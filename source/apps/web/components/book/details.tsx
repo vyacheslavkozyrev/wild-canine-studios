@@ -3,6 +3,7 @@
 import { SESSION_REQUEST_LIMITS } from "@wcs/core";
 import { useTranslations } from "next-intl";
 import styles from "./booking-form.module.css";
+import { errorProps, FieldError, type FieldErrors } from "./field-error";
 import type { BookingFormState } from "./form-types";
 
 // The visitor's details of the booking form (F-14 AC-011, AC-012, AC-013,
@@ -13,10 +14,12 @@ import type { BookingFormState } from "./form-types";
 export function Details({
   state,
   serviceArea,
+  errors,
   onChange,
 }: {
   state: BookingFormState;
   serviceArea: string;
+  errors: FieldErrors;
   onChange: (patch: Partial<BookingFormState>) => void;
 }) {
   const t = useTranslations("Booking");
@@ -39,7 +42,7 @@ export function Details({
           value={state.location}
           required
           maxLength={SESSION_REQUEST_LIMITS.location}
-          aria-describedby="location-hint location-area"
+          {...errorProps(errors, "location", "location-hint location-area")}
           className={styles.input}
           onChange={(event) => onChange({ location: event.target.value })}
         />
@@ -49,6 +52,7 @@ export function Details({
         <span id="location-area" className={styles.areaNote}>
           {serviceArea}
         </span>
+        <FieldError errors={errors} name="location" />
       </div>
       <fieldset className={styles.group}>
         <legend className={styles.legend}>{t("detailsLegend")}</legend>
@@ -62,9 +66,11 @@ export function Details({
               value={state.name}
               required
               maxLength={SESSION_REQUEST_LIMITS.name}
+              {...errorProps(errors, "client.name")}
               className={styles.input}
               onChange={(event) => onChange({ name: event.target.value })}
             />
+            <FieldError errors={errors} name="client.name" />
           </label>
           <label className={styles.field}>
             {label("emailLabel")}
@@ -76,9 +82,11 @@ export function Details({
               value={state.email}
               required
               maxLength={SESSION_REQUEST_LIMITS.email}
+              {...errorProps(errors, "client.email")}
               className={styles.input}
               onChange={(event) => onChange({ email: event.target.value })}
             />
+            <FieldError errors={errors} name="client.email" />
           </label>
           <label className={styles.field}>
             {label("phoneLabel")}
@@ -90,9 +98,11 @@ export function Details({
               value={state.phone}
               required
               maxLength={SESSION_REQUEST_LIMITS.phoneText}
+              {...errorProps(errors, "client.phone")}
               className={styles.input}
               onChange={(event) => onChange({ phone: event.target.value })}
             />
+            <FieldError errors={errors} name="client.phone" />
           </label>
         </div>
       </fieldset>

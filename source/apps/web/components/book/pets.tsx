@@ -3,6 +3,7 @@
 import { SESSION_REQUEST_LIMITS } from "@wcs/core";
 import { useTranslations } from "next-intl";
 import styles from "./booking-form.module.css";
+import { errorProps, FieldError, type FieldErrors } from "./field-error";
 import type { BookingFormState, PetEntry } from "./form-types";
 
 // One to five pets (F-14 AC-014, screens 01 and 02): each has a name, a breed
@@ -13,10 +14,12 @@ export const MAX_PETS = SESSION_REQUEST_LIMITS.pets;
 export function Pets({
   pets,
   nextPetId,
+  errors,
   onChange,
 }: {
   pets: readonly PetEntry[];
   nextPetId: number;
+  errors: FieldErrors;
   onChange: (patch: Partial<BookingFormState>) => void;
 }) {
   const t = useTranslations("Booking");
@@ -32,6 +35,7 @@ export function Pets({
   return (
     <fieldset className={styles.group}>
       <legend className={styles.legend}>{t("petsLegend")}</legend>
+      <FieldError errors={errors} name="pets" />
       <div className={styles.choices}>
         {pets.map((pet, index) => (
           <div key={pet.id} className={styles.choice}>
@@ -64,11 +68,13 @@ export function Pets({
                   value={pet[key]}
                   required
                   maxLength={max}
+                  {...errorProps(errors, `pets.${index}.${key}`)}
                   className={styles.input}
                   onChange={(event) =>
                     replace(pet.id, { [key]: event.target.value })
                   }
                 />
+                <FieldError errors={errors} name={`pets.${index}.${key}`} />
               </label>
             ))}
           </div>

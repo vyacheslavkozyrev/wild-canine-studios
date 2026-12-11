@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 39 criteria (37 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 11 screens; usability review (5 findings fixed) and visual review (6 findings fixed); location hint shortened to "Never published." |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 16 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 14 of 16 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 15 of 16 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -41,6 +41,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T012 | The page `/book` and `/es/book`, services, unavailable state, messages | no findings | 206 files, 5688 passed |
 | T013 | The form, part one: service cards, date choices with time bands, holiday slot list | 1 suggestion fixed | 207 files, 5699 passed |
 | T014 | The form, part two: location, details, pets, referral field, notes, 18+ box | 1 warning fixed | 208 files, 5712 passed |
+| T015 | The form, part three: send, errors, honeypot, receipt | 3 warnings, 1 suggestion fixed | 209 files, 5738 passed |
 
 ---
 

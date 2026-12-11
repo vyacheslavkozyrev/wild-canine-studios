@@ -1,8 +1,13 @@
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { BookingForm } from "../components/book/booking-form";
 import type { FormData, FormSlot } from "../components/book/form-types";
 import { messageAt, renderInLocale } from "./intl-helpers";
+
+vi.mock("next/navigation", async (original) => ({
+  ...(await original<typeof import("next/navigation")>()),
+  useRouter: () => ({ refresh: () => undefined }),
+}));
 
 afterEach(cleanup);
 
@@ -11,7 +16,13 @@ const slot = (
   startTime: string,
   endTime: string,
   deliveryDate: string,
-): FormSlot => ({ date, startTime, endTime, deliveryDate });
+): FormSlot => ({
+  holidayDateId: `hd-${date}`,
+  date,
+  startTime,
+  endTime,
+  deliveryDate,
+});
 
 const SLOTS = [
   slot("2026-12-11", "10:00", "10:40", "2026-12-18"),

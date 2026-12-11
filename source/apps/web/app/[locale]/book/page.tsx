@@ -46,6 +46,7 @@ export default async function BookPage({ params, searchParams }: BookProps) {
     getTranslations({ locale }),
     bookingForm(),
   ]);
+  const email = await studioEmail();
   const requested = typeof service === "string" ? service : undefined;
   const chosen =
     form.ok && form.value.services.some((s) => s.id === requested)
@@ -55,11 +56,16 @@ export default async function BookPage({ params, searchParams }: BookProps) {
     <section className={styles.page}>
       <p className={styles.eyebrow}>{t("Booking.eyebrow")}</p>
       <h1 className={styles.title}>{t("Booking.title")}</h1>
-      <p className={styles.intro}>{t("Booking.intro")}</p>
+      {form.ok ? null : <p className={styles.intro}>{t("Booking.intro")}</p>}
       {form.ok ? (
-        <BookingForm data={form.value} initialServiceId={chosen} />
+        <BookingForm
+          intro={<p className={styles.intro}>{t("Booking.intro")}</p>}
+          data={form.value}
+          initialServiceId={chosen}
+          email={email}
+        />
       ) : (
-        <BookingUnavailable email={await studioEmail()} serviceId={requested} />
+        <BookingUnavailable email={email} serviceId={requested} />
       )}
     </section>
   );
