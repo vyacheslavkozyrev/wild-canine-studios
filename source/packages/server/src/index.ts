@@ -37,3 +37,4 @@ export * from "./booking/request-release";
 export * from "./release/texts";
 export * from "./release/deliver-copy";
 export * from "./release/signing";
+export * from "./release/admin-read";
