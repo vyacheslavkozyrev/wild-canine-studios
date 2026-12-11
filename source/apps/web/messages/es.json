@@ -207,11 +207,10 @@
     "referralChecking": "Comprobando…",
     "notesLabel": "Notas",
     "notesPlaceholder": "Ej.: cotización de impresiones",
-    "adultLabel": "Tengo 18 años o más",
     "serviceAreaTitle": "Zona de servicio",
     "sending": "Enviando…",
     "sendingStatus": "Enviando. Espere un momento.",
-    "errorSummary": "Corrija los campos marcados arriba.",
+    "errorSummary": "La solicitud no se envió. Corrija los campos marcados arriba; lo que escribió se conserva.",
     "slotTaken": "Ese horario acaba de ocuparse. Elija otro.",
     "sendFailedTitle": "No pudimos enviar su solicitud.",
     "sendFailedText": "No se guardó nada. Inténtelo de nuevo.",
@@ -256,7 +255,14 @@
         "not_found": "Ese horario ya no se ofrece. Elija otro.",
         "holiday_date_not_published": "Ese horario ya no se ofrece. Elija otro.",
         "slot_started": "Ese horario ya comenzó. Elija otro.",
-        "slot_not_free": "Ese horario acaba de ocuparse. Elija otro."
+        "slot_not_free": "Ese horario acaba de ocuparse. Elija otro.",
+        "rules_not_accepted": "Acepte las reglas de la sesión para continuar.",
+        "release_choice_required": "Elija una opción.",
+        "partner_name_required": "Ingrese el nombre del socio o refugio.",
+        "partner_name_not_allowed": "Quite el nombre del socio o refugio o marque la casilla.",
+        "invalid_text": "Revise este texto.",
+        "consent_required": "Marque la casilla para firmar.",
+        "duplicate_email": "Es el mismo que su correo o el de otro adulto."
       },
       "field": {
         "name": {
@@ -296,8 +302,30 @@
         "referralCode": {
           "any": "Este código no es válido."
         },
-        "adultConfirmed": {
-          "any": "Confirme que tiene 18 años o más."
+        "rulesAccepted": {
+          "any": "Acepte las reglas de la sesión para continuar."
+        },
+        "choice": {
+          "any": "Elija una opción."
+        },
+        "partnerName": {
+          "any": "Ingrese el nombre del socio o refugio."
+        },
+        "fullName": {
+          "any": "Escriba su nombre completo (al menos 2 caracteres)."
+        },
+        "consent": {
+          "any": "Marque la casilla para firmar."
+        },
+        "childName": {
+          "any": "Ingrese el nombre del menor."
+        },
+        "adultName": {
+          "any": "Ingrese el nombre completo del adulto."
+        },
+        "adultEmail": {
+          "any": "Ingrese un correo electrónico válido.",
+          "duplicate_email": "Es el mismo que su correo o el de otro adulto."
         }
       }
     },
@@ -337,7 +365,24 @@
       "unavailable": "No pudimos cargar las reglas de la sesión ni la autorización de fotos. Revise su conexión e inténtelo de nuevo. No puede enviar la solicitud sin ellas.",
       "retry": "Intentar de nuevo",
       "sendDisabledNoTexts": "Desactivado: las reglas y la autorización no se cargaron.",
-      "versionTag": "(versión {version})"
+      "versionTag": "(versión {version})",
+      "childLabel": "Hay un menor en las fotos. Soy su padre, madre o tutor legal y firmo por él o ella.",
+      "childNameLabel": "Nombre del menor {n}",
+      "addChild": "Agregar otro menor · {count} de {max}",
+      "removeChild": "Quitar",
+      "removeChildLabel": "Quitar al menor {n}",
+      "adultsTitle": "Otros adultos en las fotos (opcional)",
+      "adultsHint": "Cada adulto recibe un enlace por correo para firmar su propia autorización antes de la sesión. Hasta {max}.",
+      "adultNameLabel": "Nombre completo {n}",
+      "adultEmailLabel": "Correo electrónico {n}",
+      "removeAdult": "Quitar",
+      "removeAdultLabel": "Quitar al adulto {n}",
+      "addAdult": "Agregar otro adulto · {count} de {max}",
+      "signatureLabel": "Escriba su nombre completo como firma",
+      "consentLabel": "Tengo 18 años o más. He leído las reglas de la sesión y esta autorización. Escribir mi nombre es mi firma electrónica.",
+      "textsChanged": "Las reglas de la sesión o la autorización de fotos se actualizaron mientras llenaba el formulario. Léalas de nuevo, acéptelas y firme otra vez. Lo que escribió se conserva.",
+      "afterTitle": "Después de firmar",
+      "afterText": "Recibirá por correo una copia en PDF con fecha. Cada otro adulto que nombre recibe un enlace para firmar su propia autorización antes de la sesión. Los cambios posteriores se hacen por correo al estudio y valen solo para el uso futuro."
     }
   },
   "NotFound": {

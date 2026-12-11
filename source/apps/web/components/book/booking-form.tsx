@@ -57,11 +57,17 @@ export function BookingForm({
     referralCode: "",
     referralStatus: "idle",
     notes: "",
-    adult: false,
     rulesAccepted: false,
     releaseChoice: "",
     partnerShare: false,
     partnerName: "",
+    childPresent: false,
+    children: [{ id: 1, name: "" }],
+    nextChildId: 2,
+    adults: [],
+    nextAdultId: 1,
+    signatureName: "",
+    signatureConsent: false,
   });
   const change = (patch: Partial<BookingFormState>) =>
     setState((current) => ({ ...current, ...patch }));
@@ -78,6 +84,15 @@ export function BookingForm({
     texts: data.texts,
     form,
     onSlotTaken: () => change({ slotKey: "" }),
+    // The texts were replaced: nothing stays ticked or chosen, what was typed
+    // stays (F-15 AC-004; screen 07).
+    onTextsChanged: () =>
+      change({
+        rulesAccepted: false,
+        releaseChoice: "",
+        partnerShare: false,
+        signatureConsent: false,
+      }),
   });
   const sending = status === "sending";
 
@@ -202,24 +217,9 @@ export function BookingForm({
             language={language}
             state={state}
             errors={errors}
+            textsChanged={status === "texts_changed"}
             onChange={change}
           />
-          <label className={styles.consent}>
-            <input
-              type="checkbox"
-              name="adult"
-              checked={state.adult}
-              required
-              {...errorProps(errors, "adultConfirmed")}
-              className={styles.checkbox}
-              onChange={(event) => change({ adult: event.target.checked })}
-            />
-            <span>
-              {t("adultLabel")}{" "}
-              <span aria-hidden="true">{t("requiredMark")}</span>
-            </span>
-          </label>
-          <FieldError errors={errors} name="adultConfirmed" />
           <div className={styles.trap} aria-hidden="true" inert>
             <input
               type="text"
@@ -294,6 +294,8 @@ export function BookingForm({
         <aside className={styles.side}>
           <h2 className={styles.sideTitle}>{t("serviceAreaTitle")}</h2>
           <p className={styles.sideText}>{data.serviceArea[language]}</p>
+          <h2 className={styles.sideTitle}>{t("release.afterTitle")}</h2>
+          <p className={styles.sideText}>{t("release.afterText")}</p>
         </aside>
       </div>
     </>

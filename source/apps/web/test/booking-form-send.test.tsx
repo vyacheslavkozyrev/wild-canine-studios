@@ -92,7 +92,10 @@ function fillStandard() {
   fireEvent.change(field("pet1name"), { target: { value: "Biscuit" } });
   fireEvent.change(field("pet1breed"), { target: { value: "Golden" } });
   fireEvent.change(field("pet1age"), { target: { value: "3 years" } });
-  fireEvent.click(field("adult"));
+  fireEvent.change(field("signatureName"), {
+    target: { value: "Maria Lopez" },
+  });
+  fireEvent.click(field("signatureConsent"));
 }
 
 const submit = () =>
@@ -142,6 +145,9 @@ describe("F-14 booking form, sending", () => {
       adultConfirmed: true,
       rulesAccepted: false,
       rulesTextVersion: "v0.1",
+      signature: { fullName: "Maria Lopez", consent: true },
+      childrenFirstNames: [],
+      otherAdults: [],
       language: "en",
       website: "",
     });
@@ -163,11 +169,17 @@ describe("F-14 booking form, sending", () => {
       referralCode: "",
       referralStatus: "idle" as const,
       notes: "",
-      adult: true,
       rulesAccepted: true,
       releaseChoice: "" as const,
       partnerShare: false,
       partnerName: "",
+      childPresent: false,
+      children: [{ id: 1, name: "" }],
+      nextChildId: 2,
+      adults: [],
+      nextAdultId: 1,
+      signatureName: "",
+      signatureConsent: true,
     };
     const body = buildRequestBody(
       state,
@@ -271,8 +283,8 @@ describe("F-14 booking form, sending", () => {
     [
       "age_not_confirmed",
       ["adultConfirmed"],
-      "adult",
-      "errors.field.adultConfirmed.any",
+      "signatureConsent",
+      "errors.field.consent.any",
     ],
   ])(
     "F-14 AC-017 shows %s beside %j, focuses it, keeps the values and shows the summary",

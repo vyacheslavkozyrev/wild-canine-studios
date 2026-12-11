@@ -16,9 +16,10 @@ import { slotKey } from "./form-types";
 // AC-034, AC-035; screens 05 to 10): one send at a time through
 // `POST /api/book`. An answer `core` refused (400, `{error, path}`) puts its
 // message beside the field and focuses the first such field; the values stay.
-// A taken slot (409), a failed write (503, a network error) and the rate limit
-// (429) each have their own message above the button. A stored request
-// (200) is the receipt.
+// The texts replaced since the form opened (409 `text_changed`) show a banner,
+// reload the texts and clear the boxes (F-15 AC-004). A taken slot (409), a
+// failed write (503, a network error) and the rate limit (429) each have their
+// own message above the button. A stored request (200) is the receipt.
 
 // A browser form reaches its route through an address constant, as the other
 // forms do (`useAdminSave`).
@@ -44,6 +45,13 @@ export const FORM_ERROR_CODES = [
   "date_choice_conflict",
   "age_not_confirmed",
   "unknown_field",
+  "rules_not_accepted",
+  "release_choice_required",
+  "partner_name_required",
+  "partner_name_not_allowed",
+  "invalid_text",
+  "consent_required",
+  "duplicate_email",
   "referral_code_invalid",
   "service_inactive",
   "holiday_slot_required",
@@ -62,6 +70,7 @@ export type SendStatus =
   | "sent"
   | "refused"
   | "slot_taken"
+  | "texts_changed"
   | "failed"
   | "rate_limited";
 
@@ -71,7 +80,7 @@ const SIMPLE_KEYS = [
   "concerns",
   "notes",
   "referralCode",
-  "adultConfirmed",
+  "rulesAccepted",
 ];
 
 /** The form's field key for a refused path, or `undefined` when no field has it. */
@@ -106,6 +115,30 @@ export function keyOfPath(
     }
     return "pets";
   }
+  if (head === "adultConfirmed") return "signature.consent";
+  if (head === "release") {
+    if (second === "choice") return "release.choice";
+    return second === "partnerSharing"
+      ? "release.partnerSharing.partnerName"
+      : undefined;
+  }
+  if (head === "signature") {
+    return second === "fullName" || second === "consent"
+      ? `signature.${second}`
+      : undefined;
+  }
+  if (head === "childrenFirstNames") {
+    return typeof second === "number" && second < state.children.length
+      ? `childrenFirstNames.${second}`
+      : "childrenFirstNames";
+  }
+  if (head === "otherAdults") {
+    return typeof second === "number" &&
+      second < state.adults.length &&
+      (third === "name" || third === "email")
+      ? `otherAdults.${second}.${third}`
+      : undefined;
+  }
   if (head === "client") {
     return second === "name" || second === "email" || second === "phone"
       ? `client.${second}`
@@ -126,7 +159,20 @@ export function inputNameOf(
   const choice = state.choices[Number(index)] ?? state.choices[0];
   if (head === "serviceId") return "service";
   if (head === "holidaySlot") return "slot";
-  if (head === "adultConfirmed") return "adult";
+  if (key === "release.choice") return "releaseChoice";
+  if (key === "release.partnerSharing.partnerName") return "partnerName";
+  if (key === "signature.fullName") return "signatureName";
+  if (key === "signature.consent") return "signatureConsent";
+  if (head === "childrenFirstNames") {
+    const child = state.children[Number(index)] ?? state.children[0];
+    return child === undefined ? undefined : `child${child.id}`;
+  }
+  if (head === "otherAdults") {
+    const adult = state.adults[Number(index)];
+    return adult === undefined
+      ? undefined
+      : `adult${last === "email" ? "Email" : "Name"}${adult.id}`;
+  }
   if (head === "client") return index;
   if (head === "preferredChoices") {
     if (choice === undefined) return undefined;
@@ -145,6 +191,10 @@ export function inputNameOf(
 function kindOf(key: string): string {
   const parts = key.split(".");
   const last = parts.at(-1) ?? key;
+  if (parts[0] === "childrenFirstNames") return "childName";
+  if (parts[0] === "otherAdults") {
+    return last === "email" ? "adultEmail" : "adultName";
+  }
   if (parts[0] === "pets" && parts.length === 3) {
     return last === "name"
       ? "petName"
@@ -189,7 +239,8 @@ export function buildRequestBody(
     concerns: state.concerns,
     notes: state.notes,
     referralCode: state.referralCode,
-    adultConfirmed: state.adult,
+    // One box confirms the age, the rules read and the signature (F-15 AC-009).
+    adultConfirmed: state.signatureConsent,
     // The versions the client was shown (F-15 AC-004); a choice not made is
     // left out, and the route refuses the request with its field's code.
     rulesAccepted: state.rulesAccepted,
@@ -204,6 +255,14 @@ export function buildRequestBody(
           releaseTextVersion: texts.release.version,
         },
       }),
+    signature: {
+      fullName: state.signatureName,
+      consent: state.signatureConsent,
+    },
+    childrenFirstNames: state.childPresent
+      ? state.children.map(({ name }) => name)
+      : [],
+    otherAdults: state.adults.map(({ name, email }) => ({ name, email })),
     language,
     [HONEYPOT_FIELD]: honeypot,
   };
@@ -217,6 +276,7 @@ export function useSendRequest({
   texts,
   form,
   onSlotTaken,
+  onTextsChanged,
 }: {
   state: BookingFormState;
   language: string;
@@ -226,6 +286,8 @@ export function useSendRequest({
   form: RefObject<HTMLFormElement | null>;
   /** The chosen slot is gone: the form clears its choice. */
   onSlotTaken: () => void;
+  /** The shown texts are no longer published: the form clears its boxes. */
+  onTextsChanged: () => void;
 }) {
   const t = useTranslations("Booking");
   const router = useRouter();
@@ -292,6 +354,11 @@ export function useSendRequest({
         onSlotTaken();
         router.refresh();
         setFocus({ name: "slot" });
+      } else if (response.status === 409 && body.error === "text_changed") {
+        // The refreshed page passes the published texts down; the next send names them.
+        setStatus("texts_changed");
+        onTextsChanged();
+        router.refresh();
       } else if (response.status === 400 && typeof body.error === "string") {
         const key = keyOfPath(body.path, state, holiday);
         const name = key === undefined ? undefined : inputNameOf(key, state);

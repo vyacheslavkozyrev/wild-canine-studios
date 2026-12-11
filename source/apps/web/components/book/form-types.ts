@@ -58,6 +58,19 @@ export interface PetEntry {
   readonly age: string;
 }
 
+/** One child's first name; `id` keeps a row's identity when another is removed. */
+export interface NameEntry {
+  readonly id: number;
+  readonly name: string;
+}
+
+/** One other adult's name and email. */
+export interface AdultEntry {
+  readonly id: number;
+  readonly name: string;
+  readonly email: string;
+}
+
 /** What the referral code check last said (F-14 AC-019); never the referrer. */
 export type ReferralStatus =
   "idle" | "checking" | "valid" | "invalid" | "unchecked";
@@ -86,8 +99,6 @@ export interface BookingFormState {
   readonly referralCode: string;
   readonly referralStatus: ReferralStatus;
   readonly notes: string;
-  /** The "I am 18 or older" box; never preticked. */
-  readonly adult: boolean;
   /** The rules box; never preticked (F-15 AC-003). */
   readonly rulesAccepted: boolean;
   /** The release choice; none when the form opens (F-15 AC-005). */
@@ -95,6 +106,17 @@ export interface BookingFormState {
   /** The partner or shelter box; never preticked (F-15 AC-006). */
   readonly partnerShare: boolean;
   readonly partnerName: string;
+  /** "A child is in the photos"; never preticked (F-15 AC-010). */
+  readonly childPresent: boolean;
+  readonly children: readonly NameEntry[];
+  readonly nextChildId: number;
+  /** The other adults in the photos, none to five (F-15 AC-013). */
+  readonly adults: readonly AdultEntry[];
+  readonly nextAdultId: number;
+  /** The typed signature (F-15 AC-009). */
+  readonly signatureName: string;
+  /** The consent box: 18 or older, rules and release read; never preticked. */
+  readonly signatureConsent: boolean;
 }
 
 export function slotKey(slot: FormSlot): string {

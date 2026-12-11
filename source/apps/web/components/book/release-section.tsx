@@ -8,6 +8,8 @@ import { Link } from "../../i18n/navigation";
 import bookingStyles from "./booking-form.module.css";
 import { errorProps, FieldError, type FieldErrors } from "./field-error";
 import type { BookingFormState, FormText, FormTexts } from "./form-types";
+import { ReleasePeople } from "./release-people";
+import { ReleaseSignature } from "./release-signature";
 import { ReleaseTextDialog } from "./release-text-dialog";
 import styles from "./release-section.module.css";
 
@@ -16,6 +18,7 @@ import styles from "./release-section.module.css";
 // published rules with their full text and the links to the booking policies
 // and the liability text, the rules box, the four release choices with nothing
 // chosen, the full release text and the optional partner box with its name.
+// The people and the signature follow (`ReleasePeople`, `ReleaseSignature`).
 // The texts are the ones the request will name by version. When they cannot
 // be read the section shows an error with "Try again" (the form disables Send).
 
@@ -26,12 +29,15 @@ export function ReleaseSection({
   language,
   state,
   errors,
+  textsChanged,
   onChange,
 }: {
   texts: FormTexts | null;
   language: "en" | "es";
   state: BookingFormState;
   errors: FieldErrors;
+  /** The last send named texts that are no longer the published ones (AC-004). */
+  textsChanged: boolean;
   onChange: (patch: Partial<BookingFormState>) => void;
 }) {
   const t = useTranslations("Booking.release");
@@ -76,6 +82,12 @@ export function ReleaseSection({
 
   return (
     <section className={styles.section} aria-labelledby="release-heading">
+      {textsChanged ? (
+        <p role="alert" className={bookingStyles.banner}>
+          <span aria-hidden="true">⚠ </span>
+          {t("textsChanged")}
+        </p>
+      ) : null}
       <h2 id="release-heading" className={styles.heading}>
         {t("heading")}
       </h2>
@@ -202,6 +214,9 @@ export function ReleaseSection({
           />
         </label>
       ) : null}
+
+      <ReleasePeople state={state} errors={errors} onChange={onChange} />
+      <ReleaseSignature state={state} errors={errors} onChange={onChange} />
 
       {shown !== undefined ? (
         <ReleaseTextDialog

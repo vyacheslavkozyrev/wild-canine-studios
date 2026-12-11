@@ -207,11 +207,10 @@
     "referralChecking": "Checking…",
     "notesLabel": "Notes",
     "notesPlaceholder": "E.g. a quote for prints",
-    "adultLabel": "I am 18 or older",
     "serviceAreaTitle": "Service area",
     "sending": "Sending…",
     "sendingStatus": "Sending. Please wait a moment.",
-    "errorSummary": "Please fix the fields marked above.",
+    "errorSummary": "The request was not sent. Fix the fields marked above; what you typed is kept.",
     "slotTaken": "That time was just taken. Please choose another one.",
     "sendFailedTitle": "We could not send your request.",
     "sendFailedText": "Nothing was saved. Please try again.",
@@ -256,7 +255,14 @@
         "not_found": "That time is no longer offered. Choose another one.",
         "holiday_date_not_published": "That time is no longer offered. Choose another one.",
         "slot_started": "That time has already started. Choose another one.",
-        "slot_not_free": "That time was just taken. Please choose another one."
+        "slot_not_free": "That time was just taken. Please choose another one.",
+        "rules_not_accepted": "Accept the session rules to continue.",
+        "release_choice_required": "Choose one option.",
+        "partner_name_required": "Enter the partner or shelter name.",
+        "partner_name_not_allowed": "Remove the partner or shelter name or tick the box.",
+        "invalid_text": "Check this text.",
+        "consent_required": "Tick to sign.",
+        "duplicate_email": "Same as your email or another adult's."
       },
       "field": {
         "name": {
@@ -296,8 +302,30 @@
         "referralCode": {
           "any": "This code is not valid."
         },
-        "adultConfirmed": {
-          "any": "Confirm that you are 18 or older."
+        "rulesAccepted": {
+          "any": "Accept the session rules to continue."
+        },
+        "choice": {
+          "any": "Choose one option."
+        },
+        "partnerName": {
+          "any": "Enter the partner or shelter name."
+        },
+        "fullName": {
+          "any": "Type your full name (at least 2 characters)."
+        },
+        "consent": {
+          "any": "Tick to sign."
+        },
+        "childName": {
+          "any": "Enter the child's first name."
+        },
+        "adultName": {
+          "any": "Enter the adult's full name."
+        },
+        "adultEmail": {
+          "any": "Enter a valid email address.",
+          "duplicate_email": "Same as your email or another adult's."
         }
       }
     },
@@ -337,7 +365,24 @@
       "unavailable": "We could not load the session rules and the photo release. Check your connection and try again. You cannot send the request without them.",
       "retry": "Try again",
       "sendDisabledNoTexts": "Disabled: the rules and release did not load.",
-      "versionTag": "(version {version})"
+      "versionTag": "(version {version})",
+      "childLabel": "A child is in the photos. I am their parent or legal guardian and sign for them.",
+      "childNameLabel": "Child's first name {n}",
+      "addChild": "Add another child · {count} of {max}",
+      "removeChild": "Remove",
+      "removeChildLabel": "Remove child {n}",
+      "adultsTitle": "Other adults in the photos (optional)",
+      "adultsHint": "Each adult gets an email link to sign their own release before the session. Up to {max}.",
+      "adultNameLabel": "Full name {n}",
+      "adultEmailLabel": "Email {n}",
+      "removeAdult": "Remove",
+      "removeAdultLabel": "Remove adult {n}",
+      "addAdult": "Add another adult · {count} of {max}",
+      "signatureLabel": "Type your full name as your signature",
+      "consentLabel": "I am 18 or older. I have read the session rules and this release. Typing my name is my electronic signature.",
+      "textsChanged": "The session rules or the photo release were updated while you filled in the form. Please read them again, then accept and sign again. What you typed is kept.",
+      "afterTitle": "After you sign",
+      "afterText": "You get a dated PDF copy by email. Each other adult you named gets a link to sign their own release before the session. Changes later are made by email to the studio and apply to future use only."
     }
   },
   "NotFound": {

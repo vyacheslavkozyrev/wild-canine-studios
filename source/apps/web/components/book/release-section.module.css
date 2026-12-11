@@ -66,6 +66,21 @@
   outline-offset: 2px;
 }
 
+.people {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+}
+
+.person {
+  display: grid;
+  justify-items: start;
+  gap: var(--space);
+}
+
+.person > label {
+  justify-self: stretch;
+}
+
 .choices {
   display: grid;
   gap: var(--space);
@@ -209,5 +224,17 @@
     padding: calc(var(--space) * 3);
     border: 1px solid var(--line);
     border-radius: var(--radius);
+  }
+}
+
+@media (min-width: 1024px) {
+  .personWide {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: start;
+  }
+
+  .personWide > button {
+    align-self: center;
+    margin-top: calc(var(--space) * 3);
   }
 }
