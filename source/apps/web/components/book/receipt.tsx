@@ -72,11 +72,36 @@ export function Receipt({
             band: choice.band === "" ? "" : t(`band.${choice.band}`),
           }),
         );
+  const adults = state.adults.filter((adult) => adult.name.trim() !== "");
+  const release = [
+    ...(state.releaseChoice === ""
+      ? []
+      : [t(`release.choices.${state.releaseChoice}.title`)]),
+    ...(state.partnerShare && state.partnerName.trim() !== ""
+      ? [t("receiptPartner", { name: state.partnerName.trim() })]
+      : []),
+    ...(state.childPresent ? [t("receiptParent")] : []),
+  ];
   const rows: [string, string[]][] = [
     [t("receiptService"), [serviceName]],
     [t(slot !== undefined ? "receiptSlot" : "receiptChoices"), when],
     [t("receiptPets"), [state.pets.map((pet) => pet.name).join(", ")]],
     [t("receiptLocation"), [state.location]],
+    ...(release.length > 0
+      ? [[t("receiptRelease"), release] as [string, string[]]]
+      : []),
+    ...(adults.length > 0
+      ? [
+          [
+            t("receiptAdults"),
+            [
+              t("receiptAdultsLine", {
+                names: adults.map((adult) => adult.name.trim()).join(", "),
+              }),
+            ],
+          ] as [string, string[]],
+        ]
+      : []),
   ];
   return (
     <section className={styles.receipt} aria-labelledby="receipt-title">
@@ -90,7 +115,8 @@ export function Receipt({
       </h2>
       <p role="status" className={styles.receiptBanner}>
         <span aria-hidden="true">✓ </span>
-        {t("receiptSent", { email: state.email })}
+        {t("receiptSent", { email: state.email })}{" "}
+        {state.releaseChoice !== "" && t("receiptCopy")}
       </p>
       <h3 className={styles.receiptHead}>{t("receiptTitle")}</h3>
       <dl className={styles.receiptList}>
@@ -107,6 +133,12 @@ export function Receipt({
           </div>
         ))}
       </dl>
+      {adults.length > 0 && (
+        <p className={styles.receiptWarning}>
+          <span aria-hidden="true">⚠ </span>
+          {t("receiptAdultsWarning")}
+        </p>
+      )}
       <h3 className={styles.receiptHead}>{t("receiptNextTitle")}</h3>
       <p className={styles.receiptNext}>{t("receiptNext")}</p>
       <Link href="/" className={styles.receiptHome}>

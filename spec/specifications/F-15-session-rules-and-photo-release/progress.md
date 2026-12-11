@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 21 of 27 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 22 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -48,6 +48,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T019 | Web routes for signing, admin resend, release change and the PDF download | 1 round, 1 blocker and 1 warning fixed | 231 files, 6074 passed |
 | T020 | Booking form: rules, release choices, partner box and full-text dialog | 1 round, 0 blockers, 1 warning and 1 suggestion fixed | 232 files, 6087 passed |
 | T021 | Booking form: child names, other adults, signature and consent | 1 round, 0 blockers, 1 suggestion fixed | 233 files, 6107 passed |
+| T022 | The receipt shows the release, the copy and the other adults | 1 round, 0 blockers, 1 suggestion deferred | 234 files, 6110 passed |
 
 ---
 
@@ -63,6 +64,8 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 - **Process slip at T020 (2026-12-11):** the orchestrator's command chain tested `tail`'s exit code, so T020 was committed (406eb2a) although that task-check run printed FAIL (step test). Three reruns on the committed tree all passed (232 files, 6087 tests), so the failure looks transient, but its cause was not captured. Watch for a flaky web UI test. The chain now checks the script's own exit code.
 
 _Review suggestions intentionally not applied, with the reason._
+
+- `source/apps/web/components/book/use-send-request.ts:349` and `receipt.tsx`: the receipt reads the live form state, which stays editable while the send is in flight (only the button is disabled), so an edit during the send could show a release line that differs from what the server stored. The fix is a snapshot of the sent body in the F-14 hook, outside T022; take it in the Verify pass.
 
 - T006 `source/packages/server/src/repositories/cosmos/documents.ts` (`markCopySent`): a read then an upsert, not an etag-conditional replace, so two concurrent marks could overwrite the first time; the mark only records a copy already sent, so a conditional write waits until the sender can run twice.
 - T014 `source/packages/server/src/seed/seed.ts` (email templates): the seed only adds a template whose key has none, so a database seeded before F-15 keeps the old `booking-received` and `release-signing-request` texts (the old signing text greets `{clientName}`); the new `release-signed-notice` is added on rerun. Overwriting would erase edited texts (F-09 rule); the owner must re-save those two texts at Content → Emails or reset the emulator. Note it in the F-15 deployment steps at Verify; no Amendment, as nothing is deployed yet.

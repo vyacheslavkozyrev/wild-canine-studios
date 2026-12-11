@@ -487,6 +487,15 @@
   display: block;
 }
 
+.receiptWarning {
+  margin: 0;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border-radius: var(--radius-sm);
+  background: var(--warning-tint);
+  color: var(--warning);
+  font-weight: 700;
+}
+
 .receiptNext {
   margin: 0;
 }
