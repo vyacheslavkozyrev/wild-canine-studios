@@ -8,8 +8,8 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 17 criteria (15 auto, 2 device); decisions D1–D7 |
 | UX       | ➖ Not needed | 2026-12-10 | Infrastructure and data layout only; no screens |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 5 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 5 of 5 tasks committed |
-| Verify   | 🔄 In Progress | 2026-12-10 | Automated checks pass; waiting for the manual checklist (AC-012, AC-014) |
+| Build    | ✅ Complete | 2026-12-10 | 5 of 5 tasks committed |
+| Verify   | ✅ Complete | 2026-12-10 | 17 criteria verified (15 auto, 2 manual confirmed by the user) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -56,14 +56,14 @@ _Run 2026-12-10: `source/scripts/task-check.sh` PASS — 214 files, 5772 tests p
 | AC-009 | auto | `scripts/test/infra/containers-match.test.ts` | pass |
 | AC-010 | auto | `packages/server/test/seed-containers.test.ts` | pass |
 | AC-011 | auto | `packages/server/test/no-catalog-container.test.ts` | pass |
-| AC-012 | device | `checklist.md` | PENDING |
+| AC-012 | device | `checklist.md` | pass (user, 2026-12-10) |
 | AC-013 | auto | no test names it; it is the whole suite passing (214 files, 5772 tests) with only container-naming tests changed | pass (suite-level, no named test) |
-| AC-014 | device | `checklist.md` | PENDING |
+| AC-014 | device | `checklist.md` | pass (user, 2026-12-10) |
 | AC-015 | auto | `scripts/test/documents.test.ts` | pass |
 | AC-016 | auto | `scripts/test/documents.test.ts` | pass |
 | AC-017 | auto | `packages/server/test/no-catalog-container.test.ts` (test "F-33 AC-011 AC-017") | pass |
 
-Manual checklist: `checklist.md`, AC-012 and AC-014 both PENDING.
+Manual checklist: `checklist.md`, AC-012 and AC-014 both Pass (user, 2026-12-10).
 
 ---
 

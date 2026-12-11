@@ -18,7 +18,7 @@ docker run --rm --detach --name cosmos-emulator --publish 8081:8081 --publish 12
 4. Run `(cd source && npm run test:cosmos -w @wcs/server)`.
    Expected: every repository contract test passes.
 
-Result: PENDING  Notes:
+Result: Pass  Notes: confirmed by the user, 2026-12-10
 
 ## AC-014 [device]
 
@@ -31,4 +31,4 @@ With the dev server running on the seeded emulator:
 3. Sign in to `/admin`. List and save a service, the pricing, the studio settings, a holiday date and a referrer.
    Expected: each list loads and each save sticks after a reload, as before F-33.
 
-Result: PENDING  Notes:
+Result: Pass  Notes: confirmed by the user, 2026-12-10
