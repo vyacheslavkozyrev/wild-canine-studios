@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 39 criteria (37 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 11 screens; usability review (5 findings fixed) and visual review (6 findings fixed); location hint shortened to "Never published." |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 16 tasks |
-| Build    | ✅ Complete | 2026-12-10 | 16 of 16 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 16 of 17 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -57,11 +57,49 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-_Criteria coverage matrix and manual checklist outcome._
+Verify run 2026-12-10. `source/scripts/task-check.sh` FAILED twice (exit 1): 209 files, 5738 tests, 5737 passed, 1 failed. The failing test is in `source/apps/web/test/booking-form-send.test.tsx`, F-14 AC-017 (first run: `time_in_past` beside `preferredChoices.0.date`; second run: `required` beside `location`): the expectation that the first erroneous field has focus (`document.activeElement`) fails, and the focus is on `body`. It is intermittent: the file alone passes (26 of 26) in 3 of 3 runs, and fails under the full parallel run. Gap: AC-017 is not reliably green.
+
+Coverage of the 37 `[auto]` criteria (files under the workspace `test/` folders; every criterion has at least one naming test):
+
+| AC | Tests |
+| -- | ----- |
+| 001 | web book-page |
+| 002 | server booking-form-read; web book-page |
+| 003 | web book-page |
+| 004 | web api-book, book-page |
+| 005 | core schemas/session-request, preferred-choices; web booking-form-choices |
+| 006 | core preferred-choices |
+| 007, 008 | server booking-form-read; web booking-form-choices |
+| 009 | core schemas/session-request; server booking-request-holiday |
+| 010 | web booking-form-choices |
+| 011-016, 018 | core schemas/session-request; web booking-form-details |
+| 017 | web booking-form-send (FLAKY, failed in both full runs) |
+| 019 | web booking-form-details |
+| 020 | core booking-request; server booking-request-session |
+| 021 | server booking-request-guard, booking-form-read; web api-book |
+| 022 | core booking-request; server booking-request-session, repositories-memory |
+| 023 | core booking-request; server booking-request-session |
+| 024 | web booking-form-send |
+| 025, 026, 028 | server booking-request-emails, booking-request-session |
+| 027 | server booking-request-guard, booking-request-session; web booking-form-send |
+| 029 | server booking-request-session; web booking-form-send |
+| 030, 033 | server booking-request-holiday |
+| 031 | server booking-request-holiday, repositories-cosmos; web booking-form-send |
+| 032 | server booking-request-holiday, booking-form-read |
+| 034, 035 | server booking-request-session, booking-request-guard; web api-book, booking-form-send |
+| 036 | web api-book |
+| 037 | web booking-form-choices, booking-form-details |
+
+Manual (`[device]`): AC-038 and AC-039 in `checklist.md`, both pending.
 
 ---
 
 ## Amendments
+
+### Amendment — 2026-12-10 (T017)
+**Changed**: `plan.md` (new task T017)
+**Reason**: Verify found `F-14 AC-017` focus tests in `booking-form-send.test.tsx` failing intermittently under the full parallel run (focus is `body` instead of the first refused field).
+**Impact**: Build goes back to in progress (16 of 17); Verify re-runs after T017.
 
 ### Amendment — 2026-12-10
 **Changed**: none (process waiver)
