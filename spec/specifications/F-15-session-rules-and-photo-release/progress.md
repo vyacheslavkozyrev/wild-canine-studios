@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 14 of 27 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 15 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -41,6 +41,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T012 | Storing the request with its releases and rollback | 1 round, 0 blockers, 2 warnings fixed | 225 files, 5986 passed |
 | T013 | Signing emails to the adults and the receipt data | 1 round, 0 blockers, 1 suggestion fixed | 226 files, 5992 passed |
 | T014 | Email texts and the release-signed-notice message | 1 round, 1 blocker and 1 suggestion fixed, stored-template reseed deferred | 226 files, 6005 passed |
+| T015 | The signing functions for other adults | 1 round, 0 blockers, 1 warning fixed | 227 files, 6022 passed |
 
 ---
 

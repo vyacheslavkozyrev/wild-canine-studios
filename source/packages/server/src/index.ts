@@ -36,3 +36,4 @@ export * from "./release/queue";
 export * from "./booking/request-release";
 export * from "./release/texts";
 export * from "./release/deliver-copy";
+export * from "./release/signing";
