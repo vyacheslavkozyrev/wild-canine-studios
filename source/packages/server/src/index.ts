@@ -31,3 +31,5 @@ export * from "./booking/request-guard";
 export * from "./booking/request-session";
 export * from "./booking/request-emails";
 export * from "./booking/form-read";
+export * from "./release/token";
+export * from "./release/texts";
