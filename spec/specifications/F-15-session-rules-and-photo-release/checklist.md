@@ -8,7 +8,7 @@ docker run --rm --detach --name azurite --publish 10000:10000 --publish 10001:10
 (cd source && npm run seed -w @wcs/server)
 (cd source && npm run dev -w @wcs/web)
 (cd source && npm run build -w @wcs/jobs)
-(cd source/apps/jobs && func start)   # Azure Functions Core Tools; the jobs package has no start script, not yet verified
+(cd source/apps/jobs && func start)   # Azure Functions Core Tools; the jobs package has no start script; known gap: `@wcs/server` and `@wcs/core` export TypeScript source, so the built jobs entry fails with `ERR_MODULE_NOT_FOUND` until they are built to `dist/` (T028); not verified
 ```
 
 If the emulator was seeded before F-15, re-save the `booking-received` and `release-signing-request` texts at Content → Emails first (or reset the emulator and rerun the seed).

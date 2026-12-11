@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -85,4 +85,55 @@ describe("@wcs/jobs", () => {
     );
     expect(outputs).toContain(join(jobsDir, "dist", "index.js"));
   });
+
+  it("F-15 AC-024 every relative import and re-export in the jobs sources ends in .js, so the compiled entry loads under Node", () => {
+    const srcDir = join(jobsDir, "src");
+    const bad: string[] = [];
+    for (const file of readdirSync(srcDir, {
+      recursive: true,
+      encoding: "utf8",
+    })
+      .filter((f) => f.endsWith(".ts"))
+      .sort()) {
+      const text = readFileSync(join(srcDir, file), "utf8");
+      bad.push(
+        ...relativeSpecifiersWithoutJs(text).map((s) => `${file}: ${s}`),
+      );
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("F-15 AC-024 the import scan finds every relative form that lacks .js and accepts the ones that have it", () => {
+    const text = [
+      'import { a } from "./a";',
+      'import b from "../b";',
+      'import "./c";',
+      'export * from "./d";',
+      'export { e } from "./e";',
+      "export {",
+      "  f,",
+      '} from "./f";',
+      'const g = await import("./g");',
+      'import type { H } from "./h";',
+      'import { ok } from "./ok.js";',
+      'import { pkg } from "@wcs/core";',
+      'export * from "./fine.js";',
+    ].join("\n");
+    expect(relativeSpecifiersWithoutJs(text)).toEqual([
+      "./a",
+      "../b",
+      "./c",
+      "./d",
+      "./e",
+      "./f",
+      "./g",
+      "./h",
+    ]);
+  });
 });
+
+function relativeSpecifiersWithoutJs(text: string): string[] {
+  return [...text.matchAll(/(?:\bfrom|\bimport)\s*\(?\s*["'](\.[^"']*)["']/g)]
+    .map((m) => m[1] ?? "")
+    .filter((spec) => !spec.endsWith(".js"));
+}
