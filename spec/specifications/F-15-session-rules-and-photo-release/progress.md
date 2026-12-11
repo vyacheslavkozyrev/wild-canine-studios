@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 9 of 27 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 10 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -36,6 +36,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T007 | Signing tokens and the published texts | 1 round, 0 blockers, 1 suggestion fixed | 220 files, 5907 passed |
 | T008 | The release copy queue | 1 round, 0 blockers, 1 warning fixed | 221 files, 5924 passed |
 | T009 | The agreement store | 1 round, 0 blockers, 3 warnings and 1 suggestion fixed | 222 files, 5944 passed |
+| T010 | The signed copy PDF | 1 round, 0 blockers, 1 warning fixed, Unicode font deferred | 223 files, 5951 passed |
 
 ---
 
@@ -51,6 +52,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 _Review suggestions intentionally not applied, with the reason._
 
 - T006 `source/packages/server/src/repositories/cosmos/documents.ts` (`markCopySent`): a read then an upsert, not an etag-conditional replace, so two concurrent marks could overwrite the first time; the mark only records a copy already sent, so a conditional write waits until the sender can run twice.
+- T010 `source/packages/server/src/release/render-pdf.ts`: a name in a non-Latin script is drawn as "?" with a note on the copy (the stored record keeps the exact name); drawing it needs an embedded Unicode font (`@pdf-lib/fontkit` and a licensed font file), a decision for the user, not part of the plan.
 
 ---
 
