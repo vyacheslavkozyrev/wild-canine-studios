@@ -410,5 +410,36 @@
     "delivery": "Fotos entregadas antes del {date}",
     "book": "Reservar una mini de temporada",
     "datesLabel": "Fechas de las sesiones mini de temporada"
+  },
+  "Signing": {
+    "title": "Autorización de fotos",
+    "metaTitle": "Autorización de fotos — Wild Canine Studios",
+    "intro": "{name} le invitó a firmar su propia autorización de fotos para una sesión {service}. Su elección es solo suya.",
+    "session": "Sesión: {dates}",
+    "consentLabel": "Tengo 18 años o más. He leído esta autorización. Escribir mi nombre es mi firma electrónica.",
+    "send": "Firmar la autorización",
+    "sending": "Firmando…",
+    "errors": {
+      "choice": "Elija una opción.",
+      "partnerName": "Escriba el nombre del socio o refugio.",
+      "fullName": "Escriba su nombre (mínimo 2 caracteres).",
+      "consent": "Marque para firmar.",
+      "summary": "Revise los campos marcados y firme de nuevo."
+    },
+    "textsChanged": "La autorización de fotos se actualizó mientras completaba esta página. Léala de nuevo, elija y firme otra vez.",
+    "failedTitle": "No pudimos guardar su firma.",
+    "failedText": "No se guardó nada. Inténtelo de nuevo.",
+    "rateLimitTitle": "Demasiadas solicitudes desde su conexión.",
+    "rateLimitText": "Inténtelo de nuevo en una hora.",
+    "thanksTitle": "Gracias, {name}",
+    "thanksSigned": "Su autorización está firmada. Una copia en PDF va en camino a su correo electrónico.",
+    "chosenTitle": "Lo que eligió",
+    "partnerShared": "También se pueden compartir fotos elegidas con un socio o refugio.",
+    "changeNote": "Para cambiar su elección, escriba a {email}. Un cambio se aplica solo al uso futuro.",
+    "home": "Ir a la página de inicio",
+    "closedTitle": "Este enlace ya no funciona",
+    "closedText": "Pida a la persona que le invitó que se comunique con el estudio en {email}. No podemos decir más aquí.",
+    "unavailableTitle": "No pudimos abrir esta página",
+    "unavailableText": "Inténtelo de nuevo en unos minutos, o pida a la persona que le invitó que se comunique con el estudio en {email}."
   }
 }

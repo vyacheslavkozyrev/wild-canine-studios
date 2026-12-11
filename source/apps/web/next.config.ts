@@ -58,6 +58,19 @@ const nextConfig: NextConfig = {
       ],
       fallback: [],
     }),
+  // The signing page's address carries a secret token: no referrer, no
+  // cache and no index, for both languages (F-15 AC-018, AC-042).
+  headers: () =>
+    Promise.resolve([
+      {
+        source: "/:locale(es)?/release/:token",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+    ]),
   redirects: () => [
     {
       source: "/:path*",

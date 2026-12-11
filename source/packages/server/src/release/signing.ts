@@ -42,6 +42,8 @@ export interface SigningPage {
   readonly clientFirstName: string;
   readonly petName?: string;
   readonly serviceName: string;
+  /** The dates the booking asked for, oldest first; none for a holiday slot. */
+  readonly sessionDates: readonly string[];
   readonly language: Language;
   readonly release: ReleaseText;
 }
@@ -125,6 +127,9 @@ export async function readSigningPage(
         clientFirstName: booking.client.name.trim().split(/\s+/)[0] ?? "",
         ...(petName !== undefined && { petName }),
         serviceName: service.value.name[booking.language],
+        sessionDates: [
+          ...new Set((booking.preferredChoices ?? []).map((c) => c.date)),
+        ].sort(),
         language: booking.language,
         release: texts.value.release,
       },

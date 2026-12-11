@@ -410,5 +410,36 @@
     "delivery": "Photos delivered by {date}",
     "book": "Book a holiday mini",
     "datesLabel": "Holiday mini session dates"
+  },
+  "Signing": {
+    "title": "Photo release",
+    "metaTitle": "Photo release — Wild Canine Studios",
+    "intro": "{name} invited you to sign your own photo release for a {service} session. Your choice applies to you only.",
+    "session": "Session: {dates}",
+    "consentLabel": "I am 18 or older. I have read this release. Typing my name is my electronic signature.",
+    "send": "Sign the release",
+    "sending": "Signing…",
+    "errors": {
+      "choice": "Choose one option.",
+      "partnerName": "Enter the partner or shelter name.",
+      "fullName": "Type your full name (at least 2 characters).",
+      "consent": "Tick to sign.",
+      "summary": "Check the marked fields and sign again."
+    },
+    "textsChanged": "The photo release was updated while you filled in this page. Please read it again, then choose and sign again.",
+    "failedTitle": "We could not save your signature.",
+    "failedText": "Nothing was saved. Please try again.",
+    "rateLimitTitle": "Too many requests from your connection.",
+    "rateLimitText": "Please try again in an hour.",
+    "thanksTitle": "Thank you, {name}",
+    "thanksSigned": "Your release is signed. A PDF copy is on its way to your email address.",
+    "chosenTitle": "What you chose",
+    "partnerShared": "Selected photos may also be shared with a partner or shelter.",
+    "changeNote": "To change your choice, write to {email}. A change applies to future use only.",
+    "home": "Go to the home page",
+    "closedTitle": "This link no longer works",
+    "closedText": "Ask the person who invited you to contact the studio at {email}. We cannot say more here.",
+    "unavailableTitle": "We could not open this page",
+    "unavailableText": "Please try again in a few minutes, or ask the person who invited you to contact the studio at {email}."
   }
 }

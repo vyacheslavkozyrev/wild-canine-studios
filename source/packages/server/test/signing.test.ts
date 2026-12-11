@@ -117,6 +117,7 @@ describe("readSigningPage", () => {
         clientFirstName: "Ann",
         petName: "Rex",
         serviceName: standard.name.es,
+        sessionDates: ["2026-12-12"],
         language: "es",
         release: { version: "v0.1", title: "release", body: "release v0.1" },
       },

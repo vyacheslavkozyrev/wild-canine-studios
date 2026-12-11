@@ -1,0 +1,78 @@
+/* The signing page of another adult (F-15 screens 10 to 13). */
+
+.page,
+.notice {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding-block: calc(var(--space) * 5) calc(var(--space) * 9);
+  /* The side margins of the other pages: 18 px on a phone, up to 24 px. */
+  padding-inline: clamp(18px, 4.6vw, calc(var(--space) * 3));
+}
+
+.notice {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  align-content: start;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.25rem, 2rem + 1.05vw, 2.5rem);
+}
+
+.title:focus-visible,
+.home:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.text {
+  max-width: 60ch;
+  margin: 0 0 calc(var(--space) * 2);
+  color: var(--bark-soft);
+}
+
+.notice .text {
+  margin: 0;
+}
+
+.session {
+  margin: 0 0 calc(var(--space) * 3);
+  font-weight: 800;
+}
+
+.form {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  max-width: 640px;
+}
+
+.success {
+  margin: 0;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border-radius: var(--radius-sm);
+  background: var(--success-tint);
+  color: var(--success);
+  font-weight: 800;
+}
+
+.chosen {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.home {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  /* 44 px touch target below 1024 px. */
+  min-height: 44px;
+  color: var(--forest);
+  font-weight: 800;
+}

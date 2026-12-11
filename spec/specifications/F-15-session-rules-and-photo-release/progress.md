@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 22 of 27 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 23 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -49,6 +49,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T020 | Booking form: rules, release choices, partner box and full-text dialog | 1 round, 0 blockers, 1 warning and 1 suggestion fixed | 232 files, 6087 passed |
 | T021 | Booking form: child names, other adults, signature and consent | 1 round, 0 blockers, 1 suggestion fixed | 233 files, 6107 passed |
 | T022 | The receipt shows the release, the copy and the other adults | 1 round, 0 blockers, 1 suggestion deferred | 234 files, 6110 passed |
+| T023 | The signing page for other adults | 1 round, 0 blockers, 2 suggestions fixed | 235 files, 6126 passed |
 
 ---
 
@@ -60,6 +61,8 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 ---
 
 ## Deferred Findings
+
+- **T023 minor points (not fixed):** `signing-form.tsx` casts `choice` and `partnerSharing` from our own 200 response without validating them. If `studioSettings()` fails, the closed page text reads "contact the studio at ." (empty address).
 
 - **Process slip at T020 (2026-12-11):** the orchestrator's command chain tested `tail`'s exit code, so T020 was committed (406eb2a) although that task-check run printed FAIL (step test). Three reruns on the committed tree all passed (232 files, 6087 tests), so the failure looks transient, but its cause was not captured. Watch for a flaky web UI test. The chain now checks the script's own exit code.
 
