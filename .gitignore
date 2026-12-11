@@ -18,3 +18,6 @@ source/apps/web/AGENTS.md
 
 # Local portfolio images (F-10)
 /source/apps/web/.portfolio-images/
+
+# Local signed release copies (F-15)
+/source/apps/web/.agreements/

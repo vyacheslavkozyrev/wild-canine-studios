@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 26 of 27 tasks committed |
+| Build    | ✅ Complete | 2026-12-10 | 27 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -53,6 +53,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T024 | Admin list and request page for releases | 1 round, 0 findings, Link sent date deferred to T025 | 236 files, 6145 passed |
 | T025 | Admin actions: resend link, resend copy, record a written change | 1 round, 0 blockers, 1 warning and 1 suggestion fixed | 237 files, 6169 passed |
 | T026 | Infra: release-copy queues, web sender role and app settings | 1 round, 0 findings | 237 files, 6173 passed |
+| T027 | Documentation: setup, runbook and manual checklist | 1 round, 0 blockers, 2 warnings and 1 suggestion fixed | 237 files, 6173 passed |
 
 ---
 
