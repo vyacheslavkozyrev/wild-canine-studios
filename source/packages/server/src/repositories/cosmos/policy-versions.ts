@@ -12,7 +12,7 @@ import {
 import type { PolicyVersionRepository, RepositoryResult } from "../types";
 import { stored } from "./documents";
 import {
-  COSMOS_CONTAINERS,
+  containerOf,
   batchSucceeded,
   type CosmosDatabase,
   type CosmosReplaceOperation,
@@ -41,8 +41,8 @@ const replace = (document: PolicyVersionDocument): CosmosReplaceOperation => ({
 export function createCosmosPolicyVersionRepository(
   database: CosmosDatabase,
 ): PolicyVersionRepository {
-  const documents = stored(database, "content", TYPE, validatePolicyVersion);
-  const container = database.container(COSMOS_CONTAINERS.content.id);
+  const documents = stored(database, TYPE, validatePolicyVersion);
+  const container = database.container(containerOf(TYPE).id);
 
   const list = async (
     policyId: PolicyId,

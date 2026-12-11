@@ -130,7 +130,7 @@ describe("F-07 AC-007 Cosmos DB policy version repository", () => {
     expect(fake.calls).toEqual([{ read }]);
   });
 
-  it("F-07 AC-005 publishes by one transactional batch replacing the draft and the previous version", async () => {
+  it("F-07 AC-005 F-33 AC-004 publishes by one transactional batch replacing the draft and the previous version", async () => {
     const { repository, calls } = await withDraft();
     const result = await repository.publish(
       "booking",

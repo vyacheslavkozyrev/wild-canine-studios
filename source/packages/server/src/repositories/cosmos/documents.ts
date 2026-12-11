@@ -40,14 +40,14 @@ import type {
   StudioSettingsRepository,
 } from "../types";
 import {
-  COSMOS_CONTAINERS,
   batchSucceeded,
+  containerOf,
   type CosmosDatabase,
   type CosmosQuery,
 } from "./sdk";
 
 // The Cosmos DB repositories of the five simple document types (F-07 AC-005,
-// AC-007): the containers and partition keys of D7, point reads where the id
+// AC-007): the containers and partition keys of F-33 D1, point reads where the id
 // is known, parameterised queries, and every document read checked by its
 // `core` schema. A failure names the document type, never the content.
 
@@ -65,14 +65,13 @@ const isNotFound = (error: unknown) =>
   "code" in error &&
   error.code === 404;
 
-/** The stored documents of one type in its D7 container: get, query, list, put. */
+/** The stored documents of one type in its F-33 container: get, query, list, put. */
 export function stored<Doc extends object>(
   database: CosmosDatabase,
-  name: keyof typeof COSMOS_CONTAINERS,
   documentType: DocumentType,
   validate: (input: unknown) => Result<Doc>,
 ) {
-  const { id: containerId, partitionKey } = COSMOS_CONTAINERS[name];
+  const { id: containerId, partitionKey } = containerOf(documentType);
   const byType = partitionKey === "/type";
   const container = database.container(containerId);
   const fail = (code: "unavailable" | "invalid_document") =>
@@ -185,7 +184,7 @@ export const createCosmosStudioSettingsRepository = (
   db: CosmosDatabase,
 ): StudioSettingsRepository =>
   singleton(
-    stored(db, "content", "studioSettings", validateStudioSettingsDocument),
+    stored(db, "studioSettings", validateStudioSettingsDocument),
     STUDIO_SETTINGS_ID,
   );
 
@@ -193,7 +192,7 @@ export const createCosmosPricingSettingsRepository = (
   db: CosmosDatabase,
 ): PricingSettingsRepository =>
   singleton(
-    stored(db, "catalog", "pricingSettings", validatePricingSettingsDocument),
+    stored(db, "pricingSettings", validatePricingSettingsDocument),
     PRICING_SETTINGS_ID,
   );
 
@@ -201,12 +200,7 @@ export const createCosmosPortfolioFilterListRepository = (
   db: CosmosDatabase,
 ): PortfolioFilterListRepository =>
   singleton(
-    stored(
-      db,
-      "portfolio",
-      "portfolioFilters",
-      validatePortfolioFilterListDocument,
-    ),
+    stored(db, "portfolioFilters", validatePortfolioFilterListDocument),
     PORTFOLIO_FILTERS_ID,
   );
 
@@ -214,22 +208,22 @@ export const createCosmosPageTextRepository = (
   db: CosmosDatabase,
 ): PageTextRepository =>
   collection(
-    stored(db, "content", "pageText", validatePageTextDocument),
+    stored(db, "pageText", validatePageTextDocument),
     (a, b) => PAGE_TEXT_IDS.indexOf(a.id) - PAGE_TEXT_IDS.indexOf(b.id),
   );
 
 /**
- * The services, partitioned by `/type` in `catalog`: `replaceAll` is one
+ * The services, partitioned by `/type` in `services`: `replaceAll` is one
  * transactional batch in the `service` partition, so every service is written
  * or none is (a batch holds at most 100 operations, far above the catalog).
  */
 export function createCosmosServiceRepository(
   db: CosmosDatabase,
 ): ServiceRepository {
-  const container = db.container(COSMOS_CONTAINERS.catalog.id);
+  const container = db.container(containerOf("service").id);
   return {
     ...collection(
-      stored(db, "catalog", "service", validateServiceDocument),
+      stored(db, "service", validateServiceDocument),
       (a, b) => a.sortOrder - b.sortOrder || byId(a, b),
     ),
     async replaceAll(documents) {
@@ -262,7 +256,6 @@ export const createCosmosPortfolioPhotoRepository = (
 ): PortfolioPhotoRepository => {
   const documents = stored(
     db,
-    "portfolio",
     "portfolioPhoto",
     validatePortfolioPhotoDocument,
   );
@@ -275,13 +268,8 @@ export const createCosmosPortfolioPhotoRepository = (
 export const createCosmosHolidayDateRepository = (
   db: CosmosDatabase,
 ): HolidayDateRepository => {
-  const documents = stored(
-    db,
-    "catalog",
-    "holidayDate",
-    validateHolidayDateDocument,
-  );
-  const container = db.container(COSMOS_CONTAINERS.catalog.id);
+  const documents = stored(db, "holidayDate", validateHolidayDateDocument);
+  const container = db.container(containerOf("holidayDate").id);
   const fail = (code: "unavailable" | "conflict") =>
     ({ ok: false, error: { code, documentType: "holidayDate" } }) as const;
   return {
@@ -322,7 +310,7 @@ export const createCosmosHolidayDateRepository = (
 export const createCosmosBookingRepository = (
   db: CosmosDatabase,
 ): BookingRepository => {
-  const documents = stored(db, "catalog", "booking", validateBookingDocument);
+  const documents = stored(db, "booking", validateBookingDocument);
   const newest = (a: BookingDocument, b: BookingDocument) =>
     newestFirst(a.createdAt, b.createdAt) || byId(a, b);
   const sorted = async (query: CosmosQuery) => {
@@ -364,7 +352,7 @@ export const createCosmosEmailTemplateRepository = (
   db: CosmosDatabase,
 ): EmailTemplateRepository =>
   collection(
-    stored(db, "content", "emailTemplate", validateEmailTemplateDocument),
+    stored(db, "emailTemplate", validateEmailTemplateDocument),
     (a, b) => emailOrder(a) - emailOrder(b) || byId(a, b),
   );
 
@@ -372,7 +360,7 @@ export const createCosmosReferrerRepository = (
   db: CosmosDatabase,
 ): ReferrerRepository =>
   collection(
-    stored(db, "catalog", "referrer", validateReferrerDocument),
+    stored(db, "referrer", validateReferrerDocument),
     (a, b) =>
       byId({ id: a.name.toLowerCase() }, { id: b.name.toLowerCase() }) ||
       byId(a, b),
@@ -409,7 +397,7 @@ export const createCosmosReferralShareRepository = (
   db: CosmosDatabase,
 ): ReferralShareRepository =>
   appendOnly(
-    stored(db, "catalog", "referralShare", validateReferralShareDocument),
+    stored(db, "referralShare", validateReferralShareDocument),
     (a, b) => newestFirst(a.earnedAt, b.earnedAt) || byId(a, b),
   );
 
@@ -417,7 +405,7 @@ export const createCosmosPayoutRepository = (
   db: CosmosDatabase,
 ): PayoutRepository =>
   appendOnly(
-    stored(db, "catalog", "payout", validatePayoutDocument),
+    stored(db, "payout", validatePayoutDocument),
     (a, b) =>
       newestFirst(a.paidAt, b.paidAt) ||
       newestFirst(a.updatedAt, b.updatedAt) ||

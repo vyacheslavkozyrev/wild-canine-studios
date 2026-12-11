@@ -128,7 +128,7 @@ const on =
 
 // The fake returns Cosmos DB's system properties, so a document read back
 // equal also shows they are dropped before the strict `core` check.
-describe("F-07 AC-005 Cosmos DB repositories pass the contract suites on a fake container", () => {
+describe("F-07 AC-005 F-33 AC-006 Cosmos DB repositories pass the contract suites on a fake container", () => {
   contracts.studioSettingsContract(on(studioSettings));
   contracts.pageTextContract(on(pageTexts));
   contracts.serviceContract(on(services));
@@ -166,13 +166,13 @@ describe("F-13 AC-002 the Cosmos DB referral repositories", () => {
   const [payout] = samples.payouts;
   if (!referrer || !share || !payout) throw new Error("no samples");
 
-  it("F-13 AC-002 stores referrers in the referrer partition of catalog", async () => {
+  it("F-13 AC-002 stores referrers in the referrer partition of referrers", async () => {
     const { database, calls } = fakeDatabase();
     await referrers(database).put(referrer);
     await referrers(database).get(referrer.id);
     expect(calls).toEqual([
-      { upsert: "catalog" },
-      { read: ["catalog", referrer.id, "referrer"] },
+      { upsert: "referrers" },
+      { read: ["referrers", referrer.id, "referrer"] },
     ]);
   });
 
@@ -180,7 +180,7 @@ describe("F-13 AC-002 the Cosmos DB referral repositories", () => {
     const { database, calls } = fakeDatabase();
     await referralShares(database).append(share);
     await payouts(database).append(payout);
-    expect(calls).toEqual([{ create: "catalog" }, { create: "catalog" }]);
+    expect(calls).toEqual([{ create: "referrers" }, { create: "referrers" }]);
   });
 
   it("F-13 AC-002 lists a referrer's payouts by a parameterised query in the payout partition", async () => {
@@ -195,14 +195,14 @@ describe("F-13 AC-002 the Cosmos DB referral repositories", () => {
       ],
     };
     expect(calls).toEqual([
-      { query: ["catalog", query, { partitionKey: "payout" }] },
+      { query: ["referrers", query, { partitionKey: "payout" }] },
     ]);
   });
 
   it("F-13 AC-002 reads a stored referral document that fails its schema as invalid_document", async () => {
     const { database } = fakeDatabase();
     await database
-      .container("catalog")
+      .container("referrers")
       .items.upsert({ ...payout, updatedAt: "not a time" });
     expect(await payouts(database).listByReferrer(payout.referrerId)).toEqual({
       ok: false,
@@ -256,18 +256,18 @@ async function storeBroken(
 }
 
 describe("F-07 AC-007 Cosmos DB repositories", () => {
-  // Type; D7 container, id and partition key value of the point read; the read.
+  // Type; F-33 container, id and partition key value of the point read; the read.
   it.each<[string, string, Read]>([
     [
       "studioSettings",
-      "content|studioSettings|studioSettings",
+      "settings|studioSettings|studioSettings",
       (db) => studioSettings(db).get(),
     ],
     ["pageText", "content|faq|pageText", (db) => pageTexts(db).get("faq")],
-    ["service", "catalog|s|service", (db) => services(db).get("s")],
+    ["service", "services|s|service", (db) => services(db).get("s")],
     [
       "pricingSettings",
-      "catalog|pricingSettings|pricingSettings",
+      "settings|pricingSettings|pricingSettings",
       (db) => pricingSettings(db).get(),
     ],
     [
@@ -276,9 +276,13 @@ describe("F-07 AC-007 Cosmos DB repositories", () => {
       (db) => portfolioFilters(db).get(),
     ],
     ["portfolioPhoto", "portfolio|p|p", (db) => photos(db).get("p")],
-    ["holidayDate", "catalog|h|holidayDate", (db) => holidayDates(db).get("h")],
+    [
+      "holidayDate",
+      "holidays|h|holidayDate",
+      (db) => holidayDates(db).get("h"),
+    ],
   ])(
-    "F-07 AC-007 reads a %s by a point read in its D7 container and partition, checked by its core schema",
+    "F-07 AC-007 reads a %s by a point read in its F-33 container and partition, checked by its core schema",
     async (documentType, layout, get) => {
       const fake = fakeDatabase();
       const read = layout.split("|");
@@ -290,12 +294,12 @@ describe("F-07 AC-007 Cosmos DB repositories", () => {
     },
   );
 
-  // Type, D7 container, the list, and its partition (none: across partitions).
+  // Type, F-33 container, the list, and its partition (none: across partitions).
   it.each<[string, string, Read, string?]>([
     ["pageText", "content", (db) => pageTexts(db).list(), "pageText"],
-    ["service", "catalog", (db) => services(db).list(), "service"],
+    ["service", "services", (db) => services(db).list(), "service"],
     ["portfolioPhoto", "portfolio", (db) => photos(db).list()],
-    ["holidayDate", "catalog", (db) => holidayDates(db).list(), "holidayDate"],
+    ["holidayDate", "holidays", (db) => holidayDates(db).list(), "holidayDate"],
   ])(
     "F-07 AC-007 lists %s documents by a parameterised query, checked by their core schema",
     async (documentType, container, list, partitionKey) => {
@@ -379,10 +383,10 @@ describe("F-09 AC-004 the Cosmos DB email template repository", () => {
 });
 
 describe("F-12 AC-002 the Cosmos DB holiday date delete", () => {
-  it("F-12 AC-002 sends a point delete by id in the holidayDate partition of catalog", async () => {
+  it("F-12 AC-002 sends a point delete by id in the holidayDate partition of holidays", async () => {
     const { database, calls } = fakeDatabase();
     await holidayDates(database).delete("h");
-    expect(calls).toEqual([{ delete: ["catalog", "h", "holidayDate"] }]);
+    expect(calls).toEqual([{ delete: ["holidays", "h", "holidayDate"] }]);
   });
 
   it("F-12 AC-002 reports a failed delete as unavailable without its detail", async () => {
@@ -395,7 +399,7 @@ describe("F-12 AC-002 the Cosmos DB holiday date delete", () => {
 });
 
 describe("F-11 AC-016 AC-022 Cosmos DB service order", () => {
-  it("F-11 AC-022 replaces the services in one batch in the service partition of catalog", async () => {
+  it("F-11 AC-022 replaces the services in one batch in the service partition of services", async () => {
     const fake = fakeDatabase();
     const repository = services(fake.database);
     for (const document of samples.services) await repository.put(document);
@@ -408,7 +412,7 @@ describe("F-11 AC-016 AC-022 Cosmos DB service order", () => {
       ok: true,
       value: moved,
     });
-    expect(fake.calls).toEqual([{ batch: ["catalog", "service"] }]);
+    expect(fake.calls).toEqual([{ batch: ["services", "service"] }]);
     expect(await repository.list()).toEqual({
       ok: true,
       value: [...moved].reverse(),
@@ -446,13 +450,13 @@ describe("F-11 AC-016 AC-022 Cosmos DB service order", () => {
 });
 
 describe("F-14 AC-031 the Cosmos DB conditional write of a holiday date", () => {
-  it("F-14 AC-031 replaces with the etag it read, in the holidayDate partition of catalog", async () => {
+  it("F-14 AC-031 replaces with the etag it read, in the holidayDate partition of holidays", async () => {
     const { database, calls } = fakeDatabase();
     await holidayDates(database).put(holiday);
     await holidayDates(database).putIfVersion(holiday, holiday.version);
     expect(calls.slice(1)).toEqual([
-      { read: ["catalog", holiday.id, "holidayDate"] },
-      { replace: ["catalog", holiday.id, "holidayDate", "e"] },
+      { read: ["holidays", holiday.id, "holidayDate"] },
+      { replace: ["holidays", holiday.id, "holidayDate", "e"] },
     ]);
   });
 

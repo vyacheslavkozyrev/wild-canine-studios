@@ -101,7 +101,7 @@ export interface CosmosRepositories {
   readonly repositories: Repositories;
   /** The endpoint's host, safe to print. */
   readonly host: string;
-  /** Creates the database and the three containers of D7 if missing, with no throughput of their own. */
+  /** Creates the database and the seven containers of F-33 D1 if missing, with no throughput of their own. */
   ensureContainers(): Promise<void>;
 }
 

@@ -70,12 +70,68 @@ export interface CosmosDatabase {
   container(id: string): CosmosContainer;
 }
 
-/** The containers of F-07 D7 and their partition keys. */
+/** One container: its id, partition key path and the document types it holds. */
+export interface CosmosContainerSpec {
+  readonly id: string;
+  readonly partitionKey: "/type" | "/id";
+  readonly types: readonly string[];
+}
+
+/** The containers of F-33 D1, their partition keys and the types each holds. */
 export const COSMOS_CONTAINERS = {
-  content: { id: "content", partitionKey: "/type" },
-  catalog: { id: "catalog", partitionKey: "/type" },
-  portfolio: { id: "portfolio", partitionKey: "/id" },
-} as const;
+  content: {
+    id: "content",
+    partitionKey: "/type",
+    types: ["pageText", "policyVersion", "emailTemplate"],
+  },
+  portfolio: {
+    id: "portfolio",
+    partitionKey: "/id",
+    types: ["portfolioPhoto", "portfolioFilters"],
+  },
+  services: { id: "services", partitionKey: "/type", types: ["service"] },
+  bookings: { id: "bookings", partitionKey: "/type", types: ["booking"] },
+  referrers: {
+    id: "referrers",
+    partitionKey: "/type",
+    types: ["referrer", "referralShare", "payout"],
+  },
+  settings: {
+    id: "settings",
+    partitionKey: "/type",
+    types: ["studioSettings", "pricingSettings"],
+  },
+  holidays: { id: "holidays", partitionKey: "/type", types: ["holidayDate"] },
+} as const satisfies Record<string, CosmosContainerSpec>;
+
+/** A document type that is in no container, or in two: nothing is written. */
+export class CosmosContainerMapError extends Error {
+  constructor(
+    readonly documentType: string,
+    readonly reason: "unmapped" | "ambiguous",
+  ) {
+    super(`document type ${documentType} is ${reason} in the container map`);
+    this.name = "CosmosContainerMapError";
+  }
+}
+
+/** The container that holds `documentType`; refuses an unmapped or doubly mapped type. */
+export function containerOf(
+  documentType: string,
+  containers: Readonly<Record<string, CosmosContainerSpec>> = COSMOS_CONTAINERS,
+): CosmosContainerSpec {
+  const holding = Object.values(containers).filter(({ types }) =>
+    types.includes(documentType),
+  );
+  const [only, ...others] = holding;
+  if (only === undefined) {
+    throw new CosmosContainerMapError(documentType, "unmapped");
+  }
+  if (others.length > 0) {
+    throw new CosmosContainerMapError(documentType, "ambiguous");
+  }
+  return only;
+}
 
 /**
  * The SDK's database, seen through the structural types above. A batch body
