@@ -38,7 +38,7 @@ const CHOICES: Record<"en" | "es", Record<ReleaseChoice, string>> = {
 };
 
 /** The page the adult opens: the Spanish site has its own path (F-15 AC-015). */
-function signingLink(
+export function signingLink(
   siteUrl: string,
   language: "en" | "es",
   token: string,

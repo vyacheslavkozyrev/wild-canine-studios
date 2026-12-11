@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
-| Build    | 🔄 In Progress | 2026-12-10 | 16 of 27 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-10 | 17 of 27 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -43,6 +43,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T014 | Email texts and the release-signed-notice message | 1 round, 1 blocker and 1 suggestion fixed, stored-template reseed deferred | 226 files, 6005 passed |
 | T015 | The signing functions for other adults | 1 round, 0 blockers, 1 warning fixed | 227 files, 6022 passed |
 | T016 | Admin read functions for requests and releases | 1 round, 0 blockers, 3 suggestions fixed | 228 files, 6030 passed |
+| T017 | Admin change functions: resend link, resend copy, record a written change | 1 round, 1 blocker and 1 warning fixed, concurrent release write deferred | 229 files, 6040 passed |
 
 ---
 
@@ -60,6 +61,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T006 `source/packages/server/src/repositories/cosmos/documents.ts` (`markCopySent`): a read then an upsert, not an etag-conditional replace, so two concurrent marks could overwrite the first time; the mark only records a copy already sent, so a conditional write waits until the sender can run twice.
 - T014 `source/packages/server/src/seed/seed.ts` (email templates): the seed only adds a template whose key has none, so a database seeded before F-15 keeps the old `booking-received` and `release-signing-request` texts (the old signing text greets `{clientName}`); the new `release-signed-notice` is added on rerun. Overwriting would erase edited texts (F-09 rule); the owner must re-save those two texts at Content → Emails or reset the emulator. Note it in the F-15 deployment steps at Verify; no Amendment, as nothing is deployed yet.
 - T010 `source/packages/server/src/release/render-pdf.ts`: a name in a non-Latin script is drawn as "?" with a note on the copy (the stored record keeps the exact name); drawing it needs an embedded Unicode font (`@pdf-lib/fontkit` and a licensed font file), a decision for the user, not part of the plan.
+- T017 `source/packages/server/src/release/admin-changes.ts` (`recordReleaseChange`): the release is read then replaced whole (`releases.put`), so a concurrent `markCopySent` or a second change could be overwritten; admin-only, one photographer, and a conditional release write needs a repository interface change outside T017 (same limit as the T006 note).
 
 ---
 
