@@ -87,6 +87,7 @@ module storage 'modules/storage.bicep' = {
       identities.outputs.jobsPrincipalId
     ]
     queuePrincipalId: identities.outputs.jobsPrincipalId
+    queueSenderPrincipalId: identities.outputs.webPrincipalId
   }
 }
 
@@ -125,6 +126,7 @@ module web 'modules/web.bicep' = {
     cosmosEndpoint: cosmos.outputs.endpoint
     cosmosDatabase: cosmos.outputs.databaseName
     portfolioBlobEndpoint: storage.outputs.blobEndpoint
+    releaseQueueEndpoint: storage.outputs.queueEndpoint
     registryLoginServer: registry.outputs.registryLoginServer
     vaultUri: keyVault.outputs.vaultUri
     domain: domain
@@ -148,6 +150,10 @@ module jobs 'modules/jobs.bicep' = {
     clientId: identities.outputs.jobsClientId
     vaultUri: keyVault.outputs.vaultUri
     photoAccountName: storage.outputs.accountName
+    cosmosEndpoint: cosmos.outputs.endpoint
+    cosmosDatabase: cosmos.outputs.databaseName
+    blobEndpoint: storage.outputs.blobEndpoint
+    queueEndpoint: storage.outputs.queueEndpoint
   }
 }
 

@@ -28,6 +28,18 @@ param vaultUri string
 @description('Name of the photo storage account the jobs read and write.')
 param photoAccountName string
 
+@description('Cosmos DB endpoint the delivery reads the booking and the release from.')
+param cosmosEndpoint string
+
+@description('Name of the Cosmos DB database.')
+param cosmosDatabase string
+
+@description('Blob endpoint of the photo storage account: the agreements container the signed copies are written to (F-15).')
+param blobEndpoint string
+
+@description('Queue endpoint of the photo storage account: the release-copies queue the trigger reads (F-15 AC-024).')
+param queueEndpoint string
+
 // Built-in role "Storage Blob Data Owner": host containers and leases; host account only.
 var blobOwnerRoleId = 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b'
 // Built-in role "Storage Queue Data Contributor": host queues (blob triggers, retries).
@@ -138,6 +150,15 @@ resource app 'Microsoft.Web/sites@2024-04-01' = {
         { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: insights.properties.ConnectionString }
         { name: 'APPLICATIONINSIGHTS_AUTHENTICATION_STRING', value: 'ClientId=${clientId};Authorization=AAD' }
         { name: 'STORAGE_ACCOUNT_NAME', value: photoAccountName }
+        // Signed copy of the release (F-15 AC-024): the queue trigger's connection by identity
+        // (setting prefix RELEASE_QUEUE), the Cosmos database and the agreements container.
+        { name: 'RELEASE_QUEUE__queueServiceUri', value: queueEndpoint }
+        { name: 'RELEASE_QUEUE__credential', value: 'managedidentity' }
+        { name: 'RELEASE_QUEUE__clientId', value: clientId }
+        { name: 'COSMOS_ENDPOINT', value: cosmosEndpoint }
+        { name: 'COSMOS_DATABASE', value: cosmosDatabase }
+        { name: 'AZURE_CLIENT_ID', value: clientId }
+        { name: 'AGREEMENTS_BLOB_ENDPOINT', value: blobEndpoint }
         // Secrets as Key Vault references read by the jobs identity; never values.
         { name: 'EMAIL_CONNECTION', value: '@Microsoft.KeyVault(SecretUri=${vaultUri}secrets/email-connection)' }
       ]

@@ -24,6 +24,7 @@ const forbiddenRoles = {
   "Storage Blob Data Owner": "b7e6dc6d-f1e8-4753-8033-0f276bb0955b",
 };
 
+const queueSenderRole = "c6a89b2d-59bc-44d0-9896-0f6e12d7b80a"; // Storage Queue Data Message Sender
 const identityOutput = (name: string) =>
   `[reference(resourceId('Microsoft.Resources/deployments', 'identities'), '2025-04-01').outputs.${name}.value]`;
 const webPrincipal = identityOutput("webPrincipalId");
@@ -43,6 +44,7 @@ const variables = nested.variables ?? {};
 
 const accountType = "Microsoft.Storage/storageAccounts";
 const containerType = `${accountType}/blobServices/containers`;
+const queueType = `${accountType}/queueServices/queues`;
 const roleAssignmentType = "Microsoft.Authorization/roleAssignments";
 const [account] = storage.filter((each) => each.type === accountType);
 const [blobService] = storage.filter(
@@ -138,7 +140,7 @@ describe("F-03 Storage", () => {
       jobsPrincipal,
     ]);
     expect(moduleParameters["queuePrincipalId"]?.value).toBe(jobsPrincipal);
-    expect(assignments).toHaveLength(2);
+    expect(assignments).toHaveLength(3);
     const [blob, queue] = [blobContributorRole, queueContributorRole].map(
       (role) => assignments.find((each) => roleOf(each) === role),
     );
@@ -165,6 +167,44 @@ describe("F-03 Storage", () => {
         expectedName(assignment, principal, roleVariable),
       );
     }
+  });
+
+  it("F-15 AC-024 the account has the release-copies queue and its poison queue", () => {
+    expect(variables["queueNames"]).toEqual([
+      "release-copies",
+      "release-copies-poison",
+    ]);
+    const queues = storage.filter((each) => each.type === queueType);
+    expect(queues).toHaveLength(1);
+    expect(queues[0]?.["copy"]).toMatchObject({
+      count: "[length(variables('queueNames'))]",
+    });
+    expect(queues[0]?.name).toMatch(
+      /'default', variables\('queueNames'\)\[copyIndex\(\)\]\)\]$/,
+    );
+    const exposed = nested["outputs"] as Record<string, unknown>;
+    expect(exposed).toHaveProperty("queueEndpoint");
+  });
+
+  it("F-15 AC-024 web only sends queue messages: Storage Queue Data Message Sender on the account", () => {
+    expect(moduleParameters["queueSenderPrincipalId"]?.value).toBe(
+      webPrincipal,
+    );
+    const sender = assignments.find((each) => roleOf(each) === queueSenderRole);
+    if (!sender) throw new Error("queue sender role not assigned");
+    expect(sender["copy"]).toBeUndefined();
+    expect(sender["scope"]).toContain(accountType);
+    expect(sender.properties).toMatchObject({
+      principalId: "[parameters('queueSenderPrincipalId')]",
+      principalType: "ServicePrincipal",
+    });
+    expect(sender.name).toBe(
+      expectedName(
+        sender,
+        "parameters('queueSenderPrincipalId')",
+        "queueSenderRoleId",
+      ),
+    );
   });
 
   it("F-03 AC-026 no role assignment outside the jobs host grants an owner, management or account-key role", () => {

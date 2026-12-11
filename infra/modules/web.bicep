@@ -34,6 +34,9 @@ param cosmosDatabase string
 @description('Blob endpoint of the photo storage account (F-10): the portfolio container, read and written with the web identity.')
 param portfolioBlobEndpoint string
 
+@description('Queue endpoint of the photo storage account (F-15 AC-024): the app sends the signed-copy messages to it with the web identity.')
+param releaseQueueEndpoint string
+
 @description('Apex domain of the site; www is bound beside it.')
 param domain string
 
@@ -163,6 +166,11 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployed) {
             { name: 'AUTH_URL', value: siteUrl }
             // Portfolio images (F-10 AC-037): Blob Storage with the managed identity, no key.
             { name: 'PORTFOLIO_BLOB_ENDPOINT', value: portfolioBlobEndpoint }
+            // Signed copy of the release (F-15 AC-024): the queue it sends to, and the agreements
+            // container behind the SAS links; the same account, the web identity, no key.
+            { name: 'RELEASE_QUEUE_ENDPOINT', value: releaseQueueEndpoint }
+            { name: 'RELEASE_QUEUE_NAME', value: 'release-copies' }
+            { name: 'AGREEMENTS_BLOB_ENDPOINT', value: portfolioBlobEndpoint }
           ]
           probes: [
             for type in ['Liveness', 'Readiness']: {

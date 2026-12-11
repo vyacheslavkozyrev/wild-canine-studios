@@ -312,7 +312,23 @@ describe("F-08 admin sign-in settings", () => {
         name: "PORTFOLIO_BLOB_ENDPOINT",
         value: "[parameters('portfolioBlobEndpoint')]",
       },
+      {
+        name: "RELEASE_QUEUE_ENDPOINT",
+        value: "[parameters('releaseQueueEndpoint')]",
+      },
+      { name: "RELEASE_QUEUE_NAME", value: "release-copies" },
+      {
+        name: "AGREEMENTS_BLOB_ENDPOINT",
+        value: "[parameters('portfolioBlobEndpoint')]",
+      },
     ]);
+  });
+
+  it("F-15 AC-024 the app gets the storage account's queue endpoint and the agreements blob endpoint, no key or connection string", () => {
+    expect(passed["releaseQueueEndpoint"]?.value).toBe(
+      "[reference(resourceId('Microsoft.Resources/deployments', 'storage'), '2025-04-01').outputs.queueEndpoint.value]",
+    );
+    expect(JSON.stringify(env)).not.toMatch(/RELEASE_QUEUE_CONNECTION/);
   });
 
   it("F-10 AC-037 the app gets the storage account's blob endpoint, no key or connection string", () => {

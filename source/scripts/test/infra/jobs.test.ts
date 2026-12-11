@@ -110,6 +110,13 @@ describe("F-03 Functions app for jobs", () => {
       APPLICATIONINSIGHTS_AUTHENTICATION_STRING:
         "[format('ClientId={0};Authorization=AAD', parameters('clientId'))]",
       STORAGE_ACCOUNT_NAME: "[parameters('photoAccountName')]",
+      RELEASE_QUEUE__queueServiceUri: "[parameters('queueEndpoint')]",
+      RELEASE_QUEUE__credential: "managedidentity",
+      RELEASE_QUEUE__clientId: "[parameters('clientId')]",
+      COSMOS_ENDPOINT: "[parameters('cosmosEndpoint')]",
+      COSMOS_DATABASE: "[parameters('cosmosDatabase')]",
+      AZURE_CLIENT_ID: "[parameters('clientId')]",
+      AGREEMENTS_BLOB_ENDPOINT: "[parameters('blobEndpoint')]",
       EMAIL_CONNECTION:
         "[format('@Microsoft.KeyVault(SecretUri={0}secrets/email-connection)', parameters('vaultUri'))]",
     });
@@ -117,6 +124,26 @@ describe("F-03 Functions app for jobs", () => {
       /"AzureWebJobsStorage"|AccountKey/i,
     );
     expect(JSON.stringify(nested)).not.toContain("listKeys");
+  });
+
+  it("F-15 AC-024 the queue trigger and the delivery settings come from the storage and Cosmos modules, by identity", () => {
+    const deployment = (name: string, output: string) =>
+      `[reference(resourceId('Microsoft.Resources/deployments', '${name}'), '2025-04-01').outputs.${output}.value]`;
+    expect(passed["queueEndpoint"]?.value).toBe(
+      deployment("storage", "queueEndpoint"),
+    );
+    expect(passed["blobEndpoint"]?.value).toBe(
+      deployment("storage", "blobEndpoint"),
+    );
+    expect(passed["cosmosEndpoint"]?.value).toBe(
+      deployment("cosmos", "endpoint"),
+    );
+    expect(passed["cosmosDatabase"]?.value).toBe(
+      deployment("cosmos", "databaseName"),
+    );
+    expect(JSON.stringify(settings)).not.toMatch(
+      /RELEASE_QUEUE(__connectionString)?"?:\s*"?UseDevelopment|AccountKey/,
+    );
   });
 
   it("F-03 AC-020 Application Insights logs to the shared workspace with local auth off; jobs publishes metrics", () => {
