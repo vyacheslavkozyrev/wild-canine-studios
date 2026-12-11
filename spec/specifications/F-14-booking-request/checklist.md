@@ -25,7 +25,7 @@ Do the steps once at `/book` (English has no prefix) and once at `/es/book`.
 5. Send once with a required field empty.
    Expected: the error is beside the field, the first error is in view, and typed values are kept.
 
-Result: pending  Notes:
+Result: PASS (2026-12-10, reported by the user)  Notes:
 
 ## AC-039 [device]
 
@@ -41,7 +41,7 @@ Use a desktop browser. `EMAIL_CONNECTION` is optional: without it the request is
    Expected: the slot is `held` for that booking; reloading `/book` no longer lists it.
 5. Delete the test booking and release the held slot, or reseed, so the data is clean.
 
-Result: pending  Notes:
+Result: PASS (2026-12-10, reported by the user)  Notes: the sending of the two emails was not exercised, because `EMAIL_CONNECTION` is not set locally (the request was stored and the receipt shown, as AC-026 requires); the emails are first seen when the app runs with a real connection, for example at the first Azure deployment (F-32).
 
 ## Note for F-32 (first Azure deployment)
 

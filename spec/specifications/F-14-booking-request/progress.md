@@ -1,5 +1,7 @@
 # Progress — Booking request (F-14)
 
+**Feature status: ✅ Complete (2026-12-10)**
+
 ## Phase Status
 
 | Phase    | Status     | Date | Notes |
@@ -9,7 +11,7 @@
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 11 screens; usability review (5 findings fixed) and visual review (6 findings fixed); location hint shortened to "Never published." |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 16 tasks |
 | Build    | ✅ Complete | 2026-12-10 | 17 of 17 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | ✅ Complete | 2026-12-10 | 37 `[auto]` criteria pass (209 files, 5738 tests); AC-038 and AC-039 reported PASS by the user; the email delivery of AC-039 not exercised (no `EMAIL_CONNECTION` locally) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -59,6 +61,8 @@ _Review suggestions intentionally not applied, with the reason._
 ---
 
 ## Test Results
+
+**Manual checklist (2026-12-10):** AC-038 PASS, AC-039 PASS, both reported by the user. The two emails were not sent locally (no `EMAIL_CONNECTION`); their delivery stays to check with a real connection.
 
 Verify second run 2026-12-10 (after T017). `source/scripts/task-check.sh` PASSED twice (exit 0): 209 files, 5738 tests passed, 0 failed. The AC-017 focus test in `source/apps/web/test/booking-form-send.test.tsx` passed in both full runs. The earlier failure note (intermittent AC-017 focus) is closed.
 
