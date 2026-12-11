@@ -9,7 +9,7 @@
 | UX       | ➖ Not needed | 2026-12-10 | Infrastructure and data layout only; no screens |
 | Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 5 tasks |
 | Build    | 🔄 In Progress | 2026-12-10 | 5 of 5 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | 🔄 In Progress | 2026-12-10 | Automated checks pass; waiting for the manual checklist (AC-012, AC-014) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -41,7 +41,29 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-_Criteria coverage matrix and manual checklist outcome._
+_Run 2026-12-10: `source/scripts/task-check.sh` PASS — 214 files, 5772 tests passed (type check, lint, format, build included)._
+
+| Criterion | Tag | Covering tests | Result |
+| --- | --- | --- | --- |
+| AC-001 | auto | `packages/server/test/cosmos-containers.test.ts`, `cosmos-ensure-containers.test.ts` | pass |
+| AC-002 | auto | `packages/server/test/cosmos-containers.test.ts` | pass |
+| AC-003 | auto | `packages/server/test/cosmos-containers.test.ts` | pass |
+| AC-004 | auto | `cosmos-containers.test.ts`, `repositories-cosmos-policies.test.ts` | pass |
+| AC-005 | auto | `packages/server/test/cosmos-containers.test.ts` | pass |
+| AC-006 | auto | `packages/server/test/repositories-cosmos.test.ts` | pass |
+| AC-007 | auto | `scripts/test/infra/containers-match.test.ts`, `infra/cosmos.test.ts` | pass |
+| AC-008 | auto | `scripts/test/infra/containers-match.test.ts` | pass |
+| AC-009 | auto | `scripts/test/infra/containers-match.test.ts` | pass |
+| AC-010 | auto | `packages/server/test/seed-containers.test.ts` | pass |
+| AC-011 | auto | `packages/server/test/no-catalog-container.test.ts` | pass |
+| AC-012 | device | `checklist.md` | PENDING |
+| AC-013 | auto | no test names it; it is the whole suite passing (214 files, 5772 tests) with only container-naming tests changed | pass (suite-level, no named test) |
+| AC-014 | device | `checklist.md` | PENDING |
+| AC-015 | auto | `scripts/test/documents.test.ts` | pass |
+| AC-016 | auto | `scripts/test/documents.test.ts` | pass |
+| AC-017 | auto | `packages/server/test/no-catalog-container.test.ts` (test "F-33 AC-011 AC-017") | pass |
+
+Manual checklist: `checklist.md`, AC-012 and AC-014 both PENDING.
 
 ---
 
