@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-11 | Approved by the user: 42 criteria (40 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-11 | Approved by the user with Claude's recommendations: 18 screens; usability review (7 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-11 | Approved by the user; 26 tasks |
-| Build    | 🔄 In Progress | 2026-12-11 | 11 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-11 | 12 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -36,6 +36,7 @@ _None._
 | T009 | approveBooking: agreed time, deadline, pay token and the approval email | 1 warning fixed | 243 files, 6328 passed |
 | T010 | declineBooking and resendPayLink | 2 warnings fixed | 244 files, 6349 passed |
 | T011 | Pay page functions: read the page state and start the deposit Checkout | 1 warning fixed | 245 files, 6374 passed |
+| T012 | Stripe webhook, deposit part: confirm, late refund, mismatch, idempotency | 1 warning fixed | 246 files, 6399 passed |
 
 ---
 
