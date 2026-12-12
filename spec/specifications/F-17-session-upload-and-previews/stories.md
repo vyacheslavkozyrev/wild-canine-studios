@@ -7,7 +7,7 @@ Requirements owned by this feature: the F-17 scope items (see Requirement Covera
 
 - **D1 Session state:** the booking moves from `confirmed` to `in_editing` when the first original of the session is stored (its upload finished and confirmed). Uploads are accepted only for a booking in `confirmed` or `in_editing`, and only while no gallery is published for it (publishing is F-18).
 - **D2 Direct upload:** the admin page asks `web` for a short-lived upload SAS for one blob in the `originals` container (blob name derived from the booking and photo ids, never from the file name); the browser sends the file straight to Blob Storage in blocks, with no limit on size or count. When the upload finishes the browser tells `web`, which checks that the blob exists and queues the preview job (the same queue pattern as F-15, so it also runs locally on Azurite; this replaces the "Blob-created event" of architecture §2 and is recorded in `architecture.md` in the plan).
-- **D3 File types:** JPEG, PNG, WebP and HEIC are accepted (checked by extension and type in the browser, and by content in the job); anything else is rejected before upload. The preview is always a JPEG. RAW formats are out of scope.
+- **D3 File types:** JPEG, PNG and WebP are accepted (checked by extension and type in the browser, and by content in the job); HEIC is not, because the `sharp` build of the project has no HEVC decoder (decided 2026-12-12: the photographer exports to JPEG; HEIC may come later as its own feature); anything else is rejected before upload. The preview is always a JPEG. RAW formats are out of scope.
 - **D4 Failures:** an upload retries itself up to 3 times with a pause, then shows **Retry**. A preview that fails is retried by the job (queue redelivery, at most 3 tries) and then the photo is `failed`; the admin can press **Retry** (queue it again) or **Remove**.
 - **D5 Removal:** removing a photo deletes its original, its preview and its record at once, after a confirmation, and only while the gallery is not published. After publishing the action is gone (later changes belong to F-18).
 - **D6 Preview:** web size (long edge at most 2000 px, never enlarged), turned upright from the metadata, all metadata removed, the F-02 watermark burned in (mark and name, white, centred, 62% of the width at 62% opacity, plus the diagonal repeat at 32%), JPEG, written to the `previews` container. The original is never altered.
@@ -18,7 +18,7 @@ Requirements owned by this feature: the F-17 scope items (see Requirement Covera
 - Publishing the gallery, the link and the password, the client gallery, the email to the client (F-18).
 - Full-size downloads, zips, and anything the client sees (F-19, F-20).
 - Deleting photos by retention, the close and deletion dates (F-21); removing a photo after the gallery is published.
-- RAW formats, editing or reordering photos, a cover photo, renaming files.
+- HEIC and RAW formats, editing or reordering photos, a cover photo, renaming files.
 - Uploading to a booking that is not `confirmed` or `in_editing`; uploading from a phone camera roll as a special flow.
 - The dashboard of due dates across all sessions (F-23).
 
@@ -64,7 +64,7 @@ Every automated test names the feature and criterion it covers (`F-17 AC-003`).
 
 - [ ] AC-007 `[auto]`: `web` issues a write-only SAS for one blob of the `originals` container, valid for a short time (at most 1 hour), with a blob name built from the booking id and a new photo id; the file name never forms the blob name; the SAS gives no read, list or delete right and no access to another blob.
 - [ ] AC-008 `[auto]`: Requesting the SAS creates the photo record (file name, size, content type, state `uploading`); a file name is stored as text only and shown escaped.
-- [ ] AC-009 `[auto]`: Files whose type is not JPEG, PNG, WebP or HEIC are rejected before any SAS is issued, and the page says which files were skipped and why; the others in the same drop still upload.
+- [ ] AC-009 `[auto]`: Files whose type is not JPEG, PNG or WebP (HEIC included) are rejected before any SAS is issued, and the page says which files were skipped and why; the others in the same drop still upload.
 - [ ] AC-010 `[auto]`: There is no limit on the number or size of files in `web` or in the request validation; a file is sent in blocks so that a large one does not need to fit in memory.
 - [ ] AC-011 `[auto]`: Each file shows its own progress (percent and bytes), and a summary line shows how many are done, uploading and failed; the page uploads a few files at a time and queues the rest.
 - [ ] AC-012 `[auto]`: A failed upload retries itself up to 3 times with a pause, then shows the file as failed with **Retry**; **Retry** continues with a new SAS for the same photo record while the page still holds the file.
@@ -90,7 +90,7 @@ Every automated test names the feature and criterion it covers (`F-17 AC-003`).
 - [ ] AC-019 `[auto]`: The preview is turned upright from the original's orientation, and all metadata (EXIF, GPS, camera and owner data) is removed from it.
 - [ ] AC-020 `[auto]`: The watermark of F-02 (mark and name, white, centred, 62% of the preview width at 62% opacity, plus the diagonal repeat at 32% opacity) is burned into the pixels of the preview; the preview file alone, without any overlay, shows it; the same size and opacity apply to a portrait and a landscape photo.
 - [ ] AC-021 `[auto]`: The watermark artwork is read from a file of the repository (the F-02 files) and is the same for every photo; a missing artwork file fails the job with a clear error and no preview is written.
-- [ ] AC-022 `[auto]`: A HEIC, PNG or WebP original gives the same kind of preview as a JPEG; a file whose content is not an image (for example a renamed text file) ends in `failed` with a reason code, not a crash of the job.
+- [ ] AC-022 `[auto]`: A PNG or WebP original gives the same kind of preview as a JPEG; a file whose content is not an image (for example a renamed text file) ends in `failed` with a reason code, not a crash of the job.
 - [ ] AC-023 `[auto]`: The original is never changed or moved by the job, and the preview is never written over an existing preview of another photo.
 - [ ] AC-024 `[auto]`: When the preview is written, the photo record becomes `ready` with the preview's size in pixels and bytes; processing the same message twice gives one preview and one `ready` record.
 - [ ] AC-025 `[auto]`: A failed preview is retried by the queue up to 3 times; after the last try the photo becomes `failed` with a short reason code, and the message goes to the poison queue as in F-15.

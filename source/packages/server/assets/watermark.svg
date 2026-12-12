@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Wild Canine Studios watermark">
+  <g transform="translate(140 0)" fill="none" stroke="#FFFFFF" stroke-width="3">
+    <circle cx="60" cy="60" r="56"/>
+    <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#FFFFFF" fill-opacity=".9" stroke="none"/>
+  </g>
+  <text x="200" y="168" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="38" font-weight="600" fill="#FFFFFF">Wild Canine</text>
+  <text x="200" y="202" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="17" font-weight="800" letter-spacing="10" fill="#FFFFFF">STUDIOS · PREVIEW</text>
+</svg>

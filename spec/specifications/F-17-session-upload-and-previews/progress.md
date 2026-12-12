@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-12 | Approved by the user: 47 criteria (45 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-12 | Approved by the user: 10 screens; usability review (4 findings fixed), visual review (5 findings fixed); AC-012, AC-016, AC-033 amended (Retry only where it can work) |
 | Plan     | ✅ Complete | 2026-12-12 | Approved by the user; 21 tasks |
-| Build    | 🔄 In Progress | 2026-12-12 | 6 of 21 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-12 | 7 of 21 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -16,6 +16,8 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 ---
 
 ## Current Task
+
+_None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
 _None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
@@ -33,12 +35,15 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T004 | photo repository, in-memory and Cosmos DB, with contract tests | plan test path corrected | 6725 passed |
 | T005 | original store: write-only upload SAS, stat, read, delete, memory and Blob adapters | clean (one earlier flaky test noted by the reviewer) | 6743 passed |
 | T006 | preview store and preview queue with fakes and Blob and Storage Queue adapters | clean | 6771 passed |
+| T007 | watermark artwork and the sharp preview image; HEIC dropped from accepted types | 1 suggestion deferred (fonts on the jobs host) | 6779 passed |
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- T007 `source/packages/server/assets/watermark.svg`, `watermark-tile.svg`: the name text uses Fraunces/Nunito with Georgia/Arial fallbacks, drawn by the system fonts of the host; the test passes on the mark shape alone, so a host with no fonts could render the preview without the name. Check on the Azure jobs host in Verify (device check); converting the text to paths would need the font files.
 
 ---
 
@@ -61,3 +66,9 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: this file only; `plan.md` is unchanged.
 **Reason**: T004 (the photo repository) staged 407 changed lines (403 of code and tests), over the 400-line size guard; it is one purpose and does not split cleanly.
 **Impact**: the user waived the 400-line size guard for the whole of F-17 (2026-12-12). Tasks stay small as far as possible; review and the checks still apply to every task. No task re-runs.
+
+### Amendment — 2026-12-12 (HEIC)
+**Changed**: `stories.md` (D3, AC-009, AC-022, out of scope), `plan.md` (T002 wording), the screens (file names and the accepted-types text), `architecture.md` decision 44, and the T002 code (`isAcceptedPhotoFile`) and its test.
+**Reason**: found during T007: the prebuilt `sharp` (libheif 1.23.7) cannot decode HEVC, so HEIC photos would fail their preview. The user chose to drop HEIC (option 1); the photographer exports to JPEG; HEIC can come later as its own feature.
+**Impact**: no task re-runs; the change is staged with T007.
+

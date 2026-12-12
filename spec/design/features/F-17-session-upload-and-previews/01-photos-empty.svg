@@ -49,7 +49,7 @@
 <text x="280" y="356" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">This service includes 25 photos for the client to choose from. Upload every photo of the session; there is no limit.</text>
 <rect x="280" y="372" width="960" height="170" rx="14" fill="#FFFFFF" stroke="#A4471F" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="760" y="437.0" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="middle">Drop photos here or choose files</text>
-<text x="760" y="463.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="middle">JPEG, PNG, WebP or HEIC · any size · any number</text>
+<text x="760" y="463.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="middle">JPEG, PNG or WebP · any size · any number</text>
 <rect x="660" y="482" width="200" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
 <text x="760.0" y="509.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Choose files</text>
 <text x="280" y="572" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">No photos yet. Once the photos are ready, you publish the gallery for the client.</text>

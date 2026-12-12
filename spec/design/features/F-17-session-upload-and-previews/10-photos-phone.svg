@@ -27,7 +27,7 @@
 <text x="32" y="256" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Sat Jan 10 (in 8 days)</text>
 <rect x="16" y="300" width="328" height="150" rx="14" fill="#FFFFFF" stroke="#A4471F" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="180" y="350" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="middle">Drop or choose photos</text>
-<text x="180" y="374" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="middle">JPEG, PNG, WebP or HEIC</text>
+<text x="180" y="374" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="middle">JPEG, PNG or WebP</text>
 <rect x="60" y="390" width="240" height="48" rx="24.0" fill="#A4471F"/>
 <text x="180.0" y="419.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Choose files</text>
 <text x="16" y="484" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2B2118" text-anchor="start">28 photos: 24 ready · 2 processing · 2 failed</text>
@@ -35,7 +35,7 @@
 <rect x="28" y="512" width="64" height="48" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
 <path d="M34 554 L53.6 526 L66.4 544 L76.0 534 L86 554 Z" fill="#B9A185"/>
 <text x="60.0" y="540.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
-<text x="104" y="532" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2B2118" text-anchor="start">IMG_4801.heic</text>
+<text x="104" y="532" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2B2118" text-anchor="start">IMG_4801.jpg</text>
 <text x="104" y="552" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">18.4 MB</text>
 <rect x="28" y="568" width="62" height="26" rx="13" fill="#E6F0E8" stroke="#2F4A3A" stroke-width="1.2"/>
 <text x="59.0" y="586" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle">Ready</text>
@@ -44,7 +44,7 @@
 <rect x="16" y="616" width="328" height="100" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
 <rect x="28" y="628" width="64" height="48" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
 <text x="60.0" y="656.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="700" fill="#6B5B4E" text-anchor="middle">no preview</text>
-<text x="104" y="648" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2B2118" text-anchor="start">IMG_4803.heic</text>
+<text x="104" y="648" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2B2118" text-anchor="start">IMG_4803.jpg</text>
 <text x="104" y="668" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">18.4 MB</text>
 <rect x="28" y="684" width="100" height="26" rx="13" fill="#FBEFD5" stroke="#7A4E0A" stroke-width="1.2"/>
 <text x="78.0" y="702" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#7A4E0A" text-anchor="middle">Processing</text>
@@ -53,7 +53,7 @@
 <rect x="16" y="732" width="328" height="150" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
 <rect x="28" y="744" width="64" height="48" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
 <text x="60.0" y="772.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="700" fill="#6B5B4E" text-anchor="middle">no preview</text>
-<text x="104" y="764" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2B2118" text-anchor="start">notes.heic</text>
+<text x="104" y="764" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2B2118" text-anchor="start">notes.jpg</text>
 <text x="104" y="784" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">18.4 MB</text>
 <rect x="28" y="800" width="69" height="26" rx="13" fill="#FBE6E3" stroke="#B3261E" stroke-width="1.2"/>
 <text x="62.5" y="818" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#B3261E" text-anchor="middle">Failed</text>

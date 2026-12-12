@@ -51,7 +51,7 @@
 <text x="1116.0" y="362" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Choose files</text>
 <rect x="280" y="422" width="960" height="72" rx="10" fill="#FBEFD5" stroke="#C98A1B" stroke-width="1.5"/>
 <text x="296" y="448" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#7A4E0A" text-anchor="start">3 files were skipped</text>
-<text x="296" y="470" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Only JPEG, PNG, WebP and HEIC photos can be uploaded: raw-notes.pdf, IMG_5001.cr3, clip.mov. The other 12 files are uploading.</text>
+<text x="296" y="470" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Only JPEG, PNG and WebP photos can be uploaded: raw-notes.pdf, IMG_5001.cr3, clip.mov. The other 12 files are uploading.</text>
 <text x="1220" y="448" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2F4A3A" text-anchor="end" text-decoration="underline">Dismiss</text>
 <text x="280" y="526" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2B2118" text-anchor="start">12 files: 0 done · 3 uploading · 9 waiting · 0 failed</text>
 </svg>

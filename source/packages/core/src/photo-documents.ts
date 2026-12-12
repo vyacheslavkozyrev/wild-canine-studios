@@ -96,14 +96,12 @@ const ACCEPTED_EXTENSIONS: Readonly<Record<string, readonly string[]>> = {
   jpeg: ["image/jpeg"],
   png: ["image/png"],
   webp: ["image/webp"],
-  heic: ["image/heic", "image/heif"],
-  heif: ["image/heic", "image/heif"],
 };
 
 /**
- * Whether a file is a JPEG, PNG, WebP or HEIC by its extension and its type.
- * A browser may give HEIC an empty type, so an empty type passes on the
- * extension alone; the job checks the content.
+ * Whether a file is a JPEG, PNG or WebP by its extension and its type. A
+ * browser may give a file an empty type, so an empty type passes on the
+ * extension alone; the job checks the content. HEIC is not accepted.
  */
 export function isAcceptedPhotoFile(name: string, type: string): boolean {
   const dot = name.lastIndexOf(".");

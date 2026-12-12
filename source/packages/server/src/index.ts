@@ -53,3 +53,4 @@ export * from "./photos/original-store.js";
 export * from "./photos/original-store-blob.js";
 export * from "./photos/preview-store.js";
 export * from "./photos/preview-queue.js";
+export * from "./photos/render-preview.js";
