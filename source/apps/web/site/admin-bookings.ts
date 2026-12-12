@@ -1,3 +1,4 @@
+import { filterStatuses, BOOKING_FILTERS, type BookingFilter } from "@wcs/core";
 import {
   bookingDetail,
   createAgreementStore,
@@ -28,13 +29,28 @@ function copyStore(): Pick<AgreementStore, "downloadUrl"> {
   }
 }
 
-/** Every request, newest first, with its release summary. */
-export async function storedBookingRequests() {
-  const result = await listBookingRequests({
-    repositories: contentRepositories(),
-  });
-  if (result.ok) return result.value;
-  throw new BookingReadError("unavailable");
+/** The requests of a filter, newest first within their groups, with the
+ * count of every filter taken from one read of all of them (F-16 AC-001). */
+export async function storedBookingList(filter: BookingFilter) {
+  const repositories = contentRepositories();
+  const now = new Date();
+  const [shown, all] = await Promise.all([
+    listBookingRequests({ repositories }, { filter, now }),
+    listBookingRequests({ repositories }, { filter: "all", now }),
+  ]);
+  if (!shown.ok || !all.ok) throw new BookingReadError("unavailable");
+  const counts = Object.fromEntries(
+    BOOKING_FILTERS.map((name) => {
+      const statuses = filterStatuses(name);
+      return [
+        name,
+        statuses === undefined
+          ? all.value.length
+          : all.value.filter((row) => statuses.includes(row.status)).length,
+      ];
+    }),
+  ) as Record<BookingFilter, number>;
+  return { rows: shown.value, total: all.value.length, counts };
 }
 
 /** One request with its signers; `null` for an id not stored. */

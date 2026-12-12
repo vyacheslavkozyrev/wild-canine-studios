@@ -44,6 +44,8 @@ export interface BookingRequestRow {
   readonly releaseSummary: string;
   /** The first preferred date and band, or the held holiday slot (F-16 AC-002). */
   readonly firstChoice?: FirstChoice;
+  /** How many more preferred dates follow the first ("+1"); absent when none. */
+  readonly moreChoices?: number;
   /** For a booking awaiting the deposit: the deadline, and whether it has passed. */
   readonly depositDeadline?: string;
   readonly overdue: boolean;
@@ -320,6 +322,7 @@ export async function listBookingRequests(
       );
       const signedCount = signers.filter((s) => s.signed).length;
       const choice = firstChoice(booking, dates);
+      const more = Math.max((booking.preferredChoices?.length ?? 0) - 1, 0);
       const awaiting = booking.status === "awaiting_deposit";
       entries.push({
         status: booking.status,
@@ -337,6 +340,8 @@ export async function listBookingRequests(
           requiredCount: signers.length,
           releaseSummary: summary(signedCount, signers.length),
           ...(choice !== undefined && { firstChoice: choice }),
+          ...(choice?.kind === "preferred" &&
+            more > 0 && { moreChoices: more }),
           ...(awaiting &&
             booking.depositDeadline !== undefined && {
               depositDeadline: booking.depositDeadline,

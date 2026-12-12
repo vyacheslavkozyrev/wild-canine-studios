@@ -185,8 +185,8 @@ describe("F-15 AC-029 the admin list of requests", () => {
     ).toBeDefined();
     const rows = screen.getAllByRole("row").slice(1);
     expect(rows.map((row) => row.textContent)).toEqual([
-      `Maya Miller${standard.name.en}Dec 10, 4:12 PMRequested2 of 3 signedOpen`,
-      `Alex Rivera${standard.name.en}Dec 9, 9:40 AMRequested0 of 1 signedOpen`,
+      `Maya Miller${standard.name.en}Sun, Jan 10, 2027 · morning +1Requested2 of 3 signed—Open`,
+      `Alex Rivera${standard.name.en}Sun, Jan 10, 2027 · morning +1Requested0 of 1 signed—Open`,
     ]);
     expect(
       within(rows[0] as HTMLElement)

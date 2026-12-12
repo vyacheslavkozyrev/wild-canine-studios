@@ -703,12 +703,31 @@
       }
     },
     "Bookings": {
-      "lead": "Booking requests, newest first. Approving and declining come with the deposit feature.",
+      "lead": "Booking requests. Requested and awaiting deposit come first, newest first.",
+      "filtersLabel": "Filter by state",
+      "filters": {
+        "open": "Open ({count})",
+        "requested": "Requested ({count})",
+        "awaiting_deposit": "Awaiting deposit ({count})",
+        "confirmed": "Confirmed ({count})",
+        "declined": "Declined ({count})",
+        "cancelled": "Cancelled ({count})",
+        "all": "All ({count})"
+      },
+      "emptyFilter": "No requests in this state.",
+      "emptyFilterHint": "Choose another state above.",
+      "overdueNote": "An overdue deposit expires at the next hourly run.",
+      "noDeposit": "—",
+      "overdue": "Overdue · {date}",
+      "holidaySlot": "{date} · {time} slot",
+      "holidaySlotNoDate": "{time} slot",
+      "preferredChoice": "{date} · {band}",
+      "moreChoices": "+{count}",
       "empty": "No booking requests yet.",
       "emptyHint": "Requests appear here as clients send them.",
       "unavailable": "Couldn't load the booking requests. Please try again.",
       "unavailableOne": "Couldn't load this request. Please try again.",
-      "count": "Showing {count} of {count} requests.",
+      "count": "Showing {shown} of {total} requests.",
       "open": "Open",
       "openLabel": "Open the request of {name}",
       "back": "← Requests",
@@ -716,9 +735,10 @@
       "columns": {
         "client": "Client",
         "service": "Service",
-        "received": "Received",
+        "asked": "Date asked or slot",
         "status": "Status",
-        "release": "Release"
+        "release": "Release",
+        "deposit": "Deposit due"
       },
       "summary": "{signed} of {required} signed",
       "status": {

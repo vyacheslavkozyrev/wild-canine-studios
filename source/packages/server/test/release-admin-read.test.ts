@@ -397,6 +397,25 @@ describe("F-16 admin list and detail", () => {
     expect(row("b-wait-new")).toMatchObject({ overdue: false });
   });
 
+  it("F-16 AC-002 counts the preferred dates after the first", async () => {
+    const { ctx, repositories, booking } = await signed();
+    await repositories.bookings.put({
+      ...booking,
+      preferredChoices: [
+        { date: "2026-12-12", band: "morning" },
+        { date: "2026-12-13", band: "afternoon" },
+      ],
+    });
+    const list = await listBookingRequests(ctx, { now });
+    expect(list.ok && list.value[0]?.moreChoices).toBe(1);
+    await repositories.bookings.put({
+      ...booking,
+      preferredChoices: [{ date: "2026-12-12", band: "morning" }],
+    });
+    const single = await listBookingRequests(ctx, { now });
+    expect(single.ok && single.value[0]?.moreChoices).toBeUndefined();
+  });
+
   it("F-16 AC-002 shows the held holiday slot instead of a preferred date", async () => {
     const { ctx, repositories, booking } = await signed();
     await repositories.holidayDates.put({

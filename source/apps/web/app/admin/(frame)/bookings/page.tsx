@@ -1,12 +1,16 @@
+import { parseBookingFilter } from "@wcs/core";
 import type { Metadata } from "next";
 import { requireAdminPage } from "../../../../auth/guard";
 import { MessageBand } from "../../../../components/admin/form/message-band";
-import { BookingsList } from "../../../../components/admin/bookings/bookings-list";
+import {
+  BookingFilters,
+  BookingsList,
+} from "../../../../components/admin/bookings/bookings-list";
 import styles from "../../../../components/admin/bookings/bookings.module.css";
 import { adminTranslator } from "../../../../i18n/admin";
 import {
   BookingReadError,
-  storedBookingRequests,
+  storedBookingList,
 } from "../../../../site/admin-bookings";
 
 const t = adminTranslator();
@@ -18,12 +22,17 @@ export const metadata: Metadata = {
 
 // The Requests section at `/admin/bookings` (F-15 AC-029, AC-034; screen 14),
 // read fresh; the title holds no client data.
-export default async function BookingsPage() {
+export default async function BookingsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+} = {}) {
   const session = await requireAdminPage("/admin/bookings");
   if (session.status !== "admin") return null;
-  let rows: Awaited<ReturnType<typeof storedBookingRequests>>;
+  const filter = parseBookingFilter((await searchParams)?.filter);
+  let list: Awaited<ReturnType<typeof storedBookingList>>;
   try {
-    rows = await storedBookingRequests();
+    list = await storedBookingList(filter);
   } catch (error) {
     if (!(error instanceof BookingReadError)) throw error;
     return (
@@ -43,13 +52,29 @@ export default async function BookingsPage() {
         </h1>
         <p className={styles.lead}>{t("Bookings.lead")}</p>
       </div>
-      {rows.length === 0 ? (
+      {list.total === 0 ? (
         <section className={styles.empty}>
           <h2 className={styles.emptyTitle}>{t("Bookings.empty")}</h2>
           <p className={styles.emptyHint}>{t("Bookings.emptyHint")}</p>
         </section>
       ) : (
-        <BookingsList rows={rows} labelledBy={LIST_TITLE_ID} />
+        <>
+          <BookingFilters current={filter} counts={list.counts} />
+          {list.rows.length === 0 ? (
+            <section className={styles.empty}>
+              <h2 className={styles.emptyTitle}>{t("Bookings.emptyFilter")}</h2>
+              <p className={styles.emptyHint}>
+                {t("Bookings.emptyFilterHint")}
+              </p>
+            </section>
+          ) : (
+            <BookingsList
+              rows={list.rows}
+              total={list.total}
+              labelledBy={LIST_TITLE_ID}
+            />
+          )}
+        </>
       )}
     </>
   );

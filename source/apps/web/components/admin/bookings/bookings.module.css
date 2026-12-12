@@ -114,6 +114,49 @@
   display: none;
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  margin-top: calc(var(--space) * 3);
+}
+
+/* A 44 px touch target on a phone (ui-styling rules). */
+.filter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 calc(var(--space) * 2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--forest);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.filter[aria-current="page"] {
+  border-color: var(--forest);
+  background: var(--forest-tint);
+  font-weight: 800;
+}
+
+.filter:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.overdue {
+  display: inline-block;
+  padding: 2px calc(var(--space) * 1.25);
+  border-radius: var(--radius-lg);
+  background: var(--error-tint);
+  color: var(--error);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 .release {
   font-weight: 800;
 }

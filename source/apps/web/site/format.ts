@@ -128,3 +128,8 @@ const CHICAGO_TIME = new Intl.DateTimeFormat("en-US", {
 export function formatAdminDateTime(instant: string): string {
   return CHICAGO_TIME.format(new Date(instant));
 }
+
+/** The day an instant falls on at the studio as month and day (`Dec 10`). */
+export function formatAdminInstantMonthDay(instant: string): string {
+  return formatAdminMonthDay(CHICAGO_DAY.format(new Date(instant)));
+}
