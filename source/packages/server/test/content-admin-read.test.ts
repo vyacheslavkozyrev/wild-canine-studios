@@ -99,6 +99,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
       put: answer,
       getBySession: answer,
       listByBooking: answer,
+      listByPaymentIntent: answer,
       putIfAbsent: answer,
     },
     referredBookings: { listByReferrer: answer },

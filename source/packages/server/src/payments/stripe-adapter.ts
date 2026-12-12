@@ -95,6 +95,21 @@ export function mapStripeEvent(event: Stripe.Event): GatewayEvent {
         status: refundStatus(refund.status),
       };
     }
+    case "charge.refunded": {
+      // The charge says only that money went back: fully refunded is a
+      // success; a partial refund is not the deposit refund and stays pending.
+      const charge = event.data.object;
+      const paymentIntentId = idOf(charge.payment_intent);
+      const refundId = charge.refunds?.data[0]?.id;
+      return {
+        kind: "refund_updated",
+        eventId: event.id,
+        ...(refundId ? { refundId } : {}),
+        ...(paymentIntentId ? { paymentIntentId } : {}),
+        amountCents: charge.amount_refunded,
+        status: charge.refunded ? "succeeded" : "pending",
+      };
+    }
     default:
       return { kind: "ignored", eventId: event.id };
   }

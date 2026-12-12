@@ -538,6 +538,17 @@ export const createCosmosPaymentRepository = (
           }
         : listed;
     },
+    async listByPaymentIntent(paymentIntentId) {
+      const listed = await where("stripePaymentIntentId", paymentIntentId);
+      return listed.ok
+        ? {
+            ok: true,
+            value: listed.value.sort(
+              (a, b) => oldestFirst(a.createdAt, b.createdAt) || byId(a, b),
+            ),
+          }
+        : listed;
+    },
     // A new payment is created (a second create of the id is a conflict); a
     // stored one is replaced on the etag just read (a write in between is a
     // conflict). The event is looked up in every payment first.

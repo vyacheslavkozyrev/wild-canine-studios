@@ -50,7 +50,8 @@ export type GatewayEvent =
   | {
       readonly kind: "refund_updated";
       readonly eventId: string;
-      readonly refundId: string;
+      /** Absent on a `charge.refunded` event that lists no refund. */
+      readonly refundId?: string;
       readonly paymentIntentId?: string;
       readonly amountCents: number;
       readonly status: "pending" | "succeeded" | "failed";

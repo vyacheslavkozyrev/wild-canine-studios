@@ -308,6 +308,14 @@ export function createMemoryPaymentRepository(): PaymentRepository {
           .filter((payment) => payment.bookingId === bookingId)
           .sort((a, b) => oldestFirst(a.createdAt, b.createdAt) || byId(a, b)),
       ),
+    listByPaymentIntent: async (paymentIntentId) =>
+      succeed(
+        (await all())
+          .filter(
+            (payment) => payment.stripePaymentIntentId === paymentIntentId,
+          )
+          .sort((a, b) => oldestFirst(a.createdAt, b.createdAt) || byId(a, b)),
+      ),
     putIfAbsent: async (document, eventId) => {
       // No await between the check and the write: they run as one step.
       const seen = (await all()).find((p) =>

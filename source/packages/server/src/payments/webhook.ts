@@ -10,6 +10,7 @@ import type { Repositories } from "../repositories/types.js";
 import { bookingEntity } from "./booking-entity.js";
 import type { GatewayEvent, PaymentGateway } from "./gateway.js";
 import { bookBookingSlot } from "./slot.js";
+import { handleRefundEvent } from "./webhook-refund.js";
 
 // The Stripe webhook of F-16, deposit part (AC-020 to AC-024). The route
 // passes the raw body and the signature header; only a verified event is read.
@@ -23,7 +24,11 @@ export type StripeEventResult =
       readonly status: "processed";
       /** What the event did; `amount_mismatch` and `refund_failed` are for the photographer to see. */
       readonly outcome:
-        "confirmed" | "refund_requested" | "refund_failed" | "amount_mismatch";
+        | "confirmed"
+        | "refund_requested"
+        | "refund_succeeded"
+        | "refund_failed"
+        | "amount_mismatch";
     }
   | { readonly status: "duplicate" }
   | { readonly status: "ignored" }
@@ -318,9 +323,13 @@ export async function handleStripeEvent(
       };
     }
     const { event } = verified;
-    return event.kind === "checkout_completed"
-      ? await handleCheckout(event, context)
-      : ignored;
+    if (event.kind === "checkout_completed") {
+      return await handleCheckout(event, context);
+    }
+    if (event.kind === "refund_updated") {
+      return await handleRefundEvent(event, context);
+    }
+    return ignored;
   } catch {
     return unavailable;
   }

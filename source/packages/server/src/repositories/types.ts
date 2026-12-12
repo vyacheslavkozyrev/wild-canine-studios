@@ -256,6 +256,10 @@ export interface PaymentRepository {
   listByBooking(
     bookingId: string,
   ): Promise<RepositoryResult<readonly PaymentDocument[]>>;
+  /** The payments of this Stripe payment intent (the deposit and its refund), oldest first, then by id. */
+  listByPaymentIntent(
+    paymentIntentId: string,
+  ): Promise<RepositoryResult<readonly PaymentDocument[]>>;
   /**
    * Stores the payment, which lists `eventId` among its `stripeEventIds`, only
    * when no stored payment lists that Stripe event yet (F-16 AC-022): a repeated

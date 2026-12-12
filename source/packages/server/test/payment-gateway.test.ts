@@ -257,6 +257,37 @@ describe("F-16 payment gateway", () => {
     });
   });
 
+  it.each([
+    [true, "succeeded"],
+    [false, "pending"],
+  ])(
+    "F-16 AC-033 maps charge.refunded with refunded %s as %s",
+    (refunded, expected) => {
+      const event = mapStripeEvent({
+        id: "evt_4",
+        type: "charge.refunded",
+        data: {
+          object: {
+            id: "ch_1",
+            object: "charge",
+            amount_refunded: 2000,
+            refunded,
+            payment_intent: "pi_1",
+            refunds: { data: [{ id: "re_1" }] },
+          },
+        },
+      } as Stripe.Event);
+      expect(event).toEqual({
+        kind: "refund_updated",
+        eventId: "evt_4",
+        refundId: "re_1",
+        paymentIntentId: "pi_1",
+        amountCents: 2000,
+        status: expected,
+      });
+    },
+  );
+
   it("F-16 AC-019 an event type F-16 does not use is ignored", () => {
     expect(
       mapStripeEvent({ id: "evt_3", type: "customer.created" } as Stripe.Event),

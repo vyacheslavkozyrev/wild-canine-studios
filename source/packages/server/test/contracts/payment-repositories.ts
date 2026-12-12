@@ -49,6 +49,27 @@ export const paymentContract = (make: Make<PaymentRepository>) => {
       });
     });
 
+    it("F-16 AC-033 lists the payments of a payment intent, and none for an unknown one", async () => {
+      const repository = await make();
+      const [sample] = samples.payments;
+      if (sample === undefined) throw new Error("sample");
+      const withIntent = { ...sample, stripePaymentIntentId: "pi_found" };
+      await repository.put(withIntent);
+      await repository.put({
+        ...sample,
+        id: "payment-other-intent",
+        stripePaymentIntentId: "pi_other",
+      });
+      expect(await repository.listByPaymentIntent("pi_found")).toEqual({
+        ok: true,
+        value: [withIntent],
+      });
+      expect(await repository.listByPaymentIntent("pi_none")).toEqual({
+        ok: true,
+        value: [],
+      });
+    });
+
     it("F-16 AC-033 lists the payments of a booking, oldest first, and none for another", async () => {
       const repository = await make();
       await putAll(repository);
