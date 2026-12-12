@@ -18,6 +18,7 @@ import {
   createCosmosSignatureRequestRepository,
   createCosmosStudioSettingsRepository,
 } from "./documents.js";
+import { createCosmosPhotoRepository } from "./photos.js";
 import { createCosmosPolicyVersionRepository } from "./policy-versions.js";
 import { createReferredBookingReader } from "../referred-bookings.js";
 import { COSMOS_CONTAINERS, cosmosDatabase } from "./sdk.js";
@@ -146,6 +147,7 @@ export function repositoriesFromEnv(env: Environment): CosmosRepositories {
       releases: createCosmosReleaseRepository(db),
       signatureRequests: createCosmosSignatureRequestRepository(db),
       payments: createCosmosPaymentRepository(db),
+      photos: createCosmosPhotoRepository(db),
       referredBookings: createReferredBookingReader(bookings),
       emailTemplates: createCosmosEmailTemplateRepository(db),
     },

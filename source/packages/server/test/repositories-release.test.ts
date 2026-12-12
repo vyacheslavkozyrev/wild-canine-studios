@@ -6,16 +6,19 @@ import {
 } from "../src/repositories/cosmos/documents";
 import {
   createMemoryPaymentRepository,
+  createMemoryPhotoRepository,
   createMemoryReleaseRepository,
   createMemoryRepositories,
   createMemorySignatureRequestRepository,
 } from "../src/index";
+import { createCosmosPhotoRepository as photos } from "../src/repositories/cosmos/photos";
 import type { CosmosDatabase } from "../src/repositories/cosmos/sdk";
 import {
   releaseContract,
   signatureRequestContract,
 } from "./contracts/release-repositories";
 import { paymentContract } from "./contracts/payment-repositories";
+import { photoContract } from "./contracts/photo-repositories";
 import * as samples from "./contracts/samples";
 
 describe("F-15 in-memory release repositories", () => {
@@ -250,6 +253,74 @@ describe("F-16 payment repositories", () => {
     expect(await payments(database).putIfAbsent(payment, "evt_1")).toEqual({
       ok: false,
       error: { code: "unavailable", documentType: "payment" },
+    });
+  });
+});
+
+describe("F-17 photo repositories", () => {
+  photoContract(createMemoryPhotoRepository);
+  photoContract(on(photos));
+
+  it("F-17 AC-008 the set of repositories holds the photo repository", () => {
+    expect(typeof createMemoryRepositories().photos.listByBooking).toBe(
+      "function",
+    );
+  });
+
+  it("F-17 AC-008 reads and writes photos only in the bookings container", async () => {
+    const { database, calls } = fakeDatabase();
+    const repository = photos(database);
+    const photo = samples.photos[0];
+    if (photo === undefined) throw new Error("none");
+    await repository.put(photo, null);
+    await repository.listByBooking(photo.bookingId, { offset: 0, limit: 5 });
+    expect(new Set(calls.map(({ container }) => container))).toEqual(
+      new Set(["bookings"]),
+    );
+  });
+
+  it("F-17 AC-024 refuses a create that lost the race, and a replace on a stale etag, as conflict", async () => {
+    const { database } = fakeDatabase();
+    const photo = samples.photos[0];
+    if (photo === undefined) throw new Error("none");
+    await photos(database).put(photo, null);
+    const stale = (read: () => Promise<{ resource: unknown }>) =>
+      ({
+        container: (id: string) => {
+          const container = database.container(id);
+          return {
+            ...container,
+            item: (...args: Parameters<typeof container.item>) => ({
+              ...container.item(...args),
+              read,
+            }),
+          };
+        },
+      }) as unknown as CosmosDatabase;
+    const conflict = {
+      ok: false,
+      error: { code: "conflict", documentType: "photo" },
+    };
+    const next = { ...photo, state: "processing", version: 2 } as const;
+    expect(
+      await photos(stale(async () => ({ resource: undefined }))).put(
+        next,
+        null,
+      ),
+    ).toEqual(conflict);
+    const old = stale(async () => ({
+      resource: { ...photo, _etag: "old", _ts: 1 },
+    }));
+    expect(await photos(old).put(next, 1)).toEqual(conflict);
+  });
+
+  it("F-17 AC-008 reports a failed write as unavailable without its detail", async () => {
+    const { database } = fakeDatabase(new Error("secret detail"));
+    const photo = samples.photos[0];
+    if (photo === undefined) throw new Error("none");
+    expect(await photos(database).put(photo, null)).toEqual({
+      ok: false,
+      error: { code: "unavailable", documentType: "photo" },
     });
   });
 });

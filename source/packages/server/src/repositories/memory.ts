@@ -7,6 +7,7 @@ import {
   type PageTextDocument,
   type PaymentDocument,
   type PayoutDocument,
+  type PhotoDocument,
   type PortfolioPhotoDocument,
   type ReferralShareDocument,
   type ReferrerDocument,
@@ -23,6 +24,7 @@ import type {
   PageTextRepository,
   PaymentRepository,
   PayoutRepository,
+  PhotoRepository,
   PortfolioPhotoRepository,
   PortfolioFilterListRepository,
   PricingSettingsRepository,
@@ -328,6 +330,46 @@ export function createMemoryPaymentRepository(): PaymentRepository {
   };
 }
 
+export function createMemoryPhotoRepository(): PhotoRepository {
+  const collection = memoryCollection<PhotoDocument, string>(
+    (a, b) => oldestFirst(a.uploadedAt, b.uploadedAt) || byId(a, b),
+  );
+  // The check and the write run one at a time, as one conditional write does.
+  let queue: Promise<unknown> = Promise.resolve();
+  return {
+    get: collection.get,
+    delete: collection.delete,
+    put: (document, expectedVersion) => {
+      const run = async () => {
+        const found = await collection.get(document.id);
+        if (!found.ok) return found;
+        if ((found.value?.version ?? null) !== expectedVersion) {
+          return {
+            ok: false as const,
+            error: {
+              code: "conflict" as const,
+              documentType: "photo" as const,
+            },
+          };
+        }
+        return collection.put(document);
+      };
+      const result = queue.then(run);
+      queue = result.catch(() => undefined);
+      return result;
+    },
+    listByBooking: async (bookingId, { offset, limit }) => {
+      const listed = await collection.list();
+      if (!listed.ok) return listed;
+      const own = listed.value.filter((photo) => photo.bookingId === bookingId);
+      return succeed({
+        photos: own.slice(offset, offset + limit),
+        total: own.length,
+      });
+    },
+  };
+}
+
 export const createMemoryEmailTemplateRepository =
   (): EmailTemplateRepository =>
     memoryCollection<EmailTemplateDocument, string>(
@@ -407,6 +449,7 @@ export function createMemoryRepositories(): Repositories {
     releases: createMemoryReleaseRepository(),
     signatureRequests: createMemorySignatureRequestRepository(),
     payments: createMemoryPaymentRepository(),
+    photos: createMemoryPhotoRepository(),
     referredBookings: createReferredBookingReader(bookings),
     emailTemplates: createMemoryEmailTemplateRepository(),
   };

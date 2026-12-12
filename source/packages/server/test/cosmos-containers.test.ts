@@ -85,7 +85,7 @@ describe("F-33 AC-001 the container map", () => {
       [
         "bookings",
         "/type",
-        ["booking", "payment", "release", "signatureRequest"],
+        ["booking", "payment", "photo", "release", "signatureRequest"],
       ],
       ["referrers", "/type", ["payout", "referralShare", "referrer"]],
       ["settings", "/type", ["pricingSettings", "studioSettings"]],

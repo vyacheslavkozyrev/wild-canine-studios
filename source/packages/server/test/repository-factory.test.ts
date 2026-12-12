@@ -146,6 +146,7 @@ describe("F-07 AC-009 repositories from the environment", () => {
         "pageTexts",
         "payments",
         "payouts",
+        "photos",
         "policyVersions",
         "portfolioFilters",
         "portfolioPhotos",

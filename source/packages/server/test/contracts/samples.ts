@@ -10,6 +10,7 @@ import {
   type HolidayDateDocument,
   type PageTextDocument,
   type PayoutDocument,
+  type PhotoDocument,
   type PortfolioPhotoDocument,
   type PortfolioFilterListDocument,
   type PricingSettingsDocument,
@@ -391,4 +392,29 @@ export const payments: readonly PaymentDocument[] = [
     "cs_3",
     "evt_3",
   ),
+];
+
+const photo = (
+  id: string,
+  bookingId: string,
+  uploadedAt: string,
+): PhotoDocument => ({
+  id,
+  type: "photo",
+  bookingId,
+  fileName: `${id}.jpg`,
+  sizeBytes: 1_000_000,
+  contentType: "image/jpeg",
+  state: "uploading",
+  uploadedAt,
+  updatedAt: uploadedAt,
+  version: 1,
+});
+
+/** Oldest upload first, then by id. Photos 1 to 3 belong to booking-a. */
+export const photos: readonly PhotoDocument[] = [
+  photo("photo-1", "booking-a", "2026-12-10T10:00:00.000Z"),
+  photo("photo-2", "booking-a", "2026-12-10T10:00:00.000Z"),
+  photo("photo-3", "booking-a", "2026-12-10T11:00:00.000Z"),
+  photo("photo-4", "booking-b", "2026-12-10T10:30:00.000Z"),
 ];

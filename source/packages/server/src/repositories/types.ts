@@ -7,6 +7,7 @@ import type {
   HolidayDateDocument,
   PageTextDocument,
   PageTextId,
+  PhotoDocument,
   PolicyDraftInput,
   PolicyId,
   PolicyVersionDocument,
@@ -44,6 +45,7 @@ export type DocumentType =
   | "release"
   | "signatureRequest"
   | "payment"
+  | "photo"
   | "referrer"
   | "referralShare"
   | "payout"
@@ -278,6 +280,34 @@ export interface PaymentRepository {
   >;
 }
 
+/** One page of a booking's photos and how many it has in all. */
+export interface PhotoPage {
+  readonly photos: readonly PhotoDocument[];
+  readonly total: number;
+}
+
+/** The session photos of F-17 (decision 44), in the `bookings` container. */
+export interface PhotoRepository {
+  get(id: string): Promise<Found<PhotoDocument>>;
+  /**
+   * Writes the photo only while the stored `version` is `expectedVersion`
+   * (`null`: no photo with this id is stored yet). A photo that moved, was
+   * removed, or already exists is refused as `conflict` and nothing is
+   * written. The document is stored as given: the caller raises its version.
+   */
+  put(
+    document: PhotoDocument,
+    expectedVersion: number | null,
+  ): Promise<RepositoryResult<PhotoDocument>>;
+  /** The photos of a booking, oldest upload first, then by id, `limit` from `offset`. */
+  listByBooking(
+    bookingId: string,
+    page: { readonly offset: number; readonly limit: number },
+  ): Promise<RepositoryResult<PhotoPage>>;
+  /** Deletes the photo; one that is not stored is not an error. */
+  delete(id: string): Promise<RepositoryResult<null>>;
+}
+
 /**
  * The bookings that used a referrer's code, read from the bookings with a
  * referral (F-14); F-19 fills the shares (F-13 D1). F-13 only reads.
@@ -353,6 +383,7 @@ export interface Repositories {
   readonly releases: ReleaseRepository;
   readonly signatureRequests: SignatureRequestRepository;
   readonly payments: PaymentRepository;
+  readonly photos: PhotoRepository;
   readonly referrers: ReferrerRepository;
   readonly referralShares: ReferralShareRepository;
   readonly payouts: PayoutRepository;
