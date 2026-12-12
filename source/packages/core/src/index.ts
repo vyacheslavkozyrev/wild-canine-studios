@@ -42,6 +42,7 @@ export * from "./catalog-admin.js";
 export * from "./portfolio.js";
 export * from "./portfolio-filters.js";
 export * from "./photo-documents.js";
+export * from "./photo-rules.js";
 export * from "./schemas/signature.js";
 export * from "./schemas/booking-request.js";
 export * from "./schemas/session-request.js";
