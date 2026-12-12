@@ -133,7 +133,7 @@ _Superseded on 2026-12-05 by F-07: the written text, the policies and the studio
 ### F-16 — Booking approval and deposit
 
 **Scope:** admin list and detail of requests (with the release status); approve with the agreed time, or decline with an optional message (a held holiday slot is freed); on approval a Stripe Checkout payment link for the $20 deposit by email; the verified webhook confirms the booking and emails both sides; an unpaid deposit link expires; the photographer records a cancellation by the client (deposit kept) or cancels the booking (deposit refunded through Stripe), each with an email.
-**Where:** `web` (admin), `server`, `core`.
+**Where:** `web` (admin), `server`, `core`, `jobs` (the hourly `expire-deposits` timer). Decisions D1–D7 are in `architecture.md` §6 decision 43.
 
 ### F-17 — Session upload and watermarked previews
 
