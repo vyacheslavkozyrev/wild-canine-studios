@@ -43,3 +43,21 @@ export type Decline = z.output<typeof declineSchema>;
 export function validateDecline(input: unknown): Result<Decline> {
   return parseWith(declineSchema, input);
 }
+
+export const CANCELLATION_NOTE_MAX = 500;
+
+/** A cancellation with an optional note; a blank note counts as none. */
+export const cancellationSchema = z.object({
+  note: z
+    .string("invalid_text")
+    .trim()
+    .max(CANCELLATION_NOTE_MAX, "too_long")
+    .optional()
+    .transform((note) => note || undefined),
+});
+
+export type Cancellation = z.output<typeof cancellationSchema>;
+
+export function validateCancellation(input: unknown): Result<Cancellation> {
+  return parseWith(cancellationSchema, input);
+}

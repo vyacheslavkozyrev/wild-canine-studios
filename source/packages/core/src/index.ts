@@ -22,6 +22,7 @@ export * from "./release-build.js";
 export * from "./release-copy.js";
 export * from "./booking-state.js";
 export * from "./booking-transitions.js";
+export * from "./deposit.js";
 export * from "./delivery.js";
 export * from "./reschedule.js";
 export * from "./gallery.js";
