@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-11 | Approved by the user: 42 criteria (40 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-11 | Approved by the user with Claude's recommendations: 18 screens; usability review (7 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-11 | Approved by the user; 26 tasks |
-| Build    | 🔄 In Progress | 2026-12-11 | 14 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-11 | 15 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -39,6 +39,7 @@ _None._
 | T012 | Stripe webhook, deposit part: confirm, late refund, mismatch, idempotency | 1 warning fixed | 246 files, 6399 passed |
 | T013 | Stripe webhook, refund part: finish the pending refund once | 1 warning, 2 suggestions fixed | 247 files, 6414 passed |
 | T014 | cancelByClient and cancelByStudio with refund before state change | 1 blocker, 1 warning, 1 suggestion fixed | 248 files, 6433 passed |
+| T015 | expireOverdueDeposits with a retry of slots left held | 1 warning fixed (slot retry) | 249 files, 6442 passed |
 
 ---
 
