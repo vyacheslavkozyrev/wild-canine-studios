@@ -1,9 +1,14 @@
 import {
+  bookingFilter,
+  DEFAULT_BOOKING_FILTER,
+  isOverdue,
   releaseChoiceInForce,
   requiredSigners,
   signedCopyBlobName,
   type BookingDocument,
+  type BookingFilter,
   type PartnerSharing,
+  type PaymentDocument,
   type ReleaseChangeDocument,
   type ReleaseChoice,
   type ReleaseDocument,
@@ -37,6 +42,38 @@ export interface BookingRequestRow {
   readonly requiredCount: number;
   /** The summary as shown, for example "1 of 3 signed". */
   readonly releaseSummary: string;
+  /** The first preferred date and band, or the held holiday slot (F-16 AC-002). */
+  readonly firstChoice?: FirstChoice;
+  /** For a booking awaiting the deposit: the deadline, and whether it has passed. */
+  readonly depositDeadline?: string;
+  readonly overdue: boolean;
+}
+
+export type FirstChoice =
+  | { readonly kind: "preferred"; readonly date: string; readonly band: string }
+  | {
+      readonly kind: "holiday";
+      readonly date: string;
+      readonly startTime: string;
+    };
+
+/** The buttons of the detail (F-16 AC-004). */
+export type BookingAction =
+  "approve" | "decline" | "resendPayLink" | "cancelByClient" | "cancelByStudio";
+
+export interface BookingActionView {
+  readonly action: BookingAction;
+  readonly enabled: boolean;
+  /** Why a shown button is disabled: only approve, without the client's release. */
+  readonly disabledReason?: "client_release_missing";
+}
+
+export interface PaymentView {
+  readonly id: string;
+  readonly kind: PaymentDocument["kind"];
+  readonly amountCents: number;
+  readonly status: PaymentDocument["status"];
+  readonly at: string;
 }
 
 export interface SignerView {
@@ -83,7 +120,18 @@ export interface BookingDetail {
     readonly concerns?: string;
     readonly notes?: string;
     readonly preferredChoices: NonNullable<BookingDocument["preferredChoices"]>;
+    readonly holidaySlot?: FirstChoice & { readonly kind: "holiday" };
+    readonly agreedTime?: string;
+    readonly depositDeadline?: string;
+    readonly overdue: boolean;
+    readonly terms: BookingDocument["terms"];
+    readonly referral?: {
+      readonly code?: string;
+      readonly discountPercent: number;
+    };
   };
+  readonly payments: readonly PaymentView[];
+  readonly actions: readonly BookingActionView[];
   readonly signers: readonly SignerView[];
   readonly releaseSummary: string;
   /** A short-lived link to the signed copy of the client's release (AC-032). */
@@ -155,6 +203,70 @@ function signerView(
   };
 }
 
+const ACTIONS: Partial<Record<BookingDocument["status"], BookingAction[]>> = {
+  requested: ["approve", "decline"],
+  awaiting_deposit: ["resendPayLink", "decline"],
+  confirmed: ["cancelByClient", "cancelByStudio"],
+};
+
+/** Only the actions the state allows; approve is shown disabled without the client's release. */
+function actionsFor(
+  status: BookingDocument["status"],
+  clientSigned: boolean,
+): BookingActionView[] {
+  return (ACTIONS[status] ?? []).map((action) =>
+    action === "approve" && !clientSigned
+      ? { action, enabled: false, disabledReason: "client_release_missing" }
+      : { action, enabled: true },
+  );
+}
+
+type HolidayDates = ReadonlyMap<string, string>;
+
+async function holidayDates(
+  repositories: Repositories,
+): Promise<HolidayDates | null> {
+  const dates = await repositories.holidayDates.list();
+  if (!dates.ok) return null;
+  return new Map(dates.value.map((d) => [d.id, d.date]));
+}
+
+function holidayChoice(
+  booking: BookingDocument,
+  dates: HolidayDates,
+): (FirstChoice & { readonly kind: "holiday" }) | undefined {
+  const slot = booking.holidaySlot;
+  if (slot === undefined) return undefined;
+  return {
+    kind: "holiday",
+    date: dates.get(slot.holidayDateId) ?? "",
+    startTime: slot.startTime,
+  };
+}
+
+function firstChoice(
+  booking: BookingDocument,
+  dates: HolidayDates,
+): FirstChoice | undefined {
+  const held = holidayChoice(booking, dates);
+  if (held !== undefined) return held;
+  const first = booking.preferredChoices?.[0];
+  return first === undefined
+    ? undefined
+    : { kind: "preferred", date: first.date, band: first.band };
+}
+
+const overdueAt = (booking: BookingDocument, now: Date) =>
+  isOverdue(
+    {
+      status: booking.status,
+      ...(booking.depositDeadline !== undefined && {
+        depositDeadline: new Date(booking.depositDeadline),
+      }),
+    },
+    now,
+  );
+
 async function serviceNames(
   repositories: Repositories,
 ): Promise<ReadonlyMap<
@@ -166,21 +278,40 @@ async function serviceNames(
   return new Map(services.value.map((s) => [s.id, s.name]));
 }
 
-/** The booking requests, newest first, each with its release summary. */
+export interface BookingListOptions {
+  /** Defaults to requested and awaiting deposit first (F-16 AC-001). */
+  readonly filter?: BookingFilter;
+  /** The time the overdue mark is judged at; defaults to the current time. */
+  readonly now?: Date;
+}
+
+/**
+ * The booking requests of a filter: requested and awaiting deposit first, each
+ * group newest first, each with its release summary, deposit deadline and
+ * overdue mark.
+ */
 export async function listBookingRequests(
   context: AdminReleaseContext,
+  options: BookingListOptions = {},
 ): Promise<AdminReleaseResult<readonly BookingRequestRow[]>> {
   const { repositories } = context;
+  const { filter = DEFAULT_BOOKING_FILTER, now = new Date() } = options;
   try {
-    const [bookings, names] = await Promise.all([
+    const [bookings, names, dates] = await Promise.all([
       repositories.bookings.list(),
       serviceNames(repositories),
+      holidayDates(repositories),
     ]);
-    if (!bookings.ok || names === null) return unavailable;
+    if (!bookings.ok || names === null || dates === null) return unavailable;
     const lists = await Promise.all(
       bookings.value.map((b) => repositories.releases.listByBooking(b.id)),
     );
-    const rows: BookingRequestRow[] = [];
+    const entries: {
+      readonly status: BookingDocument["status"];
+      readonly createdAt: Date;
+      readonly depositDeadline?: Date;
+      readonly row: BookingRequestRow;
+    }[] = [];
     for (const [index, booking] of bookings.value.entries()) {
       const releases = lists[index];
       if (releases === undefined || !releases.ok) return unavailable;
@@ -188,23 +319,39 @@ export async function listBookingRequests(
         signerView(booking, s, releases.value),
       );
       const signedCount = signers.filter((s) => s.signed).length;
-      rows.push({
-        id: booking.id,
-        createdAt: booking.createdAt,
-        clientName: booking.client.name,
-        serviceName: names.get(booking.serviceId)?.en ?? "",
+      const choice = firstChoice(booking, dates);
+      const awaiting = booking.status === "awaiting_deposit";
+      entries.push({
         status: booking.status,
-        signedCount,
-        requiredCount: signers.length,
-        releaseSummary: summary(signedCount, signers.length),
+        createdAt: new Date(booking.createdAt),
+        ...(booking.depositDeadline !== undefined && {
+          depositDeadline: new Date(booking.depositDeadline),
+        }),
+        row: {
+          id: booking.id,
+          createdAt: booking.createdAt,
+          clientName: booking.client.name,
+          serviceName: names.get(booking.serviceId)?.en ?? "",
+          status: booking.status,
+          signedCount,
+          requiredCount: signers.length,
+          releaseSummary: summary(signedCount, signers.length),
+          ...(choice !== undefined && { firstChoice: choice }),
+          ...(awaiting &&
+            booking.depositDeadline !== undefined && {
+              depositDeadline: booking.depositDeadline,
+            }),
+          overdue: overdueAt(booking, now),
+        },
       });
     }
-    rows.sort(
-      (a, b) =>
-        Date.parse(b.createdAt) - Date.parse(a.createdAt) ||
-        a.id.localeCompare(b.id),
+    const ordered = [...entries].sort((a, b) =>
+      a.row.id.localeCompare(b.row.id),
     );
-    return { ok: true, value: rows };
+    return {
+      ok: true,
+      value: bookingFilter(ordered, filter).map((entry) => entry.row),
+    };
   } catch {
     return unavailable;
   }
@@ -228,12 +375,28 @@ export async function bookingDetail(
     if (!found.ok) return unavailable;
     const booking = found.value;
     if (booking === null) return { ok: false, error: "not_found" };
-    const [releases, requests, names] = await Promise.all([
-      repositories.releases.listByBooking(booking.id),
-      repositories.signatureRequests.listByBooking(booking.id),
-      serviceNames(repositories),
-    ]);
-    if (!releases.ok || !requests.ok || names === null) return unavailable;
+    const [releases, requests, names, dates, payments, referrer] =
+      await Promise.all([
+        repositories.releases.listByBooking(booking.id),
+        repositories.signatureRequests.listByBooking(booking.id),
+        serviceNames(repositories),
+        holidayDates(repositories),
+        repositories.payments.listByBooking(booking.id),
+        booking.referral === undefined
+          ? Promise.resolve(null)
+          : repositories.referrers.get(booking.referral.referrerId),
+      ]);
+    if (
+      !releases.ok ||
+      !requests.ok ||
+      names === null ||
+      dates === null ||
+      !payments.ok ||
+      (referrer !== null && !referrer.ok)
+    ) {
+      return unavailable;
+    }
+    const held = holidayChoice(booking, dates);
     const signers = requiredSigners(booking).map((s) =>
       signerView(booking, s, releases.value, requests.value),
     );
@@ -263,7 +426,31 @@ export async function bookingDetail(
           ...(booking.concerns !== undefined && { concerns: booking.concerns }),
           ...(booking.notes !== undefined && { notes: booking.notes }),
           preferredChoices: booking.preferredChoices ?? [],
+          ...(held !== undefined && { holidaySlot: held }),
+          ...(booking.agreedTime !== undefined && {
+            agreedTime: booking.agreedTime,
+          }),
+          ...(booking.depositDeadline !== undefined && {
+            depositDeadline: booking.depositDeadline,
+          }),
+          overdue: overdueAt(booking, now),
+          terms: booking.terms,
+          ...(booking.referral !== undefined && {
+            referral: {
+              ...(referrer?.ok === true &&
+                referrer.value !== null && { code: referrer.value.code }),
+              discountPercent: booking.referral.discountPercent,
+            },
+          }),
         },
+        payments: payments.value.map((p) => ({
+          id: p.id,
+          kind: p.kind,
+          amountCents: p.amountCents,
+          status: p.status,
+          at: p.at,
+        })),
+        actions: actionsFor(booking.status, signers[0]?.signed ?? false),
         signers,
         releaseSummary: summary(signedCount, signers.length),
         copyLinks,

@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-11 | Approved by the user: 42 criteria (40 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-11 | Approved by the user with Claude's recommendations: 18 screens; usability review (7 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-11 | Approved by the user; 26 tasks |
-| Build    | 🔄 In Progress | 2026-12-11 | 7 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-11 | 8 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -32,6 +32,7 @@ _None._
 | T005 | Payment repository, in memory and Cosmos DB | 1 warning fixed | 241 files, 6275 passed |
 | T006 | Stripe payment gateway port, fake and SDK adapter | 1 suggestion fixed | 242 files, 6298 passed |
 | T007 | Email texts: decline message, refund and kept-deposit wording | 1 suggestion deferred | 242 files, 6305 passed |
+| T008 | Admin reads: list filter, deadline and overdue mark, payments and allowed actions | no findings | 242 files, 6313 passed |
 
 ---
 

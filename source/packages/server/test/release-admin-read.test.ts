@@ -308,3 +308,242 @@ describe("bookingDetail", () => {
     expect(spy).toHaveBeenCalledWith(`${release.id}.pdf`, now);
   });
 });
+
+describe("F-16 admin list and detail", () => {
+  const later = new Date("2026-12-10T12:00:00Z");
+
+  async function withBookings() {
+    const s = await signed();
+    const base = s.booking;
+    const put = (extra: object) =>
+      s.repositories.bookings.put({ ...base, ...extra } as typeof base);
+    await put({
+      id: "b-conf",
+      status: "confirmed",
+      createdAt: "2026-12-05T10:00:00.000Z",
+    });
+    await put({
+      id: "b-wait-old",
+      status: "awaiting_deposit",
+      createdAt: "2026-12-02T10:00:00.000Z",
+      depositDeadline: "2026-12-09T10:00:00.000Z",
+    });
+    await put({
+      id: "b-wait-new",
+      status: "awaiting_deposit",
+      createdAt: "2026-12-04T10:00:00.000Z",
+      depositDeadline: "2026-12-12T10:00:00.000Z",
+    });
+    await put({
+      id: "b-decl",
+      status: "declined",
+      createdAt: "2026-12-06T10:00:00.000Z",
+    });
+    await put({
+      id: "b-cc",
+      status: "cancelled_by_client",
+      createdAt: "2026-12-07T10:00:00.000Z",
+    });
+    await put({
+      id: "b-cs",
+      status: "cancelled_by_studio",
+      createdAt: "2026-12-08T10:00:00.000Z",
+    });
+    return s;
+  }
+  const ids = (r: Awaited<ReturnType<typeof listBookingRequests>>) =>
+    r.ok ? r.value.map((row) => row.id) : [];
+
+  it("F-16 AC-001 shows open bookings first by default and filters by state", async () => {
+    const { ctx, booking } = await withBookings();
+    const options = { now: later };
+    const open = ids(await listBookingRequests(ctx, options));
+    expect(open).toHaveLength(3);
+    expect(open).not.toContain("b-conf");
+    const cases = [
+      ["requested", [booking.id]],
+      ["awaiting_deposit", ["b-wait-new", "b-wait-old"]],
+      ["confirmed", ["b-conf"]],
+      ["declined", ["b-decl"]],
+      ["cancelled", ["b-cs", "b-cc"]],
+    ] as const;
+    for (const [filter, expected] of cases) {
+      expect(
+        ids(await listBookingRequests(ctx, { ...options, filter })),
+      ).toEqual(expected);
+    }
+    const all = ids(
+      await listBookingRequests(ctx, { ...options, filter: "all" }),
+    );
+    expect(all.slice(0, 3)).toEqual(open);
+    expect(all).toHaveLength(7);
+  });
+
+  it("F-16 AC-002 shows the first choice, the deadline and marks an overdue one", async () => {
+    const { ctx, booking } = await withBookings();
+    const list = await listBookingRequests(ctx, { now: later, filter: "all" });
+    if (!list.ok) throw new Error("list");
+    const row = (id: string) => list.value.find((r) => r.id === id);
+    expect(row(booking.id)).toMatchObject({
+      firstChoice: { kind: "preferred", date: "2026-12-12", band: "morning" },
+      releaseSummary: "1 of 3 signed",
+      overdue: false,
+    });
+    expect(row(booking.id)?.depositDeadline).toBeUndefined();
+    expect(row("b-wait-old")).toMatchObject({
+      depositDeadline: "2026-12-09T10:00:00.000Z",
+      overdue: true,
+    });
+    expect(row("b-wait-new")).toMatchObject({ overdue: false });
+  });
+
+  it("F-16 AC-002 shows the held holiday slot instead of a preferred date", async () => {
+    const { ctx, repositories, booking } = await signed();
+    await repositories.holidayDates.put({
+      id: "h1",
+      type: "holidayDate",
+      date: "2026-12-24",
+      deliveryDate: "2026-12-30",
+      published: true,
+      windows: [],
+      version: 1,
+      updatedAt: at,
+    } as never);
+    await repositories.bookings.put({
+      ...booking,
+      holidaySlot: { holidayDateId: "h1", startTime: "10:00" },
+    });
+    const list = await listBookingRequests(ctx, { now });
+    expect(list.ok && list.value[0]?.firstChoice).toEqual({
+      kind: "holiday",
+      date: "2026-12-24",
+      startTime: "10:00",
+    });
+  });
+
+  it("F-16 AC-003 shows the whole request with terms, referral, payments and times", async () => {
+    const { ctx, repositories, booking } = await signed();
+    await repositories.referrers.put({
+      id: "r1",
+      type: "referrer",
+      name: "Pat",
+      contact: "pat@x.com",
+      code: "PAT10",
+      sharePercent: 10,
+      active: true,
+      updatedAt: at,
+    } as never);
+    await repositories.bookings.put({
+      ...booking,
+      notes: "gate code 12",
+      agreedTime: "2026-12-12T15:00:00.000Z",
+      referral: { referrerId: "r1", discountPercent: 5 },
+    });
+    await repositories.payments.put({
+      id: "p2",
+      type: "payment",
+      bookingId: booking.id,
+      kind: "refund",
+      amountCents: 2000,
+      status: "pending",
+      stripeEventIds: [],
+      at: "2026-12-09T10:00:00.000Z",
+      createdAt: at,
+      updatedAt: at,
+    });
+    await repositories.payments.put({
+      id: "p1",
+      type: "payment",
+      bookingId: booking.id,
+      kind: "deposit",
+      amountCents: 2000,
+      status: "succeeded",
+      stripeEventIds: [],
+      at: "2026-12-08T10:00:00.000Z",
+      createdAt: at,
+      updatedAt: at,
+    });
+    const detail = await bookingDetail(booking.id, { ...ctx, now });
+    if (!detail.ok) throw new Error("detail");
+    expect(detail.value.booking).toMatchObject({
+      notes: "gate code 12",
+      agreedTime: "2026-12-12T15:00:00.000Z",
+      referral: { code: "PAT10", discountPercent: 5 },
+      terms: booking.terms,
+      overdue: false,
+    });
+    expect(detail.value.payments.map((p) => [p.id, p.kind, p.status])).toEqual([
+      ["p1", "deposit", "succeeded"],
+      ["p2", "refund", "pending"],
+    ]);
+    expect(await bookingDetail("nope", ctx)).toEqual({
+      ok: false,
+      error: "not_found",
+    });
+  });
+
+  it("F-16 AC-004 offers only the actions the state allows", async () => {
+    const { ctx, repositories, booking } = await signed();
+    const table = [
+      ["requested", ["approve", "decline"]],
+      ["awaiting_deposit", ["resendPayLink", "decline"]],
+      ["confirmed", ["cancelByClient", "cancelByStudio"]],
+      ["declined", []],
+      ["cancelled_by_client", []],
+      ["cancelled_by_studio", []],
+      ["in_editing", []],
+      ["closed", []],
+      ["expired", []],
+    ] as const;
+    for (const [status, expected] of table) {
+      await repositories.bookings.put({ ...booking, status });
+      const detail = await bookingDetail(booking.id, ctx);
+      expect(detail.ok && detail.value.actions.map((a) => a.action)).toEqual(
+        expected,
+      );
+    }
+  });
+
+  it("F-16 AC-004 shows approve disabled with its reason when the client has not signed", async () => {
+    const { ctx, repositories, booking } = await signed();
+    const [release] = await repositories.releases
+      .listByBooking(booking.id)
+      .then((r) => (r.ok ? r.value : []));
+    if (release === undefined) throw new Error("release");
+    await repositories.releases.delete(release.id);
+    const detail = await bookingDetail(booking.id, ctx);
+    expect(detail.ok && detail.value.actions).toEqual([
+      {
+        action: "approve",
+        enabled: false,
+        disabledReason: "client_release_missing",
+      },
+      { action: "decline", enabled: true },
+    ]);
+  });
+
+  it("F-16 AC-004 enables approve when the client's release is signed", async () => {
+    const { ctx, booking } = await signed();
+    const detail = await bookingDetail(booking.id, ctx);
+    expect(detail.ok && detail.value.actions[0]).toEqual({
+      action: "approve",
+      enabled: true,
+    });
+  });
+
+  it("F-16 AC-005 answers unavailable when a read fails and holds no log call", async () => {
+    const { ctx, repositories, booking } = await signed();
+    const log = vi.spyOn(console, "log");
+    const error = vi.spyOn(console, "error");
+    vi.spyOn(repositories.payments, "listByBooking").mockResolvedValue({
+      ok: false,
+      error: { code: "unavailable" },
+    } as never);
+    expect(await bookingDetail(booking.id, ctx)).toEqual({
+      ok: false,
+      error: "unavailable",
+    });
+    expect(log).not.toHaveBeenCalled();
+    expect(error).not.toHaveBeenCalled();
+  });
+});
