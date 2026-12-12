@@ -8,8 +8,8 @@
 | Specify  | ✅ Complete | 2026-12-11 | Approved by the user: 42 criteria (40 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-11 | Approved by the user with Claude's recommendations: 18 screens; usability review (7 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-11 | Approved by the user; 26 tasks |
-| Build    | ✅ Complete | 2026-12-11 | 26 of 26 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Build    | ✅ Complete | 2026-12-12 | 27 of 27 tasks committed (T027 from Amendment A2) |
+| Verify   | ✅ Complete | 2026-12-12 | 40 auto criteria covered by tests; AC-041 and AC-042 confirmed by the user |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -73,10 +73,10 @@ Verify run 2026-12-12: `source/scripts/task-check.sh` passed (type check, lint, 
 | Criteria | Result |
 | -------- | ------ |
 | AC-001 to AC-040 `[auto]` | Each is named by at least one passing test (`F-16 AC-0xx` in `source/*/test/`); no gaps. Per-criterion test counts from 1 (AC-024, AC-027) to 18 (AC-034) |
-| AC-041 `[device]` | In `checklist.md`: real Stripe test mode, webhook, refund, expiry. Not yet run |
-| AC-042 `[device]` | In `checklist.md`: phone use of admin and pay pages. Not yet run |
+| AC-041 `[device]` | In `checklist.md`: real Stripe test mode, webhook, refund, expiry. Confirmed by the user on 2026-12-12 (steps 1–7, real Stripe test mode and email) |
+| AC-042 `[device]` | In `checklist.md`: phone use of admin and pay pages. Confirmed by the user on 2026-12-12 |
 
-Scope in `features.md` is covered (see the scope table at the end of `stories.md`). Status: AWAITING CONFIRMATION of the two manual checks.
+Scope in `features.md` is covered (see the scope table at the end of `stories.md`). Status: all 42 criteria confirmed. Amendment A2 (pay link on `SITE_URL`, status tag colours) came from this run.
 
 ---
 

@@ -31,7 +31,7 @@ For the phone steps open `http://<computer-ip>:3000` on the phone (same network)
 7. Late deposit: approve a third request and open its pay link to reach the Stripe Checkout page; leave that tab open. Set its `depositDeadline` to a past time as in step 6 and wait for the job to run. Then pay in the open tab.
    Expected: the booking stays declined and the payment is refunded; the Stripe dashboard shows the refund.
 
-Result: Not yet run.
+Result: passed, confirmed by the user on 2026-12-12.
 
 ## AC-042 [device]
 
@@ -44,7 +44,7 @@ Do the steps once in English; do the client pay pages also at `/es`.
 3. Open the client pay page, the return page after paying ("We are confirming your payment") and the cancelled return page ("Payment not completed"), in English and in Spanish (`/es/...`).
    Expected: texts are in the page language, nothing is cut off, and the pay button is easy to tap.
 
-Result: Not yet run.
+Result: passed, confirmed by the user on 2026-12-12.
 
 ## After deploying F-16 to a database seeded earlier
 
