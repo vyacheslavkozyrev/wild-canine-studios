@@ -39,9 +39,9 @@ describe("@wcs/jobs", () => {
     await expect(import("../src/index")).resolves.toBeTypeOf("object");
   });
 
-  it("F-01 AC-020 the entry module sets up the app and registers the F-15 queue trigger only", async () => {
+  it("F-01 AC-020 the entry module sets up the app and registers the F-15 queue trigger and the F-16 timer only", async () => {
     await import("../src/index");
-    expect(appCalls).toEqual(["setup", "storageQueue"]);
+    expect(appCalls).toEqual(["setup", "storageQueue", "timer"]);
   });
 
   it("F-01 AC-020 host.json is version 2.0 with the extension bundle", () => {

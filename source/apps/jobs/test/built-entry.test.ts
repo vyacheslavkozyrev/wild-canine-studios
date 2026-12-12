@@ -59,4 +59,37 @@ describe("jobs built entry under Node.js", () => {
       ),
     ).toBe(true);
   });
+
+  it("F-16 AC-026 registers the hourly expire-deposits timer", () => {
+    const result = spawnSync(process.execPath, ["--import", stub, entry], {
+      cwd: jobsDir,
+      env: { PATH: process.env["PATH"] ?? "" },
+      encoding: "utf8",
+      timeout: 30_000,
+    });
+
+    expect(result.status, `${result.stderr}`.slice(-600)).toBe(0);
+    const registered = result.stdout
+      .split("\n")
+      .filter((line) => line.startsWith("REGISTERED "))
+      .map(
+        (line) =>
+          JSON.parse(line.slice("REGISTERED ".length)) as {
+            name: string;
+            bindings: Record<string, { type: string; schedule?: string }>;
+          },
+      );
+    expect(registered.map((fn) => fn.name)).toEqual(
+      expect.arrayContaining(["release-copy", "expire-deposits"]),
+    );
+    const timer = registered.find((fn) => fn.name === "expire-deposits");
+    const bindings = Object.values(timer?.bindings ?? {});
+    expect(
+      bindings.some(
+        (b) =>
+          b.type.toLowerCase() === "timertrigger" &&
+          b.schedule === "0 0 * * * *",
+      ),
+    ).toBe(true);
+  });
 });
