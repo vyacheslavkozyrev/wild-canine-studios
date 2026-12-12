@@ -404,6 +404,39 @@
     "text": "This page could not be loaded right now. Please try again in a few minutes.",
     "homeLink": "Back to the home page"
   },
+  "Pay": {
+    "metaTitle": "Pay your deposit — Wild Canine Studios",
+    "states": {
+      "expired": {
+        "title": "This payment link has expired",
+        "text": "Hello {name}, the time to pay the deposit for your {service} session has passed. Please write to us and we will help."
+      },
+      "paid": {
+        "title": "Your deposit is paid",
+        "text": "Hello {name}, we have your deposit for the {service} session. Thank you."
+      },
+      "not_found": {
+        "title": "Link not found",
+        "text": "This payment link does not exist or is no longer available."
+      },
+      "unavailable": {
+        "title": "Please try again",
+        "text": "We could not load this page right now. Please try again in a few minutes."
+      },
+      "not_configured": {
+        "title": "Payments are not set up yet",
+        "text": "Online payment is not available right now. Please write to us."
+      },
+      "done": {
+        "title": "Thank you",
+        "text": "We are confirming your payment. You will get an email when your session is confirmed."
+      },
+      "cancelled": {
+        "title": "Payment cancelled",
+        "text": "No payment was made. You can open your payment link again to pay the deposit."
+      }
+    }
+  },
   "HolidayOffer": {
     "heading": "Holiday mini sessions",
     "windowRange": "{start} – {end}",

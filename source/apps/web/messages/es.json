@@ -404,6 +404,39 @@
     "text": "No se pudo cargar esta página en este momento. Vuelva a intentarlo en unos minutos.",
     "homeLink": "Volver al inicio"
   },
+  "Pay": {
+    "metaTitle": "Pague su depósito — Wild Canine Studios",
+    "states": {
+      "expired": {
+        "title": "Este enlace de pago ha vencido",
+        "text": "Hola {name}, el plazo para pagar el depósito de su sesión de {service} ha pasado. Escríbanos y le ayudaremos."
+      },
+      "paid": {
+        "title": "Su depósito está pagado",
+        "text": "Hola {name}, tenemos su depósito para la sesión de {service}. Gracias."
+      },
+      "not_found": {
+        "title": "Enlace no encontrado",
+        "text": "Este enlace de pago no existe o ya no está disponible."
+      },
+      "unavailable": {
+        "title": "Inténtelo de nuevo",
+        "text": "No pudimos cargar esta página ahora. Inténtelo de nuevo en unos minutos."
+      },
+      "not_configured": {
+        "title": "Los pagos aún no están configurados",
+        "text": "El pago en línea no está disponible por ahora. Escríbanos."
+      },
+      "done": {
+        "title": "Gracias",
+        "text": "Estamos confirmando su pago. Recibirá un correo cuando su sesión esté confirmada."
+      },
+      "cancelled": {
+        "title": "Pago cancelado",
+        "text": "No se realizó ningún pago. Puede abrir de nuevo su enlace de pago para pagar el depósito."
+      }
+    }
+  },
   "HolidayOffer": {
     "heading": "Sesiones mini de temporada",
     "windowRange": "{start} – {end}",

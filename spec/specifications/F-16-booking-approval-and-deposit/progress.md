@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-11 | Approved by the user: 42 criteria (40 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-11 | Approved by the user with Claude's recommendations: 18 screens; usability review (7 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-11 | Approved by the user; 26 tasks |
-| Build    | 🔄 In Progress | 2026-12-11 | 17 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-11 | 18 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -42,6 +42,7 @@ _None._
 | T015 | expireOverdueDeposits with a retry of slots left held | 1 warning fixed (slot retry) | 249 files, 6442 passed |
 | T016 | Hourly expire-deposits timer trigger | no findings | 250 files, 6447 passed |
 | T017 | Admin routes: approve, decline, resend pay link, cancel by client and studio | 2 suggestions fixed | 251 files, 6473 passed |
+| T018 | Stripe webhook route, pay page and return routes | 2 suggestions fixed | 253 files, 6504 passed |
 
 ---
 

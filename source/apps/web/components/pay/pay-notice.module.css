@@ -1,0 +1,13 @@
+/* A minimal placeholder of the client's pay pages until the designed pages
+   of F-16 T024 replace it. */
+
+.notice {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding-block: calc(var(--space) * 5) calc(var(--space) * 9);
+  padding-inline: clamp(18px, 4.6vw, calc(var(--space) * 3));
+}
+
+.title {
+  font-size: clamp(2.25rem, 2rem + 1.05vw, 2.5rem);
+}

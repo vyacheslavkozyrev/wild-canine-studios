@@ -75,7 +75,10 @@ function restrictedImports(groups, names = []) {
       {
         patterns: [
           ...groups.map(({ packages, reason }) => ({
-            group: packages.flatMap((name) => [name, `${name}/*`]),
+            // Anchored at the root, so a relative path through a folder
+            // named `stripe` (the web app's `api/stripe/webhook` route) is
+            // not taken for the package.
+            group: packages.flatMap((name) => [`/${name}`, `/${name}/*`]),
             message: reason,
           })),
           ...names,

@@ -475,3 +475,34 @@ describe("presentation layer", () => {
     );
   });
 });
+
+describe("payment SDK and database SDK imports", () => {
+  it.each([
+    ["stripe", webFile],
+    ["stripe", coreFile],
+    ["stripe/lib/stripe", serverFile],
+    ["@azure/cosmos", webFile],
+    ["@azure/cosmos", coreFile],
+  ])("F-16 AC-037 fails when %s is imported in %s", async (name, file) => {
+    const code = `import * as a from "${name}";\nexport { a };\n`;
+    expect(await lint(file, code)).toContain("no-restricted-imports");
+  });
+
+  it("F-16 AC-037 fails when stripe is imported dynamically in web", async () => {
+    const code = 'export const a = import("stripe");\n';
+    expect(await lint(webFile, code)).toContain("no-restricted-syntax");
+  });
+
+  it("F-16 AC-037 passes when the Stripe adapter imports stripe", async () => {
+    const code = 'import * as a from "stripe";\nexport { a };\n';
+    expect(
+      await lint("packages/server/src/payments/stripe-adapter.ts", code),
+    ).not.toContain("no-restricted-imports");
+  });
+
+  it("F-16 AC-037 does not take the webhook route path for the stripe package", async () => {
+    const code =
+      'import * as a from "../../api/stripe/webhook/route";\nexport { a };\n';
+    expect(await lint(webFile, code)).not.toContain("no-restricted-imports");
+  });
+});
