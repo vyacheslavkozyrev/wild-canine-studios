@@ -28,7 +28,7 @@ Do the steps once at `/book` and once at `/es/book`.
 4. Type the signature and send.
    Expected: the receipt replaces the form, in the page language, and shows the release and the other adults.
 
-Result:  Notes:
+Result: Not confirmed. Feature closed at the user's request on 2026-12-11. Notes: phone check of the form not reported.
 
 ## AC-045 [device]
 
@@ -45,7 +45,7 @@ Do it once in English and once in Spanish, with a real browser, the emulator, Az
 5. Open both PDF copies (the client's and the adult's).
    Expected: each opens, shows the exact release text, the choice, the name, the date and the text version, and reads correctly in the language signed. A name in a non-Latin script shows as `?` with a note (known limit).
 
-Result:  Notes:
+Result: Not confirmed. Feature closed at the user's request on 2026-12-11. Notes: queue, job and PDF copy worked; the email send was rejected by Azure (the email domain was not verified or linked yet). Verify the delivery and the signing link once the domain works.
 
 ## AC-046 [device]
 
@@ -58,4 +58,4 @@ Result:  Notes:
 4. Record a change received in writing with a date.
    Expected: it shows in the history with its date; the signed release is unchanged.
 
-Result:  Notes:
+Result: Not confirmed. Feature closed at the user's request on 2026-12-11. Notes: the admin resend of a copy reached the queue and the job; the rest of the page was not reported. Verify the email part with AC-045.

@@ -7,9 +7,9 @@
 | Research | ➖ Optional |      |       |
 | Specify  | ✅ Complete | 2026-12-10 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D8 |
 | UX       | ✅ Complete | 2026-12-10 | Approved by the user with Claude's recommendations: 16 screens; usability review (6 findings fixed) and visual review (7 findings fixed) |
-| Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks |
+| Plan     | ✅ Complete | 2026-12-10 | Approved by the user; 27 tasks (30 after amendments A1–A4) |
 | Build    | ✅ Complete | 2026-12-10 | 30 of 30 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | ✅ Complete | 2026-12-11 | 43 of 43 [auto] criteria covered. The [device] checks AC-044 to AC-046 were NOT confirmed: closed at the user's request. Run on a real device: the queue, the job, the PDF copy and the admin resend; the email send was rejected (the email domain was not yet verified). **To do: verify the email delivery of the copies and the signing links once the domain is verified and linked** |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -90,7 +90,49 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-_Criteria coverage matrix and manual checklist outcome._
+Verify run 2026-12-11 on `main`, clean tree, all 30 tasks committed. `source/scripts/task-check.sh`: PASS, tests: 238 files, 6178 passed (exit 0, no skipped or todo tests).
+
+All 43 `[auto]` criteria have at least one passing test naming `F-15 AC-0xx`; no gaps. Test files per criterion (names of the files holding the `F-15 AC-0xx` tests, under `source/*/test/`):
+
+| AC | Test files |
+| -- | ---------- |
+| 001 | release-section.test.tsx |
+| 002 | release-texts.test.ts, booking-form-read.test.ts, release-section.test.tsx |
+| 003, 005, 006 | session-request-release.test.ts, release-section.test.tsx |
+| 004 | request-session-release.test.ts, release-texts.test.ts, release-section.test.tsx, booking-form-people.test.tsx |
+| 007 | release-section.test.tsx |
+| 008 | booking-form-people.test.tsx |
+| 009, 010, 013 | session-request-release.test.ts, booking-form-people.test.tsx |
+| 011 | release-build.test.ts, release-documents.test.ts, request-session-release.test.ts, repositories-release.test.ts |
+| 012 | release-build.test.ts, session-request-release.test.ts, request-session-release.test.ts |
+| 014 | release-build.test.ts, request-session-release.test.ts, release-texts.test.ts |
+| 015, 016 | request-emails-release.test.ts (015 also seed-email-templates.test.ts) |
+| 017 | request-emails-release.test.ts, seed-email-templates.test.ts, booking-receipt-release.test.tsx |
+| 018 to 020 | signing.test.ts, release-signing-page.test.tsx (019, 020 also release-build.test.ts) |
+| 021 | signing.test.ts, api-release.test.ts |
+| 022 | signing.test.ts, release-admin-changes.test.ts, repositories-release.test.ts |
+| 023 | signing.test.ts, seed-email-templates.test.ts |
+| 024 | release-queue.test.ts, release-copy.test.ts, request-session-release.test.ts, built-entry.test.ts and others |
+| 025 | release-copy.test.ts, agreement-store.test.ts, render-pdf.test.ts, deliver-copy.test.ts |
+| 026, 027 | deliver-copy.test.ts, release-copy.test.ts |
+| 028 | render-pdf.test.ts, release-copy.test.ts |
+| 029, 030 | release-admin-read.test.ts, admin-bookings.test.tsx |
+| 031 | release-documents.test.ts, release-admin-read.test.ts, admin-bookings.test.tsx |
+| 032 | release-admin-read.test.ts, agreement-store.test.ts, api-release.test.ts |
+| 033 | release-admin-read.test.ts, release-admin-changes.test.ts, api-release.test.ts, admin-booking-actions.test.tsx |
+| 034 | admin-bookings.test.tsx |
+| 035, 037 | release-documents.test.ts, release-admin-changes.test.ts, admin-booking-actions.test.tsx |
+| 036 | release-documents.test.ts, api-release.test.ts |
+| 038 | release-admin-changes.test.ts, api-release.test.ts |
+| 039 | request-session-release.test.ts, booking-request-holiday.test.ts, repositories-release.test.ts |
+| 040 | request-session-release.test.ts, booking-form-people.test.tsx |
+| 041 | request-emails-release.test.ts, signing.test.ts, release-queue.test.ts, deliver-copy.test.ts, release-copy.test.ts |
+| 042 | release-build.test.ts, session-request-release.test.ts, api-release.test.ts |
+| 043 | release-signing-page.test.tsx (only one test file) |
+
+Feature scope in `features.md` is covered (the scope table in `stories.md` maps every item to criteria).
+
+Manual: AC-044, AC-045, AC-046 are `[device]`; `checklist.md` is confirmed and complete (results empty). Status: AWAITING CONFIRMATION; Verify stays Pending.
 
 ---
 
