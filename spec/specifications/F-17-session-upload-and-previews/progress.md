@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-12 | Approved by the user: 47 criteria (45 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-12 | Approved by the user: 10 screens; usability review (4 findings fixed), visual review (5 findings fixed); AC-012, AC-016, AC-033 amended (Retry only where it can work) |
 | Plan     | ✅ Complete | 2026-12-12 | Approved by the user; 21 tasks |
-| Build    | 🔄 In Progress | 2026-12-12 | 9 of 21 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-12 | 10 of 21 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -18,10 +18,6 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 ## Current Task
 
 _None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
-
-_None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
-
-_While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
 ---
 
@@ -38,6 +34,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T007 | watermark artwork and the sharp preview image; HEIC dropped from accepted types | 1 suggestion deferred (fonts on the jobs host) | 6779 passed |
 | T008 | preview job function: idempotent, retry and failure codes, ids-only logs | 1 suggestion fixed | 6790 passed |
 | T009 | start, restart and complete an upload: SAS per file, size check, queue once, first-upload booking move | 1 warning, 1 suggestion fixed | 6813 passed |
+| T010 | retry a failed preview and remove a photo while unpublished | clean | 6827 passed |
 
 ---
 
