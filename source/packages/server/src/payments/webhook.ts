@@ -51,9 +51,18 @@ const ignored = { status: "ignored" } as const;
 const duplicate = { status: "duplicate" } as const;
 const unavailable = { status: "unavailable" } as const;
 
-/** The refund payment of a deposit has a fixed id, so a retry finds it. */
-export const refundPaymentId = (depositPaymentId: string): string =>
-  `refund-${depositPaymentId}`;
+/**
+ * The refund payment of a deposit has a fixed id, so a retry finds it. A new
+ * attempt after a refund Stripe answered as failed has the number appended
+ * (`refund-<id>`, `refund-<id>-2`), so it gets a new idempotency key.
+ */
+export const refundPaymentId = (
+  depositPaymentId: string,
+  attempt = 1,
+): string =>
+  attempt <= 1
+    ? `refund-${depositPaymentId}`
+    : `refund-${depositPaymentId}-${attempt}`;
 
 const LOCALES = { en: "en-US", es: "es-US" } as const;
 const ZONE = "America/Chicago";

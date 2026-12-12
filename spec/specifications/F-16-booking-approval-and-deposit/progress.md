@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-11 | Approved by the user: 42 criteria (40 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-11 | Approved by the user with Claude's recommendations: 18 screens; usability review (7 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-11 | Approved by the user; 26 tasks |
-| Build    | 🔄 In Progress | 2026-12-11 | 13 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-11 | 14 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -38,6 +38,7 @@ _None._
 | T011 | Pay page functions: read the page state and start the deposit Checkout | 1 warning fixed | 245 files, 6374 passed |
 | T012 | Stripe webhook, deposit part: confirm, late refund, mismatch, idempotency | 1 warning fixed | 246 files, 6399 passed |
 | T013 | Stripe webhook, refund part: finish the pending refund once | 1 warning, 2 suggestions fixed | 247 files, 6414 passed |
+| T014 | cancelByClient and cancelByStudio with refund before state change | 1 blocker, 1 warning, 1 suggestion fixed | 248 files, 6433 passed |
 
 ---
 
@@ -46,6 +47,8 @@ _None._
 _Review suggestions intentionally not applied, with the reason._
 
 - T007 `source/packages/server/src/seed/email-templates-clients.ts` (booking-declined): an empty optional `{message}` leaves an extra blank line in the mail; cosmetic, the renderer has no line collapsing and changing it is outside this task.
+
+- T014 review: the one unexplained failure of an unrelated test seen by the implementer did not reproduce in 4 full runs (task-check plus 3 `npx vitest run`, 6433 tests each, all passing); no test identified, not caused by this feature's changes.
 
 ---
 

@@ -103,6 +103,8 @@ export interface FakePaymentGateway extends PaymentGateway {
   }[];
   /** Makes the next calls fail with this error; `undefined` makes them succeed again. */
   failWith(error: GatewayError | undefined): void;
+  /** The status the next new refunds come back with (default `pending`). */
+  answerRefundsWith(status: "pending" | "succeeded" | "failed"): void;
   /** A body and a signature the fake accepts for this event. */
   signedWebhook(event: GatewayEvent): {
     rawBody: string;
@@ -116,7 +118,11 @@ const FAKE_SIGNATURE = "fake-valid-signature";
 export function createFakePaymentGateway(): FakePaymentGateway {
   const checkouts: DepositCheckoutRequest[] = [];
   const refunds: FakePaymentGateway["refunds"][number][] = [];
-  const refundIds = new Map<string, string>();
+  const answers = new Map<
+    string,
+    { refundId: string; status: "pending" | "succeeded" | "failed" }
+  >();
+  let refundStatus: "pending" | "succeeded" | "failed" = "pending";
   let failure: GatewayError | undefined;
   return {
     configured: true,
@@ -124,6 +130,9 @@ export function createFakePaymentGateway(): FakePaymentGateway {
     refunds,
     failWith(error) {
       failure = error;
+    },
+    answerRefundsWith(status) {
+      refundStatus = status;
     },
     async createDepositCheckout(request) {
       if (failure) return { ok: false, error: failure };
@@ -138,10 +147,13 @@ export function createFakePaymentGateway(): FakePaymentGateway {
       if (failure) return { ok: false, error: failure };
       const idempotencyKey = refundIdempotencyKey(request.paymentId);
       refunds.push({ request, idempotencyKey });
-      const refundId =
-        refundIds.get(idempotencyKey) ?? `re_fake_${refundIds.size + 1}`;
-      refundIds.set(idempotencyKey, refundId);
-      return { ok: true, value: { refundId, status: "pending" } };
+      // Like Stripe, the first answer for a key is kept, a failed one too.
+      const answer = answers.get(idempotencyKey) ?? {
+        refundId: `re_fake_${answers.size + 1}`,
+        status: refundStatus,
+      };
+      answers.set(idempotencyKey, answer);
+      return { ok: true, value: answer };
     },
     verifyWebhook(rawBody, signature) {
       if (signature !== FAKE_SIGNATURE) return { ok: false, error: "invalid" };
