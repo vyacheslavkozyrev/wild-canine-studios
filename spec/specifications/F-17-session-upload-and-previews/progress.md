@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-12 | Approved by the user: 47 criteria (45 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-12 | Approved by the user: 10 screens; usability review (4 findings fixed), visual review (5 findings fixed); AC-012, AC-016, AC-033 amended (Retry only where it can work) |
 | Plan     | ✅ Complete | 2026-12-12 | Approved by the user; 21 tasks |
-| Build    | 🔄 In Progress | 2026-12-12 | 7 of 21 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-12 | 8 of 21 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -36,6 +36,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T005 | original store: write-only upload SAS, stat, read, delete, memory and Blob adapters | clean (one earlier flaky test noted by the reviewer) | 6743 passed |
 | T006 | preview store and preview queue with fakes and Blob and Storage Queue adapters | clean | 6771 passed |
 | T007 | watermark artwork and the sharp preview image; HEIC dropped from accepted types | 1 suggestion deferred (fonts on the jobs host) | 6779 passed |
+| T008 | preview job function: idempotent, retry and failure codes, ids-only logs | 1 suggestion fixed | 6790 passed |
 
 ---
 
