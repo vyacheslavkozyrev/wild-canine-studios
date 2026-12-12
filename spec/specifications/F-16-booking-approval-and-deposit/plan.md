@@ -49,7 +49,7 @@ Each task is **one implement → review → test → commit cycle** and produces
 - **Order:** `core` (T002–T004), then `server` repositories, port and functions (T005–T015), `jobs` (T016), `web` routes (T017, T018), then the screens: the list (T019), the detail (T020) and its panels (T021–T023), the pay pages (T024); infra and docs last (T025, T026) because the code runs locally with the fake gateway or Stripe test keys. The Azure check waits for the deployment (memory: Azure deployment pending).
 - **Intended unfinished state between T020 and T023:** the detail page shows the actions the state allows, but the panels and dialogs arrive in T021–T023; until then the buttons are not rendered. Nothing is released before T024.
 - **Cross-feature:** F-17 and F-19 read the confirmed booking and the deposit payment (`depositPaymentId`); F-19 reuses the gateway and the webhook route for the balance (kind `balance`); F-21 reuses them for `restoring`.
-- **Size guard:** T012, T014 and T020 may exceed 400 lines; if so they are split by amendment, not committed oversize.
+- **Size guard:** waived by the user for this feature (progress.md, Amendment A1); a task over 400 changed lines is committed as it is.
 
 ## Layer Tags
 

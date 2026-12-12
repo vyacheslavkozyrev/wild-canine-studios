@@ -49,3 +49,7 @@ _Criteria coverage matrix and manual checklist outcome._
 **Reason**: [why]
 **Impact**: [tasks or phases that must re-run]
 ```
+
+## Amendments
+
+- **A1 (2026-12-11, the user):** the 400-line size guard is waived for every task of F-16. A staged diff larger than 400 lines is committed as it is, not split; the review and the checks still run on it.
