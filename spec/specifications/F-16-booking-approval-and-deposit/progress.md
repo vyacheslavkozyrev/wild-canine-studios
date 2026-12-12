@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-11 | Approved by the user: 42 criteria (40 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-11 | Approved by the user with Claude's recommendations: 18 screens; usability review (7 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-11 | Approved by the user; 26 tasks |
-| Build    | 🔄 In Progress | 2026-12-11 | 6 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-11 | 7 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -31,12 +31,15 @@ _None._
 | T004 | Booking list filters and overdue deposit selection | 1 warning, 3 suggestions fixed | 241 files, 6258 passed |
 | T005 | Payment repository, in memory and Cosmos DB | 1 warning fixed | 241 files, 6275 passed |
 | T006 | Stripe payment gateway port, fake and SDK adapter | 1 suggestion fixed | 242 files, 6298 passed |
+| T007 | Email texts: decline message, refund and kept-deposit wording | 1 suggestion deferred | 242 files, 6305 passed |
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- T007 `source/packages/server/src/seed/email-templates-clients.ts` (booking-declined): an empty optional `{message}` leaves an extra blank line in the mail; cosmetic, the renderer has no line collapsing and changing it is outside this task.
 
 ---
 

@@ -56,6 +56,7 @@ const SAMPLE: Readonly<Record<string, string>> = {
   preferredDates: "Saturday, March 14 or Sunday, March 15",
   releaseSummary: "Photos of your pet only",
   adultsCount: "2",
+  message: "We are fully booked on that date.",
   adultName: "Alex Rivera",
   signerName: "Alex Rivera",
   signerRole: "Second adult",
@@ -152,8 +153,8 @@ export const EMAIL_MESSAGES: readonly EmailMessageDefinition[] = [
     "booking-declined",
     "client",
     "Booking declined",
-    "When the studio declines a request.",
-    [text("clientName", true), text("petName")],
+    "When the studio declines a request; carries the studio's message when one is given.",
+    [text("clientName", true), text("petName"), text("message")],
   ),
   message(
     "booking-confirmed",

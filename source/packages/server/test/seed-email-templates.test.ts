@@ -144,3 +144,56 @@ describe("F-15 AC-017 AC-023 the release email texts", () => {
     },
   );
 });
+
+describe("F-16 the booking decision email texts", () => {
+  const byKey = (key: string) => {
+    const found = templates.find((t) => t.key === key);
+    if (found === undefined) throw new Error(`no template ${key}`);
+    return found;
+  };
+
+  it.each(["en", "es"] as const)(
+    "F-16 AC-009 booking-approved carries the pay link, the deadline and the amount (%s)",
+    (language) => {
+      const body = byKey("booking-approved").body[language] ?? "";
+      expect(body).toContain("{paymentLink}");
+      expect(body).toContain("{paymentDeadline}");
+      expect(body).toContain("{depositAmount}");
+      expect(body).toContain("{sessionDate}");
+    },
+  );
+
+  it("F-16 AC-015 booking-declined takes an optional message placeholder", () => {
+    const declined = emailMessage("booking-declined");
+    expect(declined?.placeholders.find((p) => p.name === "message")).toEqual({
+      name: "message",
+      required: false,
+      kind: "text",
+    });
+    for (const language of ["en", "es"] as const) {
+      expect(byKey("booking-declined").body[language]).toContain("{message}");
+    }
+  });
+
+  it.each(["en", "es"] as const)(
+    "F-16 AC-031 AC-035 the studio cancellation says the deposit is refunded and names the client, pet and date (%s)",
+    (language) => {
+      const body = byKey("booking-cancelled-by-studio").body[language] ?? "";
+      expect(body).toMatch(language === "en" ? /refunded/ : /reembols/);
+      for (const name of ["{clientName}", "{petName}", "{sessionDate}"]) {
+        expect(body).toContain(name);
+      }
+    },
+  );
+
+  it.each(["en", "es"] as const)(
+    "F-16 AC-035 the client cancellation says the deposit is kept and names the client, pet and date (%s)",
+    (language) => {
+      const body = byKey("booking-cancelled-by-client").body[language] ?? "";
+      expect(body).toMatch(language === "en" ? /deposit is kept/ : /conserva/);
+      for (const name of ["{clientName}", "{petName}", "{sessionDate}"]) {
+        expect(body).toContain(name);
+      }
+    },
+  );
+});
