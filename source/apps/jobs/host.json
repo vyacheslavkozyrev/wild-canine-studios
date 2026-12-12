@@ -6,7 +6,7 @@
   },
   "extensions": {
     "queues": {
-      "maxDequeueCount": 5,
+      "maxDequeueCount": 3,
       "visibilityTimeout": "00:01:00",
       "batchSize": 4
     }
