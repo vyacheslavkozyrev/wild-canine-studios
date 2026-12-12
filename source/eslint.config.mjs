@@ -19,6 +19,13 @@ const databaseSdk = {
     "Only the Cosmos DB repositories (server/src/repositories/cosmos/) use the database SDK (architecture.md decision 30).",
 };
 
+// The payment SDK is used only by the Stripe adapter (F-16 AC-037).
+const paymentSdk = {
+  packages: ["stripe"],
+  reason:
+    "Only server/src/payments/stripe-adapter.ts imports the stripe SDK (architecture.md decision 43).",
+};
+
 // The repositories are called only by the read and change functions
 // (server/src/content/, server/src/booking/ for the F-14 request,
 // server/src/release/ for the F-15 release texts and signatures) and the
@@ -94,10 +101,23 @@ function restrictedImports(groups, names = []) {
 // name or subpath, by a dynamic import() and by a relative path into their
 // folders. Every workspace also keeps the database SDK and the repositories
 // rules; `sdk: false` is only for the Cosmos DB repositories.
-function boundary({ target, packages, folders, reason, sdk = true, names }) {
+function boundary({
+  target,
+  packages,
+  folders,
+  reason,
+  sdk = true,
+  stripe = true,
+  names,
+}) {
   return {
     ...restrictedImports(
-      [{ packages, reason }, ...(sdk ? [databaseSdk] : []), repositoriesByName],
+      [
+        { packages, reason },
+        ...(sdk ? [databaseSdk] : []),
+        ...(stripe ? [paymentSdk] : []),
+        repositoriesByName,
+      ],
       names,
     ),
     "import-x/no-restricted-paths": [
@@ -247,6 +267,14 @@ export default tseslint.config(
         },
       ],
     }),
+  },
+  {
+    files: [
+      "packages/server/src/payments/stripe-adapter.ts",
+      // The adapter test signs sample payloads with the SDK, offline.
+      "packages/server/test/payment-gateway.test.ts",
+    ],
+    rules: boundary({ ...serverBoundary, stripe: false }),
   },
   {
     files: webFiles,

@@ -40,3 +40,5 @@ export * from "./release/signing.js";
 export * from "./release/admin-read.js";
 export * from "./release/admin-changes.js";
 export * from "./release/agreement-store.js";
+export * from "./payments/gateway.js";
+export * from "./payments/stripe-adapter.js";
