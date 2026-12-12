@@ -67,11 +67,11 @@ Every automated test names the feature and criterion it covers (`F-17 AC-003`).
 - [ ] AC-009 `[auto]`: Files whose type is not JPEG, PNG, WebP or HEIC are rejected before any SAS is issued, and the page says which files were skipped and why; the others in the same drop still upload.
 - [ ] AC-010 `[auto]`: There is no limit on the number or size of files in `web` or in the request validation; a file is sent in blocks so that a large one does not need to fit in memory.
 - [ ] AC-011 `[auto]`: Each file shows its own progress (percent and bytes), and a summary line shows how many are done, uploading and failed; the page uploads a few files at a time and queues the rest.
-- [ ] AC-012 `[auto]`: A failed upload retries itself up to 3 times with a pause, then shows the file as failed with **Retry**; **Retry** continues with a new SAS for the same photo record.
+- [ ] AC-012 `[auto]`: A failed upload retries itself up to 3 times with a pause, then shows the file as failed with **Retry**; **Retry** continues with a new SAS for the same photo record while the page still holds the file.
 - [ ] AC-013 `[auto]`: When the browser reports an upload finished, `web` checks that the blob exists and has the size sent; only then does it set the state `processing` and queue the preview job; a report for a missing or smaller blob is refused and the photo stays `uploading`.
 - [ ] AC-014 `[auto]`: The first confirmed original moves a `confirmed` booking to `in_editing` through the state machine in `core`; later ones leave it as it is; it happens once even when two uploads finish together.
 - [ ] AC-015 `[auto]`: Reporting a finished upload twice queues the preview job once.
-- [ ] AC-016 `[auto]`: A photo left in `uploading` with no progress for 24 hours is shown as failed on the page (the file must be sent again); it never blocks the session.
+- [ ] AC-016 `[auto]`: A photo left in `uploading` with no progress for 24 hours is shown as failed with only **Remove** (the browser no longer holds the file, so the photographer drops it again); it never blocks the session.
 - [ ] AC-017 `[device]`: Dropping about 50 real originals (a mix of sizes, including one over 100 MB) on the admin page in a browser uploads all of them directly to Blob Storage in Azure with progress; the page stays responsive; switching the network off for a moment and on again lets the failed files be retried.
 
 ---
@@ -114,7 +114,7 @@ Every automated test names the feature and criterion it covers (`F-17 AC-003`).
 - [ ] AC-030 `[auto]`: The page lists every photo of the booking with its file name, size and state (`uploading`, `processing`, `ready`, `failed`), the state written in words and not by colour alone, and the counts per state above the list.
 - [ ] AC-031 `[auto]`: A `ready` photo shows its preview as a thumbnail through a short-lived read SAS or an admin-only route that serves the preview; it never shows the original; the link works only for a signed-in admin.
 - [ ] AC-032 `[auto]`: While any photo is `uploading` or `processing`, the page refreshes the states on its own every few seconds, and stops when none is; the refresh does not reset the scroll position or the state of a pending removal confirmation.
-- [ ] AC-033 `[auto]`: A `failed` photo shows its reason in plain words (for example "the file is not an image") and has **Retry** (the upload again or the preview again, according to where it failed) and **Remove**.
+- [ ] AC-033 `[auto]`: A `failed` photo shows its reason in plain words (for example "the file is not an image") and has **Remove**, and **Retry** (the preview again) only when a retry can work: a preview that failed after its tries has it; a file that is not an image has only **Remove**.
 - [ ] AC-034 `[auto]`: With no photos the page shows an empty state that explains how many photos the service includes and invites the photographer to upload; with more photos than the service includes it states the count without blocking (the client chooses, and extras are F-19).
 - [ ] AC-035 `[auto]`: The list is ordered by upload time with the file name as a tie break, and with a very long list (1000 photos) the page still renders the rows without blocking the browser (the rows are paged or windowed).
 - [ ] AC-036 `[auto]`: The page works at a phone width: no horizontal scroll at 360 px, the controls are at least 44 × 44 px, and every control has an accessible name from `admin.en.json`.
