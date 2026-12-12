@@ -6,7 +6,7 @@ Setup for both criteria: Docker running with the Cosmos emulator, `.env.local` f
 docker run --rm --detach --name cosmos-emulator --publish 8081:8081 --publish 1234:1234 mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-preview
 (cd source && npm run seed -w @wcs/server)
 (cd source && npm run dev -w @wcs/web)
-stripe listen --forward-to localhost:3000/api/stripe/webhook   # prints the signing secret of the session (starts with whsec_)
+stripe listen --events checkout.session.completed,refund.created,refund.updated,charge.refunded --forward-to localhost:3000/api/stripe/webhook   # prints the signing secret of the session (starts with whsec_)
 (cd source && npm run build) && (cd source/apps/jobs && func start)   # for the expiry steps
 ```
 
