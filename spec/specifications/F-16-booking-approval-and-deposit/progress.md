@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-11 | Approved by the user: 42 criteria (40 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-11 | Approved by the user with Claude's recommendations: 18 screens; usability review (7 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-11 | Approved by the user; 26 tasks |
-| Build    | 🔄 In Progress | 2026-12-11 | 24 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-11 | 25 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -49,6 +49,7 @@ _None._
 | T022 | Decline panel and Resend pay link on the request page | 3 warnings, 2 suggestions fixed | 258 files, 6586 passed |
 | T023 | Cancellation dialogs and the refund retry | 1 warning fixed | 259 files, 6608 passed |
 | T024 | Client pay pages in English and Spanish | 3 warnings fixed | 260 files, 6631 passed |
+| T025 | Stripe settings for web, none for jobs, infra tests | 1 suggestion fixed | 260 files, 6635 passed |
 
 ---
 

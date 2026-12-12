@@ -171,6 +171,11 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployed) {
             { name: 'RELEASE_QUEUE_ENDPOINT', value: releaseQueueEndpoint }
             { name: 'RELEASE_QUEUE_NAME', value: 'release-copies' }
             { name: 'AGREEMENTS_BLOB_ENDPOINT', value: portfolioBlobEndpoint }
+            // Deposit payment (F-16): the two Stripe secrets as Key Vault references (values
+            // entered by the owner in the runbook) and the public origin of the pay link.
+            { name: 'STRIPE_SECRET_KEY', secretRef: 'stripe-secret-key' }
+            { name: 'STRIPE_WEBHOOK_SECRET', secretRef: 'stripe-webhook-secret' }
+            { name: 'SITE_URL', value: siteUrl }
           ]
           probes: [
             for type in ['Liveness', 'Readiness']: {

@@ -121,6 +121,8 @@ unset value
 
 For the first deployment, use any placeholder text as the value. Run the command again when the feature delivers the real value.
 
+`SITE_URL` (F-16: the base of the Stripe return pages) is set by the template to the same address as `AUTH_URL`: the app's own address (`https://<fqdn>`) until `customDomains` is `bound`, then `https://<domain>`. The pay link in the email is built from the site URL in the studio settings (Content → Studio). Once the domain is bound, both must name the same origin, for example `https://wildcaninestudios.com`; before that, Stripe returns the client to the app's own address, which works but differs from the studio setting.
+
 The apps read the latest version of each secret. `web` picks up a new value by itself within 30 minutes and restarts its active revisions. `jobs` caches the values for up to 24 hours; make it read them now:
 
 ```

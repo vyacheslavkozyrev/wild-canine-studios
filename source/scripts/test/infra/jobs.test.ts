@@ -126,6 +126,21 @@ describe("F-03 Functions app for jobs", () => {
     expect(JSON.stringify(nested)).not.toContain("listKeys");
   });
 
+  it("F-16 AC-026 the expire-deposits timer needs Cosmos and email only: no Stripe setting, host storage by identity", () => {
+    expect(Object.keys(settings)).toEqual(
+      expect.arrayContaining([
+        "COSMOS_ENDPOINT",
+        "COSMOS_DATABASE",
+        "EMAIL_CONNECTION",
+        "AzureWebJobsStorage__accountName",
+      ]),
+    );
+    expect(Object.keys(settings).join(" ")).not.toMatch(/STRIPE|SITE_URL/i);
+    expect(JSON.stringify(nested)).not.toMatch(/stripe/i);
+    // The host roles on the host account already cover the timer's leases and state.
+    expect(assignments).toHaveLength(2);
+  });
+
   it("F-15 AC-024 the queue trigger and the delivery settings come from the storage and Cosmos modules, by identity", () => {
     const deployment = (name: string, output: string) =>
       `[reference(resourceId('Microsoft.Resources/deployments', '${name}'), '2025-04-01').outputs.${output}.value]`;

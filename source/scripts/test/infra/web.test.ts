@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { compile, modules, ofType, type ArmTemplate } from "./bicep";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+  compile,
+  infraDir,
+  infraFiles,
+  modules,
+  ofType,
+  type ArmTemplate,
+} from "./bicep";
 
 const { template, lint, parameters } = compile();
 
@@ -321,6 +330,9 @@ describe("F-08 admin sign-in settings", () => {
         name: "AGREEMENTS_BLOB_ENDPOINT",
         value: "[parameters('portfolioBlobEndpoint')]",
       },
+      { name: "STRIPE_SECRET_KEY", secretRef: "stripe-secret-key" },
+      { name: "STRIPE_WEBHOOK_SECRET", secretRef: "stripe-webhook-secret" },
+      { name: "SITE_URL", value: siteUrl },
     ]);
   });
 
@@ -339,5 +351,46 @@ describe("F-08 admin sign-in settings", () => {
     expect(JSON.stringify(nested)).not.toContain(
       "listKeys(resourceId('Microsoft.Storage",
     );
+  });
+});
+
+describe("F-16 Stripe settings", () => {
+  it("F-16 AC-037 the web app has STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET and SITE_URL", () => {
+    const names = env.map((each) => each["name"]);
+    for (const name of [
+      "STRIPE_SECRET_KEY",
+      "STRIPE_WEBHOOK_SECRET",
+      "SITE_URL",
+    ])
+      expect(names, name).toContain(name);
+    expect(env).toContainEqual({ name: "SITE_URL", value: siteUrl });
+  });
+
+  it("F-16 AC-037 both Stripe secrets are Key Vault references with no literal value", () => {
+    const secretNames = variables["secretNames"] as string[];
+    for (const [name, secretRef] of [
+      ["STRIPE_SECRET_KEY", "stripe-secret-key"],
+      ["STRIPE_WEBHOOK_SECRET", "stripe-webhook-secret"],
+    ] as const) {
+      expect(secretNames).toContain(secretRef);
+      expect(env.find((each) => each["name"] === name)).toEqual({
+        name,
+        secretRef,
+      });
+    }
+    expect(secrets?.input).not.toHaveProperty("value");
+    expect(configuration).not.toHaveProperty("secrets");
+  });
+
+  it("F-16 AC-037 no Stripe key or webhook secret value is in any template or parameter file", () => {
+    const value = /\b(?:sk|rk|pk)_(?:test|live)_\w+|\bwhsec_\w+/;
+    for (const file of infraFiles()) {
+      if (!/\.(bicep|bicepparam)$/.test(file)) continue;
+      expect(readFileSync(join(infraDir, file), "utf8"), file).not.toMatch(
+        value,
+      );
+    }
+    expect(JSON.stringify(template)).not.toMatch(value);
+    expect(JSON.stringify(parameters)).not.toMatch(value);
   });
 });
