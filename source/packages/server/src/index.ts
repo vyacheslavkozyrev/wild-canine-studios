@@ -55,3 +55,4 @@ export * from "./photos/preview-store.js";
 export * from "./photos/preview-queue.js";
 export * from "./photos/render-preview.js";
 export * from "./photos/make-preview.js";
+export * from "./photos/upload.js";
