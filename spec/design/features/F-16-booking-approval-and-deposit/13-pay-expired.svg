@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="t d">
+<title id="t">F-16 13 Pay page: expired</title>
+<desc id="d">Desktop English: the link has expired.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="1280" height="560" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="76" rx="0" fill="#FBF6EE"/>
+<line x1="0" y1="76.5" x2="1280" y2="76.5" stroke="#E2D4C1" stroke-width="1"/>
+<use href="#mark" xlink:href="#mark" x="74" y="14" width="48" height="48"/>
+<text x="134" y="41" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="135" y="57" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" text-anchor="start">STUDIOS</text>
+<rect x="1042" y="14" width="164" height="48" rx="24" fill="#A4471F"/>
+<text x="1124" y="43" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Book a session</text>
+<rect x="380" y="130" width="520" height="238" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="404" y="180" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" fill="#2B2118" text-anchor="start">This payment link has expired</text>
+<text x="404" y="216" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">The deposit was not paid in time, so this request was</text>
+<text x="404" y="238" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">released. Please write to us at info@wildcaninestudios.com</text>
+<text x="404" y="260" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">and we will see what we can do.</text>
+<rect x="404" y="296" width="230" height="48" rx="24.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="519.0" y="325.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Go to the home page</text>
+<rect x="0" y="480" width="1280" height="80" rx="0" fill="#2B2118"/>
+<text x="24" y="524" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#FBF6EE" text-anchor="start">Footer as the F-05 frame</text>
+</svg>

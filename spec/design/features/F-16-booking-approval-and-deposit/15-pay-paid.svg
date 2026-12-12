@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="520" viewBox="0 0 390 520" role="img" aria-labelledby="t d">
+<title id="t">F-16 15 Pay page: already paid</title>
+<desc id="d">Phone English: the deposit is already paid.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="390" height="520" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="64" rx="0" fill="#FBF6EE"/>
+<line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1" stroke-width="1"/>
+<use href="#mark" xlink:href="#mark" x="16" y="10" width="44" height="44"/>
+<text x="68" y="36" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="206" y="17" width="64" height="30" rx="15" fill="none" stroke="#E2D4C1" stroke-width="1"/>
+<rect x="206" y="17" width="32" height="30" rx="15" fill="#2B2118"/>
+<text x="222" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">EN</text>
+<text x="254" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle">ES</text>
+<rect x="282" y="10" width="92" height="44" rx="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="328" y="38" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Menu</text>
+<rect x="22" y="100" width="346" height="238" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="150" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">The deposit is already paid</text>
+<text x="38" y="186" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">Hi Priya, your Gotcha Day session is</text>
+<text x="38" y="208" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">confirmed. A confirmation email was sent</text>
+<text x="38" y="230" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">to you.</text>
+<rect x="38" y="266" width="210" height="48" rx="24.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="143.0" y="295.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Go to the home page</text>
+<rect x="0" y="430" width="390" height="80" rx="0" fill="#2B2118"/>
+<text x="24" y="474" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#FBF6EE" text-anchor="start">Footer as the F-05 frame</text>
+</svg>
