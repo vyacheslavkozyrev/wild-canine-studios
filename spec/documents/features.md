@@ -22,8 +22,8 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 | F-12 | Holiday mini sessions: dates and slots in the admin area, the holiday offer on the home page | ✅ Complete | F-06, F-11 |
 | F-13 | Referral program: referrers, codes and shares in the admin area, the 10% discount, payouts | ✅ Complete | F-04, F-08 |
 | F-14 | Booking request: the request form, receipt and photographer notification | ✅ Complete | F-06, F-09, F-12, F-13 |
-| F-15 | Session rules and photo release: acceptance, release choice, electronic signature, signed copies, releases for other adults | ⏳ Pending | F-14 |
-| F-16 | Booking approval and deposit: approve, decline, Stripe deposit, cancellations and refund | ⏳ Pending | F-08, F-15 |
+| F-15 | Session rules and photo release: acceptance, release choice, electronic signature, signed copies, releases for other adults | ✅ Complete | F-14 |
+| F-16 | Booking approval and deposit: approve, decline, Stripe deposit, cancellations and refund | ✅ Complete | F-08, F-15 |
 | F-17 | Session upload and watermarked previews | ⏳ Pending | F-03, F-16 |
 | F-18 | Client gallery: private link and password, previews, publish and email | ⏳ Pending | F-17 |
 | F-19 | Photo selection and final payment: service, extras, Stripe balance | ⏳ Pending | F-11, F-18 |
