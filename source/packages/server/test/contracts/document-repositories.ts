@@ -368,6 +368,43 @@ export const bookingContract = (make: Make<BookingRepository>) => {
       });
     });
 
+    it("F-16 AC-010 stores a booking only while its status is the expected one", async () => {
+      const repository = await make();
+      await putAll(repository);
+      const [first] = samples.bookings;
+      if (first === undefined) throw new Error("no sample documents");
+      const moved = { ...first, status: "declined" as const };
+      const refused = await repository.putIfStatus(
+        moved,
+        first.status === "declined" ? "confirmed" : "declined",
+      );
+      expect(refused).toEqual({
+        ok: false,
+        error: { code: "conflict", documentType: "booking" },
+      });
+      expect(await repository.get(first.id)).toEqual({
+        ok: true,
+        value: first,
+      });
+      expect(await repository.putIfStatus(moved, first.status)).toEqual({
+        ok: true,
+        value: moved,
+      });
+      expect(await repository.get(first.id)).toEqual({
+        ok: true,
+        value: moved,
+      });
+      expect(
+        await repository.putIfStatus(
+          { ...first, id: "booking-gone" },
+          "requested",
+        ),
+      ).toEqual({
+        ok: false,
+        error: { code: "conflict", documentType: "booking" },
+      });
+    });
+
     it("F-14 AC-022 lists the recent bookings of a fingerprint, newest first", async () => {
       const repository = await make();
       await putAll(repository);

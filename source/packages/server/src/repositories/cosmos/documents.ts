@@ -327,10 +327,38 @@ export const createCosmosBookingRepository = (
       ? { ok: true as const, value: listed.value.sort(newest) }
       : listed;
   };
+  const container = db.container(containerOf("booking").id);
+  const fail = (code: "unavailable" | "conflict") =>
+    ({ ok: false, error: { code, documentType: "booking" } }) as const;
   return {
     get: documents.get,
     put: documents.put,
     delete: documents.delete,
+    // One conditional replace on the etag read with the status just checked:
+    // a write between the read and the replace is refused too (F-16 AC-010).
+    async putIfStatus(document: BookingDocument, expectedStatus) {
+      const item = container.item(document.id, "booking");
+      let resource: unknown;
+      try {
+        ({ resource } = await item.read());
+      } catch (error) {
+        return isNotFound(error) ? fail("conflict") : fail("unavailable");
+      }
+      if (resource === undefined) return fail("conflict");
+      const checked = documents.check([resource]);
+      const current = checked.ok ? checked.value[0] : undefined;
+      const etag = (resource as { _etag?: unknown } | undefined)?._etag;
+      if (current?.status !== expectedStatus || typeof etag !== "string") {
+        return fail(checked.ok ? "conflict" : "unavailable");
+      }
+      try {
+        await item.replace(document, etag);
+        return { ok: true, value: document };
+      } catch (error) {
+        const code = (error as { code?: unknown } | null)?.code;
+        return fail(code === 412 || code === 404 ? "conflict" : "unavailable");
+      }
+    },
     list: () =>
       sorted({
         query: "SELECT * FROM c WHERE c.type = @type",

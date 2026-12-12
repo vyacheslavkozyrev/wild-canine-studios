@@ -164,9 +164,30 @@ export function createMemoryBookingRepository(): BookingRepository {
       ? { ok: true as const, value: listed.value.filter(keep) }
       : listed;
   };
+  // The check and the write run one at a time, as one conditional replace does.
+  let queue: Promise<unknown> = Promise.resolve();
   return {
     get: collection.get,
     put: collection.put,
+    putIfStatus: (document, expectedStatus) => {
+      const run = async () => {
+        const found = await collection.get(document.id);
+        if (!found.ok) return found;
+        if (found.value?.status !== expectedStatus) {
+          return {
+            ok: false as const,
+            error: {
+              code: "conflict" as const,
+              documentType: "booking" as const,
+            },
+          };
+        }
+        return collection.put(document);
+      };
+      const result = queue.then(run);
+      queue = result.catch(() => undefined);
+      return result;
+    },
     delete: collection.delete,
     list: () => matching(() => true),
     listRecentByFingerprint: (fingerprint, since) =>

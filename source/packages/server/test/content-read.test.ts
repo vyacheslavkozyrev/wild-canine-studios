@@ -81,6 +81,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
     bookings: {
       get: answer,
       put: answer,
+      putIfStatus: answer,
       delete: answer,
       list: answer,
       listRecentByFingerprint: answer,

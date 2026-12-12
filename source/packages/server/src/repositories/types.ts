@@ -172,6 +172,15 @@ export interface BookingRepository {
   get(id: string): Promise<Found<BookingDocument>>;
   /** Creates or replaces the booking with the same id. */
   put(document: BookingDocument): Promise<RepositoryResult<BookingDocument>>;
+  /**
+   * Stores the booking only while the stored one still has status
+   * `expectedStatus` (F-16 AC-010): a booking that moved meanwhile, or is gone,
+   * is refused as `conflict` and nothing is written.
+   */
+  putIfStatus(
+    document: BookingDocument,
+    expectedStatus: BookingDocument["status"],
+  ): Promise<RepositoryResult<BookingDocument>>;
   /** Deletes the booking; one that is not stored is not an error (F-15 AC-039). */
   delete(id: string): Promise<RepositoryResult<null>>;
   /** Every booking, newest first, then by id. */
