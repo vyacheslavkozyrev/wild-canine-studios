@@ -19,6 +19,7 @@ import {
   releaseContract,
   signatureRequestContract,
 } from "../contracts/release-repositories";
+import { paymentContract } from "../contracts/payment-repositories";
 import { policyVersionContract } from "../contracts/policy-versions";
 import { emulatorOnly } from "./emulator-only";
 
@@ -55,6 +56,7 @@ describe("F-07 AC-010 Cosmos DB repositories on the emulator", () => {
   bookingContract(async () => (await fresh()).bookings);
   releaseContract(async () => (await fresh()).releases);
   signatureRequestContract(async () => (await fresh()).signatureRequests);
+  paymentContract(async () => (await fresh()).payments);
   emailTemplateContract(async () => (await fresh()).emailTemplates);
   referrerContract(async () => (await fresh()).referrers);
   referralShareContract(async () => (await fresh()).referralShares);

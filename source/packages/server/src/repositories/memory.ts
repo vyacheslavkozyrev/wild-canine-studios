@@ -5,6 +5,7 @@ import {
   type EmailTemplateDocument,
   type HolidayDateDocument,
   type PageTextDocument,
+  type PaymentDocument,
   type PayoutDocument,
   type PortfolioPhotoDocument,
   type ReferralShareDocument,
@@ -20,6 +21,7 @@ import type {
   EmailTemplateRepository,
   HolidayDateRepository,
   PageTextRepository,
+  PaymentRepository,
   PayoutRepository,
   PortfolioPhotoRepository,
   PortfolioFilterListRepository,
@@ -261,6 +263,38 @@ export function createMemorySignatureRequestRepository(): SignatureRequestReposi
   };
 }
 
+export function createMemoryPaymentRepository(): PaymentRepository {
+  const collection = memoryCollection<PaymentDocument, string>(byId);
+  const all = async () => {
+    const listed = await collection.list();
+    return listed.ok ? listed.value : [];
+  };
+  return {
+    get: collection.get,
+    put: collection.put,
+    getBySession: async (sessionId) =>
+      succeed(
+        (await all()).find((p) => p.stripeCheckoutSessionId === sessionId) ??
+          null,
+      ),
+    listByBooking: async (bookingId) =>
+      succeed(
+        (await all())
+          .filter((payment) => payment.bookingId === bookingId)
+          .sort((a, b) => oldestFirst(a.createdAt, b.createdAt) || byId(a, b)),
+      ),
+    putIfAbsent: async (document, eventId) => {
+      // No await between the check and the write: they run as one step.
+      const seen = (await all()).find((p) =>
+        p.stripeEventIds.includes(eventId),
+      );
+      if (seen) return succeed({ applied: false, payment: seen });
+      await collection.put(document);
+      return succeed({ applied: true, payment: structuredClone(document) });
+    },
+  };
+}
+
 export const createMemoryEmailTemplateRepository =
   (): EmailTemplateRepository =>
     memoryCollection<EmailTemplateDocument, string>(
@@ -339,6 +373,7 @@ export function createMemoryRepositories(): Repositories {
     bookings,
     releases: createMemoryReleaseRepository(),
     signatureRequests: createMemorySignatureRequestRepository(),
+    payments: createMemoryPaymentRepository(),
     referredBookings: createReferredBookingReader(bookings),
     emailTemplates: createMemoryEmailTemplateRepository(),
   };

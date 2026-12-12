@@ -92,6 +92,13 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
       listByBooking: answer,
       delete: answer,
     },
+    payments: {
+      get: answer,
+      put: answer,
+      getBySession: answer,
+      listByBooking: answer,
+      putIfAbsent: answer,
+    },
     referredBookings: { listByReferrer: answer },
     emailTemplates: collection,
   };

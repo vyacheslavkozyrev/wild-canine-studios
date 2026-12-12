@@ -15,6 +15,7 @@ import {
   type PricingSettingsDocument,
   type ReferralShareDocument,
   type ReferrerDocument,
+  type PaymentDocument,
   type ReleaseDocument,
   type ServiceDocument,
   type SignatureRequestDocument,
@@ -345,4 +346,49 @@ export const signatureRequests: readonly SignatureRequestDocument[] = [
   signatureRequest("request-1", "booking-a", "2026-12-10T10:00:00.000Z"),
   signatureRequest("request-2", "booking-a", "2026-12-10T10:00:00.000Z"),
   signatureRequest("request-3", "booking-b", "2026-12-10T09:00:00.000Z"),
+];
+
+const payment = (
+  id: string,
+  bookingId: string,
+  createdAt: string,
+  sessionId: string,
+  eventId: string,
+): PaymentDocument => ({
+  id,
+  type: "payment",
+  bookingId,
+  kind: "deposit",
+  stripeCheckoutSessionId: sessionId,
+  stripeEventIds: [eventId],
+  amountCents: 2000,
+  status: "succeeded",
+  at: createdAt,
+  createdAt,
+  updatedAt: createdAt,
+});
+
+/** Oldest first, then by id. Payments 1 and 2 belong to booking-a. */
+export const payments: readonly PaymentDocument[] = [
+  payment(
+    "payment-1",
+    "booking-a",
+    "2026-12-10T10:00:00.000Z",
+    "cs_1",
+    "evt_1",
+  ),
+  payment(
+    "payment-2",
+    "booking-a",
+    "2026-12-10T11:00:00.000Z",
+    "cs_2",
+    "evt_2",
+  ),
+  payment(
+    "payment-3",
+    "booking-b",
+    "2026-12-10T10:30:00.000Z",
+    "cs_3",
+    "evt_3",
+  ),
 ];

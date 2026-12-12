@@ -14,6 +14,7 @@ import type {
   PortfolioFilterListDocument,
   PricingSettingsDocument,
   PayoutDocument,
+  PaymentDocument,
   ReleaseDocument,
   SignatureRequestDocument,
   PublishedPolicyVersion,
@@ -42,6 +43,7 @@ export type DocumentType =
   | "booking"
   | "release"
   | "signatureRequest"
+  | "payment"
   | "referrer"
   | "referralShare"
   | "payout"
@@ -232,6 +234,35 @@ export interface SignatureRequestRepository {
   delete(id: string): Promise<RepositoryResult<null>>;
 }
 
+/** The deposit and refund payments of F-16 (decision 43), in the `bookings` container. */
+export interface PaymentRepository {
+  get(id: string): Promise<Found<PaymentDocument>>;
+  /** Creates or replaces the payment with the same id. */
+  put(document: PaymentDocument): Promise<RepositoryResult<PaymentDocument>>;
+  /** The payment of this Stripe Checkout Session, or `null`. */
+  getBySession(sessionId: string): Promise<Found<PaymentDocument>>;
+  /** The payments of a booking, oldest first, then by id. */
+  listByBooking(
+    bookingId: string,
+  ): Promise<RepositoryResult<readonly PaymentDocument[]>>;
+  /**
+   * Stores the payment, which lists `eventId` among its `stripeEventIds`, only
+   * when no stored payment lists that Stripe event yet (F-16 AC-022): a repeated
+   * event stores nothing and answers `applied: false` with the payment it
+   * found. A payment changed by another write in between is refused as
+   * `conflict`.
+   */
+  putIfAbsent(
+    document: PaymentDocument,
+    eventId: string,
+  ): Promise<
+    RepositoryResult<{
+      readonly applied: boolean;
+      readonly payment: PaymentDocument;
+    }>
+  >;
+}
+
 /**
  * The bookings that used a referrer's code, read from the bookings with a
  * referral (F-14); F-19 fills the shares (F-13 D1). F-13 only reads.
@@ -306,6 +337,7 @@ export interface Repositories {
   readonly bookings: BookingRepository;
   readonly releases: ReleaseRepository;
   readonly signatureRequests: SignatureRequestRepository;
+  readonly payments: PaymentRepository;
   readonly referrers: ReferrerRepository;
   readonly referralShares: ReferralShareRepository;
   readonly payouts: PayoutRepository;

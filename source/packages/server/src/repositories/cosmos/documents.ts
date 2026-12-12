@@ -8,6 +8,7 @@ import {
   validateEmailTemplateDocument,
   validateHolidayDateDocument,
   validatePageTextDocument,
+  validatePaymentDocument,
   validatePayoutDocument,
   validatePortfolioFilterListDocument,
   validatePortfolioPhotoDocument,
@@ -32,6 +33,7 @@ import type {
   Found,
   HolidayDateRepository,
   PageTextRepository,
+  PaymentRepository,
   PayoutRepository,
   PortfolioFilterListRepository,
   PortfolioPhotoRepository,
@@ -459,6 +461,80 @@ export const createCosmosSignatureRequestRepository = (
       } catch (error) {
         const code = (error as { code?: unknown } | null)?.code;
         return fail(code === 412 || code === 404 ? "conflict" : "unavailable");
+      }
+    },
+  };
+};
+
+export const createCosmosPaymentRepository = (
+  db: CosmosDatabase,
+): PaymentRepository => {
+  const documents = stored(db, "payment", validatePaymentDocument);
+  const container = db.container(containerOf("payment").id);
+  const fail = (code: "unavailable" | "conflict") =>
+    ({ ok: false, error: { code, documentType: "payment" } }) as const;
+  const where = (field: string, value: string) =>
+    documents.query({
+      query: `SELECT * FROM c WHERE c.type = @type AND c.${field} = @${field}`,
+      parameters: [
+        { name: "@type", value: "payment" },
+        { name: `@${field}`, value },
+      ],
+    });
+  return {
+    get: documents.get,
+    put: documents.put,
+    async getBySession(sessionId) {
+      const listed = await where("stripeCheckoutSessionId", sessionId);
+      return listed.ok ? { ok: true, value: listed.value[0] ?? null } : listed;
+    },
+    async listByBooking(bookingId) {
+      const listed = await where("bookingId", bookingId);
+      return listed.ok
+        ? {
+            ok: true,
+            value: listed.value.sort(
+              (a, b) => oldestFirst(a.createdAt, b.createdAt) || byId(a, b),
+            ),
+          }
+        : listed;
+    },
+    // A new payment is created (a second create of the id is a conflict); a
+    // stored one is replaced on the etag just read (a write in between is a
+    // conflict). The event is looked up in every payment first.
+    async putIfAbsent(document, eventId) {
+      const seen = await documents.query({
+        query:
+          "SELECT * FROM c WHERE c.type = @type AND ARRAY_CONTAINS(c.stripeEventIds, @stripeEventIds)",
+        parameters: [
+          { name: "@type", value: "payment" },
+          { name: "@stripeEventIds", value: eventId },
+        ],
+      });
+      if (!seen.ok) return seen;
+      const [already] = seen.value;
+      if (already) {
+        return { ok: true, value: { applied: false, payment: already } };
+      }
+      const item = container.item(document.id, "payment");
+      let resource: unknown;
+      try {
+        ({ resource } = await item.read());
+      } catch (error) {
+        if (!isNotFound(error)) return fail("unavailable");
+      }
+      try {
+        if (resource === undefined) {
+          await container.items.create(document);
+        } else {
+          const etag = (resource as { _etag?: unknown })._etag;
+          if (typeof etag !== "string") return fail("unavailable");
+          await item.replace(document, etag);
+        }
+        return { ok: true, value: { applied: true, payment: document } };
+      } catch (error) {
+        const code = (error as { code?: unknown } | null)?.code;
+        return fail(code === 409 || code === 412 ? "conflict" : "unavailable");
       }
     },
   };

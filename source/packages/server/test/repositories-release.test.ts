@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  createCosmosPaymentRepository as payments,
   createCosmosReleaseRepository as releases,
   createCosmosSignatureRequestRepository as signatureRequests,
 } from "../src/repositories/cosmos/documents";
 import {
+  createMemoryPaymentRepository,
   createMemoryReleaseRepository,
   createMemoryRepositories,
   createMemorySignatureRequestRepository,
@@ -13,6 +15,7 @@ import {
   releaseContract,
   signatureRequestContract,
 } from "./contracts/release-repositories";
+import { paymentContract } from "./contracts/payment-repositories";
 import * as samples from "./contracts/samples";
 
 describe("F-15 in-memory release repositories", () => {
@@ -81,10 +84,14 @@ function fakeDatabase(failWith?: unknown) {
               .filter(
                 ([key, doc]) =>
                   key.startsWith(`${container}/`) &&
-                  query.parameters.every(
-                    ({ name, value }) =>
-                      (doc as Record<string, unknown>)[name.slice(1)] === value,
-                  ),
+                  query.parameters.every(({ name, value }) => {
+                    const field = (doc as Record<string, unknown>)[
+                      name.slice(1)
+                    ];
+                    return Array.isArray(field)
+                      ? field.includes(value)
+                      : field === value;
+                  }),
               )
               .map(([key, doc]) => ({ ...doc, _etag: etagOf(key), _ts: 1 }));
             return { resources };
@@ -97,7 +104,16 @@ function fakeDatabase(failWith?: unknown) {
           write(`${container}/${id}`, body);
           return {};
         },
-        create: async () => ({}),
+        create: async (body) => {
+          calls.push({ container, operation: "create" });
+          fail();
+          const { id } = body as { id: string };
+          if (stored.has(`${container}/${id}`)) {
+            throw Object.assign(new Error("exists"), { code: 409 });
+          }
+          write(`${container}/${id}`, body);
+          return {};
+        },
         batch: async () => ({ code: 200, result: [] }),
       },
     }),
@@ -155,6 +171,85 @@ describe("F-15 Cosmos DB release repositories on a fake container", () => {
     expect(await repository.get(release.id)).toEqual({
       ok: false,
       error: { code: "invalid_document", documentType: "release" },
+    });
+  });
+});
+
+describe("F-16 payment repositories", () => {
+  paymentContract(createMemoryPaymentRepository);
+  paymentContract(on(payments));
+
+  it("F-16 AC-022 the set of repositories holds the payment repository", () => {
+    expect(typeof createMemoryRepositories().payments.putIfAbsent).toBe(
+      "function",
+    );
+  });
+
+  it("F-16 AC-022 reads and writes payments only in the bookings container", async () => {
+    const { database, calls } = fakeDatabase();
+    const repository = payments(database);
+    const payment = samples.payments[0];
+    if (payment === undefined) throw new Error("none");
+    await repository.putIfAbsent(payment, "evt_1");
+    await repository.getBySession("cs_1");
+    expect(new Set(calls.map(({ container }) => container))).toEqual(
+      new Set(["bookings"]),
+    );
+  });
+
+  it("F-16 AC-022 replaces a stored payment on the etag just read for a later event", async () => {
+    const { database } = fakeDatabase();
+    const repository = payments(database);
+    const payment = samples.payments[0];
+    if (payment === undefined) throw new Error("none");
+    await repository.putIfAbsent(payment, "evt_1");
+    const later = { ...payment, stripeEventIds: ["evt_1", "evt_2"] };
+    expect(await repository.putIfAbsent(later, "evt_2")).toEqual({
+      ok: true,
+      value: { applied: true, payment: later },
+    });
+  });
+
+  it("F-16 AC-022 refuses a create that lost the race, and a replace on a stale etag, as conflict", async () => {
+    const { database } = fakeDatabase();
+    const payment = samples.payments[0];
+    if (payment === undefined) throw new Error("none");
+    await payments(database).put(payment);
+    const stale = (read: () => Promise<{ resource: unknown }>) =>
+      ({
+        container: (id: string) => {
+          const container = database.container(id);
+          return {
+            ...container,
+            item: (...args: Parameters<typeof container.item>) => ({
+              ...container.item(...args),
+              read,
+            }),
+          };
+        },
+      }) as unknown as CosmosDatabase;
+    const conflict = {
+      ok: false,
+      error: { code: "conflict", documentType: "payment" },
+    };
+    const next = { ...payment, stripeEventIds: ["evt_2"] };
+    // The payment was written after the read that found nothing: create fails.
+    const missed = stale(async () => ({ resource: undefined }));
+    expect(await payments(missed).putIfAbsent(next, "evt_2")).toEqual(conflict);
+    // The payment changed after the read: the stale etag fails.
+    const old = stale(async () => ({
+      resource: { ...payment, _etag: "old", _ts: 1 },
+    }));
+    expect(await payments(old).putIfAbsent(next, "evt_2")).toEqual(conflict);
+  });
+
+  it("F-16 AC-022 reports a failed write as unavailable without its detail", async () => {
+    const { database } = fakeDatabase(new Error("secret detail"));
+    const payment = samples.payments[0];
+    if (payment === undefined) throw new Error("none");
+    expect(await payments(database).putIfAbsent(payment, "evt_1")).toEqual({
+      ok: false,
+      error: { code: "unavailable", documentType: "payment" },
     });
   });
 });
