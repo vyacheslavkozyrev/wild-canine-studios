@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-11 | Approved by the user: 42 criteria (40 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-11 | Approved by the user with Claude's recommendations: 18 screens; usability review (7 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-11 | Approved by the user; 26 tasks |
-| Build    | 🔄 In Progress | 2026-12-11 | 19 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-11 | 20 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -44,6 +44,7 @@ _None._
 | T017 | Admin routes: approve, decline, resend pay link, cancel by client and studio | 2 suggestions fixed | 251 files, 6473 passed |
 | T018 | Stripe webhook route, pay page and return routes | 2 suggestions fixed | 253 files, 6504 passed |
 | T019 | Admin list page: filters with counts, deadline and overdue chip | 1 suggestion fixed | 254 files, 6512 passed |
+| T020 | Request detail page: terms, payments, notices and the state's action area | 2 warnings, 1 suggestion fixed | 255 files, 6527 passed |
 
 ---
 

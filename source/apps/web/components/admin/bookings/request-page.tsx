@@ -3,14 +3,18 @@ import type { BookingDetail, SignerView } from "@wcs/server";
 import Link from "next/link";
 import { adminTranslator } from "../../../i18n/admin";
 import {
+  formatAdminAgreedTime,
   formatAdminDateTime,
+  formatAdminInstantFull,
   formatAdminDay,
   formatAdminInstantDay,
   formatAdminDate,
+  formatSlotTime,
 } from "../../../site/format";
 import styles from "./bookings.module.css";
 import { ReleaseChangeForm } from "./release-change-form";
 import { ResendCopyButton, ResendLinkButton } from "./resend-buttons";
+import { ActionArea, Notices, PaymentsTable, termsLine } from "./request-state";
 
 // One request (F-15 AC-030, AC-031, AC-032, screen 15): the details, then each
 // required signer with signed or missing, the choice in force, the versions
@@ -57,7 +61,7 @@ function Signer({
   return (
     <li className={styles.signer}>
       <div className={styles.signerHead}>
-        <h3 className={styles.signerName}>{signer.name}</h3>
+        <h2 className={styles.signerName}>{signer.name}</h2>
         <p className={styles.signerLine}>
           {t("Bookings.signer.line", { role, email: signer.email })}
         </p>
@@ -190,8 +194,24 @@ export function RequestPage({ detail }: { detail: BookingDetail }) {
   const { booking, signers, copyLinks } = detail;
   const signedRelease = signers.find((s) => s.release !== undefined)?.release;
   const changes = changeLines(t, signers);
-  const rows: [string, string][] = [
-    [
+  const rows: [string, string][] = [];
+  if (booking.agreedTime !== undefined) {
+    rows.push([
+      t("Bookings.detail.agreedTime"),
+      formatAdminInstantFull(booking.agreedTime),
+    ]);
+  }
+  if (booking.holidaySlot !== undefined) {
+    rows.push([
+      t("Bookings.detail.heldSlot"),
+      t("Bookings.holidaySlot", {
+        date: formatAdminDate(booking.holidaySlot.date),
+        time: formatSlotTime(booking.holidaySlot.startTime),
+      }),
+    ]);
+  }
+  if (booking.preferredChoices.length > 0) {
+    rows.push([
       t("Bookings.detail.preferredTimes"),
       booking.preferredChoices
         .map(
@@ -199,7 +219,9 @@ export function RequestPage({ detail }: { detail: BookingDetail }) {
             `${formatAdminDate(choice.date)} · ${t(`Bookings.bands.${choice.band}`)}`,
         )
         .join("; "),
-    ],
+    ]);
+  }
+  rows.push(
     [t("Bookings.detail.location"), booking.location],
     [
       t("Bookings.detail.contact"),
@@ -220,7 +242,7 @@ export function RequestPage({ detail }: { detail: BookingDetail }) {
         )
         .join("; "),
     ],
-  ];
+  );
   if (booking.childrenFirstNames.length > 0) {
     rows.push([
       t("Bookings.detail.children"),
@@ -249,8 +271,22 @@ export function RequestPage({ detail }: { detail: BookingDetail }) {
         <span className={styles.tag}>
           {t(`Bookings.status.${booking.status}`)}
         </span>
+        <span className={styles.muted}>
+          {booking.agreedTime === undefined
+            ? t("Bookings.detail.received", {
+                date: formatAdminDateTime(booking.createdAt),
+              })
+            : t("Bookings.detail.agreed", {
+                date: formatAdminAgreedTime(booking.agreedTime),
+              })}
+        </span>
       </div>
+      <Notices detail={detail} />
       <dl className={styles.details}>
+        <div className={styles.detail}>
+          <dt>{t("Bookings.detail.termsLabel")}</dt>
+          <dd>{termsLine(t, detail)}</dd>
+        </div>
         {rows.map(([name, value]) => (
           <div key={name} className={styles.detail}>
             <dt>{name}</dt>
@@ -270,6 +306,8 @@ export function RequestPage({ detail }: { detail: BookingDetail }) {
           </dd>
         </div>
       </dl>
+      <ActionArea detail={detail} />
+      <PaymentsTable detail={detail} />
       <ul className={styles.signers}>
         {signers.map((signer) => (
           <Signer

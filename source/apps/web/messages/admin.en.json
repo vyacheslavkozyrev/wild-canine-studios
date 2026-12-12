@@ -767,7 +767,55 @@
         "textsSigned": "Texts signed: photo release {release} · session rules {rules}. {summary}.",
         "textsNone": "Nothing is signed yet. {summary}.",
         "petAge": "{name} ({breed}, {age})",
-        "contactLine": "{email} · {phone}"
+        "contactLine": "{email} · {phone}",
+        "received": "received {date}",
+        "agreed": "agreed {date}",
+        "agreedTime": "Agreed time",
+        "heldSlot": "Held holiday slot",
+        "termsLabel": "Terms",
+        "terms": "{service} · {price} · deposit {deposit}",
+        "termsReferralCode": " · referral code {code} ({percent}%)",
+        "termsReferral": " · referral {percent}%"
+      },
+      "state": {
+        "decision": "Decision",
+        "approve": "Approve",
+        "approveMissing": "Approve needs the client's signed release. {name} has not signed yet.",
+        "decline": "Decline…",
+        "otherAdultNote": "The other adult's missing signature does not block approval; it is shown on the release details.",
+        "deposit": "Deposit",
+        "depositDue": "{amount} due by {date}. The pay link then stops working and the request is declined.",
+        "resendPayLink": "Resend pay link",
+        "resendHint": "Resending sends a new link by email; the old link stops working.",
+        "cancel": "Cancel this booking",
+        "cancelByClient": "Cancel by the client…",
+        "cancelByStudio": "Cancel by the studio…",
+        "retryRefund": "Try the refund again…",
+        "cancelHint": "Client: deposit kept · Studio: refunded",
+        "actionsLabel": "Actions",
+        "refundFailedTitle": "The booking was not cancelled: Stripe could not refund the deposit.",
+        "refundFailedText": "Nothing was changed and no email was sent. Try again; the deposit is never refunded twice."
+      },
+      "payments": {
+        "title": "Payments",
+        "none": "No payments yet.",
+        "columns": {
+          "kind": "Kind",
+          "amount": "Amount",
+          "status": "Status",
+          "time": "Time",
+          "stripe": "Stripe"
+        },
+        "kind": {
+          "deposit": "Deposit",
+          "refund": "Refund"
+        },
+        "status": {
+          "pending": "Pending",
+          "succeeded": "Paid",
+          "refunded": "Refunded",
+          "failed": "Failed"
+        }
       },
       "bands": {
         "morning": "morning",

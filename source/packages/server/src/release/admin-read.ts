@@ -76,6 +76,8 @@ export interface PaymentView {
   readonly amountCents: number;
   readonly status: PaymentDocument["status"];
   readonly at: string;
+  /** A short Stripe reference (`pi_…4f2a`): the last 4 characters only, never the whole id. */
+  readonly reference?: string;
 }
 
 export interface SignerView {
@@ -203,6 +205,17 @@ function signerView(
       changes: found.changes,
     },
   };
+}
+
+/** The payment intent (deposit) or refund id cut to its prefix and last 4 characters. */
+function shortReference(payment: PaymentDocument): string | undefined {
+  const id =
+    payment.kind === "refund"
+      ? payment.stripeRefundId
+      : payment.stripePaymentIntentId;
+  if (id === undefined || id.length < 8) return undefined;
+  const prefix = /^[a-z]+_/.exec(id)?.[0] ?? "";
+  return `${prefix}…${id.slice(-4)}`;
 }
 
 const ACTIONS: Partial<Record<BookingDocument["status"], BookingAction[]>> = {
@@ -448,13 +461,17 @@ export async function bookingDetail(
             },
           }),
         },
-        payments: payments.value.map((p) => ({
-          id: p.id,
-          kind: p.kind,
-          amountCents: p.amountCents,
-          status: p.status,
-          at: p.at,
-        })),
+        payments: payments.value.map((p) => {
+          const reference = shortReference(p);
+          return {
+            id: p.id,
+            kind: p.kind,
+            amountCents: p.amountCents,
+            status: p.status,
+            at: p.at,
+            ...(reference !== undefined && { reference }),
+          };
+        }),
         actions: actionsFor(booking.status, signers[0]?.signed ?? false),
         signers,
         releaseSummary: summary(signedCount, signers.length),

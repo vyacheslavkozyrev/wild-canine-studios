@@ -133,3 +133,30 @@ export function formatAdminDateTime(instant: string): string {
 export function formatAdminInstantMonthDay(instant: string): string {
   return formatAdminMonthDay(CHICAGO_DAY.format(new Date(instant)));
 }
+
+const AGREED = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "America/Chicago",
+});
+
+/** An agreed time at the studio as the page heading shows it
+ * (`Sat, Jan 17, 1:00 PM`, Chicago time). */
+export function formatAdminAgreedTime(instant: string): string {
+  return AGREED.format(new Date(instant));
+}
+
+const CHICAGO_CLOCK = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "America/Chicago",
+});
+
+/** An instant at the studio as a date with its year and the time
+ * (`Sat, Jan 17, 2027 · 1:00 PM`). */
+export function formatAdminInstantFull(instant: string): string {
+  return `${formatAdminDate(CHICAGO_DAY.format(new Date(instant)))} · ${CHICAGO_CLOCK.format(new Date(instant))}`;
+}

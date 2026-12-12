@@ -372,6 +372,100 @@
   cursor: pointer;
 }
 
+/* The request's decisions, payments and notices (F-16 screens 02, 07, 08, 11). */
+.notices {
+  display: grid;
+  gap: var(--space);
+  margin-top: calc(var(--space) * 2);
+}
+
+.notices:empty {
+  display: none;
+}
+
+.warn {
+  padding: calc(var(--space) * 2);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius);
+  background: var(--warning-tint);
+  color: var(--warning);
+  font-size: var(--text-sm);
+}
+
+.warn p {
+  margin: 0;
+}
+
+.warnTitle {
+  font-weight: 800;
+}
+
+.actions {
+  display: grid;
+  gap: var(--space);
+  margin-top: calc(var(--space) * 4);
+  font-size: var(--text-sm);
+}
+
+.actions p {
+  margin: 0;
+}
+
+.slot:empty {
+  display: none;
+}
+
+.approveOff {
+  display: grid;
+  justify-items: start;
+  gap: var(--space);
+}
+
+.disabled {
+  min-height: 44px;
+  padding: 0 calc(var(--space) * 3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--sand);
+  color: var(--bark-soft);
+  font: inherit;
+  font-weight: 800;
+  cursor: not-allowed;
+}
+
+.reason {
+  color: var(--bark-soft);
+}
+
+.payments {
+  margin-top: calc(var(--space) * 4);
+}
+
+.paymentsScroll {
+  overflow-x: auto;
+}
+
+.paymentsTable {
+  width: 100%;
+  max-width: 900px;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.paymentsTable th,
+.paymentsTable td {
+  padding: var(--space) calc(var(--space) * 2);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.paymentsTable th {
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
 @media (min-width: 1024px) {
   .changeRow {
     grid-template-columns: repeat(3, 1fr);
@@ -441,7 +535,8 @@
   }
 
   .signers,
-  .changes {
+  .changes,
+  .actions {
     max-width: 900px;
   }
 

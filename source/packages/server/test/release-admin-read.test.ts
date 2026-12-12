@@ -501,6 +501,53 @@ describe("F-16 admin list and detail", () => {
     });
   });
 
+  it("F-16 AC-003 shows a short Stripe reference: short ids left out, long ids shortened, never whole", async () => {
+    const { ctx, repositories, booking } = await signed();
+    const put = (
+      id: string,
+      kind: "deposit" | "refund",
+      ref: string | undefined,
+      hour: number,
+    ) =>
+      repositories.payments.put({
+        id,
+        type: "payment",
+        bookingId: booking.id,
+        kind,
+        amountCents: 2000,
+        status: "succeeded",
+        stripeEventIds: [],
+        ...(ref !== undefined &&
+          (kind === "deposit"
+            ? { stripePaymentIntentId: ref }
+            : { stripeRefundId: ref })),
+        at: `2026-12-08T${String(hour).padStart(2, "0")}:00:00.000Z`,
+        createdAt: at,
+        updatedAt: at,
+      } as never);
+    await put("p-none", "deposit", undefined, 1);
+    await put("p-short", "deposit", "pi_123", 2);
+    await put("p-long", "deposit", "pi_3QxAbCdEfGh4f2a", 3);
+    await put("p-refund", "refund", "re_1ZyXwVuTs9c0d", 4);
+    const detail = await bookingDetail(booking.id, { ...ctx, now });
+    if (!detail.ok) throw new Error("detail");
+    const references = Object.fromEntries(
+      detail.value.payments.map((p) => [p.id, p.reference]),
+    );
+    expect(references).toEqual({
+      "p-none": undefined,
+      "p-short": undefined,
+      "p-long": "pi_…4f2a",
+      "p-refund": "re_…9c0d",
+    });
+    expect(JSON.stringify(detail.value.payments)).not.toContain(
+      "pi_3QxAbCdEfGh4f2a",
+    );
+    expect(JSON.stringify(detail.value.payments)).not.toContain(
+      "re_1ZyXwVuTs9c0d",
+    );
+  });
+
   it("F-16 AC-004 offers only the actions the state allows", async () => {
     const { ctx, repositories, booking } = await signed();
     const table = [

@@ -243,7 +243,7 @@ describe("F-15 AC-030 AC-031 AC-032 the request page", () => {
     screen
       .getAllByRole("list")
       .flatMap((list) => [...list.children])
-      .filter((item) => item.querySelector("h3") !== null) as HTMLElement[];
+      .filter((item) => item.querySelector("h2") !== null) as HTMLElement[];
 
   async function open(id = "b1") {
     await renderInAdmin(RequestDetailPage({ params: Promise.resolve({ id }) }));
