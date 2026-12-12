@@ -163,6 +163,7 @@
 
   .tags {
     display: table-cell;
+    white-space: nowrap; /* EN and ES stay side by side. */
   }
 
   .tags .tag + .tag {
