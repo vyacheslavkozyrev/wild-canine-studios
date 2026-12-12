@@ -6,6 +6,7 @@ import {
   formatDollars,
 } from "../../../site/format";
 import { ApprovePanel } from "./approve-panel";
+import { CancelDialog } from "./cancel-dialog";
 import { DeclinePanel } from "./decline-panel";
 import { ResendPayLink } from "./resend-pay-link";
 import styles from "./bookings.module.css";
@@ -157,16 +158,22 @@ export function ActionArea({
                 paymentsConfigured={paymentsConfigured}
               />
             </div>
+          ) : action === "cancelByClient" || action === "cancelByStudio" ? (
+            <div key={action} className={styles.slot} data-action={action}>
+              <CancelDialog
+                kind={action === "cancelByClient" ? "client" : "studio"}
+                bookingId={booking.id}
+                depositLabel={formatDollars(booking.terms.depositCents)}
+                retry={failedRefund}
+                paymentsConfigured={paymentsConfigured}
+              />
+            </div>
           ) : (
             <Slot key={action} action={action} />
           ),
         )}
       {cancelling ? (
-        <p className={styles.muted}>
-          {failedRefund
-            ? t("Bookings.state.retryRefund")
-            : t("Bookings.state.cancelHint")}
-        </p>
+        <p className={styles.muted}>{t("Bookings.state.cancelHint")}</p>
       ) : null}
       {approve !== undefined && otherMissing ? (
         <p className={styles.muted}>{t("Bookings.state.otherAdultNote")}</p>
