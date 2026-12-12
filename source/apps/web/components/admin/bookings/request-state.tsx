@@ -5,13 +5,14 @@ import {
   formatAdminInstantFull,
   formatDollars,
 } from "../../../site/format";
+import { ApprovePanel } from "./approve-panel";
 import styles from "./bookings.module.css";
 
 // The read side of one request's money and decisions (F-16 AC-003 to AC-006,
 // screens 02, 07, 08, 11): the terms, the payments table, the notices and the
 // action area showing only what the state allows. The panels of the actions
-// are filled by the client components of the next tasks; each enabled action
-// has a container here and no button until its panel exists.
+// are client components; an action whose panel is not built yet has a
+// container here and no button.
 
 type Translator = ReturnType<typeof adminTranslator>;
 
@@ -66,7 +67,16 @@ function Slot({ action }: { action: BookingAction }) {
   return <div className={styles.slot} data-action={action} />;
 }
 
-export function ActionArea({ detail }: { detail: BookingDetail }) {
+export function ActionArea({
+  detail,
+  now,
+  paymentsConfigured,
+}: {
+  detail: BookingDetail;
+  /** The instant the page was read (the base of the approve deadline). */
+  now: string;
+  paymentsConfigured: boolean;
+}) {
   const t = adminTranslator();
   const { booking, actions, signers } = detail;
   if (actions.length === 0) return null;
@@ -101,7 +111,21 @@ export function ActionArea({ detail }: { detail: BookingDetail }) {
         </p>
       ) : null}
       {approve === undefined ? null : approve.enabled ? (
-        <Slot action="approve" />
+        <div className={styles.slot} data-action="approve">
+          <ApprovePanel
+            bookingId={booking.id}
+            {...(booking.holidaySlot !== undefined && {
+              holidaySlot: booking.holidaySlot,
+            })}
+            {...(booking.preferredChoices[0] !== undefined && {
+              firstChoice: booking.preferredChoices[0],
+            })}
+            depositCents={booking.terms.depositCents}
+            depositWaitHours={detail.depositWaitHours}
+            now={now}
+            paymentsConfigured={paymentsConfigured}
+          />
+        </div>
       ) : (
         <div className={styles.approveOff}>
           <button

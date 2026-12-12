@@ -94,6 +94,7 @@ const detail = (): BookingDetail => ({
   ],
   releaseSummary: "2 of 3 signed",
   copyLinks: {},
+  depositWaitHours: 48,
 });
 
 const reply = (status: number, body: unknown) =>

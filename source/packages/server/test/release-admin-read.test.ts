@@ -612,4 +612,19 @@ describe("F-16 admin list and detail", () => {
     expect(log).not.toHaveBeenCalled();
     expect(error).not.toHaveBeenCalled();
   });
+
+  it("F-16 AC-007 gives the deposit wait in hours for the approve panel's deadline note", async () => {
+    const { repositories, ctx, booking } = await signed();
+    const stored = await bookingDetail(booking.id, ctx);
+    expect(stored.ok && stored.value.depositWaitHours).toBe(48);
+    await repositories.pricingSettings.put({
+      ...DEFAULT_PRICING_SETTINGS,
+      depositWaitHours: 72,
+      id: PRICING_SETTINGS_ID,
+      type: "pricingSettings",
+      updatedAt: at,
+    });
+    const changed = await bookingDetail(booking.id, ctx);
+    expect(changed.ok && changed.value.depositWaitHours).toBe(72);
+  });
 });

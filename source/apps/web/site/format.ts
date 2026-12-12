@@ -160,3 +160,9 @@ const CHICAGO_CLOCK = new Intl.DateTimeFormat("en-US", {
 export function formatAdminInstantFull(instant: string): string {
   return `${formatAdminDate(CHICAGO_DAY.format(new Date(instant)))} · ${CHICAGO_CLOCK.format(new Date(instant))}`;
 }
+
+/** An instant at the studio as the approve panel's deadline note shows it
+ * (`Mon, Dec 13, 2026, 4:30 PM`, Chicago time). */
+export function formatAdminDeadline(instant: string): string {
+  return `${formatAdminDate(CHICAGO_DAY.format(new Date(instant)))}, ${CHICAGO_CLOCK.format(new Date(instant))}`;
+}

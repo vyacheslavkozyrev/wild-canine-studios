@@ -876,6 +876,41 @@
           "not_found": "This signer was not found. Reload the page."
         }
       },
+      "approve": {
+        "title": "Approve and send the deposit link",
+        "lead": "The client gets an email with a link to pay the {amount} deposit. The link works for {hours} hours.",
+        "date": "Date",
+        "time": "Time (Chicago)",
+        "prefilled": "Prefilled from the first choice ({band}, from {start}). Change it freely.",
+        "deadline": "Deadline for the deposit: {deadline} ({hours} hours from now).",
+        "holidayDeadline": "Deadline for the deposit: {deadline}.",
+        "agreedTime": "Agreed time",
+        "heldSlot": "{time} (the held slot; it cannot be changed here)",
+        "holdNote": "The slot stays held until the deposit is paid, then it is booked.",
+        "submit": "Approve and send link",
+        "sending": "Approving…",
+        "cancel": "Cancel",
+        "approved": "Approved. The deposit link was sent to the client.",
+        "emailNotSent": "The request is approved. The email was not sent: use Resend pay link.",
+        "showState": "Show the request's new state",
+        "refused": "The request was not approved. Fix the field marked below; nothing was sent.",
+        "refusedGeneral": "The request was not approved. Nothing was sent.",
+        "failed": "The request was not approved. Please try again.",
+        "notConfiguredTitle": "Payments are not set up (no Stripe key), so Approve is off.",
+        "notConfiguredText": "Nothing is approved or sent. Add the Stripe settings (infra runbook), then approve. Decline still works.",
+        "disabledReason": "Disabled until payments are set up.",
+        "errors": {
+          "required": "Choose a date and a time.",
+          "pastDate": "Choose today or a later date.",
+          "time_in_past": "Choose a time later than now.",
+          "invalid_time": "Enter a time, like 9:00 AM.",
+          "invalid_input": "Enter a date and a time.",
+          "transition_not_allowed": "This request can no longer be approved. Reload the page.",
+          "client_release_missing": "The client has not signed the release yet.",
+          "not_found": "This request no longer exists.",
+          "agreed_time_not_allowed": "A holiday request takes the time of its held slot."
+        }
+      },
       "change": {
         "open": "Record a change…",
         "title": "Record a change received in writing",

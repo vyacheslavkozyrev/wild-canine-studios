@@ -24,6 +24,25 @@ import { setContentRepositories } from "../site/content";
 // connection and no Stripe key are set, so each follow-up answers its failure.
 
 vi.mock("next-auth/next", () => ({ getServerSession: vi.fn() }));
+// Every email service the routes build shares one spy on `sendEmail`.
+const sendEmail = vi.hoisted(() => vi.fn());
+vi.mock("../app/api/book/book-endpoint", async (original) => {
+  const actual =
+    await original<typeof import("../app/api/book/book-endpoint")>();
+  return {
+    ...actual,
+    emailService: () => {
+      const service = actual.emailService();
+      return {
+        ...service,
+        sendEmail: async (...args: Parameters<typeof service.sendEmail>) => {
+          sendEmail(...args);
+          return service.sendEmail(...args);
+        },
+      };
+    },
+  };
+});
 vi.mock("next/cache", () => ({
   revalidateTag: vi.fn(),
   unstable_cache: (read: () => Promise<unknown>) => read,
@@ -63,6 +82,7 @@ const request = {
 };
 
 beforeEach(async () => {
+  sendEmail.mockClear();
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(now);
   vi.stubEnv("ADMIN_EMAIL", "owner@example.com");
@@ -97,6 +117,12 @@ afterEach(() => {
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
+
+/** Stripe set up: a key and the site URL (no call is made to Stripe). */
+const configurePayments = () => {
+  vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fake_for_tests");
+  vi.stubEnv("SITE_URL", origin);
+};
 
 const post = (value: unknown): Request =>
   new Request(`${origin}/api/admin/bookings/x/action`, {
@@ -173,7 +199,48 @@ describe("F-16 AC-036 the routes admit only the admin", () => {
   });
 });
 
+describe("F-16 AC-039 without Stripe the routes change nothing", () => {
+  it("F-16 AC-039 approve answers 503 not_configured, the booking stays requested and no email is sent", async () => {
+    const before = await stored();
+    const response = await approveRoute.POST(
+      post({ agreedTime }),
+      forBooking(),
+    );
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "not_configured" });
+    expect(await stored()).toEqual(before);
+    expect(before.status).toBe("requested");
+    expect(sendEmail).not.toHaveBeenCalled();
+  });
+
+  it("F-16 AC-039 resend-pay-link answers 503 not_configured and keeps the token and sends no email", async () => {
+    configurePayments();
+    await approveRoute.POST(post({ agreedTime }), forBooking());
+    vi.stubEnv("STRIPE_SECRET_KEY", undefined);
+    const before = await stored();
+    sendEmail.mockClear();
+    const response = await resendRoute.POST(post({}), forBooking());
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "not_configured" });
+    expect(await stored()).toEqual(before);
+    expect(sendEmail).not.toHaveBeenCalled();
+  });
+
+  it("F-16 AC-039 a Stripe key without the site URL counts as not set up", async () => {
+    vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fake_for_tests");
+    vi.stubEnv("SITE_URL", "");
+    const response = await approveRoute.POST(
+      post({ agreedTime }),
+      forBooking(),
+    );
+    expect(response.status).toBe(503);
+    expect((await stored()).status).toBe("requested");
+  });
+});
+
 describe("approve", () => {
+  beforeEach(configurePayments);
+
   it("F-16 AC-006 stores the approval and says the email was not sent", async () => {
     const response = await approveRoute.POST(
       post({ agreedTime }),
@@ -224,6 +291,8 @@ describe("approve", () => {
 });
 
 describe("resend-pay-link", () => {
+  beforeEach(configurePayments);
+
   it("F-16 AC-014 replaces the token and says the email was not sent", async () => {
     await approveRoute.POST(post({ agreedTime }), forBooking());
     const first = (await stored()).payTokenHash;
@@ -360,6 +429,7 @@ describe("cancel-by-studio", () => {
 
 describe("what the routes log and answer", () => {
   it("F-16 AC-036 logs nothing and answers no personal data or token", async () => {
+    configurePayments();
     const spies = (["log", "info", "warn", "error", "debug"] as const).map(
       (name) => vi.spyOn(console, name).mockImplementation(() => undefined),
     );

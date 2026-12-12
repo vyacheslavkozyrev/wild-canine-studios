@@ -1,5 +1,6 @@
 import {
   bookingFilter,
+  DEFAULT_PRICING_SETTINGS,
   DEFAULT_BOOKING_FILTER,
   isOverdue,
   releaseChoiceInForce,
@@ -140,6 +141,8 @@ export interface BookingDetail {
   readonly releaseSummary: string;
   /** A short-lived link to the signed copy of the client's release (AC-032). */
   readonly copyLinks: Readonly<Record<string, string>>;
+  /** Hours the client has to pay after an approval (the approve panel's deadline note, F-16 AC-007). */
+  readonly depositWaitHours: number;
 }
 
 const unavailable = { ok: false, error: "unavailable" } as const;
@@ -393,7 +396,7 @@ export async function bookingDetail(
     if (!found.ok) return unavailable;
     const booking = found.value;
     if (booking === null) return { ok: false, error: "not_found" };
-    const [releases, requests, names, dates, payments, referrer] =
+    const [releases, requests, names, dates, payments, referrer, pricing] =
       await Promise.all([
         repositories.releases.listByBooking(booking.id),
         repositories.signatureRequests.listByBooking(booking.id),
@@ -403,6 +406,7 @@ export async function bookingDetail(
         booking.referral === undefined
           ? Promise.resolve(null)
           : repositories.referrers.get(booking.referral.referrerId),
+        repositories.pricingSettings.get(),
       ]);
     if (
       !releases.ok ||
@@ -410,6 +414,7 @@ export async function bookingDetail(
       names === null ||
       dates === null ||
       !payments.ok ||
+      !pricing.ok ||
       (referrer !== null && !referrer.ok)
     ) {
       return unavailable;
@@ -476,6 +481,9 @@ export async function bookingDetail(
         signers,
         releaseSummary: summary(signedCount, signers.length),
         copyLinks,
+        depositWaitHours:
+          pricing.value?.depositWaitHours ??
+          DEFAULT_PRICING_SETTINGS.depositWaitHours,
       },
     };
   } catch {

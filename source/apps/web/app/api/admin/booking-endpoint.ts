@@ -1,3 +1,4 @@
+import { paymentGatewayFromEnv } from "@wcs/server";
 import { revalidateContent } from "../../../site/revalidate";
 import { contentRepositories } from "../../../site/content";
 import { emailService } from "../book/book-endpoint";
@@ -25,6 +26,17 @@ export function bookingActionContext() {
     now: new Date(),
     revalidate: revalidateContent,
   };
+}
+
+/**
+ * 503 `not_configured` while Stripe is not set up, else `null` (F-16 AC-039):
+ * an approval or a resent pay link would send a link that cannot be paid, so
+ * the routes ask this before they change or send anything.
+ */
+export function paymentsNotConfigured(): Response | null {
+  return paymentGatewayFromEnv().configured
+    ? null
+    : adminJson({ error: "not_configured" }, 503);
 }
 
 type ActionOutcome =

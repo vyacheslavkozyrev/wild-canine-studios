@@ -189,7 +189,16 @@ function changeLines(t: Translator, signers: readonly SignerView[]) {
   return lines.sort((a, b) => a.at - b.at);
 }
 
-export function RequestPage({ detail }: { detail: BookingDetail }) {
+export function RequestPage({
+  detail,
+  now = new Date().toISOString(),
+  paymentsConfigured = true,
+}: {
+  detail: BookingDetail;
+  /** The instant of the read; the approve deadline counts from it. */
+  now?: string;
+  paymentsConfigured?: boolean;
+}) {
   const t = adminTranslator();
   const { booking, signers, copyLinks } = detail;
   const signedRelease = signers.find((s) => s.release !== undefined)?.release;
@@ -306,7 +315,11 @@ export function RequestPage({ detail }: { detail: BookingDetail }) {
           </dd>
         </div>
       </dl>
-      <ActionArea detail={detail} />
+      <ActionArea
+        detail={detail}
+        now={now}
+        paymentsConfigured={paymentsConfigured}
+      />
       <PaymentsTable detail={detail} />
       <ul className={styles.signers}>
         {signers.map((signer) => (

@@ -1,3 +1,4 @@
+import { paymentGatewayFromEnv } from "@wcs/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdminPage } from "../../../../../auth/guard";
@@ -44,5 +45,11 @@ export default async function RequestDetailPage({ params }: RequestProps) {
     );
   }
   if (detail === null) notFound();
-  return <RequestPage detail={detail} />;
+  return (
+    <RequestPage
+      detail={detail}
+      now={new Date().toISOString()}
+      paymentsConfigured={paymentGatewayFromEnv().configured}
+    />
+  );
 }
