@@ -44,4 +44,5 @@ export * from "./payments/gateway.js";
 export * from "./payments/approve.js";
 export * from "./payments/decline.js";
 export * from "./payments/resend-pay-link.js";
+export * from "./payments/pay-page.js";
 export * from "./payments/stripe-adapter.js";

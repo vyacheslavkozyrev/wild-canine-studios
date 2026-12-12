@@ -183,6 +183,8 @@ export interface BookingRepository {
   ): Promise<RepositoryResult<BookingDocument>>;
   /** Deletes the booking; one that is not stored is not an error (F-15 AC-039). */
   delete(id: string): Promise<RepositoryResult<null>>;
+  /** The booking whose `payTokenHash` is this hash, or none (F-16 AC-012). */
+  getByPayTokenHash(payTokenHash: string): Promise<Found<BookingDocument>>;
   /** Every booking, newest first, then by id. */
   list(): Promise<RepositoryResult<readonly BookingDocument[]>>;
   /** The bookings with this fingerprint created at or after `since` (F-14 D4). */

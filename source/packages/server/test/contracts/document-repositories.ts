@@ -405,6 +405,23 @@ export const bookingContract = (make: Make<BookingRepository>) => {
       });
     });
 
+    it("F-16 AC-012 finds a booking by the hash of its pay token", async () => {
+      const repository = await make();
+      await putAll(repository);
+      const [first] = samples.bookings;
+      if (first === undefined) throw new Error("no sample documents");
+      const tokened = { ...first, payTokenHash: "hash-pay-token-1" };
+      await repository.put(tokened);
+      expect(await repository.getByPayTokenHash("hash-pay-token-1")).toEqual({
+        ok: true,
+        value: tokened,
+      });
+      expect(await repository.getByPayTokenHash("hash-unknown")).toEqual({
+        ok: true,
+        value: null,
+      });
+    });
+
     it("F-14 AC-022 lists the recent bookings of a fingerprint, newest first", async () => {
       const repository = await make();
       await putAll(repository);

@@ -73,6 +73,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
       get: answer,
       put: answer,
       putIfStatus: answer,
+      getByPayTokenHash: answer,
       delete: answer,
       list: answer,
       listRecentByFingerprint: answer,

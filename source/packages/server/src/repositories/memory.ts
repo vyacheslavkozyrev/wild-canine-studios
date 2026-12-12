@@ -189,6 +189,10 @@ export function createMemoryBookingRepository(): BookingRepository {
       return result;
     },
     delete: collection.delete,
+    getByPayTokenHash: async (payTokenHash) => {
+      const found = await matching((b) => b.payTokenHash === payTokenHash);
+      return found.ok ? { ok: true, value: found.value[0] ?? null } : found;
+    },
     list: () => matching(() => true),
     listRecentByFingerprint: (fingerprint, since) =>
       matching((b) => b.fingerprint === fingerprint && b.createdAt >= since),

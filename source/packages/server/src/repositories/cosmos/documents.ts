@@ -359,6 +359,17 @@ export const createCosmosBookingRepository = (
         return fail(code === 412 || code === 404 ? "conflict" : "unavailable");
       }
     },
+    async getByPayTokenHash(payTokenHash) {
+      const listed = await sorted({
+        query:
+          "SELECT * FROM c WHERE c.type = @type AND c.payTokenHash = @payTokenHash",
+        parameters: [
+          { name: "@type", value: "booking" },
+          { name: "@payTokenHash", value: payTokenHash },
+        ],
+      });
+      return listed.ok ? { ok: true, value: listed.value[0] ?? null } : listed;
+    },
     list: () =>
       sorted({
         query: "SELECT * FROM c WHERE c.type = @type",
