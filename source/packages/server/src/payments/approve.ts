@@ -70,6 +70,34 @@ export function formatDollars(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
 
+/**
+ * Sends `booking-approved` with the pay link of `token` for a booking that
+ * holds its agreed time and deadline (the approval and the resend, AC-014).
+ */
+export async function sendPayLink(
+  document: BookingDocument,
+  token: string,
+  siteUrl: string,
+  email: Pick<EmailService, "sendEmail">,
+) {
+  const { language, agreedTime, depositDeadline } = document;
+  const petName = document.pets[0]?.name;
+  return email.sendEmail({
+    key: "booking-approved",
+    language,
+    to: document.client.email,
+    data: {
+      clientName: document.client.name,
+      ...(petName !== undefined && { petName }),
+      serviceName: document.terms.name[language],
+      sessionDate: formatStudioTime(agreedTime ?? "", language),
+      depositAmount: formatDollars(document.terms.depositCents),
+      paymentDeadline: formatStudioTime(depositDeadline ?? "", language),
+      paymentLink: payLink(siteUrl, language, token),
+    },
+  });
+}
+
 const fail = (code: "not_found" | "unavailable" | "email_not_sent") =>
   ({ ok: false, error: { code } }) as const;
 
@@ -155,22 +183,7 @@ export async function approveBooking(
         : fail("unavailable");
     }
 
-    const { language } = document;
-    const petName = document.pets[0]?.name;
-    const sent = await context.email.sendEmail({
-      key: "booking-approved",
-      language,
-      to: document.client.email,
-      data: {
-        clientName: document.client.name,
-        ...(petName !== undefined && { petName }),
-        serviceName: document.terms.name[language],
-        sessionDate: formatStudioTime(agreedTime, language),
-        depositAmount: formatDollars(document.terms.depositCents),
-        paymentDeadline: formatStudioTime(depositDeadline, language),
-        paymentLink: payLink(siteUrl, language, token),
-      },
-    });
+    const sent = await sendPayLink(approved, token, siteUrl, context.email);
     return sent.ok ? { ok: true, value: approved } : fail("email_not_sent");
   } catch {
     return fail("unavailable");

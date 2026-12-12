@@ -28,20 +28,30 @@ export function validateApproval(
   return parseWith<Approval>(approvalSchema(holiday, now), input);
 }
 
-/** A decline with an optional note; a blank note counts as none. */
-export const declineSchema = z.object({
-  note: z
-    .string("invalid_text")
-    .trim()
-    .max(BOOKING_LIMITS.longText, "too_long")
-    .optional()
-    .transform((note) => note || undefined),
-});
+/**
+ * A decline with an optional note of at most `max` characters (the shared
+ * limit unless the caller's feature sets a tighter one); a blank note counts
+ * as none.
+ */
+export const declineSchemaWith = (max: number = BOOKING_LIMITS.longText) =>
+  z.object({
+    note: z
+      .string("invalid_text")
+      .trim()
+      .max(max, "too_long")
+      .optional()
+      .transform((note) => note || undefined),
+  });
+
+export const declineSchema = declineSchemaWith();
 
 export type Decline = z.output<typeof declineSchema>;
 
-export function validateDecline(input: unknown): Result<Decline> {
-  return parseWith(declineSchema, input);
+export function validateDecline(
+  input: unknown,
+  maxNote: number = BOOKING_LIMITS.longText,
+): Result<Decline> {
+  return parseWith(declineSchemaWith(maxNote), input);
 }
 
 export const CANCELLATION_NOTE_MAX = 500;

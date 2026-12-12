@@ -51,4 +51,12 @@ describe("F-04 approval and decline schemas", () => {
       error: { code, path: ["note"] },
     });
   });
+
+  it("F-04 AC-042 a decline takes a tighter note limit from the caller", () => {
+    expect(validateDecline({ note: "x".repeat(10) }, 10).ok).toBe(true);
+    expect(validateDecline({ note: "x".repeat(11) }, 10)).toEqual({
+      ok: false,
+      error: { code: "too_long", path: ["note"] },
+    });
+  });
 });
