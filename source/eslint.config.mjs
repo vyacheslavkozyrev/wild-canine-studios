@@ -259,6 +259,7 @@ export default tseslint.config(
       "packages/server/src/portfolio/image-store-blob.ts",
       "packages/server/src/release/queue.ts",
       "packages/server/src/release/agreement-store.ts",
+      "packages/server/src/photos/original-store-blob.ts",
     ],
     rules: boundary({
       ...serverBoundary,

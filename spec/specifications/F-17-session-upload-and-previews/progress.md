@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-12 | Approved by the user: 47 criteria (45 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-12 | Approved by the user: 10 screens; usability review (4 findings fixed), visual review (5 findings fixed); AC-012, AC-016, AC-033 amended (Retry only where it can work) |
 | Plan     | ✅ Complete | 2026-12-12 | Approved by the user; 21 tasks |
-| Build    | 🔄 In Progress | 2026-12-12 | 4 of 21 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-12 | 5 of 21 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -29,6 +29,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T002 | photo document, states, accepted types and blob names in core | 1 warning, 1 suggestion fixed | 6666 passed |
 | T003 | upload and remove rules, stale upload, due status, first-upload step in core | 1 suggestion fixed | 6711 passed |
 | T004 | photo repository, in-memory and Cosmos DB, with contract tests | plan test path corrected | 6725 passed |
+| T005 | original store: write-only upload SAS, stat, read, delete, memory and Blob adapters | clean (one earlier flaky test noted by the reviewer) | 6743 passed |
 
 ---
 
