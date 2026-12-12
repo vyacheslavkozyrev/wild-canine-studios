@@ -406,34 +406,40 @@
   },
   "Pay": {
     "metaTitle": "Pague su depósito — Wild Canine Studios",
+    "homeLink": "Ir al inicio",
     "states": {
       "expired": {
-        "title": "Este enlace de pago ha vencido",
-        "text": "Hola {name}, el plazo para pagar el depósito de su sesión de {service} ha pasado. Escríbanos y le ayudaremos."
+        "title": "Este enlace de pago ha caducado",
+        "text": "El depósito no se pagó a tiempo, por lo que esta solicitud se liberó. Escríbanos a {email} y veremos qué podemos hacer.",
+        "textNoEmail": "El depósito no se pagó a tiempo, por lo que esta solicitud se liberó. Escríbanos y veremos qué podemos hacer."
       },
       "paid": {
-        "title": "Su depósito está pagado",
-        "text": "Hola {name}, tenemos su depósito para la sesión de {service}. Gracias."
+        "title": "El depósito ya está pagado",
+        "text": "Hola, {name}: su sesión de {service} está confirmada. Le enviamos un correo de confirmación.",
+        "textGeneric": "Su sesión está confirmada. Le enviamos un correo de confirmación."
       },
       "not_found": {
-        "title": "Enlace no encontrado",
-        "text": "Este enlace de pago no existe o ya no está disponible."
+        "title": "Este enlace no funciona",
+        "text": "Compruebe que copió el enlace completo del correo, o escríbanos a {email}.",
+        "textNoEmail": "Compruebe que copió el enlace completo del correo, o escríbanos."
       },
       "unavailable": {
         "title": "Inténtelo de nuevo",
-        "text": "No pudimos cargar esta página ahora. Inténtelo de nuevo en unos minutos."
+        "text": "No pudimos cargar esta página en este momento. Inténtelo de nuevo en unos minutos, o escríbanos a {email}.",
+        "textNoEmail": "No pudimos cargar esta página en este momento. Inténtelo de nuevo en unos minutos, o escríbanos."
       },
       "not_configured": {
-        "title": "Los pagos aún no están configurados",
-        "text": "El pago en línea no está disponible por ahora. Escríbanos."
+        "title": "Los pagos no están disponibles",
+        "text": "No podemos cobrar el depósito ahora. Escríbanos y le ayudaremos: {email}.",
+        "textNoEmail": "No podemos cobrar el depósito ahora. Escríbanos y le ayudaremos."
       },
       "done": {
-        "title": "Gracias",
-        "text": "Estamos confirmando su pago. Recibirá un correo cuando su sesión esté confirmada."
+        "title": "Estamos confirmando su pago",
+        "text": "Gracias. Su sesión se confirma cuando Stripe nos avisa; suele tardar unos segundos. Recibirá un correo. No necesita pagar de nuevo."
       },
       "cancelled": {
-        "title": "Pago cancelado",
-        "text": "No se realizó ningún pago. Puede abrir de nuevo su enlace de pago para pagar el depósito."
+        "title": "Pago no completado",
+        "text": "Salió de la página de pago, por lo que no se cobró nada. Use el enlace de su correo para intentarlo de nuevo antes de que caduque."
       }
     }
   },

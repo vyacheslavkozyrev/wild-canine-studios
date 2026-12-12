@@ -10,7 +10,7 @@ import { setRequestLocale } from "next-intl/server";
 import { PayNotice } from "../../../../components/pay/pay-notice";
 import { routing } from "../../../../i18n/routing";
 import { contentRepositories } from "../../../../site/content";
-import { payMetadata } from "../pay-page-shared";
+import { payMetadata, payStudioEmail } from "../pay-page-shared";
 
 interface PayProps {
   params: Promise<{ locale: string; token: string }>;
@@ -34,14 +34,19 @@ export default async function PayPage({ params }: PayProps) {
   const { locale, token } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const email = await payStudioEmail();
   const context = { repositories: contentRepositories(), now: new Date() };
   const page = await readPayPage(token, context);
-  if (!page.ok) return <PayNotice kind="unavailable" />;
+  if (!page.ok)
+    return (
+      <PayNotice kind="unavailable" {...(email !== undefined && { email })} />
+    );
   const { state, firstName, serviceName } = page.value;
   if (state !== "open") {
     return (
       <PayNotice
         kind={state}
+        {...(email !== undefined && { email })}
         {...(firstName !== undefined && { firstName })}
         {...(serviceName !== undefined && { serviceName })}
       />
@@ -54,13 +59,19 @@ export default async function PayPage({ params }: PayProps) {
   // `redirect` throws to leave the page, so it stays outside any try block.
   if (started.ok) redirect(started.value.redirectUrl);
   if (started.error.code === "not_configured") {
-    return <PayNotice kind="not_configured" />;
+    return (
+      <PayNotice
+        kind="not_configured"
+        {...(email !== undefined && { email })}
+      />
+    );
   }
   if (started.error.code === "not_open") {
     const { view } = started.error;
     return (
       <PayNotice
         kind={view.state === "open" ? "unavailable" : view.state}
+        {...(email !== undefined && { email })}
         {...(view.firstName !== undefined && { firstName: view.firstName })}
         {...(view.serviceName !== undefined && {
           serviceName: view.serviceName,
@@ -68,5 +79,7 @@ export default async function PayPage({ params }: PayProps) {
       />
     );
   }
-  return <PayNotice kind="unavailable" />;
+  return (
+    <PayNotice kind="unavailable" {...(email !== undefined && { email })} />
+  );
 }

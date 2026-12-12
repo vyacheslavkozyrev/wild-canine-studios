@@ -406,34 +406,40 @@
   },
   "Pay": {
     "metaTitle": "Pay your deposit — Wild Canine Studios",
+    "homeLink": "Go to the home page",
     "states": {
       "expired": {
         "title": "This payment link has expired",
-        "text": "Hello {name}, the time to pay the deposit for your {service} session has passed. Please write to us and we will help."
+        "text": "The deposit was not paid in time, so this request was released. Please write to us at {email} and we will see what we can do.",
+        "textNoEmail": "The deposit was not paid in time, so this request was released. Please write to us and we will see what we can do."
       },
       "paid": {
-        "title": "Your deposit is paid",
-        "text": "Hello {name}, we have your deposit for the {service} session. Thank you."
+        "title": "The deposit is already paid",
+        "text": "Hi {name}, your {service} session is confirmed. A confirmation email was sent to you.",
+        "textGeneric": "Your session is confirmed. A confirmation email was sent to you."
       },
       "not_found": {
-        "title": "Link not found",
-        "text": "This payment link does not exist or is no longer available."
+        "title": "This link does not work",
+        "text": "Check that you copied the whole link from the email, or write to us at {email}.",
+        "textNoEmail": "Check that you copied the whole link from the email, or write to us."
       },
       "unavailable": {
         "title": "Please try again",
-        "text": "We could not load this page right now. Please try again in a few minutes."
+        "text": "We could not load this page right now. Please try again in a few minutes, or write to us at {email}.",
+        "textNoEmail": "We could not load this page right now. Please try again in a few minutes, or write to us."
       },
       "not_configured": {
-        "title": "Payments are not set up yet",
-        "text": "Online payment is not available right now. Please write to us."
+        "title": "Payments are not available",
+        "text": "We cannot take the deposit now. Please write to us and we will help you: {email}.",
+        "textNoEmail": "We cannot take the deposit now. Please write to us and we will help you."
       },
       "done": {
-        "title": "Thank you",
-        "text": "We are confirming your payment. You will get an email when your session is confirmed."
+        "title": "We are confirming your payment",
+        "text": "Thank you. Your session is confirmed when Stripe notifies us; this usually takes a few seconds. You will get an email. You do not need to pay again."
       },
       "cancelled": {
-        "title": "Payment cancelled",
-        "text": "No payment was made. You can open your payment link again to pay the deposit."
+        "title": "Payment not completed",
+        "text": "You left the payment page, so nothing was charged. Use the link in your email to try again before it expires."
       }
     }
   },

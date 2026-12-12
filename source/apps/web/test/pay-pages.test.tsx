@@ -28,6 +28,9 @@ vi.mock("@wcs/server", async (original) => ({
   paymentGatewayFromEnv: () => gateway.current,
 }));
 vi.mock("next/navigation", () => ({
+  permanentRedirect: (url: string) => {
+    throw new Error(`REDIRECT:${url}`);
+  },
   notFound: () => {
     throw new Error("NOT_FOUND");
   },
@@ -97,7 +100,8 @@ describe("F-16 the pay page", () => {
     expect(
       screen.getByRole("heading", { name: states("en", "expired.title") }),
     ).toBeTruthy();
-    expect(screen.getByText(/Hello Ann,/)).toBeTruthy();
+    expect(document.body.textContent).not.toContain("Ann");
+    expect(document.body.textContent).not.toMatch(/2026|deadline/);
     expect(document.body.textContent).not.toContain("Lee");
     expect(document.body.textContent).not.toContain("ann@example.com");
     expect(gateway.current?.checkouts).toHaveLength(0);
