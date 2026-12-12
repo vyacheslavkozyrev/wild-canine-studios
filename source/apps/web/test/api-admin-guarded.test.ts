@@ -54,6 +54,7 @@ const segmentValues: Readonly<Record<string, string>> = {
   size: "web",
   key: "booking-received",
   releaseId: "rel-1.pdf",
+  photoId: "photo-1",
 };
 
 const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"] as const;
