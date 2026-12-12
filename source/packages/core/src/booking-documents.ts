@@ -37,6 +37,12 @@ export interface BookingDocument extends Omit<
   readonly reschedules: readonly RescheduleDocument[];
   /** Identifies a repeated request for the duplicate window (F-14 D4). */
   readonly fingerprint: string;
+  /** SHA-256 of the pay link token (F-16 D1); never the token itself. */
+  readonly payTokenHash?: string;
+  /** The photographer's optional note of a decline (up to 1000 characters). */
+  readonly declineNote?: string;
+  /** The optional note of a cancellation (up to 500 characters). */
+  readonly cancellationNote?: string;
   readonly createdAt: DocumentTime;
   readonly updatedAt: DocumentTime;
 }
@@ -103,6 +109,15 @@ export const bookingDocumentSchema = z.object(
       }),
     ),
     fingerprint: text,
+    payTokenHash: optionalText,
+    declineNote: z
+      .string({ error: missingOr("invalid_text") })
+      .max(1000, "invalid_text")
+      .optional(),
+    cancellationNote: z
+      .string({ error: missingOr("invalid_text") })
+      .max(500, "invalid_text")
+      .optional(),
     createdAt: documentTime,
     updatedAt: documentTime,
   },

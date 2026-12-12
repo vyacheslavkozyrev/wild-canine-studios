@@ -7,6 +7,7 @@ export * from "./pricing.js";
 export * from "./services.js";
 export * from "./booking-terms.js";
 export * from "./booking-documents.js";
+export * from "./payment-documents.js";
 export * from "./booking-request.js";
 export * from "./order-total.js";
 export * from "./referral.js";

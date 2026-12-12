@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-11 | Approved by the user: 42 criteria (40 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-11 | Approved by the user with Claude's recommendations: 18 screens; usability review (7 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-11 | Approved by the user; 26 tasks |
-| Build    | 🔄 In Progress | 2026-12-11 | 1 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-11 | 2 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -26,6 +26,7 @@ _None._
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
 | T001 | Record decisions D1–D7 (architecture §1, §3, §5, decision 43) | 1 suggestion fixed | 6178 passed |
+| T002 | Payment document and the booking's pay token and notes | 1 suggestion fixed | 239 files, 6202 passed |
 
 ---
 
