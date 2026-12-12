@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-11 | Approved by the user: 42 criteria (40 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-11 | Approved by the user with Claude's recommendations: 18 screens; usability review (7 findings fixed) and visual review (7 findings fixed) |
 | Plan     | ✅ Complete | 2026-12-11 | Approved by the user; 26 tasks |
-| Build    | 🔄 In Progress | 2026-12-11 | 21 of 26 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-11 | 22 of 26 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -46,6 +46,7 @@ _None._
 | T019 | Admin list page: filters with counts, deadline and overdue chip | 1 suggestion fixed | 254 files, 6512 passed |
 | T020 | Request detail page: terms, payments, notices and the state's action area | 2 warnings, 1 suggestion fixed | 255 files, 6527 passed |
 | T021 | Approve panel: prefilled Chicago time, holiday slot, refusals, not-set-up state | 1 blocker fixed (AC-039 enforced in the routes) | 257 files, 6564 passed |
+| T022 | Decline panel and Resend pay link on the request page | 3 warnings, 2 suggestions fixed | 258 files, 6586 passed |
 
 ---
 

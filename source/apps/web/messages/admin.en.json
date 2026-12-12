@@ -786,7 +786,6 @@
         "deposit": "Deposit",
         "depositDue": "{amount} due by {date}. The pay link then stops working and the request is declined.",
         "resendPayLink": "Resend pay link",
-        "resendHint": "Resending sends a new link by email; the old link stops working.",
         "cancel": "Cancel this booking",
         "cancelByClient": "Cancel by the client…",
         "cancelByStudio": "Cancel by the studio…",
@@ -936,6 +935,37 @@
           "invalid_text": "The name is too long. Please shorten it.",
           "not_found": "This signer was not found. Reload the page."
         }
+      },
+      "decline": {
+        "title": "Decline this request",
+        "lead": "The client gets the \"booking declined\" email. A held holiday slot is freed.",
+        "note": "Message to the client",
+        "counter": "{count} / 1000",
+        "submit": "Decline request",
+        "sending": "Declining…",
+        "cancel": "Cancel",
+        "declined": "Declined. The client was emailed.",
+        "emailNotSent": "The request is declined. The email was not sent.",
+        "slotNotFreedEmailSent": "Declined, but the held slot still needs freeing. The client was emailed. The hourly job will try again.",
+        "slotNotFreedEmailNotSent": "Declined, but the held slot still needs freeing. The email was not sent. The hourly job will try again.",
+        "notAllowed": "This request can no longer be declined. Reload the page.",
+        "notFound": "This request no longer exists.",
+        "tooLong": "The message is too long. Use at most 1000 characters.",
+        "failed": "The request was not declined. Please try again.",
+        "showState": "Show the request's new state"
+      },
+      "resend": {
+        "submit": "Resend pay link",
+        "sending": "Sending…",
+        "hint": "Resending sends a new link by email; the old link stops working.",
+        "sent": "Sent. The previous link no longer works.",
+        "emailNotSent": "The new link was not sent, and the previous link no longer works. Try again.",
+        "deadlinePassed": "The deadline has passed; the request will be declined at the next hourly run.",
+        "notAllowed": "This request is no longer waiting for the deposit. Reload the page.",
+        "notFound": "This request no longer exists.",
+        "notConfigured": "Payments are not set up (no Stripe key), so the link cannot be resent.",
+        "disabledReason": "Disabled until payments are set up.",
+        "failed": "The link was not sent. Please try again."
       }
     },
     "Markdown": {

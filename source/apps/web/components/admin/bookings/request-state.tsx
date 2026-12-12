@@ -6,6 +6,8 @@ import {
   formatDollars,
 } from "../../../site/format";
 import { ApprovePanel } from "./approve-panel";
+import { DeclinePanel } from "./decline-panel";
+import { ResendPayLink } from "./resend-pay-link";
 import styles from "./bookings.module.css";
 
 // The read side of one request's money and decisions (F-16 AC-003 to AC-006,
@@ -143,18 +145,28 @@ export function ActionArea({
       )}
       {enabled
         .filter((action) => action !== "approve")
-        .map((action) => (
-          <Slot key={action} action={action} />
-        ))}
+        .map((action) =>
+          action === "decline" ? (
+            <div key={action} className={styles.slot} data-action={action}>
+              <DeclinePanel bookingId={booking.id} />
+            </div>
+          ) : action === "resendPayLink" ? (
+            <div key={action} className={styles.slot} data-action={action}>
+              <ResendPayLink
+                bookingId={booking.id}
+                paymentsConfigured={paymentsConfigured}
+              />
+            </div>
+          ) : (
+            <Slot key={action} action={action} />
+          ),
+        )}
       {cancelling ? (
         <p className={styles.muted}>
           {failedRefund
             ? t("Bookings.state.retryRefund")
             : t("Bookings.state.cancelHint")}
         </p>
-      ) : null}
-      {booking.status === "awaiting_deposit" ? (
-        <p className={styles.muted}>{t("Bookings.state.resendHint")}</p>
       ) : null}
       {approve !== undefined && otherMissing ? (
         <p className={styles.muted}>{t("Bookings.state.otherAdultNote")}</p>
