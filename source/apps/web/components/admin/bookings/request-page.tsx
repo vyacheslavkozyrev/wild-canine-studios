@@ -12,6 +12,7 @@ import {
   formatSlotTime,
 } from "../../../site/format";
 import styles from "./bookings.module.css";
+import { StatusTag } from "./status-tag";
 import { ReleaseChangeForm } from "./release-change-form";
 import { ResendCopyButton, ResendLinkButton } from "./resend-buttons";
 import { ActionArea, Notices, PaymentsTable, termsLine } from "./request-state";
@@ -277,9 +278,7 @@ export function RequestPage({
             service: booking.serviceName,
           })}
         </h1>
-        <span className={styles.tag}>
-          {t(`Bookings.status.${booking.status}`)}
-        </span>
+        <StatusTag status={booking.status} />
         <span className={styles.muted}>
           {booking.agreedTime === undefined
             ? t("Bookings.detail.received", {

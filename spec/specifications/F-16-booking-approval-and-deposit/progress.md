@@ -68,6 +68,16 @@ _Review suggestions intentionally not applied, with the reason._
 
 _Criteria coverage matrix and manual checklist outcome._
 
+Verify run 2026-12-12: `source/scripts/task-check.sh` passed (type check, lint, format, build): 260 files, 6635 tests passed. Branch main, tree clean, 26 of 26 tasks committed.
+
+| Criteria | Result |
+| -------- | ------ |
+| AC-001 to AC-040 `[auto]` | Each is named by at least one passing test (`F-16 AC-0xx` in `source/*/test/`); no gaps. Per-criterion test counts from 1 (AC-024, AC-027) to 18 (AC-034) |
+| AC-041 `[device]` | In `checklist.md`: real Stripe test mode, webhook, refund, expiry. Not yet run |
+| AC-042 `[device]` | In `checklist.md`: phone use of admin and pay pages. Not yet run |
+
+Scope in `features.md` is covered (see the scope table at the end of `stories.md`). Status: AWAITING CONFIRMATION of the two manual checks.
+
 ---
 
 ## Amendments
@@ -82,3 +92,4 @@ _Criteria coverage matrix and manual checklist outcome._
 ## Amendments
 
 - **A1 (2026-12-11, the user):** the 400-line size guard is waived for every task of F-16. A staged diff larger than 400 lines is committed as it is, not split; the review and the checks still run on it.
+- **A2 (2026-12-12, manual verification of AC-041):** two findings, fixed in task T027. (1) The pay link in the approval email used the studio-settings site URL, so a local run emailed a link to the real domain; it now starts with `SITE_URL` (the studio setting is the fallback). (2) The request status tags were all the same colour; they now have four tones (waiting, active, ended, closed).

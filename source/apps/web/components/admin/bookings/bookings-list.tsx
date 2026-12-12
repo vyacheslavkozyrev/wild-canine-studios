@@ -9,6 +9,7 @@ import {
   formatSlotTime,
 } from "../../../site/format";
 import styles from "./bookings.module.css";
+import { StatusTag } from "./status-tag";
 
 // The booking requests, newest first (F-15 AC-029, screen 14): a table from
 // 1024 px, each row a card below; the client's name opens the request.
@@ -112,9 +113,7 @@ export function BookingsList({
                 <ChoiceText choice={row.firstChoice} more={row.moreChoices} />
               </td>
               <td className={styles.status}>
-                <span className={styles.tag}>
-                  {t(`Bookings.status.${row.status}`)}
-                </span>
+                <StatusTag status={row.status} />
               </td>
               <td className={styles.release}>
                 {t("Bookings.summary", {

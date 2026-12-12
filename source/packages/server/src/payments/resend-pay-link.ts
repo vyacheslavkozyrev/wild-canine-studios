@@ -47,7 +47,8 @@ export async function resendPayLink(
       return refused(["depositDeadline"]);
     }
     const studio = await repositories.studioSettings.get();
-    const siteUrl = studio.ok ? studio.value?.siteUrl : undefined;
+    const siteUrl =
+      context.siteUrl ?? (studio.ok ? studio.value?.siteUrl : undefined);
     if (siteUrl === undefined) return fail("unavailable");
 
     const { token, hash } = newSigningToken();

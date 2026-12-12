@@ -128,6 +128,18 @@ describe("approveBooking", () => {
     expect(sent?.data["sessionDate"]).toContain("December 12");
   });
 
+  it("F-16 AC-009 builds the pay link on the environment's site address when one is set", async () => {
+    const { booking, sendEmail, context } = await setup();
+    await approveBooking(
+      booking.id,
+      { agreedTime: later },
+      { ...context, siteUrl: "http://localhost:3000/" },
+    );
+    expect(sendEmail.mock.calls[0]?.[0].data["paymentLink"]).toMatch(
+      /^http:\/\/localhost:3000\/pay\/[\w-]{43}$/,
+    );
+  });
+
   it("F-16 AC-009 sends a Spanish booking the Spanish link and texts", async () => {
     const { booking, sendEmail, context } = await setup("es");
     await approveBooking(booking.id, { agreedTime: later }, context);

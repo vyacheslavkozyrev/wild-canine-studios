@@ -10,7 +10,7 @@ stripe listen --events checkout.session.completed,refund.created,refund.updated,
 (cd source && npm run build) && (cd source/apps/jobs && func start)   # for the expiry steps
 ```
 
-In `source/apps/web/.env.local` set `STRIPE_SECRET_KEY` (the test-mode secret key, `sk_test_...`), `STRIPE_WEBHOOK_SECRET` (the signing secret that `stripe listen` printed; restart the web app after changing it) and `SITE_URL=http://localhost:3000`. The studio-settings site address (Content → Studio) accepts only `https://` addresses, so locally the pay link in the email starts with that address (the seeded `https://wildcaninestudios.com`): keep the `/pay/<token>` part (or `/es/pay/<token>`) and replace the origin with `http://localhost:3000`. The pay link is only ever sent by email (the admin never shows it), so AC-041 needs `EMAIL_CONNECTION` and a verified email domain; email delivery is still open (see the F-15 checklist).
+In `source/apps/web/.env.local` set `STRIPE_SECRET_KEY` (the test-mode secret key, `sk_test_...`), `STRIPE_WEBHOOK_SECRET` (the signing secret that `stripe listen` printed; restart the web app after changing it) and `SITE_URL=http://localhost:3000`. The pay link in the email starts with `SITE_URL` (so locally it opens `http://localhost:3000/pay/<token>`); the studio-settings site address is the fallback when `SITE_URL` is not set. The pay link is only ever sent by email (the admin never shows it), so AC-041 needs `EMAIL_CONNECTION` and a verified email domain; email delivery is still open (see the F-15 checklist).
 
 For the phone steps open `http://<computer-ip>:3000` on the phone (same network), or use the browser's device mode; the admin area needs the Google sign-in to work from that address.
 
@@ -20,7 +20,7 @@ For the phone steps open `http://<computer-ip>:3000` on the phone (same network)
    Expected: the request is listed as pending with its release status.
 2. Approve it with the agreed time.
    Expected: the booking is Approved, awaiting deposit; the client gets the pay link by email. If the mail is lost, **Resend pay link** on the request page sends a new link and the old one stops working.
-3. Open the pay link and pay with the test card 4242 4242 4242 4242 (any future expiry, any CVC, any postal code).
+3. Open the pay link from the email and pay with the test card 4242 4242 4242 4242 (any future expiry, any CVC, any postal code).
    Expected: the Stripe test checkout completes and the return page says "We are confirming your payment" and, after a few seconds, the booking is confirmed. `stripe listen` shows `checkout.session.completed` answered 200.
 4. Reload the request page in admin.
    Expected: the booking is Confirmed; the payments table shows a Deposit of $20.00 as Paid; both the client and the studio receive an email.

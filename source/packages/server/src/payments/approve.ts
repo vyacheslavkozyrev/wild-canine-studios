@@ -34,6 +34,11 @@ export interface ApproveContext {
   readonly repositories: Repositories;
   readonly email: Pick<EmailService, "sendEmail">;
   readonly now: Date;
+  /**
+   * The origin the pay link starts with: `SITE_URL`, which differs per
+   * environment. Without it the studio settings' site URL is used.
+   */
+  readonly siteUrl?: string | undefined;
 }
 
 const LOCALES = { en: "en-US", es: "es-US" } as const;
@@ -135,7 +140,8 @@ export async function approveBooking(
       repositories.pricingSettings.get(),
       repositories.studioSettings.get(),
     ]);
-    const siteUrl = studio.ok ? studio.value?.siteUrl : undefined;
+    const siteUrl =
+      context.siteUrl ?? (studio.ok ? studio.value?.siteUrl : undefined);
     if (!releases.ok || !settings.ok || settings.value === null) {
       return fail("unavailable");
     }

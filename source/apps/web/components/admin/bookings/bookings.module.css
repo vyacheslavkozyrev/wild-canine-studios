@@ -178,6 +178,27 @@
   white-space: nowrap;
 }
 
+/* One colour family per kind of status; the words stay, so colour is never the only cue. */
+.toneWaiting {
+  background: var(--warning-tint);
+  color: var(--warning);
+}
+
+.toneActive {
+  background: var(--success-tint);
+  color: var(--success);
+}
+
+.toneEnded {
+  background: var(--error-tint);
+  color: var(--error);
+}
+
+.toneClosed {
+  background: var(--disabled-fill);
+  color: var(--bark-soft);
+}
+
 /* The request page. */
 .breadcrumb {
   margin-bottom: var(--space);

@@ -24,6 +24,7 @@ export function bookingActionContext() {
     repositories: contentRepositories(),
     email: emailService(),
     now: new Date(),
+    siteUrl: process.env.SITE_URL?.trim() || undefined,
     revalidate: revalidateContent,
   };
 }
