@@ -153,6 +153,17 @@ The signed copy of each photo release (F-15) is rendered and emailed by a job. A
 - **Check it.** Send a test booking request on the staging revision, then on the booking's admin page the copy shows as sent, and both signers have the PDF by email.
 - **After deploying F-15** to a database seeded earlier, the old `booking-received` and `release-signing-request` texts stay (the seed never overwrites an edit): re-save both at Content → Emails.
 
+## Stripe
+
+The $20 deposit (F-16) is paid through Stripe Checkout. The web app reads `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` from the Key Vault secrets `stripe-secret-key` and `stripe-webhook-secret` ([Secrets](#secrets)). `jobs` needs no Stripe setting. The hourly job `expire-deposits` needs nothing extra: it runs with the existing settings. `SITE_URL` is described under [Secrets](#secrets).
+
+1. Create the Stripe account for the studio. Work in **test mode** first.
+2. Set `stripe-secret-key` from a hidden prompt (the test secret key, Developers, API keys), using the pattern under [Secrets](#secrets).
+3. Register the webhook endpoint (Developers, Webhooks, Add endpoint): `https://<domain>/api/stripe/webhook`, with the events `checkout.session.completed`, `refund.created`, `refund.updated` and `charge.refunded`. Copy the endpoint's signing secret and set it as `stripe-webhook-secret` from a hidden prompt.
+4. Let `web` read the new values (it does within 30 minutes, or restart its revision).
+5. Check in test mode: approve a test request, pay with the test card 4242 4242 4242 4242, and see the booking Confirmed. The Stripe webhook page shows the delivery answered 200.
+6. The switch to live mode is the owner's step: repeat steps 2 and 3 with the live secret key and a live-mode endpoint, then pay one real deposit and refund it.
+
 ## GitHub setup
 
 GitHub Actions signs in to Azure with OpenID Connect (OIDC). No client secret is stored anywhere.
