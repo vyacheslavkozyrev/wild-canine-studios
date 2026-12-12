@@ -39,7 +39,12 @@ export interface ApproveContext {
 const LOCALES = { en: "en-US", es: "es-US" } as const;
 const ZONE = "America/Chicago";
 
-/** The page the client opens to pay; the Spanish site has its own path (D1). */
+/**
+ * The page the client opens to pay; the Spanish site has its own path (D1).
+ * `siteUrl` is the studio settings' site URL, the source of every email link
+ * (F-14, F-15). The Stripe return URLs use `SITE_URL` instead (decision 43);
+ * both name the one public origin.
+ */
 export function payLink(
   siteUrl: string,
   language: "en" | "es",
