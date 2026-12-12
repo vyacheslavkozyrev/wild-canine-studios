@@ -32,14 +32,6 @@ export const PHOTO_FAILURE_REASONS = [
 
 export type PhotoFailureReason = (typeof PHOTO_FAILURE_REASONS)[number];
 
-/** The plain-words text of each reason code (shown escaped in the admin). */
-export const photoFailureText: Readonly<Record<PhotoFailureReason, string>> = {
-  not_an_image: "The file is not an image.",
-  preview_failed: "The preview could not be made.",
-  original_missing: "The original did not arrive.",
-  artwork_missing: "The watermark artwork is missing.",
-};
-
 export interface PhotoDocument {
   readonly id: string;
   readonly type: "photo";

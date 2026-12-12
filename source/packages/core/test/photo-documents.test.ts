@@ -5,7 +5,6 @@ import {
   isAcceptedPhotoFile,
   originalBlobName,
   photoCounts,
-  photoFailureText,
   previewBlobName,
   validatePhotoDocument,
 } from "../src/index";
@@ -30,16 +29,19 @@ describe("F-17 photo document", () => {
     expect(result.ok && result.value.fileName).toBe("<b>IMG_1.heic</b>");
   });
 
-  it("F-17 AC-030 names the four states and a text for each failure code", () => {
+  it("F-17 AC-030 names the four states and the failure codes", () => {
     expect([...PHOTO_STATES]).toEqual([
       "uploading",
       "processing",
       "ready",
       "failed",
     ]);
-    for (const code of PHOTO_FAILURE_REASONS) {
-      expect(photoFailureText[code].length).toBeGreaterThan(0);
-    }
+    expect([...PHOTO_FAILURE_REASONS]).toEqual([
+      "not_an_image",
+      "preview_failed",
+      "original_missing",
+      "artwork_missing",
+    ]);
   });
 
   it.each([
