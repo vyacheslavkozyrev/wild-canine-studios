@@ -9,7 +9,8 @@ type Shown = Exclude<SessionPhotosResult, { kind: "not_found" | "error" }>;
 
 // The Photos page of a session (F-17 AC-001 to AC-006, AC-034, AC-047;
 // screens 01, 06 to 09): the booking, the due date, then the state notices. The
-// upload area, the list and the remove dialog mount in `children`.
+// upload area, the list and the remove dialog mount in `children`; a published
+// gallery shows the notice and the read-only list (AC-041, screen 08).
 export function PhotosPage({
   result,
   bookingId,
@@ -24,24 +25,17 @@ export function PhotosPage({
   const t = adminTranslator();
   if (result.kind === "unavailable") {
     const { reason, booking } = result;
-    const published = reason === "gallery_open" || reason === "delivered";
     return (
       <>
         <SessionHeader booking={booking} />
         <section className={styles.notice}>
           <h2 className={styles.noticeTitle}>
-            {t(
-              published ? "Photos.published.title" : "Photos.unavailable.title",
-            )}
+            {t("Photos.unavailable.title")}
           </h2>
+          <p className={styles.noticeText}>{t("Photos.unavailable.text")}</p>
           <p className={styles.noticeText}>
-            {t(published ? "Photos.published.text" : "Photos.unavailable.text")}
+            {t(`Photos.unavailable.reason.${reason}`)}
           </p>
-          {published ? null : (
-            <p className={styles.noticeText}>
-              {t(`Photos.unavailable.reason.${reason}`)}
-            </p>
-          )}
           <Link
             className={styles.link}
             href={`/admin/bookings/${encodeURIComponent(bookingId)}`}
@@ -52,7 +46,19 @@ export function PhotosPage({
       </>
     );
   }
-  const { booking, dueDate, due } = result.value;
+  const { booking, dueDate, due, readOnly } = result.value;
+  if (readOnly) {
+    return (
+      <>
+        <SessionHeader booking={booking} />
+        <section className={styles.notice}>
+          <h2 className={styles.noticeTitle}>{t("Photos.published.title")}</h2>
+          <p className={styles.noticeText}>{t("Photos.published.text")}</p>
+        </section>
+        <div className={styles.workspace}>{children}</div>
+      </>
+    );
+  }
   return (
     <>
       <SessionHeader booking={booking} />

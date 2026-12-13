@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { photosPath, retrySessionPreview } from "../../../lib/photo-requests";
 import styles from "./photos.module.css";
+import { RemoveDialog } from "./remove-dialog";
 import {
   usePhotoRefresh,
   type PhotoListData,
@@ -23,7 +24,9 @@ const REASONS = [
 // AC-035, AC-039; screens 03, 10): counts, a row per photo with its thumbnail
 // (the admin-only preview route, ready photos only), the state in words, the
 // reason of a failure, Retry preview only where it can work, paging, and the
-// banner of a removal that failed. `onRemove` answers whether the photo went.
+// banner of a removal that failed. Remove asks first (RemoveDialog, one photo at
+// a time); `onRemove` answers whether the photo went. Without `onRemove` the
+// list is read-only (the gallery is published): no Remove, no Retry preview.
 export function PhotoList({
   bookingId,
   initial,
@@ -35,7 +38,7 @@ export function PhotoList({
   initial: PhotoListData;
   pageSize: number;
   refreshKey: number;
-  onRemove: (photoId: string) => Promise<boolean>;
+  onRemove?: (photoId: string) => Promise<boolean>;
 }) {
   const t = useTranslations("Admin.Photos");
   const { data, page, setPage, failed, reloadNow } = usePhotoRefresh({
@@ -46,12 +49,17 @@ export function PhotoList({
   });
   const [removeFailed, setRemoveFailed] = useState<PhotoListRow | null>(null);
   const [retryFailed, setRetryFailed] = useState(false);
+  const [asking, setAsking] = useState<PhotoListRow | null>(null);
+  const [removing, setRemoving] = useState(false);
   const summary = useRef<HTMLParagraphElement>(null);
   const { counts, rows } = data;
   const pages = Math.max(1, Math.ceil(counts.total / pageSize));
 
   const remove = async (row: PhotoListRow) => {
+    if (onRemove === undefined) return;
+    setRemoving(true);
     const removed = await onRemove(row.id);
+    setRemoving(false);
     setRemoveFailed(removed ? null : row);
     // The row (and the focused button) is gone: keep the focus in the list.
     if (removed) summary.current?.focus();
@@ -75,7 +83,7 @@ export function PhotoList({
         })}
       </p>
       <p className={styles.keepOpen}>{t("list.refreshNote")}</p>
-      {removeFailed === null ? null : (
+      {onRemove === undefined || removeFailed === null ? null : (
         <section
           className={`${styles.notice} ${styles.noticeError}`}
           role="alert"
@@ -87,6 +95,7 @@ export function PhotoList({
           <button
             type="button"
             className={styles.remove}
+            disabled={removing}
             onClick={() => void remove(removeFailed)}
           >
             {t("list.removeAgain")}
@@ -135,7 +144,7 @@ export function PhotoList({
               ) : null}
             </span>
             <span className={styles.rowActions}>
-              {row.canRetry ? (
+              {row.canRetry && onRemove !== undefined ? (
                 <button
                   type="button"
                   className={styles.retry}
@@ -147,14 +156,21 @@ export function PhotoList({
                   {t("list.retryPreview")}
                 </button>
               ) : null}
-              <button
-                type="button"
-                className={styles.remove}
-                aria-label={t("list.removeLabel", { name: row.fileName })}
-                onClick={() => void remove(row)}
-              >
-                {t("list.remove")}
-              </button>
+              {onRemove === undefined ? null : (
+                <button
+                  type="button"
+                  className={styles.remove}
+                  aria-label={t("list.removeLabel", { name: row.fileName })}
+                  disabled={removing}
+                  onClick={(event) => {
+                    // Safari does not focus a clicked button: the dialog returns here.
+                    event.currentTarget.focus();
+                    setAsking(row);
+                  }}
+                >
+                  {t("list.remove")}
+                </button>
+              )}
             </span>
           </li>
         ))}
@@ -181,6 +197,17 @@ export function PhotoList({
         </nav>
       ) : null}
       <p className={styles.keepOpen}>{t("list.originalNote")}</p>
+      {asking === null ? null : (
+        <RemoveDialog
+          fileName={asking.fileName}
+          onCancel={() => setAsking(null)}
+          onConfirm={() => {
+            const row = asking;
+            setAsking(null);
+            void remove(row);
+          }}
+        />
+      )}
     </section>
   );
 }

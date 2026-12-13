@@ -733,9 +733,7 @@
           "expired": "This booking expired.",
           "closed": "This booking is closed.",
           "confirmed": "This booking is confirmed.",
-          "in_editing": "This booking is in editing.",
-          "gallery_open": "The gallery is published.",
-          "delivered": "This booking was delivered."
+          "in_editing": "This booking is in editing."
         }
       },
       "published": {
@@ -801,6 +799,13 @@
         "removeFailedTitle": "{name} was not removed",
         "removeFailedText": "The photo is kept; try Remove again.",
         "removeAgain": "Remove again",
+        "removeDialog": {
+          "title": "Remove {name}?",
+          "text": "This deletes the original, the preview and the photo from this session. It cannot be undone.",
+          "note": "You can remove photos only until the gallery is published.",
+          "cancel": "Cancel",
+          "confirm": "Remove photo"
+        },
         "pages": "Photo pages",
         "page": "Page {page} of {pages}",
         "previous": "Previous",

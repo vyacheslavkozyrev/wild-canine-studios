@@ -175,6 +175,30 @@ describe("F-17 the Photos page", () => {
     expect(screen.queryByText(texts.unavailable.title)).toBeNull();
   });
 
+  it("F-17 AC-041 shows the photos of a published gallery read-only: no upload, no Remove", async () => {
+    await repositories.bookings.put(booking("gallery_open"));
+    await repositories.photos.put(
+      {
+        id: "p1",
+        type: "photo",
+        bookingId: "b1",
+        fileName: "IMG_4801.jpg",
+        sizeBytes: 3,
+        contentType: "image/jpeg",
+        state: "ready",
+        uploadedAt: "2027-01-03T18:00:00.000Z",
+        updatedAt: "2027-01-03T18:00:00.000Z",
+        version: 1,
+      },
+      null,
+    );
+    await renderPage();
+    expect(screen.getByText("IMG_4801.jpg")).toBeDefined();
+    expect(screen.queryByText(texts.upload.choose)).toBeNull();
+    expect(screen.queryByText(texts.list.remove)).toBeNull();
+    expect(screen.queryByText(texts.list.retryPreview)).toBeNull();
+  });
+
   it("F-17 AC-047 says previews are not set up while the queue is not configured", async () => {
     await repositories.bookings.put(booking("confirmed"));
     setPhotoStores({
@@ -207,8 +231,14 @@ describe("F-17 the Photos page", () => {
     ] as const) {
       expect(photoReasonText(t, reason)).toBe(texts.reason[reason]);
     }
+    // A published gallery (gallery_open, delivered) shows the read-only list, not this notice.
+    const published = ["gallery_open", "delivered"];
     for (const status of Object.keys(adminMessages.Admin.Bookings.status)) {
-      expect(texts.unavailable.reason).toHaveProperty(status);
+      if (published.includes(status)) {
+        expect(texts.unavailable.reason).not.toHaveProperty(status);
+      } else {
+        expect(texts.unavailable.reason).toHaveProperty(status);
+      }
     }
   });
 

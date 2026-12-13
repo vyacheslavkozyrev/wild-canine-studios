@@ -52,7 +52,11 @@ export default async function SessionPhotosPage({ params }: PhotosProps) {
       previewsConfigured={previewsConfigured}
     >
       {result.kind === "photos" ? (
-        <PhotoWorkspace bookingId={id} initial={result.value} />
+        <PhotoWorkspace
+          bookingId={id}
+          initial={result.value}
+          readOnly={result.value.readOnly === true}
+        />
       ) : null}
     </PhotosPage>
   );

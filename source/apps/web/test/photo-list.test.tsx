@@ -147,8 +147,9 @@ describe("PhotoList", () => {
       .mockResolvedValueOnce(false)
       .mockResolvedValue(true);
     render(show(data([row({})]), onRemove));
+    fireEvent.click(screen.getByLabelText("Remove IMG_1.jpg"));
     await act(async () => {
-      fireEvent.click(screen.getByLabelText("Remove IMG_1.jpg"));
+      fireEvent.click(screen.getByText(texts.list.removeDialog.confirm));
     });
     expect(onRemove).toHaveBeenCalledWith("p1");
     expect(screen.getByRole("alert").textContent).toContain(

@@ -147,8 +147,6 @@ describe("sessionPhotos", () => {
     "declined",
     "cancelled_by_client",
     "cancelled_by_studio",
-    "gallery_open",
-    "delivered",
     "closed",
     "expired",
   ] as const)(
@@ -170,6 +168,25 @@ describe("sessionPhotos", () => {
       }
     },
   );
+
+  it.each(["gallery_open", "delivered"] as const)(
+    "F-17 AC-041 returns the %s list read-only, with header, counts and rows and no due date",
+    async (status) => {
+      const value = await read(
+        await setup(booking(status), [photo("p1"), photo("p2")]),
+      );
+      expect(value.readOnly).toBe(true);
+      expect(value.booking.status).toBe(status);
+      expect(value.counts.total).toBe(2);
+      expect(value.rows.map((r) => r.id)).toEqual(["p1", "p2"]);
+      expect(value.dueDate).toBeUndefined();
+      expect(value.due).toBeUndefined();
+    },
+  );
+
+  it("F-17 AC-041 an unpublished list is not read-only", async () => {
+    expect((await read(await setup())).readOnly).toBeUndefined();
+  });
 
   it("F-17 AC-004 reports a missing booking", async () => {
     const result = await sessionPhotos("nope", page, await setup());

@@ -59,6 +59,8 @@ export interface SessionPhotos {
   readonly due?: DeliveryDueStatus;
   readonly counts: PhotoCounts;
   readonly rows: readonly PhotoRow[];
+  /** The gallery is published: the list is shown, with no upload and no Remove (AC-041). */
+  readonly readOnly?: true;
   readonly page: { readonly offset: number; readonly limit: number };
 }
 
@@ -66,7 +68,7 @@ export type SessionPhotosResult =
   | { readonly kind: "photos"; readonly value: SessionPhotos }
   | {
       readonly kind: "unavailable";
-      readonly reason: BookingStatus;
+      readonly reason: Exclude<BookingStatus, "gallery_open" | "delivered">;
       readonly booking: SessionBookingHeader;
     }
   | { readonly kind: "not_found" }
@@ -123,16 +125,23 @@ export async function sessionPhotos(
     if (!found.ok) return failed;
     if (found.value === null) return { kind: "not_found" };
     const document = found.value;
-    if (!canUploadPhotos(document.status)) {
+    const bookingStatus = document.status;
+    if (
+      !canUploadPhotos(bookingStatus) &&
+      bookingStatus !== "gallery_open" &&
+      bookingStatus !== "delivered"
+    ) {
       return {
         kind: "unavailable",
-        reason: document.status,
+        reason: bookingStatus,
         booking: bookingHeader(document),
       };
     }
 
+    const readOnly =
+      bookingStatus === "gallery_open" || bookingStatus === "delivered";
     let holidayDate;
-    if (document.holidaySlot) {
+    if (document.holidaySlot && !readOnly) {
       const holiday = await repositories.holidayDates.get(
         document.holidaySlot.holidayDateId,
       );
@@ -141,9 +150,10 @@ export async function sessionPhotos(
     }
     const booking = bookingEntity(document);
     const due = deliveryDueDate(booking, holidayDate);
-    const status = due.ok
-      ? deliveryDueStatus(due.value, false, now)
-      : undefined;
+    const status =
+      due.ok && !readOnly
+        ? deliveryDueStatus(due.value, false, now)
+        : undefined;
 
     const photos = await allPhotos(bookingId, repositories);
     if (photos === undefined) return failed;
@@ -187,10 +197,11 @@ export async function sessionPhotos(
       kind: "photos",
       value: {
         booking: bookingHeader(document),
-        ...(due.ok ? { dueDate: due.value } : {}),
+        ...(due.ok && !readOnly ? { dueDate: due.value } : {}),
         ...(status?.ok ? { due: status.value } : {}),
         counts,
         rows,
+        ...(readOnly ? { readOnly: true as const } : {}),
         page: { offset, limit },
       },
     };

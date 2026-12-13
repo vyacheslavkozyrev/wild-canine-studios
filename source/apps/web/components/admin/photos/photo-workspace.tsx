@@ -11,13 +11,15 @@ const PAGE_SIZE = 20;
 
 // The workspace of the Photos page: the upload area, and under it the list of
 // the server's photos, read again when a file finishes uploading or a photo is
-// removed. `removePhoto` is what T018's confirmation dialog will call.
+// removed. A published gallery gets the list alone, read-only (AC-041).
 export function PhotoWorkspace({
   bookingId,
   initial,
+  readOnly = false,
 }: {
   bookingId: string;
   initial: PhotoListData;
+  readOnly?: boolean;
 }) {
   const [refreshKey, setRefreshKey] = useState(0);
   const refresh = useCallback(() => setRefreshKey((key) => key + 1), []);
@@ -31,13 +33,15 @@ export function PhotoWorkspace({
   );
   return (
     <>
-      <UploadArea bookingId={bookingId} onUploaded={refresh} />
+      {readOnly ? null : (
+        <UploadArea bookingId={bookingId} onUploaded={refresh} />
+      )}
       <PhotoList
         bookingId={bookingId}
         initial={initial}
         pageSize={PAGE_SIZE}
         refreshKey={refreshKey}
-        onRemove={removePhoto}
+        onRemove={readOnly ? undefined : removePhoto}
       />
     </>
   );
