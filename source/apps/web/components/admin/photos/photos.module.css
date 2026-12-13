@@ -28,6 +28,8 @@
 
 .title {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere; /* A long client or service name wraps at 360 px. */
   font-family: var(--font-display);
   font-size: 1.875rem; /* The 30 px phone page title, as the other sections. */
   font-weight: 600;
@@ -226,7 +228,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto; /* A long file name wraps, never widens the row. */
   gap: var(--space) calc(var(--space) * 2);
   align-items: center;
   padding: calc(var(--space) * 2);
@@ -325,7 +327,7 @@
 }
 
 .photoRow {
-  grid-template-columns: 72px 1fr auto;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
 }
 
 .thumb,
@@ -348,6 +350,12 @@
 
 .photoRow .rowSize {
   grid-column: 2;
+}
+
+.photoRow .pill {
+  grid-row: auto; /* Under the size, as screen 10; row 1 would push the name to the third column. */
+  grid-column: 2;
+  justify-self: start;
 }
 
 .photoRow .rowDetail,
