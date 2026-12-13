@@ -117,6 +117,10 @@ describe("F-03 Functions app for jobs", () => {
       COSMOS_DATABASE: "[parameters('cosmosDatabase')]",
       AZURE_CLIENT_ID: "[parameters('clientId')]",
       AGREEMENTS_BLOB_ENDPOINT: "[parameters('blobEndpoint')]",
+      PHOTOS_QUEUE__queueServiceUri: "[parameters('queueEndpoint')]",
+      PHOTOS_QUEUE__credential: "managedidentity",
+      PHOTOS_QUEUE__clientId: "[parameters('clientId')]",
+      PHOTOS_BLOB_ENDPOINT: "[parameters('blobEndpoint')]",
       EMAIL_CONNECTION:
         "[format('@Microsoft.KeyVault(SecretUri={0}secrets/email-connection)', parameters('vaultUri'))]",
     });

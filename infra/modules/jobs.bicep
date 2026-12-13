@@ -159,6 +159,12 @@ resource app 'Microsoft.Web/sites@2024-04-01' = {
         { name: 'COSMOS_DATABASE', value: cosmosDatabase }
         { name: 'AZURE_CLIENT_ID', value: clientId }
         { name: 'AGREEMENTS_BLOB_ENDPOINT', value: blobEndpoint }
+        // Photo previews (F-17 AC-028): the queue trigger's connection by identity (setting prefix
+        // PHOTOS_QUEUE) and the blob endpoint the originals are read from and the previews written to.
+        { name: 'PHOTOS_QUEUE__queueServiceUri', value: queueEndpoint }
+        { name: 'PHOTOS_QUEUE__credential', value: 'managedidentity' }
+        { name: 'PHOTOS_QUEUE__clientId', value: clientId }
+        { name: 'PHOTOS_BLOB_ENDPOINT', value: blobEndpoint }
         // Secrets as Key Vault references read by the jobs identity; never values.
         { name: 'EMAIL_CONNECTION', value: '@Microsoft.KeyVault(SecretUri=${vaultUri}secrets/email-connection)' }
       ]

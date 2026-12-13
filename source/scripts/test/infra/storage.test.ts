@@ -128,7 +128,7 @@ describe("F-03 Storage", () => {
       defaultValue: 7,
     });
     const retention = { enabled: true, days: "[parameters('softDeleteDays')]" };
-    expect(blobService?.properties).toEqual({
+    expect(blobService?.properties).toMatchObject({
       deleteRetentionPolicy: retention,
       containerDeleteRetentionPolicy: retention,
     });
@@ -170,10 +170,9 @@ describe("F-03 Storage", () => {
   });
 
   it("F-15 AC-024 the account has the release-copies queue and its poison queue", () => {
-    expect(variables["queueNames"]).toEqual([
-      "release-copies",
-      "release-copies-poison",
-    ]);
+    expect(variables["queueNames"]).toEqual(
+      expect.arrayContaining(["release-copies", "release-copies-poison"]),
+    );
     const queues = storage.filter((each) => each.type === queueType);
     expect(queues).toHaveLength(1);
     expect(queues[0]?.["copy"]).toMatchObject({
@@ -184,6 +183,41 @@ describe("F-03 Storage", () => {
     );
     const exposed = nested["outputs"] as Record<string, unknown>;
     expect(exposed).toHaveProperty("queueEndpoint");
+  });
+
+  it("F-17 AC-028 the account has the photo-previews queue and its poison queue", () => {
+    expect(variables["queueNames"]).toEqual([
+      "release-copies",
+      "release-copies-poison",
+      "photo-previews",
+      "photo-previews-poison",
+    ]);
+  });
+
+  it("F-17 AC-028 the blob service allows block uploads from the site's own origin only, with a short max age", () => {
+    const rules = (
+      blobService?.properties?.["cors"] as {
+        corsRules: Record<string, unknown>[];
+      }
+    ).corsRules;
+    expect(rules).toHaveLength(1);
+    const [rule] = rules;
+    expect(rule?.["allowedOrigins"]).toEqual([
+      "[format('https://{0}', parameters('domain'))]",
+      "[format('https://www.{0}', parameters('domain'))]",
+    ]);
+    expect(moduleParameters["domain"]?.value).toBe("[parameters('domain')]");
+    expect(rule?.["allowedMethods"]).toEqual(["PUT", "OPTIONS"]);
+    expect(rule?.["allowedHeaders"]).toEqual([
+      "content-type",
+      "x-ms-blob-content-type",
+      "x-ms-blob-type",
+      "x-ms-version",
+      "x-ms-date",
+      "x-ms-client-request-id",
+    ]);
+    expect(JSON.stringify(rule)).not.toContain("*");
+    expect(rule?.["maxAgeInSeconds"]).toBeLessThanOrEqual(600);
   });
 
   it("F-15 AC-024 web only sends queue messages: Storage Queue Data Message Sender on the account", () => {

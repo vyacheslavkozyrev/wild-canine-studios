@@ -88,6 +88,7 @@ module storage 'modules/storage.bicep' = {
     ]
     queuePrincipalId: identities.outputs.jobsPrincipalId
     queueSenderPrincipalId: identities.outputs.webPrincipalId
+    domain: domain
   }
 }
 

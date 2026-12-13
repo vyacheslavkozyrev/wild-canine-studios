@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-12 | Approved by the user: 47 criteria (45 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-12 | Approved by the user: 10 screens; usability review (4 findings fixed), visual review (5 findings fixed); AC-012, AC-016, AC-033 amended (Retry only where it can work) |
 | Plan     | ✅ Complete | 2026-12-12 | Approved by the user; 21 tasks |
-| Build    | 🔄 In Progress | 2026-12-12 | 19 of 21 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-12 | 20 of 21 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -16,6 +16,8 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 ---
 
 ## Current Task
+
+_None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
 _None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
@@ -46,6 +48,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T017 | photo list: states in words, thumbnails, paging, refresh while working, retry preview, removal-failed banner | 2 warnings, 1 suggestion fixed; preview size line deferred | 6945 passed |
 | T018 | remove confirmation dialog and the read-only list after publishing | 1 warning fixed (unreachable message keys) | 6956 passed |
 | T019 | phone layout of the Photos page and its responsive tests | 1 warning fixed (state pill placement) | 6974 passed |
+| T020 | infra: photo-previews queue and poison queue, blob CORS for the site origin, web and jobs settings | 1 suggestion fixed (README section); CORS works from the custom domain only | 6976 passed |
 
 ---
 

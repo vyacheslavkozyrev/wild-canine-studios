@@ -19,6 +19,9 @@ param queuePrincipalId string
 @description('Principal id of the identity that only sends queue messages (web: the signed copy of the release, F-15).')
 param queueSenderPrincipalId string
 
+@description('Apex domain of the site: the origin the browser uploads photos from (F-17 AC-028); www is allowed beside it.')
+param domain string
+
 @description('Days a deleted blob or container is kept before it is gone (research.md: 7).')
 @minValue(1)
 @maxValue(365)
@@ -38,6 +41,9 @@ var queueSenderRoleId = 'c6a89b2d-59bc-44d0-9896-0f6e12d7b80a'
 var queueNames = [
   'release-copies'
   'release-copies-poison'
+  // The photo preview queue (F-17 AC-028) and its poison queue, as above.
+  'photo-previews'
+  'photo-previews-poison'
 ]
 
 var containerNames = [
@@ -69,6 +75,26 @@ resource account 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   resource blobService 'blobServices' = {
     name: 'default'
     properties: {
+      // The browser puts blocks straight into originals with a user-delegation SAS (F-17 AC-028):
+      // the site's own origin only, the block-upload methods and headers, a short max age.
+      cors: {
+        corsRules: [
+          {
+            allowedOrigins: ['https://${domain}', 'https://www.${domain}']
+            allowedMethods: ['PUT', 'OPTIONS']
+            allowedHeaders: [
+              'content-type'
+              'x-ms-blob-content-type'
+              'x-ms-blob-type'
+              'x-ms-version'
+              'x-ms-date'
+              'x-ms-client-request-id'
+            ]
+            exposedHeaders: ['etag', 'x-ms-request-id']
+            maxAgeInSeconds: 600
+          }
+        ]
+      }
       deleteRetentionPolicy: {
         enabled: true
         days: softDeleteDays

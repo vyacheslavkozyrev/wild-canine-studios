@@ -153,6 +153,14 @@ The signed copy of each photo release (F-15) is rendered and emailed by a job. A
 - **Check it.** Send a test booking request on the staging revision, then on the booking's admin page the copy shows as sent, and both signers have the PDF by email.
 - **After deploying F-15** to a database seeded earlier, the old `booking-received` and `release-signing-request` texts stay (the seed never overwrites an edit): re-save both at Content → Emails.
 
+## Session photos (F-17)
+
+The photographer uploads session photos from the browser straight into the private `originals` container of the photo storage account, and a job makes the previews. All of it is in `infra/main.bicep`; nothing is created by hand.
+
+- **Queue.** `photo-previews` and its poison queue `photo-previews-poison` on the same account. `web` sends (`PHOTOS_QUEUE_ENDPOINT`), `jobs` reads (`PHOTOS_QUEUE__queueServiceUri`, `PHOTOS_QUEUE__credential`, `PHOTOS_QUEUE__clientId`). Both use `PHOTOS_BLOB_ENDPOINT`; the roles are those of [Signed release copies](#signed-release-copies).
+- **CORS.** The blob service allows `PUT` and `OPTIONS` (Put Block, Put Block List and their preflight) with the headers `content-type`, `x-ms-blob-content-type`, `x-ms-blob-type`, `x-ms-version`, `x-ms-date` and `x-ms-client-request-id`, from `https://<domain>` and `https://www.<domain>` only, with a max age of 600 seconds. The upload link is a short-lived user-delegation SAS that `web` issues.
+- **Limitation.** CORS is set for the custom domain only. Open the admin area on the custom domain; uploads from the Container App's own `*.azurecontainerapps.io` address are refused by the browser. To test on that address, add it temporarily as an allowed origin in the portal (Storage account, Resource sharing (CORS)) and remove it afterwards: the next deployment resets the rules.
+
 ## Stripe
 
 The $20 deposit (F-16) is paid through Stripe Checkout. The web app reads `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` from the Key Vault secrets `stripe-secret-key` and `stripe-webhook-secret` ([Secrets](#secrets)). `jobs` needs no Stripe setting. The hourly job `expire-deposits` needs nothing extra: it runs with the existing settings. `SITE_URL` is described under [Secrets](#secrets).
