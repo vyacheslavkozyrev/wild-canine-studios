@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-12 | Approved by the user: 47 criteria (45 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-12 | Approved by the user: 10 screens; usability review (4 findings fixed), visual review (5 findings fixed); AC-012, AC-016, AC-033 amended (Retry only where it can work) |
 | Plan     | ✅ Complete | 2026-12-12 | Approved by the user; 21 tasks |
-| Build    | 🔄 In Progress | 2026-12-12 | 14 of 21 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-12 | 15 of 21 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -39,6 +39,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T012 | photo-preview queue trigger in the jobs app; host maxDequeueCount 3 | 1 suggestion fixed | 6866 passed |
 | T013 | admin photo routes: start, complete, restart, retry preview, remove, admin-only preview image | clean | 6885 passed |
 | T014 | Photos page: header, due badge, state notices, links from the booking page and Sessions, admin texts | 2 warnings fixed (header on unavailable screens, delivery note) | 6905 passed |
+| T015 | browser upload engine: 3 at a time, 4 MiB blocks, progress, retries | 1 warning, 1 suggestion fixed; CORS and zero-byte file deferred to T020 and T016 | 6917 passed |
 
 ---
 
@@ -47,6 +48,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 _Review suggestions intentionally not applied, with the reason._
 
 - T007 `source/packages/server/assets/watermark.svg`, `watermark-tile.svg`: the name text uses Fraunces/Nunito with Georgia/Arial fallbacks, drawn by the system fonts of the host; the test passes on the mark shape alone, so a host with no fonts could render the preview without the name. Check on the Azure jobs host in Verify (device check); converting the text to paths would need the font files.
+- T015 `source/apps/web/lib/photo-upload.ts` (put): the browser PUTs go cross-origin to the blob endpoint, so the storage account CORS rule must allow methods PUT, headers `Content-Type` and `x-ms-blob-content-type`, and origin = site; no CORS rule exists in `infra` yet. Add it in the infra task or Verify (device check). Also: a zero-byte file would send an empty block list; the server start step should refuse size 0.
 
 ---
 
