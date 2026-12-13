@@ -6,12 +6,19 @@ import { contentRepositories } from "./content";
 // AC-047), read fresh, never cached. Server code only. The page asks the read
 // function through here, as the booking pages do (`admin-bookings.ts`).
 
+/** The rows of one page of the list. */
+export const PHOTO_PAGE_SIZE = 20;
+
 /** One page of a session's photos, and whether the preview queue is set up. */
-export async function storedSessionPhotos(bookingId: string, limit: number) {
+export async function storedSessionPhotos(
+  bookingId: string,
+  limit: number,
+  offset = 0,
+) {
   const stores = photoStores();
   const result = await sessionPhotos(
     bookingId,
-    { offset: 0, limit },
+    { offset, limit },
     {
       repositories: contentRepositories(),
       previews: stores.previews,

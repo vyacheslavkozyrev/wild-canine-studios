@@ -312,6 +312,79 @@
   display: none;
 }
 
+/* The photo list (F-17 screens 03, 10). */
+.list {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.noticeError {
+  border-color: var(--error);
+  background: var(--error-tint);
+  color: var(--error);
+}
+
+.photoRow {
+  grid-template-columns: 72px 1fr auto;
+}
+
+.thumb,
+.thumbEmpty {
+  grid-row: 1 / span 2;
+  width: 72px;
+  height: 54px;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.thumbEmpty {
+  display: grid;
+  place-items: center;
+  background: var(--sand);
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.photoRow .rowSize {
+  grid-column: 2;
+}
+
+.photoRow .rowDetail,
+.photoRow .rowActions {
+  grid-column: 1 / -1;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2);
+  font-size: var(--text-sm);
+}
+
+.choose:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (min-width: 1024px) {
+  .row.photoRow {
+    grid-template-columns: 72px minmax(0, 2fr) auto auto minmax(0, 3fr) auto;
+  }
+
+  .thumb,
+  .thumbEmpty {
+    grid-row: auto;
+  }
+
+  .photoRow .rowSize,
+  .photoRow .rowDetail,
+  .photoRow .rowActions {
+    grid-column: auto;
+  }
+}
+
 @media (min-width: 1024px) {
   .row {
     grid-template-columns: minmax(0, 2fr) auto auto minmax(0, 3fr) auto;

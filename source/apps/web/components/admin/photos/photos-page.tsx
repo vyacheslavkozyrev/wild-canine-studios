@@ -52,7 +52,7 @@ export function PhotosPage({
       </>
     );
   }
-  const { booking, dueDate, due, counts } = result.value;
+  const { booking, dueDate, due } = result.value;
   return (
     <>
       <SessionHeader booking={booking} />
@@ -74,9 +74,6 @@ export function PhotosPage({
         </section>
       )}
       <div className={styles.workspace}>{children}</div>
-      {counts.total === 0 ? (
-        <p className={styles.empty}>{t("Photos.empty")}</p>
-      ) : null}
     </>
   );
 }

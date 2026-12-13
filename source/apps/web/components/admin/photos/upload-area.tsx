@@ -19,7 +19,13 @@ interface Skipped {
 // The upload area of the Photos page (F-17 AC-009, AC-011, AC-012; screens 01,
 // 02, 04, 10): the drop area with Choose files, the notice of skipped files,
 // the summary line and the rows. The engine does the work; this only shows it.
-export function UploadArea({ bookingId }: { bookingId: string }) {
+export function UploadArea({
+  bookingId,
+  onUploaded,
+}: {
+  bookingId: string;
+  onUploaded?: () => void;
+}) {
   const t = useTranslations("Admin.Photos.upload");
   const [items, setItems] = useState<readonly UploadItem[]>([]);
   const [skipped, setSkipped] = useState<Skipped | null>(null);
@@ -32,6 +38,14 @@ export function UploadArea({ bookingId }: { bookingId: string }) {
       uploader.current = null;
     };
   }, [bookingId]);
+
+  const done = items.filter((item) => item.status === "done").length;
+  const doneBefore = useRef(0);
+  useEffect(() => {
+    // A file finished: the list shows its row (F-17 AC-030).
+    if (done > doneBefore.current) onUploaded?.();
+    doneBefore.current = done;
+  }, [done, onUploaded]);
 
   const add = (list: FileList | null) => {
     if (list === null || uploader.current === null) return;

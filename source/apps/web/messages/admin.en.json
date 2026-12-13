@@ -776,6 +776,37 @@
         "removeLabel": "Remove {name} from the queue"
       },
       "readFailed": "The photos could not be read. Try again in a moment.",
+      "list": {
+        "label": "Photos of this session",
+        "counts": "{total, plural, one {# photo} other {# photos}}: {ready} ready · {processing} processing · {uploading} uploading · {failed} failed",
+        "refreshNote": "Updates by itself while photos are working.",
+        "originalNote": "Ready photos show the watermarked preview only; the original is never shown here.",
+        "size": "{size} MB",
+        "thumb": "Preview of {name}",
+        "noPreview": "no preview",
+        "status": {
+          "uploading": "Uploading",
+          "processing": "Processing",
+          "ready": "Ready",
+          "failed": "Failed"
+        },
+        "processingNote": "Making the watermarked preview…",
+        "uploadingNote": "Receiving the file…",
+        "previewFailed": "Preview failed after 3 tries.",
+        "retryPreview": "Retry preview",
+        "retryPreviewLabel": "Retry the preview of {name}",
+        "retryFailed": "The preview could not be queued. Try again in a moment.",
+        "remove": "Remove",
+        "removeLabel": "Remove {name}",
+        "removeFailedTitle": "{name} was not removed",
+        "removeFailedText": "The photo is kept; try Remove again.",
+        "removeAgain": "Remove again",
+        "pages": "Photo pages",
+        "page": "Page {page} of {pages}",
+        "previous": "Previous",
+        "next": "Next",
+        "refreshFailed": "The list could not be updated. It will try again."
+      },
       "reason": {
         "not_an_image": "The file is not an image.",
         "preview_failed": "The preview could not be made.",

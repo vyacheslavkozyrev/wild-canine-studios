@@ -246,6 +246,45 @@ describe("admin photo routes", () => {
     ).not.toBeNull();
   });
 
+  it("F-17 AC-035 reads one page of rows without any link, and refuses a read without the session", async () => {
+    await seed("in_editing", photo({ state: "processing" }));
+    await repositories.bookings.put({
+      ...booking("in_editing"),
+      client: { name: "Sam Ortiz", email: "s@example.com", phone: "1" },
+      agreedTime: "2026-12-10T18:00:00.000Z",
+      terms: {
+        serviceId: "s1",
+        name: { en: "Standard", es: "Estándar" },
+        sessionMinutes: 45,
+        photoCount: 25,
+        priceCents: 1000,
+        depositCents: 2000,
+        extraPhotoCents: 0,
+        referralDiscountPercent: 0,
+        deliveryDays: 7,
+      },
+    } as unknown as BookingDocument);
+    const read = (page: string) =>
+      new Request(`${origin}/api/admin/bookings/b1/photos?page=${page}`);
+    const answer = await startRoute.GET(read("1"), forBooking);
+    expect(answer.status).toBe(200);
+    const body = (await answer.json()) as {
+      counts: { total: number; ready: number };
+      rows: Record<string, unknown>[];
+    };
+    expect(body.counts).toMatchObject({ total: 1, processing: 1 });
+    expect(body.rows).toHaveLength(1);
+    expect(body.rows[0]).not.toHaveProperty("previewUrl");
+    const beyond = (await (
+      await startRoute.GET(read("9"), forBooking)
+    ).json()) as {
+      rows: unknown[];
+    };
+    expect(beyond.rows).toHaveLength(0);
+    vi.mocked(getServerSession).mockResolvedValue(null);
+    expect((await startRoute.GET(read("1"), forBooking)).status).toBe(401);
+  });
+
   it("F-17 AC-043 has no bulk form: the photo route serves DELETE only, one id per call", async () => {
     const answer = await photoRoute.GET(send("GET"), forPhoto());
     expect(answer.status).toBe(405);
