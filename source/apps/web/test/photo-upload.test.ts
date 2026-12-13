@@ -18,9 +18,11 @@ function setup(
     accept?: (name: string) => boolean;
     startFails?: boolean;
     failBlocklist?: boolean;
+    hangPuts?: boolean;
   } = {},
 ) {
   const calls: Call[] = [];
+  const signals: (AbortSignal | null | undefined)[] = [];
   let failPuts = options.failPuts ?? 0;
   let active = 0;
   let peak = 0;
@@ -35,6 +37,14 @@ function setup(
     });
     const json = (body: unknown, ok = true) =>
       ({ ok, json: async () => body }) as Response;
+    if (options.hangPuts && init?.method === "PUT") {
+      signals.push(init.signal);
+      return new Promise<Response>((_resolve, reject) => {
+        init.signal?.addEventListener("abort", () =>
+          reject(new Error("abort")),
+        );
+      });
+    }
     if (url.startsWith("/api/") && url.endsWith("/photos")) {
       if (options.startFails) return json({}, false);
       const { files } = JSON.parse(String(init?.body)) as {
@@ -86,6 +96,7 @@ function setup(
   return {
     uploader,
     calls,
+    signals,
     sleeps,
     settle,
     items: () => latest,
@@ -159,6 +170,15 @@ describe("photo upload engine", () => {
     expect(skipped).toEqual([{ name: "a.heic", reason: "unsupported_type" }]);
     expect(t.items()).toHaveLength(1);
     expect(t.items()[0]?.status).toBe("done");
+  });
+
+  it("F-17 AC-009 skips an empty file with its reason and sends nothing for it", async () => {
+    const t = setup();
+    const skipped = t.uploader.add([file("empty.jpg", 0, "image/jpeg")]);
+    await t.settle();
+    expect(skipped).toEqual([{ name: "empty.jpg", reason: "empty_file" }]);
+    expect(t.items()).toHaveLength(0);
+    expect(t.calls).toHaveLength(0);
   });
 
   it("F-17 AC-009 marks a file the server refuses as failed, without a request to the store", async () => {
@@ -240,5 +260,34 @@ describe("photo upload engine", () => {
     await t.settle();
     t.uploader.remove(t.items()[0]?.id ?? 0);
     expect(t.items()).toHaveLength(0);
+  });
+
+  it("F-17 AC-037 Remove on a file being sent stops its requests and removes the started record", async () => {
+    const t = setup({ hangPuts: true });
+    t.uploader.add([file("a.jpg", 10)]);
+    await t.settle();
+    expect(t.items()[0]?.status).toBe("uploading");
+    t.uploader.remove(t.items()[0]?.id ?? 0);
+    await t.settle();
+    expect(t.items()).toHaveLength(0);
+    expect(t.signals[0]?.aborted).toBe(true);
+    expect(
+      t.calls.filter((c) => c.method === "DELETE").map((c) => c.url),
+    ).toEqual(["/api/admin/bookings/b1/photos/p1"]);
+    expect(t.calls.some((c) => c.url.endsWith("/complete"))).toBe(false);
+    expect(t.calls.some((c) => c.url.endsWith("/restart"))).toBe(false);
+    expect(t.sleeps).toHaveLength(0);
+  });
+
+  it("F-17 AC-037 Remove on a waiting file removes its started record and it never starts", async () => {
+    const t = setup({ hangPuts: true });
+    t.uploader.add([1, 2, 3, 4].map((n) => file(`f${n}.jpg`, 10)));
+    await t.settle();
+    const waiting = t.items().find((item) => item.status === "waiting");
+    expect(waiting).toBeDefined();
+    t.uploader.remove(waiting?.id ?? 0);
+    await t.settle();
+    expect(t.items()).toHaveLength(3);
+    expect(t.calls.filter((c) => c.method === "DELETE")).toHaveLength(1);
   });
 });

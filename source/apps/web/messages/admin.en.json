@@ -746,6 +746,35 @@
         "title": "Previews are not set up",
         "text": "Photos upload and are kept, but no preview is made until the preview queue is configured. They stay as Processing."
       },
+      "upload": {
+        "dropTitle": "Drop photos here or choose files",
+        "dropMore": "Drop more photos or choose files",
+        "dropHint": "JPEG, PNG or WebP · any size · any number",
+        "choose": "Choose files",
+        "skippedTitle": "{count, plural, one {# file was skipped} other {# files were skipped}}",
+        "skippedType": "Only JPEG, PNG and WebP photos can be uploaded: {names}.",
+        "skippedEmpty": "Empty files cannot be uploaded: {names}.",
+        "skippedRest": "{count, plural, one {The other # file is uploading.} other {The other # files are uploading.}}",
+        "dismiss": "Dismiss",
+        "summary": "{total, plural, one {# file} other {# files}}: {done} done · {uploading} uploading · {waiting} waiting · {failed} failed",
+        "keepOpen": "Upload runs 3 files at a time. Keep this page open.",
+        "list": "Files being uploaded",
+        "size": "{size} MB",
+        "status": {
+          "waiting": "Waiting",
+          "uploading": "Uploading",
+          "done": "Uploaded",
+          "failed": "Failed"
+        },
+        "waitingNote": "Starts when a slot is free",
+        "progress": "{percent}% · {sent} of {size} MB",
+        "failedNote": "Upload failed after 3 tries.",
+        "progressLabel": "Upload progress of {name}",
+        "retry": "Retry",
+        "retryLabel": "Retry {name}",
+        "remove": "Remove",
+        "removeLabel": "Remove {name} from the queue"
+      },
       "readFailed": "The photos could not be read. Try again in a moment.",
       "reason": {
         "not_an_image": "The file is not an image.",

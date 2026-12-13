@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdminPage } from "../../../../../../auth/guard";
 import { MessageBand } from "../../../../../../components/admin/form/message-band";
+import { UploadArea } from "../../../../../../components/admin/photos/upload-area";
 import { PhotosPage } from "../../../../../../components/admin/photos/photos-page";
 import styles from "../../../../../../components/admin/photos/photos.module.css";
 import { adminTranslator } from "../../../../../../i18n/admin";
@@ -49,6 +50,8 @@ export default async function SessionPhotosPage({ params }: PhotosProps) {
       result={result}
       bookingId={id}
       previewsConfigured={previewsConfigured}
-    />
+    >
+      <UploadArea bookingId={id} />
+    </PhotosPage>
   );
 }
