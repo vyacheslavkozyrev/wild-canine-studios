@@ -1,0 +1,22 @@
+import { sessionPhotos } from "@wcs/server";
+import { photoStores } from "../app/api/admin/photo-endpoint";
+import { contentRepositories } from "./content";
+
+// The admin's read of a session's Photos page (F-17 AC-001 to AC-004,
+// AC-047), read fresh, never cached. Server code only. The page asks the read
+// function through here, as the booking pages do (`admin-bookings.ts`).
+
+/** One page of a session's photos, and whether the preview queue is set up. */
+export async function storedSessionPhotos(bookingId: string, limit: number) {
+  const stores = photoStores();
+  const result = await sessionPhotos(
+    bookingId,
+    { offset: 0, limit },
+    {
+      repositories: contentRepositories(),
+      previews: stores.previews,
+      now: new Date(),
+    },
+  );
+  return { result, previewsConfigured: stores.queue.configured };
+}

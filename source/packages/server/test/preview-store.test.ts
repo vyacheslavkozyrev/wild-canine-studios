@@ -127,6 +127,7 @@ describe("F-17 AC-047 without a setting", () => {
       });
     }
     for (const env of [{}, { PHOTOS_QUEUE_ENDPOINT: "not a url" }]) {
+      expect(createPreviewQueue(env).configured).toBe(false);
       expect(await createPreviewQueue(env).enqueue("bk-1", "ph-1")).toEqual({
         ok: false,
         reason: "not_configured",

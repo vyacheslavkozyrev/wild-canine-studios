@@ -289,6 +289,11 @@ export function RequestPage({
               })}
         </span>
       </div>
+      <p className={styles.photosLink}>
+        <Link href={`/admin/bookings/${encodeURIComponent(booking.id)}/photos`}>
+          {t("Bookings.photosLink")}
+        </Link>
+      </p>
       <Notices detail={detail} />
       <dl className={styles.details}>
         <div className={styles.detail}>

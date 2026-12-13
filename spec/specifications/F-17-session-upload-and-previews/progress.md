@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-12 | Approved by the user: 47 criteria (45 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-12 | Approved by the user: 10 screens; usability review (4 findings fixed), visual review (5 findings fixed); AC-012, AC-016, AC-033 amended (Retry only where it can work) |
 | Plan     | ✅ Complete | 2026-12-12 | Approved by the user; 21 tasks |
-| Build    | 🔄 In Progress | 2026-12-12 | 13 of 21 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-12 | 14 of 21 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -38,6 +38,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T011 | admin read function for a session's photos: header, due date, counts, paged rows with reason codes | texts moved to codes (web maps them to admin.en.json) | 6846 passed |
 | T012 | photo-preview queue trigger in the jobs app; host maxDequeueCount 3 | 1 suggestion fixed | 6866 passed |
 | T013 | admin photo routes: start, complete, restart, retry preview, remove, admin-only preview image | clean | 6885 passed |
+| T014 | Photos page: header, due badge, state notices, links from the booking page and Sessions, admin texts | 2 warnings fixed (header on unavailable screens, delivery note) | 6905 passed |
 
 ---
 

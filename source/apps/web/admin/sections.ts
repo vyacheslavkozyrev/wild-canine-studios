@@ -34,10 +34,13 @@ export function sectionMessageKey<Id extends AdminSectionId>(
 
 /**
  * The section a path belongs to: the dashboard for `/admin` alone, any other
- * section for its path and every path under it; `null` for none.
+ * section for its path and every path under it, a session's Photos page
+ * for Sessions; `null` for none.
  */
 export function currentSection(pathname: string): AdminSectionId | null {
   const path = pathname.replace(/\/+$/, "") || "/";
+  // The Photos page of a session belongs to Sessions (F-17 screens 01 to 09).
+  if (/^\/admin\/bookings\/[^/]+\/photos$/.test(path)) return "sessions";
   const found = adminSections.find((section) =>
     section.path === ADMIN_ROOT_PATH
       ? path === ADMIN_ROOT_PATH

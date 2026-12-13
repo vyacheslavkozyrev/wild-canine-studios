@@ -1,0 +1,82 @@
+import type { SessionPhotosResult } from "@wcs/server";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { adminTranslator } from "../../../i18n/admin";
+import styles from "./photos.module.css";
+import { DueLine, SessionHeader } from "./session-header";
+
+type Shown = Exclude<SessionPhotosResult, { kind: "not_found" | "error" }>;
+
+// The Photos page of a session (F-17 AC-001 to AC-006, AC-034, AC-047;
+// screens 01, 06 to 09): the booking, the due date, then the state notices. The
+// upload area, the list and the remove dialog mount in `children`.
+export function PhotosPage({
+  result,
+  bookingId,
+  previewsConfigured,
+  children,
+}: {
+  result: Shown;
+  bookingId: string;
+  previewsConfigured: boolean;
+  children?: ReactNode;
+}) {
+  const t = adminTranslator();
+  if (result.kind === "unavailable") {
+    const { reason, booking } = result;
+    const published = reason === "gallery_open" || reason === "delivered";
+    return (
+      <>
+        <SessionHeader booking={booking} />
+        <section className={styles.notice}>
+          <h2 className={styles.noticeTitle}>
+            {t(
+              published ? "Photos.published.title" : "Photos.unavailable.title",
+            )}
+          </h2>
+          <p className={styles.noticeText}>
+            {t(published ? "Photos.published.text" : "Photos.unavailable.text")}
+          </p>
+          {published ? null : (
+            <p className={styles.noticeText}>
+              {t(`Photos.unavailable.reason.${reason}`)}
+            </p>
+          )}
+          <Link
+            className={styles.link}
+            href={`/admin/bookings/${encodeURIComponent(bookingId)}`}
+          >
+            {t("Photos.unavailable.openBooking")}
+          </Link>
+        </section>
+      </>
+    );
+  }
+  const { booking, dueDate, due, counts } = result.value;
+  return (
+    <>
+      <SessionHeader booking={booking} />
+      {dueDate !== undefined && due !== undefined ? (
+        <DueLine
+          dueDate={dueDate}
+          due={due}
+          deliveryDays={booking.deliveryDays}
+        />
+      ) : null}
+      <h2 className={styles.heading}>{t("Photos.heading")}</h2>
+      <p className={styles.intro}>
+        {t("Photos.intro", { count: booking.photoCount })}
+      </p>
+      {previewsConfigured ? null : (
+        <section className={`${styles.notice} ${styles.noticeWarn}`}>
+          <h3 className={styles.noticeTitle}>{t("Photos.notSetUp.title")}</h3>
+          <p className={styles.noticeText}>{t("Photos.notSetUp.text")}</p>
+        </section>
+      )}
+      <div className={styles.workspace}>{children}</div>
+      {counts.total === 0 ? (
+        <p className={styles.empty}>{t("Photos.empty")}</p>
+      ) : null}
+    </>
+  );
+}

@@ -566,3 +566,22 @@
     align-items: start;
   }
 }
+
+/* The link to the session's Photos page, under the heading. */
+.photosLink {
+  margin: var(--space) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.photosLink a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--forest);
+}
+
+.photosLink a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}

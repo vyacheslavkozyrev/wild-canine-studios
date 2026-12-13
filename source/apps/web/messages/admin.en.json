@@ -702,7 +702,61 @@
         "lastActive": "At least one service must stay active."
       }
     },
+    "Photos": {
+      "breadcrumb": "Breadcrumb",
+      "back": "← Sessions",
+      "title": "{client} · {service}",
+      "session": "{when} · {service}, {count, plural, one {# photo} other {# photos}} included",
+      "due": {
+        "label": "Delivery due",
+        "inDays": "{date} (in {days, plural, one {# day} other {# days}})",
+        "today": "{date} (today)",
+        "overdue": "{date} ({days, plural, one {# day} other {# days}} ago)",
+        "badgeInDays": "Due in {days, plural, one {# day} other {# days}}",
+        "note": "Service delivers within {days, plural, one {# day} other {# days}} of the session",
+        "badgeToday": "Due today",
+        "badgeOverdue": "Overdue by {days, plural, one {# day} other {# days}}"
+      },
+      "heading": "Photos",
+      "intro": "This service includes {count, plural, one {# photo} other {# photos}} for the client to choose from. Upload every photo of the session; there is no limit.",
+      "empty": "No photos yet. Once the photos are ready, you publish the gallery for the client.",
+      "unavailable": {
+        "title": "Photos cannot be uploaded yet",
+        "text": "Photos can be uploaded to a session once its deposit is paid and the booking is confirmed.",
+        "openBooking": "Open the booking",
+        "reason": {
+          "requested": "This booking has not been approved yet.",
+          "awaiting_deposit": "This booking is waiting for the deposit.",
+          "declined": "This booking was declined.",
+          "cancelled_by_client": "The client cancelled this booking.",
+          "cancelled_by_studio": "The studio cancelled this booking.",
+          "expired": "This booking expired.",
+          "closed": "This booking is closed.",
+          "confirmed": "This booking is confirmed.",
+          "in_editing": "This booking is in editing.",
+          "gallery_open": "The gallery is published.",
+          "delivered": "This booking was delivered."
+        }
+      },
+      "published": {
+        "title": "The gallery is published",
+        "text": "Photos can no longer be uploaded or removed here."
+      },
+      "notSetUp": {
+        "title": "Previews are not set up",
+        "text": "Photos upload and are kept, but no preview is made until the preview queue is configured. They stay as Processing."
+      },
+      "readFailed": "The photos could not be read. Try again in a moment.",
+      "reason": {
+        "not_an_image": "The file is not an image.",
+        "preview_failed": "The preview could not be made.",
+        "original_missing": "The original file is missing. Remove the photo and add it again.",
+        "artwork_missing": "The watermark is not available, so no preview was made.",
+        "upload_incomplete": "The upload did not finish. Remove the photo and add the file again."
+      }
+    },
     "Bookings": {
+      "photosLink": "Photos",
       "lead": "Booking requests. Requested and awaiting deposit come first, newest first.",
       "filtersLabel": "Filter by state",
       "filters": {

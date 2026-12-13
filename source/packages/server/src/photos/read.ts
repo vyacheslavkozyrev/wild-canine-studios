@@ -6,6 +6,7 @@ import {
   photoCounts,
   photoRetryAllowed,
   previewBlobName,
+  type BookingDocument,
   type BookingStatus,
   type DeliveryDueStatus,
   type PhotoCounts,
@@ -42,13 +43,18 @@ export interface PhotoRow {
   readonly previewUrl?: string;
 }
 
+/** The booking line of the page, shown for every state of the booking. */
+export interface SessionBookingHeader {
+  readonly clientName: string;
+  readonly serviceName: string;
+  readonly photoCount: number;
+  readonly deliveryDays: number;
+  readonly status: BookingStatus;
+  readonly agreedTime?: string;
+}
+
 export interface SessionPhotos {
-  readonly booking: {
-    readonly clientName: string;
-    readonly serviceName: string;
-    readonly photoCount: number;
-    readonly agreedTime?: string;
-  };
+  readonly booking: SessionBookingHeader;
   readonly dueDate?: string;
   readonly due?: DeliveryDueStatus;
   readonly counts: PhotoCounts;
@@ -58,7 +64,11 @@ export interface SessionPhotos {
 
 export type SessionPhotosResult =
   | { readonly kind: "photos"; readonly value: SessionPhotos }
-  | { readonly kind: "unavailable"; readonly reason: BookingStatus }
+  | {
+      readonly kind: "unavailable";
+      readonly reason: BookingStatus;
+      readonly booking: SessionBookingHeader;
+    }
   | { readonly kind: "not_found" }
   | { readonly kind: "error" };
 
@@ -88,6 +98,19 @@ async function allPhotos(
   }
 }
 
+function bookingHeader(document: BookingDocument): SessionBookingHeader {
+  return {
+    clientName: document.client.name,
+    serviceName: document.terms.name.en,
+    photoCount: document.terms.photoCount,
+    deliveryDays: document.terms.deliveryDays,
+    status: document.status,
+    ...(document.agreedTime === undefined
+      ? {}
+      : { agreedTime: document.agreedTime }),
+  };
+}
+
 /** One page of the Photos page of a booking, rows oldest upload first. Never throws. */
 export async function sessionPhotos(
   bookingId: string,
@@ -101,7 +124,11 @@ export async function sessionPhotos(
     if (found.value === null) return { kind: "not_found" };
     const document = found.value;
     if (!canUploadPhotos(document.status)) {
-      return { kind: "unavailable", reason: document.status };
+      return {
+        kind: "unavailable",
+        reason: document.status,
+        booking: bookingHeader(document),
+      };
     }
 
     let holidayDate;
@@ -159,14 +186,7 @@ export async function sessionPhotos(
     return {
       kind: "photos",
       value: {
-        booking: {
-          clientName: document.client.name,
-          serviceName: document.terms.name.en,
-          photoCount: document.terms.photoCount,
-          ...(document.agreedTime === undefined
-            ? {}
-            : { agreedTime: document.agreedTime }),
-        },
+        booking: bookingHeader(document),
         ...(due.ok ? { dueDate: due.value } : {}),
         ...(status?.ok ? { due: status.value } : {}),
         counts,

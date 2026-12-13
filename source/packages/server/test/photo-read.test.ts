@@ -88,6 +88,8 @@ describe("sessionPhotos", () => {
         clientName: "Ada Client",
         serviceName: "Mini",
         photoCount: 5,
+        deliveryDays: 5,
+        status,
         agreedTime: "2026-12-10T18:00:00.000Z",
       });
     }
@@ -158,7 +160,14 @@ describe("sessionPhotos", () => {
         await setup(booking(status)),
       );
       expect(result.kind).toBe("unavailable");
-      if (result.kind === "unavailable") expect(result.reason).toBe(status);
+      if (result.kind === "unavailable") {
+        expect(result.reason).toBe(status);
+        expect(result.booking).toMatchObject({
+          clientName: expect.any(String),
+          deliveryDays: expect.any(Number),
+          status,
+        });
+      }
     },
   );
 

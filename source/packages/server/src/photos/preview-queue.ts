@@ -13,6 +13,8 @@ import type {
 export const PHOTO_PREVIEW_QUEUE_NAME = "photo-previews";
 
 export interface PreviewQueue {
+  /** False when no queue is set up: previews are not made (F-17 AC-047). */
+  readonly configured: boolean;
   enqueue(bookingId: string, photoId: string): Promise<EnqueueResult>;
 }
 
@@ -56,6 +58,7 @@ export interface InMemoryPreviewQueue extends PreviewQueue {
 
 export function createInMemoryPreviewQueue(): InMemoryPreviewQueue {
   const queue: InMemoryPreviewQueue = {
+    configured: true,
     messages: [],
     failWith: null,
     async enqueue(bookingId, photoId) {
@@ -72,6 +75,7 @@ export function createAzurePreviewQueue(
   options: { readonly createIfMissing: boolean },
 ): PreviewQueue {
   return {
+    configured: true,
     async enqueue(bookingId, photoId) {
       try {
         if (options.createIfMissing) await port.createIfNotExists();
@@ -90,6 +94,7 @@ export function createAzurePreviewQueue(
 }
 
 const notConfigured: PreviewQueue = {
+  configured: false,
   async enqueue() {
     return { ok: false, reason: "not_configured" };
   },
