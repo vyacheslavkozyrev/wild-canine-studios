@@ -123,6 +123,35 @@ describe("F-17 the Blob original store", () => {
     expect(call?.startsOn.getTime()).toBeLessThan(NOW.getTime());
   });
 
+  it("F-17 AC-047 creates the container before issuing a link when the container can (Azurite)", async () => {
+    const { container } = fakeContainer();
+    const order: string[] = [];
+    const store = createBlobOriginalStore({
+      ...container,
+      ensure: async () => void order.push("ensure"),
+      writeUrl: async () => {
+        order.push("write");
+        return "https://x/y";
+      },
+    });
+    expect((await store.issueUploadUrl(NAME, NOW)).ok).toBe(true);
+    expect(order).toEqual(["ensure", "write"]);
+  });
+
+  it("F-17 AC-047 a container that cannot be created is unavailable", async () => {
+    const { container } = fakeContainer();
+    const store = createBlobOriginalStore({
+      ...container,
+      ensure: async () => {
+        throw new Error("down");
+      },
+    });
+    expect(await store.issueUploadUrl(NAME, NOW)).toEqual({
+      ok: false,
+      error: "unavailable",
+    });
+  });
+
   it("F-17 AC-007 a name that is not booking/photo ids reaches no blob", async () => {
     const { container, calls } = fakeContainer();
     const store = createBlobOriginalStore(container);

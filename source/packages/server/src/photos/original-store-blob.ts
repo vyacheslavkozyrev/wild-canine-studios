@@ -21,6 +21,11 @@ import {
 
 /** What the store needs from the container; tests pass a fake. */
 export interface OriginalContainer {
+  /**
+   * Creates the container when missing. Given only for Azurite (connection
+   * string); in Azure the infrastructure owns the container and this is absent.
+   */
+  ensure?(): Promise<unknown>;
   /** A write-only SAS link for one blob. */
   writeUrl(blobName: string, startsOn: Date, expiresOn: Date): Promise<string>;
   size(blobName: string): Promise<number>;
@@ -45,6 +50,7 @@ export function createBlobOriginalStore(
       if (!isOriginalBlobName(blobName)) return originalFailed("unavailable");
       try {
         const { startsOn, expiresOn } = uploadLinkWindow(now);
+        await container.ensure?.();
         return originalDone(
           await container.writeUrl(blobName, startsOn, expiresOn),
         );
@@ -83,9 +89,11 @@ export function createBlobOriginalStore(
 function containerOf(
   service: BlobServiceClient,
   sign: (blobName: string, startsOn: Date, expiresOn: Date) => Promise<string>,
+  createMissing: boolean,
 ): OriginalContainer {
   const client = service.getContainerClient(ORIGINALS_CONTAINER);
   return {
+    ...(createMissing ? { ensure: () => client.createIfNotExists() } : {}),
     async writeUrl(blobName, startsOn, expiresOn) {
       const sas = await sign(blobName, startsOn, expiresOn);
       return `${client.getBlockBlobClient(blobName).url}?${sas}`;
@@ -123,14 +131,18 @@ export function createBlobOriginalStoreFromEndpoint(
       : new ManagedIdentityCredential({ clientId }),
   );
   return createBlobOriginalStore(
-    containerOf(service, async (blobName, startsOn, expiresOn) => {
-      const key = await service.getUserDelegationKey(startsOn, expiresOn);
-      return generateBlobSASQueryParameters(
-        sasOptions(blobName, startsOn, expiresOn),
-        key,
-        service.accountName,
-      ).toString();
-    }),
+    containerOf(
+      service,
+      async (blobName, startsOn, expiresOn) => {
+        const key = await service.getUserDelegationKey(startsOn, expiresOn);
+        return generateBlobSASQueryParameters(
+          sasOptions(blobName, startsOn, expiresOn),
+          key,
+          service.accountName,
+        ).toString();
+      },
+      false,
+    ),
   );
 }
 
@@ -144,11 +156,14 @@ export function createBlobOriginalStoreFromConnection(
     throw new Error("PHOTOS_BLOB_CONNECTION has no account key");
   }
   return createBlobOriginalStore(
-    containerOf(service, async (blobName, startsOn, expiresOn) =>
-      generateBlobSASQueryParameters(
-        sasOptions(blobName, startsOn, expiresOn),
-        credential,
-      ).toString(),
+    containerOf(
+      service,
+      async (blobName, startsOn, expiresOn) =>
+        generateBlobSASQueryParameters(
+          sasOptions(blobName, startsOn, expiresOn),
+          credential,
+        ).toString(),
+      true,
     ),
   );
 }
