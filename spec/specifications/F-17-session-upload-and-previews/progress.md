@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-12 | Approved by the user: 47 criteria (45 auto, 2 device); decisions D1–D7 |
 | UX       | ✅ Complete | 2026-12-12 | Approved by the user: 10 screens; usability review (4 findings fixed), visual review (5 findings fixed); AC-012, AC-016, AC-033 amended (Retry only where it can work) |
 | Plan     | ✅ Complete | 2026-12-12 | Approved by the user; 21 tasks |
-| Build    | 🔄 In Progress | 2026-12-12 | 21 of 21 tasks committed |
+| Build    | 🔄 In Progress | 2026-12-12 | 21 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -46,6 +46,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T019 | phone layout of the Photos page and its responsive tests | 1 warning fixed (state pill placement) | 6974 passed |
 | T020 | infra: photo-previews queue and poison queue, blob CORS for the site origin, web and jobs settings | 1 suggestion fixed (README section); CORS works from the custom domain only | 6976 passed |
 | T021 | setup notes, env example, manual checklist; originals container created on first use against Azurite | 2 warnings, 1 suggestion fixed | 6978 passed |
+| T022 | repository-level tests for the layers (AC-045) and the documents (AC-046) | 3 warnings fixed (brittle checks) | 6988 passed |
 
 ---
 
@@ -62,6 +63,60 @@ _Review suggestions intentionally not applied, with the reason._
 ## Test Results
 
 _Criteria coverage matrix and manual checklist outcome._
+
+**Run 2026-12-12**: `source/scripts/task-check.sh` PASS, 278 files, 6978 tests passed.
+
+| Criterion | Covering tests |
+|---|---|
+| AC-001 | admin-photos-page.test.tsx, photo-read.test.ts |
+| AC-002 | photo-read.test.ts, photo-rules.test.ts |
+| AC-003 | admin-photos-page.test.tsx, photo-read.test.ts, photo-rules.test.ts |
+| AC-004 | admin-photo-routes.test.ts, admin-photos-page.test.tsx, photo-read.test.ts, photo-rules.test.ts, photo-upload.test.ts |
+| AC-005 | admin-photo-routes.test.ts |
+| AC-006 | admin-photos-page.test.tsx, photos-responsive.test.tsx |
+| AC-007 | admin-photo-routes.test.ts, original-store.test.ts, photo-upload.test.ts |
+| AC-008 | photo-documents.test.ts, photo-repositories.ts, repositories-release.test.ts |
+| AC-009 | photo-documents.test.ts, photo-upload.test.ts, upload-area.test.tsx |
+| AC-010 | photo-upload.test.ts |
+| AC-011 | photo-upload.test.ts, upload-area.test.tsx |
+| AC-012 | admin-photo-routes.test.ts, photo-upload.test.ts, upload-area.test.tsx |
+| AC-013 | admin-photo-routes.test.ts, original-store.test.ts, photo-upload.test.ts |
+| AC-014 | photo-rules.test.ts, photo-upload.test.ts |
+| AC-015 | photo-upload.test.ts, preview-store.test.ts |
+| AC-016 | photo-read.test.ts, photo-rules.test.ts |
+| AC-017 | device: checklist.md |
+| AC-018 | render-preview.test.ts |
+| AC-019 | render-preview.test.ts |
+| AC-020 | render-preview.test.ts |
+| AC-021 | built-entry.test.ts, render-preview.test.ts |
+| AC-022 | render-preview.test.ts |
+| AC-023 | built-entry.test.ts, make-preview.test.ts, photo-preview.test.ts |
+| AC-024 | make-preview.test.ts, photo-repositories.ts, repositories-release.test.ts |
+| AC-025 | make-preview.test.ts, photo-preview.test.ts |
+| AC-026 | make-preview.test.ts |
+| AC-027 | original-store.test.ts, preview-store.test.ts |
+| AC-028 | storage.test.ts |
+| AC-029 | device: checklist.md |
+| AC-030 | photo-documents.test.ts, photo-list.test.tsx, photo-read.test.ts |
+| AC-031 | admin-photo-routes.test.ts, photo-read.test.ts, preview-store.test.ts |
+| AC-032 | photo-list.test.tsx |
+| AC-033 | admin-photo-routes.test.ts, photo-change.test.ts, photo-list.test.tsx, photo-rules.test.ts |
+| AC-034 | photo-read.test.ts |
+| AC-035 | admin-photo-routes.test.ts, photo-list.test.tsx, photo-read.test.ts, photo-repositories.ts |
+| AC-036 | photos-responsive.test.tsx |
+| AC-037 | photo-upload.test.ts, remove-dialog.test.tsx, upload-area.test.tsx |
+| AC-038 | photo-change.test.ts |
+| AC-039 | photo-change.test.ts, photo-list.test.tsx |
+| AC-040 | make-preview.test.ts, photo-change.test.ts |
+| AC-041 | admin-photo-routes.test.ts, admin-photos-page.test.tsx, photo-change.test.ts, photo-read.test.ts, photo-rules.test.ts, remove-dialog.test.tsx |
+| AC-042 | photo-rules.test.ts |
+| AC-043 | admin-photo-routes.test.ts, remove-dialog.test.tsx |
+| AC-044 | photo-change.test.ts, photo-upload.test.ts |
+| AC-045 | GAP: no test names it |
+| AC-046 | GAP: no test names it |
+| AC-047 | admin-photos-page.test.tsx, original-store.test.ts, preview-store.test.ts |
+
+**Gaps**: AC-045 (layering; no test names it) and AC-046 (documents; no test names it). **Device**: AC-017, AC-029 in `checklist.md` (wait for Azure). Verify not complete.
 
 ---
 
@@ -83,3 +138,9 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: `stories.md` (D3, AC-009, AC-022, out of scope), `plan.md` (T002 wording), the screens (file names and the accepted-types text), `architecture.md` decision 44, and the T002 code (`isAcceptedPhotoFile`) and its test.
 **Reason**: found during T007: the prebuilt `sharp` (libheif 1.23.7) cannot decode HEVC, so HEIC photos would fail their preview. The user chose to drop HEIC (option 1); the photographer exports to JPEG; HEIC can come later as its own feature.
 **Impact**: no task re-runs; the change is staged with T007.
+
+### Amendment — 2026-12-12 (Verify gaps)
+**Changed**: `plan.md` (new task T022).
+**Reason**: Verify found no test naming AC-045 (layers) and AC-046 (documents); both are `[auto]`.
+**Impact**: Build goes back to in progress, 21 of 22 tasks committed; T022 adds the two tests, then Verify runs again.
+
