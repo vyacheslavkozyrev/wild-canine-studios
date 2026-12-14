@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="1380" viewBox="0 0 390 1380" role="img" aria-labelledby="t d">
+<title id="t">F-18 14 Galería del cliente: vistas previas (phone, Spanish)</title>
+<desc id="d">Phone, Spanish: two columns of previews, the facts above them, 44 px controls.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="390" height="1380" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="64" rx="0" fill="#FBF6EE"/>
+<line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1" stroke-width="1"/>
+<use href="#mark" xlink:href="#mark" x="16" y="12" width="40" height="40"/>
+<text x="66" y="36" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="67" y="50" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="9" font-weight="800" fill="#A4471F" text-anchor="start" letter-spacing="2.7">STUDIOS</text>
+<rect x="190" y="17" width="72" height="30" rx="15" fill="none" stroke="#E2D4C1" stroke-width="1"/>
+<rect x="226" y="17" width="36" height="30" rx="15" fill="#2B2118"/>
+<text x="208" y="36" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">EN</text>
+<text x="244" y="36" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">ES</text>
+<rect x="278" y="10" width="96" height="44" rx="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="326" y="38" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Menú</text>
+<rect x="0" y="1300" width="390" height="80" rx="0" fill="#2B2118"/>
+<text x="16" y="1344" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#FBF6EE" text-anchor="start">Footer as the F-05 frame</text>
+<text x="20" y="116" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" fill="#2B2118" text-anchor="start">Galería de Sam</text>
+<text x="20" y="142" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Biscuit · Sesión Estándar · 3 ene 2027</text>
+<rect x="20" y="162" width="350" height="226" rx="12" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="36" y="192" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#2B2118" text-anchor="start">Elija hasta 25 fotos</text>
+<text x="36" y="216" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Pronto podrá elegirlas y hacer su pedido.</text>
+<text x="36" y="248" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">Su galería está abierta hasta el 3 mar 2027.</text>
+<text x="36" y="268" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#2B2118" text-anchor="start">Guarde sus fotos en sus propios dispositivos.</text>
+<text x="36" y="298" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Las vistas previas llevan la marca de agua</text>
+<text x="36" y="316" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">del estudio.</text>
+<text x="36" y="352" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="start" text-decoration="underline">Leer las reglas de la galería</text>
+<rect x="20" y="410" width="170" height="142" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M26 546 L75.44 452.6 L107.36 502.3 L134.24 473.9 L182 546 Z" fill="#B9A185"/>
+<text x="104.0" y="485.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<text x="22" y="572" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">Foto 1 de 25</text>
+<rect x="200" y="410" width="170" height="142" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M206.0 546 L255.44 452.6 L287.36 502.3 L314.24 473.9 L362.0 546 Z" fill="#B9A185"/>
+<text x="275.0" y="485.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<text x="202" y="572" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">Foto 2 de 25</text>
+<rect x="20" y="600" width="170" height="142" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M26 736 L75.44 642.6 L107.36 692.3 L134.24 663.9 L182 736 Z" fill="#B9A185"/>
+<text x="104.0" y="675.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<text x="22" y="762" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">Foto 3 de 25</text>
+<rect x="200" y="600" width="170" height="142" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M206.0 736 L255.44 642.6 L287.36 692.3 L314.24 663.9 L362.0 736 Z" fill="#B9A185"/>
+<text x="275.0" y="675.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<text x="202" y="762" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">Foto 4 de 25</text>
+<rect x="20" y="790" width="170" height="142" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M26 926 L75.44 832.6 L107.36 882.3 L134.24 853.9 L182 926 Z" fill="#B9A185"/>
+<text x="104.0" y="865.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<text x="22" y="952" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">Foto 5 de 25</text>
+<rect x="200" y="790" width="170" height="142" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M206.0 926 L255.44 832.6 L287.36 882.3 L314.24 853.9 L362.0 926 Z" fill="#B9A185"/>
+<text x="275.0" y="865.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<text x="202" y="952" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">Foto 6 de 25</text>
+<rect x="20" y="980" width="170" height="142" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M26 1116 L75.44 1022.6 L107.36 1072.3 L134.24 1043.9 L182 1116 Z" fill="#B9A185"/>
+<text x="104.0" y="1055.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<text x="22" y="1142" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">Foto 7 de 25</text>
+<rect x="200" y="980" width="170" height="142" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M206.0 1116 L255.44 1022.6 L287.36 1072.3 L314.24 1043.9 L362.0 1116 Z" fill="#B9A185"/>
+<text x="275.0" y="1055.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<text x="202" y="1142" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="start">Foto 8 de 25</text>
+<rect x="20" y="1222" width="350" height="48" rx="24.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="195.0" y="1251.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Ver más fotos</text>
+<text x="20" y="1204" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#5E4D40" text-anchor="start">Mostrando 8 de 25</text>
+</svg>

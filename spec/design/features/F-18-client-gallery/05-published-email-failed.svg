@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="860" viewBox="0 0 1280 860" role="img" aria-labelledby="t d">
+<title id="t">F-18 05 Photos: published, email not sent</title>
+<desc id="d">The gallery stays published when the email fails: Send again, and the link and password are shown to copy.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="58" fill="#A4471F"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/>
+  <path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/>
+  <path d="M60 44 Q64 51 62 58 L60 61 L58 58 Q56 51 60 44 Z" fill="#E8A33D"/>
+  <ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/>
+  <path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/>
+</symbol></defs>
+<rect x="0" y="0" width="1280" height="860" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="64" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="64.5" x2="1280" y2="64.5" stroke="#E2D4C1" stroke-width="1"/>
+<use href="#mark" xlink:href="#mark" x="24" y="12" width="40" height="40"/>
+<text x="76" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="208" y="21" width="60" height="22" rx="11" fill="#EFE3D2"/>
+<text x="238" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#A4471F" text-anchor="middle">Admin</text>
+<text x="1000" y="39" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#2F4A3A" text-anchor="end" text-decoration="underline">View site</text>
+<line x1="1020.5" y1="22" x2="1020.5" y2="44" stroke="#E2D4C1" stroke-width="1"/>
+<text x="1040" y="39" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700" fill="#5E4D40" text-anchor="start">Timofey</text>
+<rect x="1120" y="12" width="136" height="40" rx="20" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1188" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Sign out</text>
+<rect x="0" y="65" width="248" height="795" rx="0" fill="#FFFFFF"/>
+<line x1="248.5" y1="65" x2="248.5" y2="860" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="96" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Dashboard</text>
+<text x="32" y="140" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Requests</text>
+<rect x="16" y="158" width="216" height="40" rx="8" fill="#EFE3D2"/>
+<text x="32" y="184" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="start">Sessions</text>
+<text x="32" y="228" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Holiday dates</text>
+<text x="32" y="272" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Portfolio</text>
+<text x="32" y="316" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Services</text>
+<text x="32" y="360" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Referrals</text>
+<text x="32" y="404" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Reviews</text>
+<text x="32" y="448" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Content</text>
+<text x="280" y="112" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2F4A3A" text-anchor="start" text-decoration="underline">← Sessions</text>
+<text x="280" y="160" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" fill="#2B2118" text-anchor="start">Sam Ortiz · Standard</text>
+<rect x="280" y="176" width="117.19999999999999" height="26" rx="13" fill="#E6F0E8" stroke="#2F4A3A" stroke-width="1.2"/>
+<text x="338.6" y="194" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle">Gallery open</text>
+<text x="413.2" y="194" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Published Dec 14, 2026 · closes Mar 3, 2027 · 25 photos</text>
+<rect x="280" y="222" width="960" height="92" rx="10" fill="#FBE4E0" stroke="#9B2C1F" stroke-width="1.5"/>
+<text x="296" y="248" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#9B2C1F" text-anchor="start">Email not sent</text>
+<text x="296" y="270" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">The email was not sent (reason: not_configured). The gallery is published.</text>
+<text x="296" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Send again mails the link and the password. Or copy them below and send them yourself.</text>
+<rect x="1090" y="246" width="130" height="40" rx="20.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1155.0" y="271.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Send again</text>
+<rect x="280" y="332" width="960" height="230" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="300" y="366" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Private link and password</text>
+<text x="300" y="398" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5E4D40" text-anchor="start">Link</text>
+<rect x="300" y="406" width="600" height="40" rx="8" fill="#FBF6EE" stroke="#B9A894" stroke-width="1"/>
+<text x="314" y="432" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">https://wildcaninestudios.com/gallery/Xk3…(long token)</text>
+<rect x="916" y="404" width="100" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="966.0" y="431.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Copy</text>
+<text x="300" y="478" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5E4D40" text-anchor="start">Password</text>
+<rect x="300" y="486" width="260" height="40" rx="8" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="314" y="513" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#2B2118" text-anchor="start">K7MQ-4RTX</text>
+<text x="580" y="512" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#7A4E00" text-anchor="start">Shown only now. After you leave this page it cannot be read again.</text>
+<rect x="280" y="582" width="960" height="96" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="300" y="616" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#2B2118" text-anchor="start">Email to the client</text>
+<text x="300" y="640" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Not sent</text>
+<rect x="780" y="608" width="200" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="880.0" y="635.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Send link again</text>
+<rect x="1000" y="608" width="220" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1110.0" y="635.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Change password</text>
+<text x="300" y="662" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">No email reached the client yet: use Send again above, or Change password.</text>
+<text x="280" y="712" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#2B2118" text-anchor="start">History</text>
+<text x="280" y="738" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Dec 14, 4:12 PM · Gallery published, email not sent</text>
+</svg>
