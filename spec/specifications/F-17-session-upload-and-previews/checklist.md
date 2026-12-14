@@ -65,4 +65,4 @@ Result: **run on 2026-12-14 against Azurite, passed** (steps 2 to 5; step 1 and 
 - Step 3: the photos went Processing, then Ready, with a watermarked thumbnail.
 - Step 4: `broken.jpg` ended Failed, "The file is not an image.", Remove only. Its message ended in `photo-previews-poison` (one message holding only `bookingId` and `photoId`); `photo-previews` was empty.
 - Step 5: a ready photo was removed and stayed gone.
-- Not run: step 1 (no queue) and step 6 (waits for F-18). The HEIC skip notice was not seen on screen: the file was ignored, so drop one on the drop area to see the notice.
+- Not run: step 1 (no queue) and step 6 (waits for F-18). The HEIC skip notice was confirmed afterwards (2026-12-14): a `.heic` file dropped on the drop area is skipped with the notice.
