@@ -17,17 +17,17 @@ import type { EmailService } from "../email/send.js";
 import { bookingEntity } from "../payments/booking-entity.js";
 import { allPhotos } from "../photos/read.js";
 import type { Repositories } from "../repositories/types.js";
-import { hashSecret } from "./secrets.js";
+import { deriveLinkToken, hashSecret } from "./secrets.js";
 
 // Publishing a gallery (F-18 AC-001, AC-002, AC-004 to AC-006, AC-008, AC-009,
 // AC-041). The route that calls it admits only the signed-in admin. The booking
 // moves to `gallery_open` in one conditional write (so a double click publishes
 // once), then the gallery document with the hashes is stored, then the email
 // goes out and its status is recorded. Nothing here logs and no error carries
-// a value: the link token and the password exist only in the returned value
-// and in the email.
+// a value: the link token (derived from the booking id and the
+// secret, stored only as a hash) and the password reach only the returned value
+// and the email.
 
-const TOKEN_BYTES = 32;
 const SALT_BYTES = 16;
 const ZONE = "America/Chicago";
 const LOCALES = { en: "en-US", es: "es-US" } as const;
@@ -37,6 +37,7 @@ export type PublishError =
   | { readonly code: "not_found" }
   | { readonly code: "already_published" }
   | { readonly code: "not_publishable"; readonly block: PublishBlock }
+  | { readonly code: "not_configured" }
   | { readonly code: "unavailable" };
 
 /** What the page shows once, right after publishing. */
@@ -61,8 +62,21 @@ export interface PublishContext {
   readonly by: string;
   /** The origin the link starts with: `SITE_URL`, else the studio settings' site URL. */
   readonly siteUrl?: string | undefined;
+  /**
+   * The secret the link token is derived from; defaults to `GALLERY_COOKIE_SECRET`.
+   * Without it nothing is published (`not_configured`).
+   */
+  readonly linkSecret?: string | undefined;
   /** The random source; defaults to the system's. Injected by tests. */
   readonly randomBytes?: ((size: number) => Uint8Array) | undefined;
+}
+
+/** The secret of the link token: the context's, else the environment's; empty counts as missing. */
+export function linkSecretOf(context: {
+  readonly linkSecret?: string | undefined;
+}): string | undefined {
+  const secret = context.linkSecret ?? process.env["GALLERY_COOKIE_SECRET"];
+  return secret === undefined || secret === "" ? undefined : secret;
 }
 
 /** The page the client opens; the Spanish site has its own path. */
@@ -104,6 +118,8 @@ export async function publishBookingGallery(
   const { repositories, now } = context;
   const random = context.randomBytes ?? ((size) => randomBytes(size));
   try {
+    const secret = linkSecretOf(context);
+    if (secret === undefined) return fail({ code: "not_configured" });
     const found = await repositories.bookings.get(bookingId);
     if (!found.ok) return unavailable;
     const document = found.value;
@@ -147,7 +163,7 @@ export async function publishBookingGallery(
     });
     if (!changed.ok) return changed;
 
-    const token = Buffer.from(random(TOKEN_BYTES)).toString("base64url");
+    const token = deriveLinkToken(bookingId, secret);
     const generated = passwordFromBytes(random(8));
     if (!generated.ok) return unavailable;
     const password = generated.value;

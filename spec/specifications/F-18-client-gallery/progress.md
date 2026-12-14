@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-14 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-14 | Approved by the user: 15 screens; usability review (4 findings fixed), visual review (8 findings fixed); fee line kept on the closed notice; admin closed state left to F-21 |
 | Plan     | ✅ Complete | 2026-12-14 | Approved by the user; 19 tasks |
-| Build    | 🔄 In Progress |      | 7 of 19 tasks committed |
+| Build    | 🔄 In Progress |      | 8 of 19 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -32,6 +32,7 @@ _None._
 | T005 | Server: gallery repository (in-memory and Cosmos, contract tests) | no findings; 451 lines, size guard overridden by the user for the whole feature (2026-12-14) | 7048 passed |
 | T006 | Server: secret hashing, unlock cookie, attempt guard | 1 suggestion fixed | 7075 passed |
 | T007 | Server: publish a gallery (hashes, dates, state change, email, rollback) | no findings; size guard overridden | 7093 passed |
+| T008 | Server: send link again, change password, resend after failure (derived link token, Amendment) | no findings; size guard overridden | 7113 passed |
 
 ---
 
@@ -55,3 +56,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Reason**: [why]
 **Impact**: [tasks or phases that must re-run]
 ```
+
+### Amendment — 2026-12-14
+**Changed**: architecture decision 45 and `GALLERY_COOKIE_SECRET` note (the link token is derived, not random); T007 publishing (token = HMAC-SHA256 of the booking id with `GALLERY_COOKIE_SECRET`, still stored only as a hash); T008 (`resendGalleryLink`, `changeGalleryPassword`, `resendAfterFailure` recompute the token and no longer take it from the caller); T010 and T012 read the link through the same function.
+**Reason**: T008 found that the server cannot reproduce the link after publishing (only the hash is stored), yet the reloaded admin page (screen 06) shows the link with Copy and Send link again must email the same link. Decided by the user (option 1, derive the token).
+**Impact**: T007 code and tests change inside the T008 commit; rotating `GALLERY_COOKIE_SECRET` invalidates every issued link (stated in the setup note).

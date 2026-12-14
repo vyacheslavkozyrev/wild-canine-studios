@@ -1,4 +1,9 @@
-import { createHash, scryptSync, timingSafeEqual } from "node:crypto";
+import {
+  createHash,
+  createHmac,
+  scryptSync,
+  timingSafeEqual,
+} from "node:crypto";
 
 const SALTED_PREFIX = "scrypt";
 const KEY_BYTES = 32;
@@ -38,4 +43,16 @@ export function verifySecret(secret: string, stored: string): boolean {
     return timingSafeEqual(actual, expected);
   }
   return sameText(sha256Hex(secret), stored);
+}
+
+/**
+ * The link token of a gallery: the base64url HMAC-SHA256 of the booking id with the secret
+ * (`GALLERY_COOKIE_SECRET`, passed in by the caller). The same booking and secret always give
+ * the same token, so the link can be shown and mailed again; only its hash is stored, and a
+ * changed secret gives a different token that no longer matches.
+ */
+export function deriveLinkToken(bookingId: string, secret: string): string {
+  return createHmac("sha256", secret)
+    .update(bookingId, "utf8")
+    .digest("base64url");
 }

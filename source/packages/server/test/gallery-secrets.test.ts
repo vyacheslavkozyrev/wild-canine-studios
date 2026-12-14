@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   GALLERY_COOKIE_NAME,
+  deriveLinkToken,
   hashSecret,
   readUnlock,
   signUnlock,
@@ -150,5 +151,21 @@ describe("F-18 AC-015 the unlock cookie", () => {
     expect(readUnlock("nonsense", key, expected, now)).toBe(false);
     expect(readUnlock("", key, expected, now)).toBe(false);
     expect(readUnlock(undefined, key, expected, now)).toBe(false);
+  });
+});
+
+describe("deriveLinkToken", () => {
+  it("F-18 AC-004 is the same for the same booking and secret", () => {
+    expect(deriveLinkToken("b1", "s")).toBe(deriveLinkToken("b1", "s"));
+  });
+
+  it("F-18 AC-004 differs per booking and per secret", () => {
+    const base = deriveLinkToken("b1", "s");
+    expect(deriveLinkToken("b2", "s")).not.toBe(base);
+    expect(deriveLinkToken("b1", "t")).not.toBe(base);
+  });
+
+  it("F-18 AC-004 is URL-safe and 43 characters long", () => {
+    expect(deriveLinkToken("booking/1+x", "s")).toMatch(/^[A-Za-z0-9_-]{43}$/);
   });
 });

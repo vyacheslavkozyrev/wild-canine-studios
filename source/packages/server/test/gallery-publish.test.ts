@@ -10,6 +10,7 @@ import {
 } from "@wcs/core";
 import {
   createMemoryRepositories,
+  deriveLinkToken,
   hashSecret,
   publishBookingGallery,
   verifySecret,
@@ -88,6 +89,7 @@ async function setup(
     email: { sendEmail } as never,
     now: NOW,
     by: "admin@studio.test",
+    linkSecret: "test-link-secret",
     randomBytes: counter(),
   };
   return { repositories, sendEmail, context };
@@ -112,6 +114,7 @@ describe("publishBookingGallery", () => {
     });
     const token = result.value.link.split("/gallery/")[1] ?? "";
     expect(token).toMatch(/^[\w-]{43}$/);
+    expect(token).toBe(deriveLinkToken("b1", "test-link-secret"));
     expect(gallery?.linkTokenHash).toBe(hashSecret(token));
     const json = JSON.stringify(gallery);
     expect(json).not.toContain(token);
@@ -336,5 +339,23 @@ describe("publishBookingGallery", () => {
       ok: false,
       error: { code: "unavailable" },
     });
+  });
+});
+
+describe("publishBookingGallery link secret", () => {
+  it("F-18 AC-004 publishes nothing without a secret", async () => {
+    const s = await setup();
+    vi.stubEnv("GALLERY_COOKIE_SECRET", "");
+    try {
+      const result = await publishBookingGallery("b1", {
+        ...s.context,
+        linkSecret: undefined,
+      });
+      expect(result).toEqual({ ok: false, error: { code: "not_configured" } });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    expect(await status(s)).toBe("in_editing");
+    expect(s.sendEmail).not.toHaveBeenCalled();
   });
 });
