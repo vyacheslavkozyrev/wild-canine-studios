@@ -83,6 +83,17 @@ describe("F-18 attempt guard", () => {
     expect(guard.check("t4", undefined)).toMatchObject({ allowed: false });
   });
 
+  it("F-18 AC-024 many wrong tries on one link keep the lock time of the newest five", () => {
+    const { guard, advance } = setup();
+    wrong(guard, "t1", undefined, 3);
+    advance(5 * 60_000);
+    wrong(guard, "t1", undefined, 20);
+    expect(guard.check("t1", undefined)).toEqual({
+      allowed: false,
+      retryAfterSeconds: 15 * 60,
+    });
+  });
+
   it("F-18 AC-024 a new guard starts with empty counters", () => {
     const first = setup();
     wrong(first.guard, "t1", undefined, 5);

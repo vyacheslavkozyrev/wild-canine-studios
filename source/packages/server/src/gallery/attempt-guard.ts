@@ -1,5 +1,9 @@
 import { createHmac, randomBytes } from "node:crypto";
-import { decideAttempt, type AttemptDecision } from "@wcs/core";
+import {
+  GALLERY_MAX_WRONG_ATTEMPTS,
+  decideAttempt,
+  type AttemptDecision,
+} from "@wcs/core";
 
 /** Entries kept per counter table; the oldest is dropped beyond this (F-18 AC-024). */
 export const GALLERY_GUARD_MAX_ENTRIES = 10_000;
@@ -41,6 +45,9 @@ export function createGalleryAttemptGuard(
   ): void {
     const times = table.get(entry) ?? [];
     times.push(time);
+    // Only the newest tries decide the lock, so one entry never grows past the limit.
+    if (times.length > GALLERY_MAX_WRONG_ATTEMPTS)
+      times.splice(0, times.length - GALLERY_MAX_WRONG_ATTEMPTS);
     table.delete(entry);
     table.set(entry, times);
     while (table.size > maxEntries) {
