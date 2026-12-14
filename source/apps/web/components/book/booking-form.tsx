@@ -122,7 +122,7 @@ export function BookingForm({
     <>
       {intro}
       <div className={styles.layout}>
-        <form ref={form} className={styles.form} onSubmit={submit}>
+        <form ref={form} className={styles.form} noValidate onSubmit={submit}>
           <fieldset className={styles.group}>
             <legend className={styles.legend}>
               {t("serviceLegend")}{" "}

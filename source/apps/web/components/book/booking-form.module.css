@@ -342,6 +342,17 @@
   accent-color: var(--rust);
 }
 
+/* A refused checkbox: a native checkbox takes no border colour, so the error
+   shows as a red outline (the text fields use a red border). */
+.checkbox[aria-invalid="true"] {
+  outline: 2px solid var(--error);
+  outline-offset: 2px;
+}
+
+.checkbox[aria-invalid="true"]:focus-visible {
+  outline: 3px solid var(--amber);
+}
+
 /* The one-line service-area note under the location hint is for phones; the
    side column carries it from 1024 px. */
 .areaNote {

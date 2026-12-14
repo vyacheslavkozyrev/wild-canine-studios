@@ -257,6 +257,25 @@ describe("F-14 booking form, sending", () => {
     expect(document.activeElement).toBe(field("service"));
   });
 
+  it("F-14 AC-017 leaves the checks to the form, so the browser's own pop-up never replaces the message", () => {
+    renderForm();
+    expect(document.querySelector("form")?.noValidate).toBe(true);
+  });
+
+  it("F-14 AC-017 a refusal of the session rules shows an error and marks the checkbox invalid", async () => {
+    stubSend(400, { error: "required", path: ["rulesAccepted"] });
+    renderForm();
+    fillStandard();
+    submit();
+    const box = field("rulesAccepted");
+    await screen.findByText(text("en", "errors.field.rulesAccepted.any"));
+    expect(box.getAttribute("aria-invalid")).toBe("true");
+    expect(box.getAttribute("aria-describedby")).toContain(
+      "error-rulesAccepted",
+    );
+    expect(document.activeElement).toBe(box);
+  });
+
   it.each([
     ["required", ["client", "name"], "name", "errors.field.name.any"],
     ["invalid_email", ["client", "email"], "email", "errors.field.email.any"],
