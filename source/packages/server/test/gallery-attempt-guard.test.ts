@@ -108,4 +108,13 @@ describe("F-18 attempt guard", () => {
     wrong(guard, "t1", undefined, 1);
     expect(guard.check("t1", undefined)).toMatchObject({ allowed: false });
   });
+
+  it("F-18 AC-019 counts the tries left on a link and forgets old ones", () => {
+    const { guard, advance } = setup();
+    expect(guard.triesLeft("t1")).toBe(5);
+    wrong(guard, "t1", undefined, 2);
+    expect(guard.triesLeft("t1")).toBe(3);
+    advance(16 * 60_000);
+    expect(guard.triesLeft("t1")).toBe(5);
+  });
 });

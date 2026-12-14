@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-14 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-14 | Approved by the user: 15 screens; usability review (4 findings fixed), visual review (8 findings fixed); fee line kept on the closed notice; admin closed state left to F-21 |
 | Plan     | ✅ Complete | 2026-12-14 | Approved by the user; 19 tasks |
-| Build    | 🔄 In Progress |      | 8 of 19 tasks committed |
+| Build    | 🔄 In Progress |      | 9 of 19 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -33,6 +33,7 @@ _None._
 | T006 | Server: secret hashing, unlock cookie, attempt guard | 1 suggestion fixed | 7075 passed |
 | T007 | Server: publish a gallery (hashes, dates, state change, email, rollback) | no findings; size guard overridden | 7093 passed |
 | T008 | Server: send link again, change password, resend after failure (derived link token, Amendment) | no findings; size guard overridden | 7113 passed |
+| T009 | Server: client open (guard, cookie) and gallery view (ready previews only) | 1 suggestion fixed; size guard overridden | 7136 passed |
 
 ---
 
