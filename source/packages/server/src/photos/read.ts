@@ -82,7 +82,7 @@ export interface PhotoReadContext {
 
 const failed = { kind: "error" } as const;
 
-async function allPhotos(
+export async function allPhotos(
   bookingId: string,
   repositories: Repositories,
 ): Promise<readonly PhotoDocument[] | undefined> {

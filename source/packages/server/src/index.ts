@@ -61,3 +61,4 @@ export * from "./photos/read.js";
 export * from "./gallery/secrets.js";
 export * from "./gallery/unlock-cookie.js";
 export * from "./gallery/attempt-guard.js";
+export * from "./gallery/publish.js";
