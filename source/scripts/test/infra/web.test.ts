@@ -290,6 +290,7 @@ describe("F-08 admin sign-in settings", () => {
     expect(variables["secretNames"]).toEqual([
       ...earlierSecrets,
       "auth-google-secret",
+      "gallery-cookie-secret",
     ]);
     // Each secret setting names a declared secret, which is a Key Vault reference (F-03 AC-034).
     for (const [name, secretRef] of [
@@ -341,6 +342,7 @@ describe("F-08 admin sign-in settings", () => {
       { name: "STRIPE_SECRET_KEY", secretRef: "stripe-secret-key" },
       { name: "STRIPE_WEBHOOK_SECRET", secretRef: "stripe-webhook-secret" },
       { name: "SITE_URL", value: siteUrl },
+      { name: "GALLERY_COOKIE_SECRET", secretRef: "gallery-cookie-secret" },
     ]);
   });
 
@@ -359,6 +361,19 @@ describe("F-08 admin sign-in settings", () => {
     expect(JSON.stringify(nested)).not.toContain(
       "listKeys(resourceId('Microsoft.Storage",
     );
+  });
+});
+
+describe("F-18 gallery settings", () => {
+  it("F-18 AC-042 GALLERY_COOKIE_SECRET is a Key Vault reference with no literal value", () => {
+    expect(variables["secretNames"]).toContain("gallery-cookie-secret");
+    expect(
+      env.find((each) => each["name"] === "GALLERY_COOKIE_SECRET"),
+    ).toEqual({
+      name: "GALLERY_COOKIE_SECRET",
+      secretRef: "gallery-cookie-secret",
+    });
+    expect(secrets?.input).not.toHaveProperty("value");
   });
 });
 

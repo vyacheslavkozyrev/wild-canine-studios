@@ -63,6 +63,7 @@ var secretNames = [
   'email-connection'
   'auth-secret'
   'auth-google-secret'
+  'gallery-cookie-secret'
 ]
 var port = 3000
 var deployed = !empty(webImage)
@@ -180,6 +181,8 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployed) {
             { name: 'STRIPE_SECRET_KEY', secretRef: 'stripe-secret-key' }
             { name: 'STRIPE_WEBHOOK_SECRET', secretRef: 'stripe-webhook-secret' }
             { name: 'SITE_URL', value: siteUrl }
+            // Client gallery (F-18 AC-042): signs the unlocked cookie and derives the link tokens; a Key Vault reference.
+            { name: 'GALLERY_COOKIE_SECRET', secretRef: 'gallery-cookie-secret' }
           ]
           probes: [
             for type in ['Liveness', 'Readiness']: {

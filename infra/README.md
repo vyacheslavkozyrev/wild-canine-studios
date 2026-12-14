@@ -110,6 +110,7 @@ The templates hold only the **names** of the secrets. The apps reference each on
 | `email-connection` | `web`, `jobs` (`EMAIL_CONNECTION`) | F-09 (email service) |
 | `auth-secret` | `web` (`AUTH_SECRET`) | F-08 ([Admin sign-in](#admin-sign-in)) |
 | `auth-google-secret` | `web` (`AUTH_GOOGLE_SECRET`) | F-08 ([Admin sign-in](#admin-sign-in), Google client secret) |
+| `gallery-cookie-secret` | `web` (`GALLERY_COOKIE_SECRET`) | F-18 (client gallery: signs the unlocked cookie and derives the link tokens) |
 
 To set a secret, read the value from a hidden prompt. `-o none` stops the CLI from printing the stored value back:
 
@@ -120,6 +121,8 @@ unset value
 ```
 
 For the first deployment, use any placeholder text as the value. Run the command again when the feature delivers the real value.
+
+The value of `gallery-cookie-secret` (F-18) is a long random string, for example `openssl rand -base64 48`, read from a hidden prompt as above. Rotating it invalidates every gallery link already sent and every unlocked session: the photographer then sends each link again from the booking's Photos page. The wrong-password limit is held in the memory of the one web replica, so a restart clears the counters.
 
 `SITE_URL` (F-16: the base of the Stripe return pages) is set by the template to the same address as `AUTH_URL`: the app's own address (`https://<fqdn>`) until `customDomains` is `bound`, then `https://<domain>`. The pay link in the email starts with `SITE_URL` too (the site URL in the studio settings, Content → Studio, is only the fallback when `SITE_URL` is not set), so the link and Stripe's return pages always share one origin. Once the domain is bound, the studio setting should still name the same origin, for example `https://wildcaninestudios.com`, because the other email links use it.
 
