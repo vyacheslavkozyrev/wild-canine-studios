@@ -120,8 +120,14 @@
   align-items: center;
   justify-self: start;
   min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--forest);
+  font: inherit;
   font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* Where the upload area and the photo list mount (F-17 T016 to T018). */
@@ -386,10 +392,23 @@
     grid-row: auto;
   }
 
-  .photoRow .rowSize,
-  .photoRow .rowDetail,
+  /* Six fixed columns, so a row with no detail (a ready photo) keeps Remove in
+     the last column, in line with the rows that have one. */
+  .photoRow .rowSize {
+    grid-column: 3;
+  }
+
+  .photoRow .pill {
+    grid-column: 4;
+  }
+
+  .photoRow .rowDetail {
+    grid-column: 5;
+  }
+
   .photoRow .rowActions {
-    grid-column: auto;
+    grid-column: 6;
+    justify-content: flex-end;
   }
 }
 
