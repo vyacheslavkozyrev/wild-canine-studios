@@ -66,7 +66,7 @@ const text = (locale: string, key: string) =>
 
 describe("F-18 the gallery view", () => {
   it.each(["en", "es"] as const)(
-    "F-18 AC-026 AC-027 %s shows the facts, the advice and the rules link",
+    "F-18 AC-026 AC-027 AC-028 %s shows the facts, the advice and the rules link",
     (locale) => {
       show(locale);
       expect(screen.getByRole("heading", { level: 1 }).textContent).toContain(

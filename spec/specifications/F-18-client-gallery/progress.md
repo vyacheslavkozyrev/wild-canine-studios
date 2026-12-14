@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-14 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-14 | Approved by the user: 15 screens; usability review (4 findings fixed), visual review (8 findings fixed); fee line kept on the closed notice; admin closed state left to F-21 |
 | Plan     | ✅ Complete | 2026-12-14 | Approved by the user; 19 tasks |
-| Build    | ✅ Complete |      | 19 of 19 tasks committed |
+| Build    | ✅ Complete |      | 20 of 20 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -44,6 +44,7 @@ _None._
 | T017 | Web: gallery view, preview grid and viewer (screens 13-15), gallery page text | 2 warnings fixed (read links kept out of the page payload; missing page text no longer crashes); size guard overridden; not browser-checked | 7262 passed |
 | T018 | Docs: setup notes, GALLERY_COOKIE_SECRET in Bicep and infra README, manual checklist | 2 warnings fixed; size guard overridden | 7263 passed |
 | T019 | Build: layer and docs tests for the gallery code | 1 suggestion fixed (criterion names); size guard overridden | 7272 passed |
+| T020 | Web: name AC-028 in the rules-link test (Verify gap) | none needed (test rename) | 7272 passed |
 
 ---
 
@@ -58,6 +59,14 @@ _Review suggestions intentionally not applied, with the reason._
 ## Test Results
 
 _Criteria coverage matrix and manual checklist outcome._
+
+Verify run 2026-12-14: `task-check.sh` PASS, 300 files, 7272 tests passed.
+
+- AC-001 to AC-027, AC-029 to AC-033, AC-035 to AC-045: covered, each named by at least one passing test (`F-18 AC-###`).
+- AC-028 `[auto]`: **GAP**. The rules link (`/policies/gallery`) is asserted in `source/apps/web/test/gallery-view.test.tsx` (lines 70-87, the facts-card test), but no test names `F-18 AC-028`. Fix: add the criterion to that test's name (or add a named test), then rerun Verify.
+- AC-034 `[device]`, AC-046 `[device]`: in `checklist.md`, not run yet.
+
+Verify is not complete.
 
 ---
 
@@ -74,3 +83,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: architecture decision 45 and `GALLERY_COOKIE_SECRET` note (the link token is derived, not random); T007 publishing (token = HMAC-SHA256 of the booking id with `GALLERY_COOKIE_SECRET`, still stored only as a hash); T008 (`resendGalleryLink`, `changeGalleryPassword`, `resendAfterFailure` recompute the token and no longer take it from the caller); T010 and T012 read the link through the same function.
 **Reason**: T008 found that the server cannot reproduce the link after publishing (only the hash is stored), yet the reloaded admin page (screen 06) shows the link with Copy and Send link again must email the same link. Decided by the user (option 1, derive the token).
 **Impact**: T007 code and tests change inside the T008 commit; rotating `GALLERY_COOKIE_SECRET` invalidates every issued link (stated in the setup note).
+
+### Amendment — 2026-12-14 (Verify)
+**Changed**: plan.md (T020 added)
+**Reason**: Verify found AC-028 `[auto]` proven by a test that did not carry the criterion in its name (qa.md).
+**Impact**: T020 renames the test; no behaviour change.
