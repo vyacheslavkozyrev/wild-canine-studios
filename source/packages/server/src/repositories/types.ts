@@ -4,6 +4,7 @@ import type {
   DocumentTime,
   DomainError,
   EmailTemplateDocument,
+  GalleryDocument,
   HolidayDateDocument,
   PageTextDocument,
   PageTextId,
@@ -46,6 +47,7 @@ export type DocumentType =
   | "signatureRequest"
   | "payment"
   | "photo"
+  | "gallery"
   | "referrer"
   | "referralShare"
   | "payout"
@@ -308,6 +310,24 @@ export interface PhotoRepository {
   delete(id: string): Promise<RepositoryResult<null>>;
 }
 
+/** The client galleries of F-18 (decision 45), in the `bookings` container. */
+export interface GalleryRepository {
+  /** The gallery of a booking, or `null`. */
+  getByBooking(bookingId: string): Promise<Found<GalleryDocument>>;
+  /** The gallery whose `linkTokenHash` is this hash, or `null`. */
+  getByLinkTokenHash(linkTokenHash: string): Promise<Found<GalleryDocument>>;
+  /**
+   * Writes the gallery only while the stored `version` is `expectedVersion`
+   * (`null`: no gallery of this booking is stored yet). A gallery that moved
+   * or already exists is refused as `conflict` and nothing is written. The
+   * document is stored as given: the caller raises its version.
+   */
+  put(
+    document: GalleryDocument,
+    expectedVersion: number | null,
+  ): Promise<RepositoryResult<GalleryDocument>>;
+}
+
 /**
  * The bookings that used a referrer's code, read from the bookings with a
  * referral (F-14); F-19 fills the shares (F-13 D1). F-13 only reads.
@@ -384,6 +404,7 @@ export interface Repositories {
   readonly signatureRequests: SignatureRequestRepository;
   readonly payments: PaymentRepository;
   readonly photos: PhotoRepository;
+  readonly galleries: GalleryRepository;
   readonly referrers: ReferrerRepository;
   readonly referralShares: ReferralShareRepository;
   readonly payouts: PayoutRepository;

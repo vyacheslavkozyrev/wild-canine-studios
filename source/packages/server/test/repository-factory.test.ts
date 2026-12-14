@@ -142,6 +142,7 @@ describe("F-07 AC-009 repositories from the environment", () => {
       expect(Object.keys(built.repositories).sort()).toEqual([
         "bookings",
         "emailTemplates",
+        "galleries",
         "holidayDates",
         "pageTexts",
         "payments",

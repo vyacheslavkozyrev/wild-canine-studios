@@ -7,6 +7,7 @@ import {
   STUDIO_SETTINGS_ID,
   type BookingDocument,
   type EmailTemplateDocument,
+  type GalleryDocument,
   type HolidayDateDocument,
   type PageTextDocument,
   type PayoutDocument,
@@ -417,4 +418,28 @@ export const photos: readonly PhotoDocument[] = [
   photo("photo-2", "booking-a", "2026-12-10T10:00:00.000Z"),
   photo("photo-3", "booking-a", "2026-12-10T11:00:00.000Z"),
   photo("photo-4", "booking-b", "2026-12-10T10:30:00.000Z"),
+];
+
+const gallery = (bookingId: string, hash: string): GalleryDocument => ({
+  id: `gallery-${bookingId}`,
+  type: "gallery",
+  bookingId,
+  linkTokenHash: hash,
+  passwordHash: `password-hash-${hash}`,
+  passwordVersion: 1,
+  publishedAt: "2026-12-10T10:00:00.000Z",
+  closesAt: "2027-02-08T10:00:00.000Z",
+  deleteAfter: "2027-03-10T10:00:00.000Z",
+  email: { state: "pending" },
+  history: [
+    { kind: "published", by: "studio", at: "2026-12-10T10:00:00.000Z" },
+  ],
+  updatedAt: "2026-12-10T10:00:00.000Z",
+  version: 1,
+});
+
+/** Two galleries, one per booking, each with its own link token hash. */
+export const galleries: readonly GalleryDocument[] = [
+  gallery("booking-a", "hash-a"),
+  gallery("booking-b", "hash-b"),
 ];

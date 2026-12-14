@@ -93,7 +93,14 @@ export const COSMOS_CONTAINERS = {
   bookings: {
     id: "bookings",
     partitionKey: "/type",
-    types: ["booking", "release", "signatureRequest", "payment", "photo"],
+    types: [
+      "booking",
+      "release",
+      "signatureRequest",
+      "payment",
+      "photo",
+      "gallery",
+    ],
   },
   referrers: {
     id: "referrers",

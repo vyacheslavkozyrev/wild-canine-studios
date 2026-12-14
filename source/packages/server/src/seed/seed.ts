@@ -47,6 +47,7 @@ type SeededType = Exclude<
   | "signatureRequest"
   | "payment"
   | "photo"
+  | "gallery"
 >;
 
 export type SeedReport = Readonly<Record<SeededType, SeedCount>>;

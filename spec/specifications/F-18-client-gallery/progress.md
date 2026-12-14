@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-14 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-14 | Approved by the user: 15 screens; usability review (4 findings fixed), visual review (8 findings fixed); fee line kept on the closed notice; admin closed state left to F-21 |
 | Plan     | ✅ Complete | 2026-12-14 | Approved by the user; 19 tasks |
-| Build    | 🔄 In Progress |      | 4 of 19 tasks committed |
+| Build    | 🔄 In Progress |      | 5 of 19 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -29,6 +29,7 @@ _None._
 | T002 | Core: password alphabet, normalisation, visible state, cookie expiry | no findings | 7007 passed |
 | T003 | Core: publish rule and the wrong-password limit | 1 suggestion fixed | 7020 passed |
 | T004 | Core: gallery document schema | no findings | 7033 passed |
+| T005 | Server: gallery repository (in-memory and Cosmos, contract tests) | no findings; 451 lines, size guard overridden by the user for the whole feature (2026-12-14) | 7048 passed |
 
 ---
 
