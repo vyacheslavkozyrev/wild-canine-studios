@@ -273,3 +273,110 @@ describe("sessionPhotos", () => {
     );
   });
 });
+
+describe("sessionPhotos gallery state", () => {
+  const SECRET = "test-secret";
+  const withSecret = async (status: BookingDocument["status"]) => {
+    const context = await setup(
+      booking(status, { pets: [], language: "en" } as Partial<BookingDocument>),
+      [photo("p1")],
+    );
+    return { ...context, linkSecret: SECRET, siteUrl: "https://example.test" };
+  };
+  const publishAs = async (
+    context: Awaited<ReturnType<typeof withSecret>>,
+    closesAt: string,
+  ) => {
+    const { deriveLinkToken, hashSecret } =
+      await import("../src/gallery/secrets.js");
+    await context.repositories.galleries.put(
+      {
+        id: "gallery-b1",
+        type: "gallery",
+        bookingId: "b1",
+        linkTokenHash: hashSecret(deriveLinkToken("b1", SECRET)),
+        passwordHash: "x",
+        passwordVersion: 1,
+        publishedAt: at,
+        closesAt,
+        deleteAfter: closesAt,
+        email: { state: "failed", reason: "not_configured" },
+        history: [{ kind: "published", by: "admin", at }],
+        updatedAt: at,
+        version: 1,
+      },
+      null,
+    );
+  };
+
+  it("F-18 AC-001 offers Publish gallery in editing and refuses it for confirmed", async () => {
+    expect((await read(await withSecret("in_editing"))).publish).toEqual({
+      ok: true,
+    });
+    expect((await read(await withSecret("confirmed"))).publish).toEqual({
+      ok: false,
+      block: { reason: "not_in_editing" },
+    });
+  });
+
+  it("F-18 AC-002 gives the reason and the blocking count", async () => {
+    const none = await setup(booking("in_editing"));
+    expect((await read(none)).publish).toEqual({
+      ok: false,
+      block: { reason: "no_photos" },
+    });
+    const some = await setup(booking("in_editing"), [
+      photo("p1"),
+      photo("p2", { state: "processing" }),
+      photo("p3", { state: "failed" }),
+    ]);
+    expect((await read(some)).publish).toMatchObject({
+      ok: false,
+      block: { reason: "photos_not_ready", blocking: 2 },
+    });
+  });
+
+  it("F-18 AC-007 AC-010 gives the open gallery state with the link and no secret", async () => {
+    const context = await withSecret("gallery_open");
+    await publishAs(context, "2027-02-10T10:00:00.000Z");
+    const value = await read(context);
+    expect(value.publish).toBeUndefined();
+    expect(value.gallery).toMatchObject({
+      state: "open",
+      publishedAt: at,
+      closesAt: "2027-02-10T10:00:00.000Z",
+      email: { state: "failed", reason: "not_configured" },
+      history: [{ kind: "published", by: "admin", at }],
+    });
+    expect(value.gallery?.link).toMatch(
+      /^https:\/\/example\.test\/gallery\/.+/,
+    );
+    expect(JSON.stringify(value)).not.toContain("passwordHash");
+    expect(JSON.stringify(value)).not.toContain("linkTokenHash");
+  });
+
+  it("F-18 AC-010 gives a closed gallery with no link", async () => {
+    const context = await withSecret("gallery_open");
+    await publishAs(context, "2026-12-11T10:00:00.000Z");
+    const value = await read(context);
+    expect(value.gallery?.state).toBe("closed");
+    expect(value.gallery?.link).toBeUndefined();
+  });
+
+  it("F-18 AC-010 leaves out the link when the secret is not set", async () => {
+    const context = await withSecret("gallery_open");
+    await publishAs(context, "2027-02-10T10:00:00.000Z");
+    const prior = process.env["GALLERY_COOKIE_SECRET"];
+    delete process.env["GALLERY_COOKIE_SECRET"];
+    const value = await read({ ...context, linkSecret: undefined });
+    if (prior !== undefined) process.env["GALLERY_COOKIE_SECRET"] = prior;
+    expect(value.gallery?.state).toBe("open");
+    expect(value.gallery?.link).toBeUndefined();
+  });
+
+  it("F-18 AC-010 a published booking with no gallery document shows none", async () => {
+    expect(
+      (await read(await setup(booking("gallery_open")))).gallery,
+    ).toBeUndefined();
+  });
+});

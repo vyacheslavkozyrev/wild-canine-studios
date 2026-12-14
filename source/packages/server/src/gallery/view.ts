@@ -1,6 +1,6 @@
 import { previewBlobName } from "@wcs/core";
 import type { PreviewStore } from "../photos/preview-store.js";
-import { allPhotos } from "../photos/read.js";
+import { allPhotos } from "../photos/all-photos.js";
 import type { Repositories } from "../repositories/types.js";
 import { galleryEndsAt, galleryIsOpen } from "./open.js";
 import { formatStudioDate, linkSecretOf } from "./publish.js";

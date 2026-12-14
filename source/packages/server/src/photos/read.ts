@@ -1,4 +1,5 @@
 import {
+  canPublishGallery,
   canUploadPhotos,
   deliveryDueDate,
   deliveryDueStatus,
@@ -9,13 +10,18 @@ import {
   type BookingDocument,
   type BookingStatus,
   type DeliveryDueStatus,
+  type GalleryEmailStatus,
+  type GalleryHistoryEntry,
   type PhotoCounts,
   type PhotoDocument,
   type PhotoFailureReason,
   type PhotoState,
+  type PublishDecision,
 } from "@wcs/core";
+import { galleryLinkFor } from "../gallery/access-change.js";
 import { bookingEntity } from "../payments/booking-entity.js";
 import type { Repositories } from "../repositories/types.js";
+import { allPhotos } from "./all-photos.js";
 import type { PreviewStore } from "./preview-store.js";
 
 // The admin read function of the Photos page (F-17 AC-001 to AC-004, AC-016,
@@ -27,7 +33,6 @@ import type { PreviewStore } from "./preview-store.js";
 // Nothing here logs, and no error carries a name, a link or a value.
 
 export const MAX_PHOTO_PAGE_SIZE = 100;
-const FETCH_SIZE = 500;
 /** Why a photo is `failed`: a failure code, or a stale upload. */
 export type PhotoRowReason = PhotoFailureReason | "upload_incomplete";
 
@@ -53,6 +58,20 @@ export interface SessionBookingHeader {
   readonly agreedTime?: string;
 }
 
+/**
+ * The gallery state of a published booking (F-18 AC-007, AC-010). It holds no hash and no
+ * password: the password is shown once, from the response of publish or change. The link is
+ * given only while the gallery is open and the link secret is set.
+ */
+export interface SessionGallery {
+  readonly state: "open" | "closed";
+  readonly publishedAt: string;
+  readonly closesAt: string;
+  readonly email: GalleryEmailStatus;
+  readonly history: readonly GalleryHistoryEntry[];
+  readonly link?: string;
+}
+
 export interface SessionPhotos {
   readonly booking: SessionBookingHeader;
   readonly dueDate?: string;
@@ -61,6 +80,10 @@ export interface SessionPhotos {
   readonly rows: readonly PhotoRow[];
   /** The gallery is published: the list is shown, with no upload and no Remove (AC-041). */
   readonly readOnly?: true;
+  /** Whether Publish gallery is offered, and if not why (F-18 AC-001, AC-002); unpublished only. */
+  readonly publish?: PublishDecision;
+  /** Present once the gallery is published. */
+  readonly gallery?: SessionGallery;
   readonly page: { readonly offset: number; readonly limit: number };
 }
 
@@ -78,27 +101,12 @@ export interface PhotoReadContext {
   readonly repositories: Repositories;
   readonly previews: Pick<PreviewStore, "issueReadUrl">;
   readonly now: Date;
+  /** For the gallery link; default to `GALLERY_COOKIE_SECRET` and the studio settings. */
+  readonly linkSecret?: string | undefined;
+  readonly siteUrl?: string | undefined;
 }
 
 const failed = { kind: "error" } as const;
-
-export async function allPhotos(
-  bookingId: string,
-  repositories: Repositories,
-): Promise<readonly PhotoDocument[] | undefined> {
-  const photos: PhotoDocument[] = [];
-  for (;;) {
-    const page = await repositories.photos.listByBooking(bookingId, {
-      offset: photos.length,
-      limit: FETCH_SIZE,
-    });
-    if (!page.ok) return undefined;
-    photos.push(...page.value.photos);
-    if (page.value.photos.length === 0 || photos.length >= page.value.total) {
-      return photos;
-    }
-  }
-}
 
 function bookingHeader(document: BookingDocument): SessionBookingHeader {
   return {
@@ -193,6 +201,32 @@ export async function sessionPhotos(
       });
     }
 
+    let gallery: SessionGallery | undefined;
+    if (readOnly) {
+      const stored = await repositories.galleries.getByBooking(bookingId);
+      if (!stored.ok) return failed;
+      const doc = stored.value;
+      if (doc !== null) {
+        const open = new Date(doc.closesAt).getTime() > now.getTime();
+        const link = open
+          ? await galleryLinkFor(bookingId, {
+              repositories,
+              now,
+              linkSecret: context.linkSecret,
+              siteUrl: context.siteUrl,
+            })
+          : undefined;
+        gallery = {
+          state: open ? "open" : "closed",
+          publishedAt: doc.publishedAt,
+          closesAt: doc.closesAt,
+          email: doc.email,
+          history: doc.history,
+          ...(link?.ok ? { link: link.value.link } : {}),
+        };
+      }
+    }
+
     return {
       kind: "photos",
       value: {
@@ -202,6 +236,10 @@ export async function sessionPhotos(
         counts,
         rows,
         ...(readOnly ? { readOnly: true as const } : {}),
+        ...(readOnly
+          ? {}
+          : { publish: canPublishGallery(bookingStatus, counts) }),
+        ...(gallery === undefined ? {} : { gallery }),
         page: { offset, limit },
       },
     };

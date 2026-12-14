@@ -15,7 +15,7 @@ import {
 } from "@wcs/core";
 import type { EmailService } from "../email/send.js";
 import { bookingEntity } from "../payments/booking-entity.js";
-import { allPhotos } from "../photos/read.js";
+import { allPhotos } from "../photos/all-photos.js";
 import type { Repositories } from "../repositories/types.js";
 import { deriveLinkToken, hashSecret } from "./secrets.js";
 
