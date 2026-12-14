@@ -56,6 +56,8 @@ Session photos (F-17) are uploaded from the browser straight into blob storage, 
 
 Payments (F-16) read `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and `SITE_URL` (`http://localhost:3000` locally) from `.env.local`. Use test-mode keys only locally, and never put a key in a committed file. Run `stripe listen --events checkout.session.completed,refund.created,refund.updated,charge.refunded --forward-to localhost:3000/api/stripe/webhook` (Stripe CLI): it prints the signing secret to use as `STRIPE_WEBHOOK_SECRET`. Without them the app runs; the pay page and the approve action say that payments are not set up. The pay link in the approval email starts with `SITE_URL` (so locally it opens `http://localhost:3000/pay/<token>`); without `SITE_URL` it uses the site address of the studio settings. In Azure, `SITE_URL` and that studio setting must name the same origin. A database seeded before F-16 keeps the old email texts: re-save `booking-declined`, `booking-cancelled-by-studio` and `booking-cancelled-by-client` at Content → Emails. The manual checks are in `spec/specifications/F-16-booking-approval-and-deposit/checklist.md`.
 
+The client gallery (F-18) reads `GALLERY_COOKIE_SECRET` from `.env.local`, a long random value that signs the unlocked-session cookie (placeholder in `source/apps/web/.env.example`; never in a committed file, in Azure from Key Vault). Without it the gallery cannot be opened. Rate limiting of wrong passwords is held in memory (`architecture.md` decision 45).
+
 ```
 az bicep install                       # Bicep for the infra tests (once, with the Azure CLI installed)
 (cd source && npm ci)                  # install dependencies (once, and after the lock file changes)

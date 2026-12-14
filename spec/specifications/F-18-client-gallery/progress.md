@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-14 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-14 | Approved by the user: 15 screens; usability review (4 findings fixed), visual review (8 findings fixed); fee line kept on the closed notice; admin closed state left to F-21 |
 | Plan     | ✅ Complete | 2026-12-14 | Approved by the user; 19 tasks |
-| Build    | ⏳ Pending  |      | 0 of 19 tasks committed |
+| Build    | 🔄 In Progress |      | 1 of 19 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -17,7 +17,7 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 
 ## Current Task
 
-_None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
+_None._
 
 ---
 
@@ -25,6 +25,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
+| T001 | Record the F-18 decisions in architecture.md, `.env.example` and the setup notes | no findings | 6990 passed |
 
 ---
 
