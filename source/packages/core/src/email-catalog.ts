@@ -188,8 +188,8 @@ export const EMAIL_MESSAGES: readonly EmailMessageDefinition[] = [
   message(
     "gallery-published",
     "client",
-    "Gallery ready",
-    "When the studio publishes a client's gallery.",
+    "Gallery link and password",
+    "When the studio publishes a client's gallery or changes its password.",
     [
       text("clientName", true),
       text("petName"),

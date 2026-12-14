@@ -145,14 +145,14 @@ export const CLIENT_TEMPLATES_PART_TWO: readonly EmailTemplateInput[] = [
   {
     key: "gallery-published",
     subject: {
-      en: "Your gallery is ready",
-      es: "Su galería está lista",
+      en: "Your gallery link and password",
+      es: "El enlace y la contraseña de su galería",
     },
     body: {
       en: [
         "Hello {clientName},",
         "",
-        "The photos of {petName} are ready for you to see. Open your private gallery to choose your favorites:",
+        "Here are the link and the password to your private gallery with the photos of {petName}:",
         "",
         "{galleryLink}",
         "",
@@ -165,7 +165,7 @@ export const CLIENT_TEMPLATES_PART_TWO: readonly EmailTemplateInput[] = [
       es: [
         "Hola {clientName}:",
         "",
-        "Las fotos de {petName} ya están listas para que las vea. Abra su galería privada para elegir sus favoritas:",
+        "Este es el enlace y la contraseña de su galería privada con las fotos de {petName}:",
         "",
         "{galleryLink}",
         "",
