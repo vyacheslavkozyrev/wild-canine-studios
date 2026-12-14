@@ -23,6 +23,16 @@ function setCookie(cookie: UnlockCookie): string {
   ].join("; ");
 }
 
+/** One `Set-Cookie` header per gallery path, so both languages stay unlocked (AC-018). */
+function withCookies(
+  answer: Response,
+  cookies: readonly UnlockCookie[],
+): Response {
+  for (const cookie of cookies)
+    answer.headers.append("Set-Cookie", setCookie(cookie));
+  return answer;
+}
+
 /**
  * Opens a gallery with its password (F-18 AC-012, AC-013, AC-015, AC-023). An unknown link
  * and a wrong password get the same status and body; the unlock cookie is set only here.
@@ -52,9 +62,7 @@ export async function POST(
   });
   switch (result.kind) {
     case "opened":
-      return galleryJson({ status: "opened" }, 200, {
-        "Set-Cookie": setCookie(result.cookie),
-      });
+      return withCookies(galleryJson({ status: "opened" }), result.cookies);
     case "unknown_link":
       return galleryJson(
         { error: "wrong_password", triesLeft: guard.triesLeft(token) },

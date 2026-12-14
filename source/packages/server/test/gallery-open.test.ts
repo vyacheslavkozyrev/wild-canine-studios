@@ -79,11 +79,14 @@ describe("F-18 openGallery", () => {
     const result = await openGallery(TOKEN, "  abcd2345 ", context);
     expect(result.kind).toBe("opened");
     if (result.kind !== "opened") return;
-    expect(result.cookie.httpOnly).toBe(true);
-    expect(result.cookie.path).toBe("/gallery");
+    expect(result.cookies.map((cookie) => cookie.path)).toEqual([
+      "/gallery",
+      "/es/gallery",
+    ]);
+    expect(result.cookies.every((cookie) => cookie.httpOnly)).toBe(true);
     expect(
       readUnlock(
-        result.cookie.value,
+        result.cookies[0]?.value,
         SECRET,
         { bookingId: "b1", passwordVersion: 3 },
         NOW,
@@ -178,7 +181,7 @@ describe("F-18 openGallery", () => {
     const result = await openGallery(TOKEN, PASSWORD, context);
     expect(result.kind).toBe("opened");
     if (result.kind === "opened")
-      expect(result.cookie.expires.toISOString()).toBe(
+      expect(result.cookies[1]?.expires.toISOString()).toBe(
         "2026-12-20T12:00:00.000Z",
       );
   });

@@ -39,6 +39,7 @@ Criteria with no screen, because nothing is seen: AC-004, AC-005, AC-006, AC-014
 3. **The gallery grid is paged** (12 at a time, "Show more photos") so 200 photos stay fast; the viewer steps through all loaded photos.
 4. **Locked state** keeps the form visible but disabled, with the time left (screen 10).
 5. **No prices and no select controls** yet; a line says that choosing opens next (F-19).
+6. **The page answers in the language of its address** (built in T016). The unlock cookie is set on both gallery paths, `/gallery` and `/es/gallery`, so the language switch keeps the link token and the visitor stays unlocked. The booking's language decides only the language of the emails and the link the studio sends (`/es/gallery/<token>` for a Spanish booking). An unknown link shows in the language of the address.
 
 ## Usability review
 

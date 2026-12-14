@@ -101,6 +101,17 @@ describe("F-05 language switch", () => {
     });
   });
 
+  it.each([
+    ["en", "/gallery/tok-1", "/es/gallery/tok-1"],
+    ["es", "/es/gallery/tok-1", "/gallery/tok-1"],
+  ] as const)(
+    "F-18 AC-018 from %s a gallery address keeps the link token in the other language",
+    (locale, from, to) => {
+      const group = renderSwitch(locale, from);
+      expect(within(group).getByRole("link").getAttribute("href")).toBe(to);
+    },
+  );
+
   it("F-05 AC-020 never links to an /en address, which only redirects", () => {
     const group = renderSwitch("es", "/es/policies/privacy");
     expect(

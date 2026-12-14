@@ -480,5 +480,43 @@
     "closedText": "Pida a la persona que le invitó que se comunique con el estudio en {email}. No podemos decir más aquí.",
     "unavailableTitle": "No pudimos abrir esta página",
     "unavailableText": "Inténtelo de nuevo en unos minutos, o pida a la persona que le invitó que se comunique con el estudio en {email}."
+  },
+  "Gallery": {
+    "metaTitle": "Su galería — Wild Canine Studios",
+    "form": {
+      "title": "Su galería",
+      "lockedTitle": "Demasiados intentos",
+      "intro": "Escriba la contraseña de su correo para ver sus fotos.",
+      "label": "Contraseña",
+      "hint": "Mayúsculas o minúsculas. Se ignoran los espacios al principio y al final.",
+      "submit": "Abrir mi galería",
+      "submitting": "Abriendo…",
+      "empty": "Escriba la contraseña.",
+      "wrong": "Esa contraseña no es correcta.",
+      "triesLeft": "Intentos restantes: {count}.",
+      "lockedMinutes": "Vuelva a intentarlo en {minutes, plural, one {# minuto} other {# minutos}}.",
+      "lockedWhy": "Pausamos el formulario después de 5 contraseñas incorrectas para mantener sus fotos privadas.",
+      "unavailable": "No pudimos comprobar la contraseña en este momento. Vuelva a intentarlo en unos minutos.",
+      "noEmail": "¿No tiene el correo? Escriba a {email}",
+      "retryAfter": "Vuelva a intentarlo después de las {time}, o escriba a {email}",
+      "retryAfterNoEmail": "Vuelva a intentarlo después de las {time}."
+    },
+    "notices": {
+      "unknown_link": {
+        "title": "Este enlace no funciona",
+        "text1": "Compruebe que abrió el enlace completo de su correo.",
+        "text2": "Si sigue sin funcionar, escríbanos y se lo enviaremos de nuevo."
+      },
+      "closed": {
+        "title": "Esta galería está cerrada",
+        "text1": "Su galería se cerró el {date}.",
+        "text2": "Escríbanos para preguntar si se puede abrir de nuevo.",
+        "text3": "Reabrirla tiene un costo y no está garantizada."
+      },
+      "unavailable": {
+        "title": "Vuelva a intentarlo",
+        "text1": "No pudimos cargar su galería en este momento. Vuelva a intentarlo en unos minutos."
+      }
+    }
   }
 }

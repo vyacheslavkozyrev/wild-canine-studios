@@ -33,7 +33,11 @@ function SwitchChoices({ search }: { search: string }) {
   const t = useTranslations("LanguageSwitch");
   const current = useLocale();
   const pathname = usePathname();
-  const isSitePage = sitePages.some((page) => page.path === pathname);
+  // A gallery address keeps its link token (F-18 AC-018): the gallery page then answers in
+  // the booking's language, the one its unlock cookie belongs to.
+  const isGallery = pathname.startsWith("/gallery/");
+  const isSitePage =
+    isGallery || sitePages.some((page) => page.path === pathname);
   return (
     <div className={styles.switch} role="group" aria-label={t("label")}>
       {routing.locales.map((locale) =>

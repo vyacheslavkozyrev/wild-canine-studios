@@ -22,7 +22,7 @@ const NO_ADDRESS = "unknown";
 
 export type OpenGalleryResult =
   /** The password is right: set `cookie` and show the gallery. */
-  | { readonly kind: "opened"; readonly cookie: UnlockCookie }
+  | { readonly kind: "opened"; readonly cookies: readonly UnlockCookie[] }
   /** The link does not work: the same answer for every unknown token. */
   | { readonly kind: "unknown_link" }
   | { readonly kind: "wrong_password"; readonly triesLeft: number }
@@ -45,9 +45,11 @@ export interface OpenGalleryContext {
   readonly linkSecret?: string | undefined;
 }
 
-/** The cookie belongs to the language's gallery path. */
-export const galleryCookiePath = (language: "en" | "es"): string =>
-  language === "es" ? "/es/gallery" : "/gallery";
+/**
+ * The gallery paths of both languages. The unlock cookie is set on each, so the language
+ * switch keeps the visitor unlocked (F-18 AC-018) and no other path receives it (AC-015).
+ */
+export const GALLERY_COOKIE_PATHS = ["/gallery", "/es/gallery"] as const;
 
 type Reopenable = GalleryDocument & { readonly reopenedUntil?: string };
 
@@ -131,24 +133,26 @@ export async function openGallery(
       guard.recordWrong(token, address);
       return { kind: "wrong_password", triesLeft: guard.triesLeft(token) };
     }
-    const cookie = signUnlock(
-      {
-        bookingId: gallery.bookingId,
-        passwordVersion: gallery.passwordVersion,
-        closesAt: new Date(galleryEndsAt(gallery)),
-        path: galleryCookiePath(document.language),
-      },
-      secret,
-      now,
-    );
-    if (cookie === undefined)
+    const cookies = GALLERY_COOKIE_PATHS.map((path) =>
+      signUnlock(
+        {
+          bookingId: gallery.bookingId,
+          passwordVersion: gallery.passwordVersion,
+          closesAt: new Date(galleryEndsAt(gallery)),
+          path,
+        },
+        secret,
+        now,
+      ),
+    ).filter((cookie) => cookie !== undefined);
+    if (cookies.length !== GALLERY_COOKIE_PATHS.length)
       return {
         kind: "closed",
         language: document.language,
         closesAt: galleryEndsAt(gallery),
       };
     guard.clearLink(token);
-    return { kind: "opened", cookie };
+    return { kind: "opened", cookies };
   } catch {
     return unavailable;
   }

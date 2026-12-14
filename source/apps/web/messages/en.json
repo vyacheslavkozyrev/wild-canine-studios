@@ -480,5 +480,43 @@
     "closedText": "Ask the person who invited you to contact the studio at {email}. We cannot say more here.",
     "unavailableTitle": "We could not open this page",
     "unavailableText": "Please try again in a few minutes, or ask the person who invited you to contact the studio at {email}."
+  },
+  "Gallery": {
+    "metaTitle": "Your gallery — Wild Canine Studios",
+    "form": {
+      "title": "Your gallery",
+      "lockedTitle": "Too many tries",
+      "intro": "Enter the password from your email to see your photos.",
+      "label": "Password",
+      "hint": "Letters in any case. Spaces at the ends are ignored.",
+      "submit": "Open my gallery",
+      "submitting": "Opening…",
+      "empty": "Please enter the password.",
+      "wrong": "That password is not right.",
+      "triesLeft": "Tries left: {count}.",
+      "lockedMinutes": "Please try again in {minutes, plural, one {# minute} other {# minutes}}.",
+      "lockedWhy": "We pause the password form after 5 wrong tries to keep your photos private.",
+      "unavailable": "We could not check the password right now. Please try again in a few minutes.",
+      "noEmail": "No email? Write to {email}",
+      "retryAfter": "Try again after {time}, or write to {email}",
+      "retryAfterNoEmail": "Try again after {time}."
+    },
+    "notices": {
+      "unknown_link": {
+        "title": "This link does not work",
+        "text1": "Check that you opened the whole link from your email.",
+        "text2": "If it still does not work, write to us and we will send it again."
+      },
+      "closed": {
+        "title": "This gallery is closed",
+        "text1": "Your gallery closed on {date}.",
+        "text2": "Write to us to ask about opening it again.",
+        "text3": "Reopening has a fee and is not guaranteed."
+      },
+      "unavailable": {
+        "title": "Please try again",
+        "text1": "We could not load your gallery right now. Please try again in a few minutes."
+      }
+    }
   }
 }

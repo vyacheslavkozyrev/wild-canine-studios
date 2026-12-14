@@ -139,13 +139,12 @@ describe("gallery open route", () => {
     expect(cookie).not.toContain(PASSWORD);
   });
 
-  it("F-18 AC-015 scopes the cookie of a Spanish gallery to /es/gallery", async () => {
-    await repositories.bookings.put({
-      ...booking,
-      language: "es",
-    } as unknown as BookingDocument);
-    const cookie = (await open(TOKEN)).headers.get("set-cookie") ?? "";
-    expect(cookie).toContain("Path=/es/gallery");
+  it("F-18 AC-015 AC-018 sets the cookie on the gallery path of each language and nowhere else", async () => {
+    const cookies = (await open(TOKEN)).headers.getSetCookie();
+    expect(cookies.map((line) => /Path=([^;]+)/.exec(line)?.[1])).toEqual([
+      "/gallery",
+      "/es/gallery",
+    ]);
   });
 
   it("F-18 AC-011 carries no-store and noindex on every answer", async () => {

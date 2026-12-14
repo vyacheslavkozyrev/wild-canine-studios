@@ -1,0 +1,203 @@
+/* The client's gallery page before it opens (F-18 screens 08 to 12): a centred card with
+   the heading, the form or the explanation, and the studio email. */
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding-block: calc(var(--space) * 5) calc(var(--space) * 9);
+  padding-inline: clamp(18px, 4.6vw, calc(var(--space) * 3));
+}
+
+.formCard,
+.noticeCard {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.noticeCard {
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 var(--space);
+  font-size: var(--text-lg);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  margin: 0 0 calc(var(--space) * 3);
+  color: var(--bark-soft);
+  text-align: center;
+}
+
+.noticeText {
+  margin: 0 0 var(--space);
+  color: var(--bark-soft);
+  overflow-wrap: anywhere;
+}
+
+.noticeCard .title {
+  margin-bottom: calc(var(--space) * 2);
+}
+
+.banner {
+  margin: 0 0 calc(var(--space) * 2);
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-sm);
+}
+
+.banner:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.errorBanner {
+  background: var(--error-tint);
+  color: var(--error);
+}
+
+.lockedBanner {
+  background: var(--warning-tint);
+  color: var(--warning);
+}
+
+.bannerHead {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.bannerText {
+  margin: calc(var(--space) / 2) 0 0;
+  color: var(--bark);
+  font-size: var(--text-sm);
+}
+
+.form {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.field {
+  display: grid;
+  gap: calc(var(--space) / 2);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--bark-soft);
+}
+
+.input {
+  min-height: 48px;
+  padding: var(--space) calc(var(--space) * 2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--bark);
+  font: inherit;
+  font-size: var(--text-md);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.input:disabled {
+  border-color: var(--line);
+  background: var(--disabled-fill);
+  color: var(--disabled);
+}
+
+.input:focus-visible,
+.submit:focus-visible,
+.helpLink:focus-visible,
+.emailButton:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}
+
+.submit {
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rust);
+  color: var(--paper);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--rust-dark);
+}
+
+.submit:disabled {
+  border: 1.5px solid var(--line);
+  background: var(--disabled-fill);
+  color: var(--disabled);
+  cursor: not-allowed;
+}
+
+.help {
+  margin: calc(var(--space) * 2) 0 0;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--bark-soft);
+}
+
+.helpLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--forest);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.emailButton {
+  display: inline-flex;
+  align-items: center;
+  /* 46 px high outlined pill with a 2 px border (screens 11 and 12): above the 44 px touch target. */
+  min-height: 46px;
+  margin-top: calc(var(--space) * 2);
+  padding: 0 22px;
+  border: 2px solid var(--bark);
+  border-radius: 999px;
+  color: var(--bark);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.emailButton:hover {
+  background: var(--sand);
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-top: calc(var(--space) * 7);
+  }
+
+  .title {
+    font-size: var(--text-xl);
+  }
+}
