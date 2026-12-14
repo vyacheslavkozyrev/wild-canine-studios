@@ -6,7 +6,11 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { photoStores } from "../../../api/admin/photo-endpoint";
 import { GalleryNotice } from "../../../../components/gallery/gallery-notice";
-import { GalleryView } from "../../../../components/gallery/gallery-view";
+import { loadGalleryAdvice } from "../../../../components/gallery/gallery-text";
+import {
+  GALLERY_PAGE_SIZE,
+  GalleryView,
+} from "../../../../components/gallery/gallery-view";
 import { PasswordForm } from "../../../../components/gallery/password-form";
 import { routing } from "../../../../i18n/routing";
 import { contentRepositories } from "../../../../site/content";
@@ -14,10 +18,17 @@ import { galleryMetadata, galleryStudioEmail } from "../gallery-page-shared";
 
 interface GalleryProps {
   params: Promise<{ locale: string; token: string }>;
+  searchParams: Promise<{ page?: string | string[] }>;
 }
 
-/** The photos the first page of the unlocked gallery lists (screens 13 and 14). */
-const FIRST_PAGE = 12;
+/** The most "Show more photos" steps a page number may ask for (a gallery of 200 photos). */
+const MAX_PAGE = 100;
+
+/** The page number of `?page=`: 1 for a missing or invalid value. */
+function pageNumberOf(value: string | string[] | undefined): number {
+  const n = Number(Array.isArray(value) ? value[0] : value);
+  return Number.isInteger(n) && n >= 1 ? Math.min(n, MAX_PAGE) : 1;
+}
 
 // The address carries the link token and the page reads the gallery's state at every
 // request: no caching, no indexing (F-18 AC-011).
@@ -29,18 +40,22 @@ export function generateMetadata({ params }: GalleryProps): Promise<Metadata> {
 
 // The client's gallery page (F-18 screens 08 to 15): the password form while the visitor
 // holds no unlock cookie, a notice for an unknown link or a closed gallery, the gallery
-// itself once unlocked. The page reads through `galleryView` only. The unlock cookie is set
+// itself once unlocked (`?page=N` lists the first N times 12 photos). The page reads through `galleryView` only. The unlock cookie is set
 // on the gallery path of both languages, so the page answers in the language of its
 // address and the language switch keeps the visitor unlocked (AC-018).
-export default async function GalleryPage({ params }: GalleryProps) {
+export default async function GalleryPage({
+  params,
+  searchParams,
+}: GalleryProps) {
   const { locale, token } = await params;
+  const pageNumber = pageNumberOf((await searchParams).page);
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const cookie = (await cookies()).get(GALLERY_COOKIE_NAME)?.value;
   const result = await galleryView(
     token,
     cookie,
-    { offset: 0, limit: FIRST_PAGE },
+    { offset: 0, limit: pageNumber * GALLERY_PAGE_SIZE },
     new Date(),
     { repositories: contentRepositories(), previews: photoStores().previews },
   );
@@ -48,7 +63,14 @@ export default async function GalleryPage({ params }: GalleryProps) {
   const withEmail = email === undefined ? {} : { email };
   switch (result.kind) {
     case "gallery":
-      return <GalleryView view={result.value} />;
+      return (
+        <GalleryView
+          view={result.value}
+          token={token}
+          advice={await loadGalleryAdvice(locale)}
+          pageNumber={pageNumber}
+        />
+      );
     case "locked":
       return <PasswordForm token={token} {...withEmail} />;
     case "closed":

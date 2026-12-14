@@ -60,6 +60,8 @@ The client gallery (F-18) sends two emails: `gallery-published` (link and passwo
 
 The client gallery (F-18) reads `GALLERY_COOKIE_SECRET` from `.env.local`, a long random value that signs the unlocked-session cookie (placeholder in `source/apps/web/.env.example`; never in a committed file, in Azure from Key Vault). It also derives each gallery link token (an HMAC of the booking id), so the link can be shown and mailed again; rotating the secret invalidates every issued link and cookie (old links no longer match). Without it the gallery cannot be opened or published. Rate limiting of wrong passwords is held in memory (`architecture.md` decision 45).
 
+
+The client gallery page (F-18) reads its back-up advice from the new `gallery` page text (seeded from `source/packages/server/seed/content/{en,es}/gallery.md`; edit it at Content → Pages, "Client gallery"). A database seeded before F-18 has no such document: rerun `npm run seed -w @wcs/server` (safe to rerun) or the unlocked gallery page fails to read it.
 ```
 az bicep install                       # Bicep for the infra tests (once, with the Azure CLI installed)
 (cd source && npm ci)                  # install dependencies (once, and after the lock file changes)

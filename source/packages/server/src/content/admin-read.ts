@@ -72,7 +72,7 @@ export interface AdminContentReader
   ): Promise<ReadResult<readonly PolicyVersionDocument[]>>;
   /** The eight policies, in the order of `POLICY_IDS`. */
   policies(): Promise<ReadResult<readonly PolicyOverview[]>>;
-  /** The six page texts, in the order of `PAGE_TEXT_IDS`. */
+  /** The page texts, in the order of `PAGE_TEXT_IDS`. */
   pageTexts(): Promise<ReadResult<readonly PageTextOverview[]>>;
   /** Every service, active and inactive, in sort order (F-11 AC-004). */
   services(): Promise<ReadResult<readonly ServiceDocument[]>>;

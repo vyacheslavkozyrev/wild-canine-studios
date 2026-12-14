@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-14 | Approved by the user: 46 criteria (43 auto, 3 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-14 | Approved by the user: 15 screens; usability review (4 findings fixed), visual review (8 findings fixed); fee line kept on the closed notice; admin closed state left to F-21 |
 | Plan     | ✅ Complete | 2026-12-14 | Approved by the user; 19 tasks |
-| Build    | 🔄 In Progress |      | 16 of 19 tasks committed |
+| Build    | 🔄 In Progress |      | 17 of 19 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -41,6 +41,7 @@ _None._
 | T014 | Web: published state, one-time password, resend, change password (screens 04-07) | 1 suggestion fixed; size guard overridden; client email not shown after publishing (gallery data has none) | 7194 passed |
 | T015 | Web: client open route, unlock cookie, cookie-checked preview route | 1 warning fixed; size guard overridden | 7207 passed |
 | T016 | Web: password form, lock, unknown link, closed notice (screens 08-12); unlock cookie on /gallery and /es/gallery | 1 blocker fixed (AC-018 language/cookie path); size guard overridden; closesOn language deferred to T017 | 7232 passed |
+| T017 | Web: gallery view, preview grid and viewer (screens 13-15), gallery page text | 2 warnings fixed (read links kept out of the page payload; missing page text no longer crashes); size guard overridden; not browser-checked | 7262 passed |
 
 ---
 

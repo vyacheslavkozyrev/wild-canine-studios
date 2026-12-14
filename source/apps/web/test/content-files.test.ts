@@ -2,6 +2,7 @@ import { SEED_CONTENT_DIR } from "@wcs/server";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { loadGalleryAdvice } from "../components/gallery/gallery-text";
 import { fillValueFields } from "../site/value-fields";
 import { sitePages } from "../site/pages";
 import { routeOf } from "./frame-helpers";
@@ -63,6 +64,7 @@ describe("F-06 AC-028 every content file is read by a page", () => {
         await routeOf(page, locale).render();
       }
     }
+    for (const locale of locales) await loadGalleryAdvice(locale);
     for (const [, , file] of vi.mocked(fillValueFields).mock.calls) {
       if (file !== undefined) read.add(file);
     }

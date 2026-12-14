@@ -192,6 +192,203 @@
   background: var(--sand);
 }
 
+/* The unlocked gallery (F-18 screens 13, 14 and 15): the facts card, the grid of previews
+   (two columns on a phone, four from 1024 px) and the viewer. */
+
+.galleryPage {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding-block: calc(var(--space) * 4) calc(var(--space) * 9);
+  padding-inline: clamp(18px, 4.6vw, calc(var(--space) * 3));
+}
+
+.galleryTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.gallerySubtitle {
+  margin: calc(var(--space) / 2) 0 calc(var(--space) * 3);
+  color: var(--bark-soft);
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  margin-bottom: calc(var(--space) * 3);
+  padding: calc(var(--space) * 2) calc(var(--space) * 2.5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.factsHead {
+  margin: 0 0 var(--space);
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+.factsText {
+  margin: 0 0 var(--space);
+  color: var(--bark-soft);
+}
+
+.rulesLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.galleryCount,
+.showing {
+  margin: 0 0 calc(var(--space) * 2);
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+.showing {
+  margin-top: calc(var(--space) * 3);
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gridItem {
+  min-width: 0;
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  /* A preview without a stored size gets a 4:3 box so the grid still keeps its rows. */
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.thumb:focus-visible,
+.moreButton:focus-visible,
+.rulesLink:focus-visible,
+.viewerClose:focus-visible,
+.viewerButton:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.thumbImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.moreButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 48px;
+  margin: 0 auto;
+  padding: 0 calc(var(--space) * 4);
+  border: 0;
+  border-radius: 999px;
+  background: var(--rust);
+  color: var(--paper);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.moreButton:hover {
+  background: var(--rust-dark);
+}
+
+.viewerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--space) * 2);
+  background: color-mix(in srgb, var(--bark) 88%, transparent);
+}
+
+.viewer {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--space) * 1.5);
+  width: 100%;
+  max-width: 1000px;
+  max-height: 100%;
+}
+
+.viewerImage {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.viewerCount {
+  margin: 0;
+  color: var(--paper);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.viewerNav {
+  display: flex;
+  gap: calc(var(--space) * 2);
+}
+
+.viewerClose {
+  justify-self: end;
+}
+
+.viewerClose,
+.viewerButton {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 calc(var(--space) * 3);
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.viewerClose:hover,
+.viewerButton:hover:not(:disabled) {
+  background: var(--paper);
+  color: var(--bark);
+}
+
+.viewerButton:disabled {
+  border-color: var(--disabled);
+  color: var(--disabled);
+  cursor: not-allowed;
+}
+
 @media (min-width: 1024px) {
   .page {
     padding-top: calc(var(--space) * 7);
@@ -199,5 +396,18 @@
 
   .title {
     font-size: var(--text-xl);
+  }
+
+  .galleryPage {
+    padding-top: calc(var(--space) * 6);
+  }
+
+  .galleryTitle {
+    font-size: var(--text-xl);
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(var(--space) * 2);
   }
 }

@@ -106,7 +106,7 @@ describe("F-08 AC-025 the Content section", () => {
     await renderInAdmin(ContentPage());
     expect(notes()).toEqual([
       "Studio settings: Changed Dec 5, 2026",
-      "Page texts: 6 texts",
+      "Page texts: 7 texts",
       "Policies: 8 under legal review",
       "Emails: 16 emails",
     ]);
@@ -144,7 +144,7 @@ describe("F-08 AC-025 the Content section", () => {
     await renderInAdmin(ContentPage());
     expect(notes()).toEqual([
       "Studio settings: Changed Dec 6, 2026",
-      "Page texts: 6 texts",
+      "Page texts: 7 texts",
       "Policies: 7 under legal review",
       "Emails: 16 emails",
     ]);

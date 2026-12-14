@@ -13,6 +13,15 @@ import { messageAt, renderInLocale } from "./intl-helpers";
 const view = vi.hoisted(() => ({
   result: undefined as unknown,
   calls: [] as unknown[][],
+  pageTextMissing: false,
+}));
+
+const content = vi.hoisted(() => ({
+  ContentReadError: class ContentReadError extends Error {
+    constructor(readonly error: { code: string }) {
+      super("content read failed");
+    }
+  },
 }));
 
 vi.mock("@wcs/server", async (original) => ({
@@ -35,12 +44,27 @@ vi.mock("next/navigation", () => ({
   },
   useRouter: () => ({ refresh: vi.fn() }),
 }));
+vi.mock("../i18n/navigation", () => ({
+  Link: ({ href, children }: { href: string; children: React.ReactNode }) => (
+    <a href={href}>{children}</a>
+  ),
+}));
 vi.mock("../app/api/admin/photo-endpoint", () => ({
   photoStores: () => ({ previews: {} }),
 }));
 vi.mock("../site/content", () => ({
   contentRepositories: () => ({}),
   studioSettings: () => Promise.resolve({ email: "studio@example.com" }),
+  ContentReadError: content.ContentReadError,
+  pageText: () =>
+    view.pageTextMissing
+      ? Promise.reject(new content.ContentReadError({ code: "not_found" }))
+      : Promise.resolve({
+          body: {
+            en: "# Your gallery\n\nBack up your photos.",
+            es: "# Su galería\n\nGuarde sus fotos.",
+          },
+        }),
 }));
 vi.mock(
   "next-intl/server",
@@ -49,11 +73,13 @@ vi.mock(
 
 beforeEach(() => {
   view.calls = [];
+  view.pageTextMissing = false;
 });
 afterEach(cleanup);
 
-const params = (locale: string, token = "tok-1") => ({
+const params = (locale: string, token = "tok-1", page?: string) => ({
   params: Promise.resolve({ locale, token }),
+  searchParams: Promise.resolve(page === undefined ? {} : { page }),
 });
 const text = (locale: string, key: string) =>
   String(messageAt(locale, `Gallery.${key}`));
@@ -176,5 +202,51 @@ describe("F-18 the gallery page", () => {
 
   it("F-18 AC-011 an unknown locale is a not-found page", async () => {
     await expect(GalleryPage(params("fr"))).rejects.toThrow("NOT_FOUND");
+  });
+});
+
+describe("F-18 the unlocked gallery page", () => {
+  const unlocked = {
+    kind: "gallery",
+    value: {
+      firstName: "Sam",
+      serviceName: "Standard session",
+      photoCount: 25,
+      language: "en",
+      closesAt: "2027-03-04T05:59:00.000Z",
+      closesOn: "x",
+      photos: [{ id: "p1", width: 10, height: 10 }],
+      total: 30,
+      page: { offset: 0, limit: 24 },
+    },
+  };
+
+  it.each([
+    [undefined, 12],
+    ["2", 24],
+    ["0", 12],
+    ["abc", 12],
+    ["1000", 1200],
+  ])(
+    "F-18 AC-029 ?page=%s asks galleryView for the first %s photos",
+    async (page, limit) => {
+      view.result = unlocked;
+      renderInLocale("en", await GalleryPage(params("en", "tok-1", page)));
+      expect(view.calls[0]?.[2]).toEqual({ offset: 0, limit });
+    },
+  );
+
+  it("F-18 AC-027 shows the back-up advice from the page texts in the page language", async () => {
+    view.result = unlocked;
+    renderInLocale("es", await GalleryPage(params("es")));
+    expect(screen.getByText("Guarde sus fotos.")).toBeTruthy();
+  });
+
+  it("F-18 AC-027 a database without the gallery page text still shows the gallery, without advice", async () => {
+    view.result = unlocked;
+    view.pageTextMissing = true;
+    renderInLocale("en", await GalleryPage(params("en")));
+    expect(screen.getByText("Sam’s gallery")).toBeTruthy();
+    expect(screen.queryByText("Back up your photos.")).toBeNull();
   });
 });

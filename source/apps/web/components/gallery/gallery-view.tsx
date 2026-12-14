@@ -1,7 +1,100 @@
 import type { GalleryPageView } from "@wcs/server";
+import { useLocale, useTranslations } from "next-intl";
+import Link from "next/link";
+import { Link as LocalizedLink } from "../../i18n/navigation";
+import { Prose } from "../prose/prose";
+import styles from "./gallery.module.css";
+import { PhotoGrid } from "./photo-grid";
 
-// PLACEHOLDER of F-18 T016: the unlocked gallery (screens 13 to 15) is built by T017, which
-// replaces this component. It renders no text and no photo.
-export function GalleryView({ view }: { view: GalleryPageView }) {
-  return <section data-gallery-placeholder data-total={view.total} />;
+// The studio's own time zone: the close date is the day in Buffalo Grove (as the email's).
+const STUDIO_ZONE = "America/Chicago";
+
+/** How many photos one "Show more photos" step adds (screens 13 and 14). */
+export const GALLERY_PAGE_SIZE = 12;
+
+/** The close date in the language of the page (F-18 AC-027). */
+export function closeDate(closesAt: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+    timeZone: STUDIO_ZONE,
+  }).format(new Date(closesAt));
+}
+
+// The unlocked gallery (F-18 screens 13 and 14; AC-026 to AC-032): the facts card (service,
+// how many photos to choose, the close date, the back-up advice from the page texts and the
+// rules link), then the grid of previews, 12 at a time. "Show more photos" is a link to the
+// same page with the next `page` number: the page reads the next slice on the server.
+// There is no price and no select control yet (choosing opens with F-19).
+export function GalleryView({
+  view,
+  token,
+  advice,
+  pageNumber,
+}: {
+  view: GalleryPageView;
+  token: string;
+  advice: string;
+  pageNumber: number;
+}) {
+  const t = useTranslations("Gallery.view");
+  const locale = useLocale();
+  const shown = view.photos.length;
+  // Only the id and the size cross to the client component: the read links of the server
+  // view (`previewUrl`) must not reach the browser (previews load from the cookie-checked route).
+  const gridPhotos = view.photos.map(({ id, width, height }) => ({
+    id,
+    ...(width === undefined ? {} : { width }),
+    ...(height === undefined ? {} : { height }),
+  }));
+  return (
+    <section className={styles.galleryPage}>
+      <h1 className={styles.galleryTitle}>
+        {view.firstName === ""
+          ? t("titleNoName")
+          : t("title", { name: view.firstName })}
+      </h1>
+      <p className={styles.gallerySubtitle}>
+        {view.petName === undefined
+          ? view.serviceName
+          : t("subtitle", { pet: view.petName, service: view.serviceName })}
+      </p>
+      <div className={styles.facts}>
+        <p className={styles.factsHead}>
+          {t("choose", { count: view.photoCount })}
+        </p>
+        <p className={styles.factsText}>{t("next")}</p>
+        <p className={styles.factsText}>
+          {t("opensOn", { date: closeDate(view.closesAt, locale) })}
+        </p>
+        {advice !== "" && (
+          <Prose markdown={advice} file={`${locale}/gallery.md`} />
+        )}
+        <LocalizedLink href="/policies/gallery" className={styles.rulesLink}>
+          {t("rules")}
+        </LocalizedLink>
+      </div>
+      {view.total === 0 ? (
+        <p className={styles.factsText}>{t("empty")}</p>
+      ) : (
+        <>
+          <p className={styles.galleryCount}>
+            {t("count", { count: view.total })}
+          </p>
+          <PhotoGrid token={token} photos={gridPhotos} total={view.total} />
+          <p className={styles.showing}>
+            {t("showing", { shown, total: view.total })}
+          </p>
+          {shown < view.total && (
+            <Link
+              className={styles.moreButton}
+              href={`?page=${pageNumber + 1}`}
+              scroll={false}
+            >
+              {t("more")}
+            </Link>
+          )}
+        </>
+      )}
+    </section>
+  );
 }

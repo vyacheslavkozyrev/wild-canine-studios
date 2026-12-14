@@ -190,7 +190,8 @@
         "about": "About",
         "faq": "FAQ",
         "prepare": "What to prepare",
-        "contact": "Contact"
+        "contact": "Contact",
+        "gallery": "Client gallery"
       },
       "shownOn": {
         "home": "Home",
@@ -198,7 +199,8 @@
         "about": "About",
         "faq": "FAQ",
         "prepare": "FAQ",
-        "contact": "Contact"
+        "contact": "Contact",
+        "gallery": "Client gallery"
       },
       "body": {
         "en": "English",

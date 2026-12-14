@@ -25,6 +25,7 @@ export const PAGE_TEXT_IDS = [
   "faq",
   "prepare",
   "contact",
+  "gallery",
 ] as const;
 export type PageTextId = (typeof PAGE_TEXT_IDS)[number];
 

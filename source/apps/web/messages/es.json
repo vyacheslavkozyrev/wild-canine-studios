@@ -517,6 +517,27 @@
         "title": "Vuelva a intentarlo",
         "text1": "No pudimos cargar su galería en este momento. Vuelva a intentarlo en unos minutos."
       }
+    },
+    "view": {
+      "title": "Galería de {name}",
+      "titleNoName": "Su galería",
+      "subtitle": "{pet} · {service}",
+      "choose": "Elija hasta {count, plural, one {# foto} other {# fotos}}",
+      "next": "Pronto podrá elegirlas y hacer su pedido. Por ahora, eche un vistazo a sus fotos.",
+      "opensOn": "Su galería está abierta hasta el {date}.",
+      "rules": "Leer las reglas de la galería",
+      "count": "{count, plural, one {# foto} other {# fotos}} · las vistas previas llevan la marca de agua del estudio",
+      "showing": "Mostrando {shown} de {total}",
+      "more": "Ver más fotos",
+      "photoAlt": "Foto {number} de {total}",
+      "gridLabel": "Fotos",
+      "empty": "Sus fotos aún no están listas. Vuelva a consultar pronto.",
+      "viewer": {
+        "label": "Foto {number} de {total}",
+        "previous": "Anterior",
+        "next": "Siguiente",
+        "close": "Cerrar"
+      }
     }
   }
 }

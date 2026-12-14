@@ -89,7 +89,7 @@ async function save() {
 }
 
 describe("F-08 AC-030 the page texts list", () => {
-  it("F-08 AC-030 lists the six texts with the page each shows on and the day each was last changed, each linking to its editor", async () => {
+  it("F-08 AC-030 lists the texts with the page each shows on and the day each was last changed, each linking to its editor", async () => {
     await repositories.pageTexts.put(ABOUT);
     await renderInAdmin(PageTextsPage());
     screen.getByRole("heading", { level: 1, name: "Page texts" });
@@ -108,6 +108,7 @@ describe("F-08 AC-030 the page texts list", () => {
       "FAQ | FAQ | Dec 5, 2026 /admin/content/pages/faq",
       "What to prepare | FAQ | Dec 5, 2026 /admin/content/pages/prepare",
       "Contact | Contact | Dec 5, 2026 /admin/content/pages/contact",
+      "Client gallery | Client gallery | Dec 5, 2026 /admin/content/pages/gallery",
     ]);
   });
 

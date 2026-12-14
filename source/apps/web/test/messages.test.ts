@@ -9,6 +9,7 @@ type Flat = Map<string, unknown>;
 // Texts that are the same in both languages (AC-030): the brand name, the
 // Instagram handle, the language codes and names, and texts made only of those.
 const sameInBothLanguages = new Set([
+  "Gallery.view.subtitle",
   "Brand.name",
   "Booking.choiceNumber",
   "Booking.slotWhen",

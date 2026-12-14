@@ -17,7 +17,7 @@ const STAND_IN = "stand-in-value-not-a-key";
 
 const allCreated = {
   studioSettings: { created: 1, kept: 0 },
-  pageText: { created: 6, kept: 0 },
+  pageText: { created: 7, kept: 0 },
   policyVersion: { created: 8, kept: 0 },
   pricingSettings: { created: 1, kept: 0 },
   service: { created: launch.services.length, kept: 0 },
@@ -100,7 +100,7 @@ describe("F-07 AC-024 the seed creates only missing documents", () => {
     expect(report).toEqual({
       ...allCreated,
       studioSettings: { created: 0, kept: 1 },
-      pageText: { created: 5, kept: 1 },
+      pageText: { created: 6, kept: 1 },
       policyVersion: { created: 7, kept: 1 },
     });
     const after = await contents(repositories);
@@ -120,7 +120,7 @@ describe("F-07 AC-024 the seed creates only missing documents", () => {
     expect(Object.values(report).every(({ created }) => created === 0)).toBe(
       true,
     );
-    expect(report.pageText).toEqual({ created: 0, kept: 6 });
+    expect(report.pageText).toEqual({ created: 0, kept: 7 });
     expect(await contents(repositories)).toEqual(before);
   });
 });
@@ -208,7 +208,7 @@ describe("F-07 AC-026 the seed run prints the host and counts only", () => {
     expect(lines).toEqual([
       "Seeding the launch content at localhost",
       "studioSettings: 1 created, 0 kept",
-      "pageText: 6 created, 0 kept",
+      "pageText: 7 created, 0 kept",
       "policyVersion: 8 created, 0 kept",
       "pricingSettings: 1 created, 0 kept",
       `service: ${launch.services.length} created, 0 kept`,

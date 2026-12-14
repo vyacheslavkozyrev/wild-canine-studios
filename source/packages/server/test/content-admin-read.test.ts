@@ -192,7 +192,7 @@ describe("F-08 AC-040 admin read functions", () => {
     );
   });
 
-  it("F-08 AC-040 lists the six page texts with their updatedAt, in order", async () => {
+  it("F-08 AC-040 lists the page texts with their updatedAt, in order", async () => {
     const repositories = await filledRepositories();
     const faq = samples.pageTexts.find((p) => p.id === "faq");
     if (!faq) throw new Error("a sample FAQ page text");

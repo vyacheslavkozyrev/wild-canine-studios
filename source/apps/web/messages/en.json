@@ -517,6 +517,27 @@
         "title": "Please try again",
         "text1": "We could not load your gallery right now. Please try again in a few minutes."
       }
+    },
+    "view": {
+      "title": "{name}’s gallery",
+      "titleNoName": "Your gallery",
+      "subtitle": "{pet} · {service}",
+      "choose": "Choose up to {count, plural, one {# photo} other {# photos}}",
+      "next": "Selecting and ordering opens next. For now, take a look at your photos.",
+      "opensOn": "Your gallery is open until {date}.",
+      "rules": "Read the gallery rules",
+      "count": "{count, plural, one {# photo} other {# photos}} · previews carry the studio watermark",
+      "showing": "Showing {shown} of {total}",
+      "more": "Show more photos",
+      "photoAlt": "Photo {number} of {total}",
+      "gridLabel": "Photos",
+      "empty": "Your photos are not ready yet. Please check back soon.",
+      "viewer": {
+        "label": "Photo {number} of {total}",
+        "previous": "Previous",
+        "next": "Next",
+        "close": "Close"
+      }
     }
   }
 }
