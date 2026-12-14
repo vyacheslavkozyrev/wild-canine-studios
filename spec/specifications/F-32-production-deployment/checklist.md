@@ -180,6 +180,30 @@ Follows AC-012 and needs `EMAIL_CONNECTION` in the Key Vault secret `email-conne
 
 ---
 
+## Part H — Session photos (moved here from F-17, 2026-12-14)
+
+These two checks of F-17 need the deployed site on the custom domain (the blob CORS rule allows `https://<domain>` and `https://www.<domain>` only). The steps and expected results are in `spec/specifications/F-17-session-upload-and-previews/checklist.md`, sections AC-017 and AC-029; run them there and record the result here too. Setup: the F-17 infrastructure deployed ("Session photos (F-17)" in `infra/README.md`), the photographer signed in at `/admin` on the custom domain, and a confirmed booking.
+
+### F-17 AC-017 — A big upload to Azure
+
+1. About 50 originals, one over 100 MB, dropped at once: progress, a responsive page, `PUT` requests going to the storage account.
+2. A network drop of about 20 seconds in a batch of about 10: Retry on each failed file, nothing doubled.
+3. Remove a ready photo and a failed upload.
+
+**Expected:** every file reaches Ready or is retried to Ready; no size error.
+**Result:** ____
+
+### F-17 AC-029 — The watermark on real photos
+
+1. A light, a dark and a portrait photo uploaded and Ready.
+2. **Deferred finding (F-17 T007):** the studio name's lettering on a preview made on the Azure jobs host is drawn, not empty or boxes. If the host has no fonts, convert the text to paths or install a font.
+3. The photographer judges the size and strength of the watermark.
+
+**Expected:** the mark and the name are readable on all three, a corner crop does not remove the mark, and the photographer accepts it.
+**Result:** ____
+
+---
+
 ## Part F — Runbook confirmed
 
 ### AC-001 — The runbook works from an empty resource group

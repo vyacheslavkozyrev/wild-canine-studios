@@ -9,7 +9,7 @@
 | UX       | ✅ Complete | 2026-12-12 | Approved by the user: 10 screens; usability review (4 findings fixed), visual review (5 findings fixed); AC-012, AC-016, AC-033 amended (Retry only where it can work) |
 | Plan     | ✅ Complete | 2026-12-12 | Approved by the user; 21 tasks |
 | Build    | ✅ Complete | 2026-12-12 | 22 of 22 tasks committed (T022 from the Verify amendment) |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | ✅ Complete | 2026-12-14 | 45 `[auto]` criteria covered by tests; local Azurite walkthrough passed (AC-047); AC-017 and AC-029 deferred to F-32 by the owner |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -64,7 +64,7 @@ _Review suggestions intentionally not applied, with the reason._
 
 _Criteria coverage matrix and manual checklist outcome._
 
-**Run 2026-12-12**: `source/scripts/task-check.sh` PASS, 278 files, 6978 tests passed.
+**Run 2026-12-12 (after T022)**: `source/scripts/task-check.sh` PASS, 279 files, 6988 tests passed.
 
 | Criterion | Covering tests |
 |---|---|
@@ -84,7 +84,7 @@ _Criteria coverage matrix and manual checklist outcome._
 | AC-014 | photo-rules.test.ts, photo-upload.test.ts |
 | AC-015 | photo-upload.test.ts, preview-store.test.ts |
 | AC-016 | photo-read.test.ts, photo-rules.test.ts |
-| AC-017 | device: checklist.md |
+| AC-017 | device: deferred to F-32 (`checklist.md`) |
 | AC-018 | render-preview.test.ts |
 | AC-019 | render-preview.test.ts |
 | AC-020 | render-preview.test.ts |
@@ -96,7 +96,7 @@ _Criteria coverage matrix and manual checklist outcome._
 | AC-026 | make-preview.test.ts |
 | AC-027 | original-store.test.ts, preview-store.test.ts |
 | AC-028 | storage.test.ts |
-| AC-029 | device: checklist.md |
+| AC-029 | device: deferred to F-32 (`checklist.md`) |
 | AC-030 | photo-documents.test.ts, photo-list.test.tsx, photo-read.test.ts |
 | AC-031 | admin-photo-routes.test.ts, photo-read.test.ts, preview-store.test.ts |
 | AC-032 | photo-list.test.tsx |
@@ -112,11 +112,11 @@ _Criteria coverage matrix and manual checklist outcome._
 | AC-042 | photo-rules.test.ts |
 | AC-043 | admin-photo-routes.test.ts, remove-dialog.test.tsx |
 | AC-044 | photo-change.test.ts, photo-upload.test.ts |
-| AC-045 | GAP: no test names it |
-| AC-046 | GAP: no test names it |
-| AC-047 | admin-photos-page.test.tsx, original-store.test.ts, preview-store.test.ts |
+| AC-045 | f17-layers-and-docs.test.ts |
+| AC-046 | f17-layers-and-docs.test.ts |
+| AC-047 | admin-photos-page.test.tsx, original-store.test.ts, preview-store.test.ts; local Azurite walkthrough passed 2026-12-14 (`checklist.md`) |
 
-**Gaps**: AC-045 (layering; no test names it) and AC-046 (documents; no test names it). **Device**: AC-017, AC-029 in `checklist.md` (wait for Azure). Verify not complete.
+**Manual**: the local Azurite walkthrough passed on 2026-12-14. **Deferred to F-32** (the owner's decision, 2026-12-14): AC-017 (about 50 originals including one over 100 MB, with a network drop and Retry) and AC-029 (the watermark on a light, a dark and a portrait photo, and the studio name's lettering on the Azure jobs host); both need the deployed site on the custom domain. The checks are listed in `F-32-production-deployment/checklist.md`.
 
 ---
 
@@ -144,3 +144,7 @@ _Criteria coverage matrix and manual checklist outcome._
 **Reason**: Verify found no test naming AC-045 (layers) and AC-046 (documents); both are `[auto]`.
 **Impact**: Build goes back to in progress, 21 of 22 tasks committed; T022 adds the two tests, then Verify runs again.
 
+### Amendment — 2026-12-14 (Verify, deferral)
+**Changed**: this file and `checklist.md` (results); `F-32-production-deployment/checklist.md` (a new part with AC-017 and AC-029 of F-17).
+**Reason**: AC-017 and AC-029 need the Azure deployment, which F-32 delivers. The owner asked to mark F-17 complete and verify both once F-32 is deployed (as F-03 did with its Azure checks).
+**Impact**: F-17 is complete with those two `[device]` criteria open in F-32. The unresolved items stay with them: the name lettering on the jobs host (Deferred Findings, T007), blob CORS only from the custom domain, and the preview size line of screen 03, which is not shown because the read has no dimensions.

@@ -60,4 +60,9 @@ docker run --rm --detach --name azurite --publish 10000:10000 --publish 10001:10
    Expected: the photo leaves the list; its blobs are gone from `originals` and `previews` in Azurite.
 6. Publish rule: when the gallery is published (F-18) the page is read-only; until then upload and remove work.
 
-Result: _not run yet._
+Result: **run on 2026-12-14 against Azurite, passed** (steps 2 to 5; step 1 and step 6 not run).
+- Step 2: JPEG, PNG, WebP, a 25 MB JPEG and a small file uploaded with progress; the empty file was skipped with its notice; the HEIC file was not uploaded (not shown in the list). Azurite accepted the browser's cross-origin `PUT` from `http://localhost:3000` without a CORS rule.
+- Step 3: the photos went Processing, then Ready, with a watermarked thumbnail.
+- Step 4: `broken.jpg` ended Failed, "The file is not an image.", Remove only. Its message ended in `photo-previews-poison` (one message holding only `bookingId` and `photoId`); `photo-previews` was empty.
+- Step 5: a ready photo was removed and stayed gone.
+- Not run: step 1 (no queue) and step 6 (waits for F-18). The HEIC skip notice was not seen on screen: the file was ignored, so drop one on the drop area to see the notice.
