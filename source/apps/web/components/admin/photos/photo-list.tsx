@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { photosPath, retrySessionPreview } from "../../../lib/photo-requests";
 import styles from "./photos.module.css";
 import { RemoveDialog } from "./remove-dialog";
@@ -33,12 +33,15 @@ export function PhotoList({
   pageSize,
   refreshKey,
   onRemove,
+  onCounts,
 }: {
   bookingId: string;
   initial: PhotoListData;
   pageSize: number;
   refreshKey: number;
   onRemove?: (photoId: string) => Promise<boolean>;
+  /** Told the live counts whenever they change (the publish panel follows them). */
+  onCounts?: (counts: PhotoListData["counts"]) => void;
 }) {
   const t = useTranslations("Admin.Photos");
   const { data, page, setPage, failed, reloadNow } = usePhotoRefresh({
@@ -53,6 +56,7 @@ export function PhotoList({
   const [removing, setRemoving] = useState(false);
   const summary = useRef<HTMLParagraphElement>(null);
   const { counts, rows } = data;
+  useEffect(() => onCounts?.(counts), [counts, onCounts]);
   const pages = Math.max(1, Math.ceil(counts.total / pageSize));
 
   const remove = async (row: PhotoListRow) => {

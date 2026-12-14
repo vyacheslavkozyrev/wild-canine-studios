@@ -818,6 +818,39 @@
         "original_missing": "The original file is missing. Remove the photo and add it again.",
         "artwork_missing": "The watermark is not available, so no preview was made.",
         "upload_incomplete": "The upload did not finish. Remove the photo and add the file again."
+      },
+      "publish": {
+        "title": "Publish the gallery",
+        "ready": "All {count, plural, one {# photo is} other {# photos are}} ready. Publishing sends the client a private link and a password.",
+        "closes": "The gallery then stays open for {days, plural, one {# day} other {# days}} (closes {date}); photos can no longer be added or removed.",
+        "button": "Publish gallery",
+        "blocked": {
+          "none": "Not yet: no photos have been uploaded.",
+          "working": "Not yet: {working, plural, one {# photo is} other {# photos are}} still processing.",
+          "failed": "Not yet: {failed, plural, one {# photo has} other {# photos have}} failed.",
+          "both": "Not yet: {working, plural, one {# photo is} other {# photos are}} still processing and {failed, plural, one {# has} other {# have}} failed.",
+          "hintWorking": "Wait until they are ready.",
+          "hintFailed": "Remove the failed {failed, plural, one {photo} other {photos}} and upload {failed, plural, one {it} other {them}} again.",
+          "hintBoth": "Wait for the processing ones, then remove the failed {failed, plural, one {photo} other {photos}} and upload {failed, plural, one {it} other {them}} again.",
+          "unavailable": "Publishing is not available right now. Reload the page in a moment."
+        },
+        "dialog": {
+          "title": "Publish this gallery?",
+          "client": "Client: {name} ({email})",
+          "count": "{count, plural, one {# photo} other {# photos}}",
+          "closes": "The gallery closes on {date} ({days, plural, one {# day} other {# days}}).",
+          "noChange": "After publishing you cannot add or remove photos.",
+          "email": "The client gets an email with the link and a password.",
+          "language": "Language of the email: {language, select, es {Spanish} other {English}}",
+          "cancel": "Cancel",
+          "confirm": "Publish gallery",
+          "error": {
+            "not_publishable": "Some photos are not ready. Close this and check the list.",
+            "already_published": "The gallery is already published. Reload the page.",
+            "not_configured": "Publishing is not set up: the gallery link secret is missing.",
+            "failed": "The gallery could not be published. Try again in a moment."
+          }
+        }
       }
     },
     "Bookings": {

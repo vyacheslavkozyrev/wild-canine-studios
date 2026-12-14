@@ -7,6 +7,7 @@ import {
   photoCounts,
   photoRetryAllowed,
   previewBlobName,
+  publishGallery as galleryDates,
   type BookingDocument,
   type BookingStatus,
   type DeliveryDueStatus,
@@ -72,6 +73,14 @@ export interface SessionGallery {
   readonly link?: string;
 }
 
+/** What the publish confirmation names (F-18 AC-003): the close date and who is mailed. */
+export interface PublishFacts {
+  readonly clientEmail: string;
+  readonly language: "en" | "es";
+  readonly closesAt: string;
+  readonly windowDays: number;
+}
+
 export interface SessionPhotos {
   readonly booking: SessionBookingHeader;
   readonly dueDate?: string;
@@ -82,6 +91,8 @@ export interface SessionPhotos {
   readonly readOnly?: true;
   /** Whether Publish gallery is offered, and if not why (F-18 AC-001, AC-002); unpublished only. */
   readonly publish?: PublishDecision;
+  /** The facts of the confirmation; present when publishing is allowed and the settings are read. */
+  readonly publishFacts?: PublishFacts;
   /** Present once the gallery is published. */
   readonly gallery?: SessionGallery;
   readonly page: { readonly offset: number; readonly limit: number };
@@ -227,6 +238,25 @@ export async function sessionPhotos(
       }
     }
 
+    const decision = readOnly
+      ? undefined
+      : canPublishGallery(bookingStatus, counts);
+    let publishFacts: PublishFacts | undefined;
+    if (decision?.ok) {
+      const settings = await repositories.pricingSettings.get();
+      if (settings.ok && settings.value !== null) {
+        const dates = galleryDates(now, settings.value);
+        if (dates.ok) {
+          publishFacts = {
+            clientEmail: document.client.email,
+            language: document.language,
+            closesAt: dates.value.closesAt.toISOString(),
+            windowDays: settings.value.galleryWindowDays,
+          };
+        }
+      }
+    }
+
     return {
       kind: "photos",
       value: {
@@ -236,9 +266,8 @@ export async function sessionPhotos(
         counts,
         rows,
         ...(readOnly ? { readOnly: true as const } : {}),
-        ...(readOnly
-          ? {}
-          : { publish: canPublishGallery(bookingStatus, counts) }),
+        ...(decision === undefined ? {} : { publish: decision }),
+        ...(publishFacts === undefined ? {} : { publishFacts }),
         ...(gallery === undefined ? {} : { gallery }),
         page: { offset, limit },
       },

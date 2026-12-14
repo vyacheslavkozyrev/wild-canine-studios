@@ -31,6 +31,7 @@ vi.mock("next-auth/next", () => ({ getServerSession: vi.fn() }));
 vi.mock("next/navigation", async (original) => ({
   ...(await original<typeof import("next/navigation")>()),
   notFound,
+  useRouter: () => ({ refresh: vi.fn() }),
 }));
 
 const texts = adminMessages.Admin.Photos;

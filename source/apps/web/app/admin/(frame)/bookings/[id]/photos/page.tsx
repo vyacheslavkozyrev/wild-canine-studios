@@ -56,6 +56,8 @@ export default async function SessionPhotosPage({ params }: PhotosProps) {
           bookingId={id}
           initial={result.value}
           readOnly={result.value.readOnly === true}
+          clientName={result.value.booking.clientName}
+          publishFacts={result.value.publishFacts}
         />
       ) : null}
     </PhotosPage>

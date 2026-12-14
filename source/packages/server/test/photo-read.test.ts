@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import type { BookingDocument, PhotoDocument } from "@wcs/core";
+import {
+  DEFAULT_PRICING_SETTINGS,
+  PRICING_SETTINGS_ID,
+  type BookingDocument,
+  type PhotoDocument,
+} from "@wcs/core";
 import {
   createMemoryPreviewStore,
   createMemoryRepositories,
@@ -317,6 +322,25 @@ describe("sessionPhotos gallery state", () => {
       ok: false,
       block: { reason: "not_in_editing" },
     });
+  });
+
+  it("F-18 AC-003 gives the confirmation its facts: the email, the language and the close date", async () => {
+    const context = await withSecret("in_editing");
+    await context.repositories.pricingSettings.put({
+      ...DEFAULT_PRICING_SETTINGS,
+      id: PRICING_SETTINGS_ID,
+      type: "pricingSettings",
+      updatedAt: at,
+    });
+    const value = await read(context);
+    expect(value.publishFacts).toMatchObject({
+      language: "en",
+      windowDays: 60,
+    });
+    expect(value.publishFacts?.clientEmail).toBe("a@example.com");
+    expect(Date.parse(value.publishFacts?.closesAt ?? "")).toBeGreaterThan(
+      Date.parse(at),
+    );
   });
 
   it("F-18 AC-002 gives the reason and the blocking count", async () => {

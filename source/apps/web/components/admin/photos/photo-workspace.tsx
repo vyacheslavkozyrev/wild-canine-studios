@@ -1,9 +1,14 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { removeSessionPhoto } from "../../../lib/photo-requests";
+import type { PublishedResult } from "../../../lib/gallery-requests";
 import { PhotoList } from "./photo-list";
 import type { PhotoListData } from "./use-photo-refresh";
+import { PublishedResultProvider } from "./published-result";
+import { PublishPanel } from "./publish-panel";
+import type { PublishFactsData } from "./publish-dialog";
 import { UploadArea } from "./upload-area";
 
 /** The rows of one page of the list. */
@@ -16,11 +21,26 @@ export function PhotoWorkspace({
   bookingId,
   initial,
   readOnly = false,
+  clientName,
+  publishFacts,
 }: {
   bookingId: string;
   initial: PhotoListData;
   readOnly?: boolean;
+  clientName: string;
+  publishFacts?: PublishFactsData | undefined;
 }) {
+  const router = useRouter();
+  const [counts, setCounts] = useState(initial.counts);
+  // The one-time password, kept for the published panel (F-18 AC-007).
+  const [published, setPublished] = useState<PublishedResult>();
+  const onPublished = useCallback(
+    (result: PublishedResult) => {
+      setPublished(result);
+      router.refresh();
+    },
+    [router],
+  );
   const [refreshKey, setRefreshKey] = useState(0);
   const refresh = useCallback(() => setRefreshKey((key) => key + 1), []);
   const removePhoto = useCallback(
@@ -32,7 +52,16 @@ export function PhotoWorkspace({
     [bookingId, refresh],
   );
   return (
-    <>
+    <PublishedResultProvider value={published}>
+      {readOnly ? null : (
+        <PublishPanel
+          bookingId={bookingId}
+          clientName={clientName}
+          counts={counts}
+          facts={publishFacts}
+          onPublished={onPublished}
+        />
+      )}
       {readOnly ? null : (
         <UploadArea bookingId={bookingId} onUploaded={refresh} />
       )}
@@ -42,7 +71,8 @@ export function PhotoWorkspace({
         pageSize={PAGE_SIZE}
         refreshKey={refreshKey}
         onRemove={readOnly ? undefined : removePhoto}
+        onCounts={setCounts}
       />
-    </>
+    </PublishedResultProvider>
   );
 }
