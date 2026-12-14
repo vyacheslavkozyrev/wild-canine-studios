@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { removeSessionPhoto } from "../../../lib/photo-requests";
 import type { PublishedResult } from "../../../lib/gallery-requests";
+import { GalleryPanel, type GalleryView } from "./gallery-panel";
 import { PhotoList } from "./photo-list";
 import type { PhotoListData } from "./use-photo-refresh";
 import { PublishedResultProvider } from "./published-result";
@@ -23,12 +24,14 @@ export function PhotoWorkspace({
   readOnly = false,
   clientName,
   publishFacts,
+  gallery,
 }: {
   bookingId: string;
   initial: PhotoListData;
   readOnly?: boolean;
   clientName: string;
   publishFacts?: PublishFactsData | undefined;
+  gallery?: GalleryView | undefined;
 }) {
   const router = useRouter();
   const [counts, setCounts] = useState(initial.counts);
@@ -53,6 +56,14 @@ export function PhotoWorkspace({
   );
   return (
     <PublishedResultProvider value={published}>
+      {gallery === undefined ? null : (
+        <GalleryPanel
+          bookingId={bookingId}
+          clientName={clientName}
+          gallery={gallery}
+          photoCount={initial.counts.total}
+        />
+      )}
       {readOnly ? null : (
         <PublishPanel
           bookingId={bookingId}

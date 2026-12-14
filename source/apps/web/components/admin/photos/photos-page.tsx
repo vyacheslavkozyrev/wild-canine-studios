@@ -10,7 +10,9 @@ type Shown = Exclude<SessionPhotosResult, { kind: "not_found" | "error" }>;
 // The Photos page of a session (F-17 AC-001 to AC-006, AC-034, AC-047;
 // screens 01, 06 to 09): the booking, the due date, then the state notices. The
 // upload area, the list and the remove dialog mount in `children`; a published
-// gallery shows the notice and the read-only list (AC-041, screen 08).
+// gallery shows the notice and the read-only list (AC-041, screen 08). The workspace has a
+// key so it stays mounted when publishing turns the page read-only: the one-time password
+// it holds survives that switch (F-18 AC-007).
 export function PhotosPage({
   result,
   bookingId,
@@ -55,7 +57,9 @@ export function PhotosPage({
           <h2 className={styles.noticeTitle}>{t("Photos.published.title")}</h2>
           <p className={styles.noticeText}>{t("Photos.published.text")}</p>
         </section>
-        <div className={styles.workspace}>{children}</div>
+        <div key="workspace" className={styles.workspace}>
+          {children}
+        </div>
       </>
     );
   }
@@ -79,7 +83,9 @@ export function PhotosPage({
           <p className={styles.noticeText}>{t("Photos.notSetUp.text")}</p>
         </section>
       )}
-      <div className={styles.workspace}>{children}</div>
+      <div key="workspace" className={styles.workspace}>
+        {children}
+      </div>
     </>
   );
 }

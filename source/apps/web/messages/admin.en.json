@@ -851,6 +851,64 @@
             "failed": "The gallery could not be published. Try again in a moment."
           }
         }
+      },
+      "gallery": {
+        "open": "Gallery open",
+        "closed": "Gallery closed",
+        "facts": "Published {published} · closes {closes} · {count, plural, one {# photo} other {# photos}}",
+        "emailSent": "Email sent. The client has the link and the password.",
+        "emailFailed": "Email not sent",
+        "failedText": "The email was not sent (reason: {reason}). The gallery is published.",
+        "failedHint": "Send again mails the link and the password. Or copy them below and send them yourself.",
+        "sendAgain": "Send again",
+        "accessTitle": "Private link and password",
+        "link": "Link",
+        "password": "Password",
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyLink": "Copy link",
+        "copyPassword": "Copy password",
+        "copyFailed": "Couldn't copy. Select the text and copy it yourself.",
+        "linkMissing": "The link is not available: the gallery link secret is missing.",
+        "passwordOnce": "Shown only now. After you leave this page it cannot be read again.",
+        "passwordHidden": "Not recoverable. To give the client a new one, use Change password.",
+        "passwordHiddenLabel": "Hidden",
+        "emailTitle": "Email to the client",
+        "emailLineSent": "Gallery ready · sent {when}",
+        "emailLineFailed": "Not sent",
+        "sendLink": "Send link again",
+        "changePassword": "Change password",
+        "sendLinkHint": "Mails the link only; the password stays the one from the first email.",
+        "failedActionsHint": "No email reached the client yet: use Send again above, or Change password.",
+        "history": "History",
+        "historyKind": {
+          "published": "Gallery published",
+          "link_resent": "Link sent again",
+          "password_changed": "Password changed"
+        },
+        "historyPublishedSent": "Gallery published, email sent",
+        "historyPublishedFailed": "Gallery published, email not sent",
+        "closedText": "The gallery is closed. The link and the password no longer open it.",
+        "linkResent": "Email sent: the client has the link again.",
+        "passwordChanged": "Password changed. The client is emailed the link and the new password.",
+        "passwordChangedNotSent": "Password changed, but the email was not sent (reason: {reason}). Copy the new password and send it yourself.",
+        "resent": "Email sent with the link and the password.",
+        "resentNotSent": "The email was not sent again (reason: {reason}).",
+        "error": {
+          "password_not_held": "The password is no longer on this page, so it can't be mailed. Use Change password to make a new one.",
+          "closed": "The gallery is closed. Nothing more can be sent.",
+          "not_configured": "Sending is not set up: the gallery link secret is missing.",
+          "failed": "That didn't work. Try again in a moment."
+        },
+        "changeDialog": {
+          "title": "Change the password?",
+          "text": "The old password stops working at once.",
+          "signedOut": "Anyone signed in with it is signed out.",
+          "emailed": "{name} gets an email with the link and the new password.",
+          "shown": "You see the new password once on the next screen.",
+          "cancel": "Cancel",
+          "confirm": "Change password"
+        }
       }
     },
     "Bookings": {

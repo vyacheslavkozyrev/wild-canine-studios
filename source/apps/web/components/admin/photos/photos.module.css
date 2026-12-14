@@ -484,3 +484,81 @@
     align-items: center;
   }
 }
+
+/* The published state (F-18 screens 04 to 07). */
+.gallery {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.galleryHead {
+  display: grid;
+  gap: var(--space);
+}
+
+.access,
+.emailBlock {
+  display: grid;
+  gap: var(--space);
+}
+
+.accessTitle {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.accessList {
+  display: grid;
+  gap: var(--space);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.accessList dt {
+  color: var(--bark-soft);
+  font-weight: 800;
+}
+
+.accessList dd {
+  margin: 0;
+}
+
+.accessRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space);
+}
+
+.secret {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-body);
+  font-weight: 800;
+}
+
+.accessHint {
+  margin: 0;
+  flex-basis: 100%;
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+
+.history {
+  display: grid;
+  gap: var(--space);
+  margin: var(--space) 0 0;
+  padding-left: calc(var(--space) * 2.5);
+  font-size: var(--text-sm);
+}

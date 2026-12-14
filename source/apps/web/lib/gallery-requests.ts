@@ -41,3 +41,69 @@ export async function publishGalleryRequest(
     return { ok: false, code: "unavailable" };
   }
 }
+
+/** What resending or changing the password answers: the email's state, and the new password once. */
+export interface AccessChangeResultValue {
+  readonly email: { readonly state: string; readonly reason?: string };
+  readonly password?: string;
+}
+
+export type AccessChangeOutcome =
+  | { readonly ok: true; readonly value: AccessChangeResultValue }
+  | { readonly ok: false; readonly code: string };
+
+async function postGallery(
+  bookingId: string,
+  action: "resend" | "password",
+  body?: unknown,
+): Promise<AccessChangeOutcome> {
+  try {
+    const response = await fetch(`${galleryPath(bookingId)}/${action}`, {
+      method: "POST",
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      ...(body === undefined
+        ? {}
+        : {
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(body),
+          }),
+    });
+    const answer = (await response.json()) as unknown;
+    if (response.ok) {
+      return { ok: true, value: answer as AccessChangeResultValue };
+    }
+    const code =
+      typeof answer === "object" && answer !== null && "error" in answer
+        ? String(answer.error)
+        : "unavailable";
+    return { ok: false, code };
+  } catch {
+    return { ok: false, code: "unavailable" };
+  }
+}
+
+/** Mails the link again (no password); or repeats a failed send, with the password the page holds. */
+export function resendGalleryRequest(
+  bookingId: string,
+  afterFailure?: { readonly password: string | undefined },
+): Promise<AccessChangeOutcome> {
+  return postGallery(
+    bookingId,
+    "resend",
+    afterFailure === undefined
+      ? undefined
+      : {
+          afterFailure: true,
+          ...(afterFailure.password === undefined
+            ? {}
+            : { password: afterFailure.password }),
+        },
+  );
+}
+
+/** Makes a new password and mails it; the answer holds it once. */
+export function changeGalleryPasswordRequest(
+  bookingId: string,
+): Promise<AccessChangeOutcome> {
+  return postGallery(bookingId, "password");
+}
