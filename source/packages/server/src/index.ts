@@ -58,3 +58,6 @@ export * from "./photos/make-preview.js";
 export * from "./photos/upload.js";
 export * from "./photos/change.js";
 export * from "./photos/read.js";
+export * from "./gallery/secrets.js";
+export * from "./gallery/unlock-cookie.js";
+export * from "./gallery/attempt-guard.js";
