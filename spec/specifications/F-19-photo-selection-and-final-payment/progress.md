@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | Approved by the user: 48 criteria (46 auto, 2 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user: 15 screens; usability review (1 major, 1 minor fixed), visual review (1 major, 1 minor fixed); build notes recorded in screens.md |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |      | 18 of 18 tasks committed |
+| Build    | ✅ Complete |      | 18 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -63,6 +63,12 @@ _Review suggestions intentionally not applied, with the reason._
 ## Test Results
 
 _Criteria coverage matrix and manual checklist outcome._
+
+Verified 2026-12-15: `task-check.sh` PASS, 316 files, 7476 tests passed.
+
+- AC-001 to AC-046 `[auto]`: each named by at least one passing test (`F-19 AC-0NN` in source/*/test). AC-034 is named together with AC-028 in packages/server/test/order-webhook.test.ts.
+- AC-047, AC-048 `[device]`: in checklist.md, results pending.
+- Feature scope in features.md covered by the criteria (stories.md traceability table).
 
 ---
 
