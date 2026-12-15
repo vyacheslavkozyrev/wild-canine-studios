@@ -4,11 +4,14 @@ import {
   previewBlobName,
   type BookingDocument,
   type GalleryDocument,
+  type PaymentDocument,
   type PhotoDocument,
 } from "@wcs/core";
 import {
   createMemoryPreviewStore,
+  createFakePaymentGateway,
   createMemoryRepositories,
+  createUnconfiguredGateway,
   deriveLinkToken,
   galleryView,
   hashSecret,
@@ -31,7 +34,13 @@ const booking = (
     language: "es",
     client: { name: "Ann Marie Lee", email: "ann@x.com", phone: "1" },
     pets: [{ name: "Rex", breed: "Beagle", age: "3" }],
-    terms: { name: { en: "Mini", es: "Mini sesión" }, photoCount: 10 },
+    terms: {
+      name: { en: "Mini", es: "Mini sesión" },
+      photoCount: 10,
+      priceCents: 10000,
+      extraPhotoCents: 1000,
+      referralDiscountPercent: 10,
+    },
     preferredTimes: [],
     reschedules: [],
     createdAt: at,
@@ -236,5 +245,198 @@ describe("F-18 galleryView", () => {
         linkSecret: "",
       }),
     ).toEqual({ kind: "unavailable" });
+  });
+});
+
+const deposit = (amountCents: number): PaymentDocument => ({
+  id: "dep1",
+  type: "payment",
+  bookingId: "b1",
+  kind: "deposit",
+  stripeEventIds: ["evt_dep"],
+  amountCents,
+  status: "succeeded",
+  at,
+  createdAt: at,
+  updatedAt: at,
+});
+
+async function selecting(
+  chosen: readonly string[],
+  over: {
+    booking?: Partial<BookingDocument>;
+    deposit?: number;
+    gateway?: GalleryViewContext["gateway"];
+    terms?: Record<string, unknown>;
+    photoCount?: number;
+  } = {},
+) {
+  const photos = ["p1", "p2", "p3"].map((id, i) =>
+    photo(id, "ready", `2026-12-15T10:0${i}:00.000Z`),
+  );
+  const context = await setup({ photos });
+  const base = booking();
+  await context.repositories.bookings.put({
+    ...base,
+    ...over.booking,
+    depositPaymentId: "dep1",
+    terms: {
+      ...base.terms,
+      photoCount: over.photoCount ?? 2,
+      ...over.terms,
+    },
+  } as BookingDocument);
+  await context.repositories.payments.put(deposit(over.deposit ?? 2000));
+  if (chosen.length > 0)
+    await context.repositories.orders.put(
+      {
+        id: "order-b1",
+        type: "order",
+        bookingId: "b1",
+        galleryId: "gallery-b1",
+        chosenPhotoIds: chosen,
+        status: "selecting",
+        history: [],
+        updatedAt: at,
+        version: 1,
+      },
+      null,
+    );
+  return {
+    ...context,
+    gateway: "gateway" in over ? over.gateway : createFakePaymentGateway(),
+  };
+}
+
+const read = async (context: GalleryViewContext) => {
+  const result = await galleryView(TOKEN, cookieFor(), page, NOW, context);
+  if (result.kind !== "gallery") throw new Error("expected gallery");
+  return result.value;
+};
+
+describe("F-19 galleryView selection", () => {
+  it("F-19 AC-001 flags the chosen photos and counts them", async () => {
+    const view = await read(await selecting(["p2"]));
+    expect(view.photos.map((p) => [p.id, p.selected])).toEqual([
+      ["p1", false],
+      ["p2", true],
+      ["p3", false],
+    ]);
+    expect(view.selection).toMatchObject({
+      selectedCount: 1,
+      includedCount: 2,
+      extraCount: 0,
+      chosenPhotoIds: ["p2"],
+    });
+  });
+
+  it("F-19 AC-007 counts extras from the booking's terms", async () => {
+    const view = await read(await selecting(["p1", "p2", "p3"]));
+    expect(view.selection.extraCount).toBe(1);
+  });
+
+  it("F-19 AC-008 gives the extra photo price from the terms", async () => {
+    const view = await read(await selecting([]));
+    expect(view.selection.extraPhotoCents).toBe(1000);
+  });
+
+  it("F-19 AC-009 and AC-011 lists the lines with the deposit actually paid", async () => {
+    const view = await read(
+      await selecting(["p1", "p2", "p3"], {
+        deposit: 2500,
+        booking: {
+          referral: { referrerId: "r1", code: "X", discountPercent: 10 },
+        } as Partial<BookingDocument>,
+      }),
+    );
+    expect(view.selection.lines.map((l) => l.kind)).toEqual([
+      "service",
+      "discount",
+      "extras",
+      "deposit",
+      "balance",
+    ]);
+    expect(view.selection.totals).toMatchObject({
+      serviceCents: 10000,
+      depositCreditedCents: 2500,
+      extrasCents: 1000,
+      balanceCents: 10000 - 1000 - 2500 + 1000,
+    });
+  });
+
+  it("F-19 AC-012 reports how many photos are missing and a payable balance", async () => {
+    const view = await read(await selecting(["p1"]));
+    expect(view.selection.missing).toBe(1);
+    expect(view.selection.payable).toBe("pay");
+  });
+
+  it("F-19 AC-012 a gallery with fewer ready photos than included needs them all", async () => {
+    const view = await read(
+      await selecting(["p1", "p2", "p3"], { photoCount: 5 }),
+    );
+    expect(view.selection.missing).toBe(0);
+  });
+
+  it("F-19 AC-014 totals come from the booking's terms, not a later change", async () => {
+    const view = await read(await selecting(["p1", "p2"]));
+    expect(view.selection.totals.serviceCents).toBe(10000);
+  });
+
+  it("F-19 AC-012 a balance of 0 is confirm and a balance under the minimum is too_small", async () => {
+    const zero = await read(await selecting(["p1", "p2"], { deposit: 10000 }));
+    expect(zero.selection.payable).toBe("confirm");
+    const small = await read(await selecting(["p1", "p2"], { deposit: 9980 }));
+    expect(small.selection).toMatchObject({
+      payable: "too_small",
+      balanceCents: 20,
+    });
+  });
+
+  it("F-19 AC-016 an unconfigured gateway is not_set_up", async () => {
+    const view = await read(
+      await selecting(["p1", "p2"], { gateway: createUnconfiguredGateway() }),
+    );
+    expect(view.selection.payable).toBe("not_set_up");
+    const none = await read(
+      await selecting(["p1", "p2"], { gateway: undefined }),
+    );
+    expect(none.selection.payable).toBe("not_set_up");
+  });
+
+  it("F-19 AC-032 reads the order status and the frozen totals", async () => {
+    const context = await selecting(["p1", "p2"]);
+    const stored = await context.repositories.orders.getByBooking("b1");
+    if (!stored.ok || stored.value === null) throw new Error("no order");
+    const totals = {
+      serviceCents: 10000,
+      referralDiscountCents: 0,
+      depositCreditedCents: 2000,
+      extrasCents: 0,
+      balanceCents: 8000,
+    };
+    await context.repositories.orders.put(
+      {
+        ...stored.value,
+        status: "paid",
+        paidAt: at,
+        frozen: {
+          photoIds: ["p1", "p2"],
+          includedCount: 2,
+          extraCount: 0,
+          totals,
+        },
+        version: 2,
+      },
+      1,
+    );
+    const view = await read(context);
+    expect(view.selection.orderStatus).toBe("paid");
+    expect(view.selection.totals).toEqual(totals);
+  });
+
+  it("F-19 AC-044 without an order the status is selecting", async () => {
+    const view = await read(await selecting([]));
+    expect(view.selection.orderStatus).toBe("selecting");
+    expect(view.selection.selectedCount).toBe(0);
   });
 });

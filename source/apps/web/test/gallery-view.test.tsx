@@ -28,6 +28,7 @@ const photos = Array.from({ length: 3 }, (_, i) => ({
   previewUrl: `https://blob.example/secret-${i + 1}?sig=x`,
   width: 1200,
   height: 800,
+  selected: false,
 }));
 
 function viewOf(over: Partial<GalleryPageView> = {}): GalleryPageView {
@@ -41,6 +42,25 @@ function viewOf(over: Partial<GalleryPageView> = {}): GalleryPageView {
     closesOn: "ignored",
     photos,
     total: 3,
+    selection: {
+      chosenPhotoIds: [],
+      selectedCount: 0,
+      includedCount: 25,
+      extraCount: 0,
+      extraPhotoCents: 1000,
+      missing: 25,
+      lines: [],
+      totals: {
+        serviceCents: 0,
+        referralDiscountCents: 0,
+        depositCreditedCents: 0,
+        extrasCents: 0,
+        balanceCents: 0,
+      },
+      payable: "pay",
+      balanceCents: 0,
+      orderStatus: "selecting",
+    },
     page: { offset: 0, limit: 12 },
     ...over,
   };

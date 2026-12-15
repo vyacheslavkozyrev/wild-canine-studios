@@ -1,4 +1,17 @@
-import { previewBlobName } from "@wcs/core";
+import {
+  STRIPE_MIN_CHARGE_CENTS,
+  computeOrderTotals,
+  orderLines,
+  payableBalance,
+  previewBlobName,
+  selectionCounts,
+  selectionRequirement,
+  type BookingDocument,
+  type OrderDocument,
+  type OrderLine,
+  type OrderTotals,
+} from "@wcs/core";
+import type { PaymentGateway } from "../payments/gateway.js";
 import type { PreviewStore } from "../photos/preview-store.js";
 import { allPhotos } from "../photos/all-photos.js";
 import type { Repositories } from "../repositories/types.js";
@@ -23,6 +36,37 @@ export interface GalleryPhoto {
   /** The preview's size, so the page reserves a box before the image loads. */
   readonly width?: number;
   readonly height?: number;
+  /** Whether the client has chosen this photo (F-19 AC-001). */
+  readonly selected: boolean;
+}
+
+/**
+ * What the Pay button can do (F-19 AC-012, D5): `pay` opens Checkout, `confirm` is a balance
+ * of $0, `too_small` is under Stripe's minimum, `not_set_up` is an unconfigured gateway.
+ */
+export type PayableState = "pay" | "confirm" | "too_small" | "not_set_up";
+
+/** The selection, the summary and the order state of the page (F-19). */
+export interface GallerySelectionView {
+  /** The chosen photos that are still ready, in the order chosen. */
+  readonly chosenPhotoIds: readonly string[];
+  readonly selectedCount: number;
+  /** The service's included count (the "choose up to N"). */
+  readonly includedCount: number;
+  /** Chosen photos above the included count. */
+  readonly extraCount: number;
+  /** The price of each extra photo, from the booking's terms (AC-008). */
+  readonly extraPhotoCents: number;
+  /** How many more photos are needed before paying; 0 when allowed (AC-012). */
+  readonly missing: number;
+  /** The summary lines; the frozen ones once the order is frozen (AC-009, AC-014). */
+  readonly lines: readonly OrderLine[];
+  readonly totals: OrderTotals;
+  readonly payable: PayableState;
+  /** The balance in cents when `payable` is `too_small`. */
+  readonly balanceCents: number;
+  /** The order's state, read for the return from Checkout (AC-016, AC-032). */
+  readonly orderStatus: OrderDocument["status"];
 }
 
 export interface GalleryPageView {
@@ -37,6 +81,7 @@ export interface GalleryPageView {
   readonly closesOn: string;
   readonly photos: readonly GalleryPhoto[];
   readonly total: number;
+  readonly selection: GallerySelectionView;
   readonly page: { readonly offset: number; readonly limit: number };
 }
 
@@ -57,9 +102,71 @@ export interface GalleryViewContext {
   readonly previews: Pick<PreviewStore, "issueReadUrl">;
   /** The secret the cookie is signed with; defaults to `GALLERY_COOKIE_SECRET`. */
   readonly linkSecret?: string | undefined;
+  /** The payment gateway; without one the payable state is `not_set_up`. */
+  readonly gateway?: Pick<PaymentGateway, "configured"> | undefined;
 }
 
 const unavailable = { kind: "unavailable" } as const;
+
+/** The deposit the client paid; 0 for a booking with no deposit payment. */
+async function depositPaid(
+  document: BookingDocument,
+  repositories: Repositories,
+): Promise<number | undefined> {
+  if (document.depositPaymentId === undefined) return 0;
+  const found = await repositories.payments.get(document.depositPaymentId);
+  if (!found.ok || found.value === null) return undefined;
+  return found.value.amountCents;
+}
+
+/** The selection and the summary: totals from `core` and the booking's terms, frozen ones once frozen. */
+async function selectionOf(
+  document: BookingDocument,
+  order: OrderDocument | null,
+  chosen: readonly string[],
+  readyCount: number,
+  repositories: Repositories,
+  gateway: GalleryViewContext["gateway"],
+): Promise<GallerySelectionView | undefined> {
+  const { terms } = document;
+  const referred = document.referral !== undefined;
+  const frozen = order?.status === "selecting" ? undefined : order?.frozen;
+  const selectedCount = frozen?.photoIds.length ?? chosen.length;
+  let totals = frozen?.totals;
+  if (totals === undefined) {
+    const deposit = await depositPaid(document, repositories);
+    if (deposit === undefined) return undefined;
+    const computed = computeOrderTotals({
+      terms,
+      referred,
+      selectedPhotoCount: selectedCount,
+      depositPaidCents: deposit,
+    });
+    if (!computed.ok) return undefined;
+    totals = computed.value;
+  }
+  const counts = selectionCounts(terms, selectedCount);
+  const lines = orderLines(terms, totals, referred, selectedCount);
+  const needed = selectionRequirement(terms.photoCount, readyCount);
+  const payable = payableBalance(totals, STRIPE_MIN_CHARGE_CENTS);
+  if (!counts.ok || !lines.ok || !needed.ok || !payable.ok) return undefined;
+  return {
+    chosenPhotoIds: frozen?.photoIds ?? chosen,
+    selectedCount,
+    includedCount: terms.photoCount,
+    extraCount: counts.value.extras,
+    extraPhotoCents: terms.extraPhotoCents,
+    missing: Math.max(0, needed.value - selectedCount),
+    lines: lines.value,
+    totals,
+    payable:
+      payable.value.kind === "pay" && gateway?.configured !== true
+        ? "not_set_up"
+        : payable.value.kind,
+    balanceCents: totals.balanceCents,
+    orderStatus: order?.status ?? "selecting",
+  };
+}
 
 /** One page of the unlocked gallery at `now`. Never throws. */
 export async function galleryView(
@@ -105,6 +212,23 @@ export async function galleryView(
     const photos = await allPhotos(gallery.bookingId, repositories);
     if (photos === undefined) return unavailable;
     const ready = photos.filter((photo) => photo.state === "ready");
+    const stored = await repositories.orders.getByBooking(gallery.bookingId);
+    if (!stored.ok) return unavailable;
+    const order = stored.value;
+    const readyIds = new Set(ready.map((photo) => photo.id));
+    const chosen = (order?.chosenPhotoIds ?? []).filter((id) =>
+      readyIds.has(id),
+    );
+    const chosenSet = new Set(chosen);
+    const selection = await selectionOf(
+      document,
+      order,
+      chosen,
+      ready.length,
+      repositories,
+      context.gateway,
+    );
+    if (selection === undefined) return unavailable;
     const offset = Number.isFinite(page.offset)
       ? Math.max(0, Math.floor(page.offset))
       : 0;
@@ -119,6 +243,7 @@ export async function galleryView(
         );
         return {
           id: photo.id,
+          selected: chosenSet.has(photo.id),
           ...(link.ok ? { previewUrl: link.value } : {}),
           ...(photo.previewWidth === undefined
             ? {}
@@ -144,6 +269,7 @@ export async function galleryView(
         closesOn: formatStudioDate(closesAt, document.language),
         photos: listed,
         total: ready.length,
+        selection,
         page: { offset, limit },
       },
     };
