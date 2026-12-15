@@ -63,6 +63,7 @@ function viewOf(over: Partial<GalleryPageView> = {}): GalleryPageView {
       payable: "pay",
       balanceCents: 0,
       orderStatus: "selecting",
+      sessionVoid: false,
     },
     page: { offset: 0, limit: 12 },
     ...over,

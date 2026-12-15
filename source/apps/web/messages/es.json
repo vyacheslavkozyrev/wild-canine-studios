@@ -536,6 +536,7 @@
       "photoAltSelected": "Foto {number} de {total} · elegida",
       "showing": "Mostrando {shown} de {total}",
       "more": "Ver más fotos",
+      "chosenTag": "Elegida",
       "photoAlt": "Foto {number} de {total}",
       "gridLabel": "Fotos",
       "empty": "Sus fotos aún no están listas. Vuelva a consultar pronto.",
@@ -574,7 +575,20 @@
         "back": "Volver a las fotos",
         "sheet": "Resumen del pedido",
         "bar": "Su pedido",
-        "eachPriceShort": "Cada foto por encima de {included} cuesta {price}."
+        "eachPriceShort": "Cada foto por encima de {included} cuesta {price}.",
+        "paid": "Pagado",
+        "paidFinal": "Pagado · la selección es definitiva",
+        "tryAgain": "Intentar de nuevo",
+        "finishing": "Finalizando…",
+        "viewOrder": "Ver el pedido"
+      },
+      "notice": {
+        "finishing": "Pago recibido. Estamos finalizando su pedido, solo tardará un momento. Esta página se actualiza sola.",
+        "finishingLate": "¿Sigue aquí después de unos minutos? Escríbanos.",
+        "cancelled": "Pago cancelado. No se ha cobrado nada. Puede cambiar sus fotos y pagar cuando quiera.",
+        "failed": "No pudimos iniciar el pago. No se ha cobrado nada. Inténtelo de nuevo en un momento.",
+        "voided": "Su página de pago anterior ya no es válida porque la selección cambió o caducó. Use Pagar para iniciar una nueva.",
+        "paid": "Pago recibido. ¡Gracias! Su selección es definitiva. Las descargas vienen a continuación."
       }
     }
   }

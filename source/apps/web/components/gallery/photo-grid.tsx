@@ -20,6 +20,7 @@ export function PhotoGrid({
   onToggle,
   includedCount,
   extraPhotoCents,
+  mode,
 }: {
   token: string;
   photos: readonly GridPhoto[];
@@ -31,11 +32,14 @@ export function PhotoGrid({
   onToggle: (photoId: string) => void;
   includedCount: number;
   extraPhotoCents: number;
+  /** `final`: paid, no controls, the chosen photos marked; `locked`: controls drawn, disabled. */
+  mode: "edit" | "locked" | "final";
 }) {
   const t = useTranslations("Gallery.view");
   const locale = useLocale();
   const [open, setOpen] = useState<number | undefined>(undefined);
   const opener = useRef<HTMLButtonElement | null>(null);
+  const final = mode === "final";
   const count = chosen.size;
   const extra = Math.max(0, count - includedCount);
   const price = new Intl.NumberFormat(locale, {
@@ -68,7 +72,7 @@ export function PhotoGrid({
         {photos.map((photo, index) => (
           <li
             key={photo.id}
-            className={`${styles.gridItem} ${chosen.has(photo.id) ? styles.gridItemSelected : ""}`}
+            className={`${styles.gridItem} ${chosen.has(photo.id) && !final ? styles.gridItemSelected : ""}`}
             style={
               photo.width !== undefined && photo.height !== undefined
                 ? ({ "--ratio": photo.width / photo.height } as CSSProperties)
@@ -92,22 +96,34 @@ export function PhotoGrid({
               <img
                 className={styles.thumbImage}
                 src={previewPath(locale, token, photo.id)}
-                alt={t(chosen.has(photo.id) ? "photoAltSelected" : "photoAlt", {
-                  number: index + 1,
-                  total,
-                })}
+                alt={t(
+                  chosen.has(photo.id) && !final
+                    ? "photoAltSelected"
+                    : "photoAlt",
+                  {
+                    number: index + 1,
+                    total,
+                  },
+                )}
                 width={photo.width}
                 height={photo.height}
                 loading="lazy"
                 decoding="async"
               />
             </button>
-            <PhotoSelect
-              number={index + 1}
-              total={total}
-              selected={chosen.has(photo.id)}
-              onToggle={() => onToggle(photo.id)}
-            />
+            {final ? (
+              chosen.has(photo.id) && (
+                <span className={styles.chosenTag}>{t("chosenTag")}</span>
+              )
+            ) : (
+              <PhotoSelect
+                number={index + 1}
+                total={total}
+                selected={chosen.has(photo.id)}
+                disabled={mode === "locked"}
+                onToggle={() => onToggle(photo.id)}
+              />
+            )}
           </li>
         ))}
       </ul>

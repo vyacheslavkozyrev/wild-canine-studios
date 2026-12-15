@@ -59,6 +59,7 @@ function viewOf(count: number, chosen: readonly string[]): GalleryPageView {
       payable: "pay",
       balanceCents: 0,
       orderStatus: "selecting",
+      sessionVoid: false,
     },
     page: { offset: 0, limit: 12 },
   };

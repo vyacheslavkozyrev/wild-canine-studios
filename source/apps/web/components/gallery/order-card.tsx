@@ -14,6 +14,9 @@ export interface OrderSelectionView {
   readonly lines: readonly OrderLine[];
   readonly payable: "pay" | "confirm" | "too_small" | "not_set_up";
   readonly balanceCents: number;
+  readonly orderStatus: "selecting" | "awaiting_payment" | "paid";
+  /** An earlier Checkout Session is void (screen 09). */
+  readonly sessionVoid: boolean;
 }
 
 /** What the Pay or Confirm button does at the moment (F-19 AC-018, screens 02 to 05, 11). */
@@ -49,6 +52,8 @@ export function OrderSummary({
   count,
   inSync,
   action,
+  finishing,
+  inSheet = false,
 }: {
   selection: OrderSelectionView;
   serviceName: string;
@@ -56,8 +61,13 @@ export function OrderSummary({
   count: number;
   inSync: boolean;
   action: OrderAction;
+  /** Payment received, the webhook not yet applied: the button reads "Finishing…". */
+  finishing: boolean;
+  /** In the phone sheet, which sits over the page banner, a failure is also said inline. */
+  inSheet?: boolean;
 }) {
   const t = useTranslations("Gallery.view.order");
+  const paid = selection.orderStatus === "paid";
   const { payable, missing, includedCount, extraPhotoCents } = selection;
   const showTotal = inSync && missing === 0;
   const hasDiscount = selection.lines.some((line) => line.kind === "discount");
@@ -69,11 +79,15 @@ export function OrderSummary({
   const label =
     action.busy !== undefined
       ? busyLabel
-      : confirm
-        ? t("confirm")
-        : showTotal && !tooSmall
-          ? t("pay", { amount: formatCents(selection.balanceCents) })
-          : t("payBalance");
+      : finishing
+        ? t("finishing")
+        : action.error === "failed"
+          ? t("tryAgain")
+          : confirm
+            ? t("confirm")
+            : showTotal && !tooSmall
+              ? t("pay", { amount: formatCents(selection.balanceCents) })
+              : t("payBalance");
   const reason = !inSync
     ? undefined
     : missing > 0
@@ -82,7 +96,11 @@ export function OrderSummary({
         ? t("tooSmall")
         : undefined;
   const disabled =
-    action.busy !== undefined || !inSync || missing > 0 || tooSmall;
+    action.busy !== undefined ||
+    finishing ||
+    !inSync ||
+    missing > 0 ||
+    tooSmall;
 
   return (
     <div className={styles.orderBody}>
@@ -103,7 +121,7 @@ export function OrderSummary({
                     price: formatCents(line.unitCents),
                   })}
                 {line.kind === "deposit" && t("deposit")}
-                {line.kind === "balance" && t("balance")}
+                {line.kind === "balance" && t(paid ? "paid" : "balance")}
               </dt>
               <dd
                 className={
@@ -144,37 +162,46 @@ export function OrderSummary({
           </p>
         </>
       )}
-      {showTotal && confirm && (
+      {showTotal && confirm && !paid && (
         <p className={styles.orderText}>{t("nothingDue")}</p>
       )}
-      {showTotal && tooSmall && (
+      {showTotal && tooSmall && !paid && (
         <p className={styles.orderText}>{t("tooSmallNote")}</p>
       )}
       {showTotal && !confirm && !tooSmall && hasExtras && hasDiscount && (
         <p className={styles.orderText}>{t("notDiscounted")}</p>
       )}
-      {showTotal && !confirm && !tooSmall && !hasExtras && (
+      {showTotal && !confirm && !tooSmall && !hasExtras && !paid && (
         <p className={styles.orderText}>
           {t("eachPrice", { included: includedCount, price })}
         </p>
       )}
-      <button
-        type="button"
-        className={styles.payButton}
-        disabled={disabled}
-        aria-busy={action.busy !== undefined}
-        onClick={action.run}
-      >
-        {label}
-      </button>
-      {reason !== undefined && <p className={styles.orderReason}>{reason}</p>}
-      {action.error !== undefined && (
-        <p className={styles.selectError} role="alert">
-          {t(action.error)}
-        </p>
-      )}
-      {!confirm && !tooSmall && (
-        <p className={styles.orderNote}>{t("changeUntilPay")}</p>
+      {paid ? (
+        <p className={styles.paidFinal}>{t("paidFinal")}</p>
+      ) : (
+        <>
+          <button
+            type="button"
+            className={styles.payButton}
+            disabled={disabled}
+            aria-busy={action.busy !== undefined}
+            onClick={action.run}
+          >
+            {label}
+          </button>
+          {reason !== undefined && (
+            <p className={styles.orderReason}>{reason}</p>
+          )}
+          {action.error !== undefined &&
+            (action.error === "notSetUp" || inSheet) && (
+              <p className={styles.selectError} role="alert">
+                {t(action.error)}
+              </p>
+            )}
+          {!confirm && !tooSmall && (
+            <p className={styles.orderNote}>{t("changeUntilPay")}</p>
+          )}
+        </>
       )}
     </div>
   );

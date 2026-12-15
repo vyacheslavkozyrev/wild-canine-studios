@@ -536,6 +536,7 @@
       "photoAltSelected": "Photo {number} of {total} · selected",
       "showing": "Showing {shown} of {total}",
       "more": "Show more photos",
+      "chosenTag": "Chosen",
       "photoAlt": "Photo {number} of {total}",
       "gridLabel": "Photos",
       "empty": "Your photos are not ready yet. Please check back soon.",
@@ -574,7 +575,20 @@
         "back": "Back to photos",
         "sheet": "Order summary",
         "bar": "Your order",
-        "eachPriceShort": "Each photo above {included} costs {price}."
+        "eachPriceShort": "Each photo above {included} costs {price}.",
+        "paid": "Paid",
+        "paidFinal": "Paid · selection is final",
+        "tryAgain": "Try again",
+        "finishing": "Finishing…",
+        "viewOrder": "View order"
+      },
+      "notice": {
+        "finishing": "Payment received. We are finishing your order, this takes a moment. This page updates by itself.",
+        "finishingLate": "Still here after a few minutes? Write to us.",
+        "cancelled": "Payment cancelled. Nothing was charged. You can change your photos and pay when you are ready.",
+        "failed": "We could not start the payment. Nothing was charged. Please try again in a moment.",
+        "voided": "Your earlier payment page is no longer valid because the selection changed or it expired. Use Pay to start a new one.",
+        "paid": "Payment received. Thank you! Your selection is final. Downloads come next."
       }
     }
   }

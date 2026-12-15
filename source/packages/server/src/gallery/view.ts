@@ -67,6 +67,11 @@ export interface GallerySelectionView {
   readonly balanceCents: number;
   /** The order's state, read for the return from Checkout (AC-016, AC-032). */
   readonly orderStatus: OrderDocument["status"];
+  /**
+   * An earlier Checkout Session is void: the selection changed after Pay, or the session ran
+   * out before it was paid (F-19 AC-020, AC-022). Never true for a paid order.
+   */
+  readonly sessionVoid: boolean;
 }
 
 export interface GalleryPageView {
@@ -119,6 +124,17 @@ async function depositPaid(
   return found.value.amountCents;
 }
 
+/** An earlier session is void: voided by a change, or an unpaid session past its expiry. */
+function sessionIsVoid(order: OrderDocument | null, now: Date): boolean {
+  if (order === null) return false;
+  if (order.status === "selecting") return order.voided !== undefined;
+  if (order.status !== "awaiting_payment") return false;
+  return (
+    order.checkoutExpiresAt !== undefined &&
+    Date.parse(order.checkoutExpiresAt) <= now.getTime()
+  );
+}
+
 /** The selection and the summary: totals from `core` and the booking's terms, frozen ones once frozen. */
 async function selectionOf(
   document: BookingDocument,
@@ -127,6 +143,7 @@ async function selectionOf(
   readyCount: number,
   repositories: Repositories,
   gateway: GalleryViewContext["gateway"],
+  now: Date,
 ): Promise<GallerySelectionView | undefined> {
   const { terms } = document;
   const referred = document.referral !== undefined;
@@ -165,6 +182,7 @@ async function selectionOf(
         : payable.value.kind,
     balanceCents: totals.balanceCents,
     orderStatus: order?.status ?? "selecting",
+    sessionVoid: sessionIsVoid(order, now),
   };
 }
 
@@ -227,6 +245,7 @@ export async function galleryView(
       ready.length,
       repositories,
       context.gateway,
+      now,
     );
     if (selection === undefined) return unavailable;
     const offset = Number.isFinite(page.offset)

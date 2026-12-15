@@ -5,6 +5,7 @@ import { Link as LocalizedLink } from "../../i18n/navigation";
 import { Prose } from "../prose/prose";
 import styles from "./gallery.module.css";
 import { GallerySelection } from "./gallery-selection";
+import type { PaymentReturn } from "./order-notice";
 
 // The studio's own time zone: the close date is the day in Buffalo Grove (as the email's).
 const STUDIO_ZONE = "America/Chicago";
@@ -30,11 +31,14 @@ export function GalleryView({
   token,
   advice,
   pageNumber,
+  payment,
 }: {
   view: GalleryPageView;
   token: string;
   advice: string;
   pageNumber: number;
+  /** `?payment=` of the return from Checkout (wording only; the order's state decides). */
+  payment?: PaymentReturn | undefined;
 }) {
   const t = useTranslations("Gallery.view");
   const locale = useLocale();
@@ -83,6 +87,7 @@ export function GalleryView({
             total={view.total}
             selection={view.selection}
             serviceName={view.serviceName}
+            payment={payment}
           >
             <p className={styles.showing}>
               {t("showing", { shown, total: view.total })}

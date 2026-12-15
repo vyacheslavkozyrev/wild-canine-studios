@@ -10,11 +10,14 @@ export function PhotoSelect({
   number,
   total,
   selected,
+  disabled = false,
   onToggle,
 }: {
   number: number;
   total: number;
   selected: boolean;
+  /** Payment received, the order not yet final: drawn as it was, not changeable (screen 06). */
+  disabled?: boolean;
   onToggle: () => void;
 }) {
   const t = useTranslations("Gallery.view");
@@ -23,6 +26,7 @@ export function PhotoSelect({
       type="button"
       className={styles.selectControl}
       aria-pressed={selected}
+      disabled={disabled}
       aria-label={t("selectPhoto", { number, total })}
       onClick={onToggle}
     >

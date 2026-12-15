@@ -1,18 +1,26 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import styles from "./gallery.module.css";
 import {
   OrderCard,
   type OrderAction,
   type OrderSelectionView,
 } from "./order-card";
+import {
+  noticeKindOf,
+  OrderNotice,
+  selectionModeOf,
+  type PaymentReturn,
+} from "./order-notice";
 import { OrderBar } from "./order-sheet";
 import { PhotoGrid } from "./photo-grid";
 import type { GridPhoto } from "./preview-path";
 
 // A change goes through the site's HTTP routes, as the client component may not call `server`.
+const REFRESH_MS = 3000;
+
 const GALLERY_URL = (token: string, route: string) =>
   `/api/gallery/${encodeURIComponent(token)}/${route}`;
 
@@ -26,6 +34,7 @@ export function GallerySelection({
   total,
   selection,
   serviceName,
+  payment,
   children,
 }: {
   token: string;
@@ -33,6 +42,8 @@ export function GallerySelection({
   total: number;
   selection: OrderSelectionView;
   serviceName: string;
+  /** The `?payment=` return of Checkout: it picks the wording only; the state is the order's. */
+  payment: PaymentReturn | undefined;
   /** The "Showing N of M" line and the "Show more photos" link, below the grid. */
   children: ReactNode;
 }) {
@@ -74,6 +85,17 @@ export function GallerySelection({
     }
   }
 
+  const mode = selectionModeOf(selection, payment);
+  const notice = noticeKindOf(selection, payment, error === "failed");
+
+  // After the return from Checkout the order may still await its webhook: look again until
+  // the server's view says paid (AC-016); the page never changes state itself.
+  useEffect(() => {
+    if (mode !== "locked") return;
+    const timer = setInterval(() => router.refresh(), REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [mode, router]);
+
   const kind = selection.payable === "confirm" ? "confirm" : "pay";
   async function run() {
     setBusy(kind);
@@ -109,27 +131,32 @@ export function GallerySelection({
     count: chosen.size,
     inSync,
     action: { busy, error, run: () => void run() },
+    finishing: mode === "locked",
   };
 
   return (
-    <div className={styles.selectLayout}>
-      <div className={styles.selectMain}>
-        <PhotoGrid
-          token={token}
-          photos={photos}
-          total={total}
-          chosen={chosen}
-          failed={failed}
-          onToggle={(photoId) => void toggle(photoId)}
-          includedCount={selection.includedCount}
-          extraPhotoCents={selection.extraPhotoCents}
-        />
-        {children}
+    <>
+      {notice !== undefined && <OrderNotice kind={notice} />}
+      <div className={styles.selectLayout}>
+        <div className={styles.selectMain}>
+          <PhotoGrid
+            token={token}
+            photos={photos}
+            total={total}
+            chosen={chosen}
+            failed={failed}
+            onToggle={(photoId) => void toggle(photoId)}
+            includedCount={selection.includedCount}
+            extraPhotoCents={selection.extraPhotoCents}
+            mode={mode}
+          />
+          {children}
+        </div>
+        <div className={styles.selectSide}>
+          <OrderCard {...summary} />
+        </div>
+        <OrderBar {...summary} />
       </div>
-      <div className={styles.selectSide}>
-        <OrderCard {...summary} />
-      </div>
-      <OrderBar {...summary} />
-    </div>
+    </>
   );
 }

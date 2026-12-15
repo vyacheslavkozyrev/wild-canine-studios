@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | Approved by the user: 48 criteria (46 auto, 2 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user: 15 screens; usability review (1 major, 1 minor fixed), visual review (1 major, 1 minor fixed); build notes recorded in screens.md |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |      | 15 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 16 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -40,6 +40,7 @@ None.
 | T013 | the selection, pay and confirm routes | 0 findings | 312 files, 7426 passed |
 | T014 | the selection grid on the client gallery | 1 suggestion fixed | 313 files, 7432 passed |
 | T015 | the order card, the pay button and the phone sheet | 0 blockers, 0 warnings, 1 suggestion deferred | 314 files, 7443 passed |
+| T016 | the return from checkout and the order states on the gallery page | 0 blockers, 0 warnings, 1 suggestion deferred | 315 files, 7465 passed |
 
 ---
 
@@ -50,9 +51,10 @@ None.
 ---
 
 ## Deferred Findings
-- T015 review: `source/apps/web/components/gallery/order-sheet.tsx:41` the modal order sheet has no focus trap (Tab reaches the page behind); suggestion, screens 14 and 15 specify none, revisit in T016 or Verify.
 
 _Review suggestions intentionally not applied, with the reason._
+
+- source/apps/web/components/gallery/gallery-selection.tsx (refresh interval): polls every 3 s with no upper bound while the order awaits its webhook; a cap needs a spec decision on what the page then says (T016 review).
 
 ---
 

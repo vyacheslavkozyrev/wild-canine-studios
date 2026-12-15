@@ -15,6 +15,7 @@ import {
   GALLERY_PAGE_SIZE,
   GalleryView,
 } from "../../../../components/gallery/gallery-view";
+import { paymentReturnOf } from "../../../../components/gallery/order-notice";
 import { PasswordForm } from "../../../../components/gallery/password-form";
 import { routing } from "../../../../i18n/routing";
 import { contentRepositories } from "../../../../site/content";
@@ -22,7 +23,10 @@ import { galleryMetadata, galleryStudioEmail } from "../gallery-page-shared";
 
 interface GalleryProps {
   params: Promise<{ locale: string; token: string }>;
-  searchParams: Promise<{ page?: string | string[] }>;
+  searchParams: Promise<{
+    page?: string | string[];
+    payment?: string | string[];
+  }>;
 }
 
 /** The most "Show more photos" steps a page number may ask for (a gallery of 200 photos). */
@@ -52,7 +56,8 @@ export default async function GalleryPage({
   searchParams,
 }: GalleryProps) {
   const { locale, token } = await params;
-  const pageNumber = pageNumberOf((await searchParams).page);
+  const query = await searchParams;
+  const pageNumber = pageNumberOf(query.page);
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const cookie = (await cookies()).get(GALLERY_COOKIE_NAME)?.value;
@@ -77,6 +82,7 @@ export default async function GalleryPage({
           token={token}
           advice={await loadGalleryAdvice(locale)}
           pageNumber={pageNumber}
+          payment={paymentReturnOf(query.payment)}
         />
       );
     case "locked":

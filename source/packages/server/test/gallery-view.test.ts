@@ -439,4 +439,64 @@ describe("F-19 galleryView selection", () => {
     expect(view.selection.orderStatus).toBe("selecting");
     expect(view.selection.selectedCount).toBe(0);
   });
+
+  it.each([
+    ["no order", undefined, false],
+    ["an order only selecting", {}, false],
+    [
+      "a session voided by a change",
+      { voided: { sessionId: "cs_1", frozen: undefined } },
+      true,
+    ],
+    [
+      "an unpaid session past its expiry",
+      {
+        status: "awaiting_payment",
+        checkoutSessionId: "cs_1",
+        checkoutExpiresAt: "2000-01-01T00:00:00.000Z",
+      },
+      true,
+    ],
+    [
+      "an open session",
+      {
+        status: "awaiting_payment",
+        checkoutSessionId: "cs_1",
+        checkoutExpiresAt: "2999-01-01T00:00:00.000Z",
+      },
+      false,
+    ],
+  ])(
+    "F-19 AC-020 sessionVoid is set for %s only when an earlier session is void",
+    async (_name, change, expected) => {
+      const context = await selecting(["p1", "p2"]);
+      const stored = await context.repositories.orders.getByBooking("b1");
+      if (!stored.ok || stored.value === null) throw new Error("no order");
+      if (change !== undefined) {
+        const order = { ...stored.value, ...change } as typeof stored.value;
+        const frozen = {
+          photoIds: ["p1", "p2"],
+          includedCount: 2,
+          extraCount: 0,
+          totals: {
+            serviceCents: 10000,
+            referralDiscountCents: 0,
+            depositCreditedCents: 2000,
+            extrasCents: 0,
+            balanceCents: 8000,
+          },
+        };
+        await context.repositories.orders.put(
+          {
+            ...order,
+            ...(order.status === "awaiting_payment" ? { frozen } : {}),
+            version: 2,
+          },
+          1,
+        );
+      }
+      const view = await read(context);
+      expect(view.selection.sessionVoid).toBe(expected);
+    },
+  );
 });

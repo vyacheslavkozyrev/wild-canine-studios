@@ -50,6 +50,7 @@ function selectionOf(over: Partial<Selection>): Selection {
     payable: "pay",
     balanceCents: 18000,
     orderStatus: "selecting",
+    sessionVoid: false,
     ...over,
   };
 }
