@@ -1,4 +1,5 @@
 import {
+  GALLERY_COOKIE_NAME,
   createGalleryAttemptGuard,
   type GalleryAttemptGuard,
 } from "@wcs/server";
@@ -54,4 +55,34 @@ export function requestCookie(
       return part.slice(at + 1).trim();
   }
   return undefined;
+}
+
+/** The unlock cookie of the request, if any. */
+export function galleryCookie(request: Request): string | undefined {
+  return requestCookie(request, GALLERY_COOKIE_NAME);
+}
+
+/** The answer to a request that the link, the cookie or the gallery's state refuses (F-19 AC-027). */
+export function galleryRefusal(
+  kind: "locked" | "unknown_link" | "closed" | "unavailable",
+): Response {
+  switch (kind) {
+    case "locked":
+      return galleryJson({ error: "locked" }, 403);
+    case "unknown_link":
+      return galleryJson({ error: "not_found" }, 404);
+    case "closed":
+      return galleryJson({ error: "closed" }, 410);
+    default:
+      return galleryJson({ error: "unavailable" }, 503);
+  }
+}
+
+/** The 405 of a route that takes only `allow`. */
+export function galleryNotAllowed(allow: string): () => Response {
+  return () =>
+    new Response(null, {
+      status: 405,
+      headers: { ...GALLERY_HEADERS, Allow: allow },
+    });
 }

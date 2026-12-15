@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { galleryView, GALLERY_COOKIE_NAME } from "@wcs/server";
+import {
+  galleryView,
+  GALLERY_COOKIE_NAME,
+  paymentGatewayFromEnv,
+} from "@wcs/server";
 import { hasLocale } from "next-intl";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -57,7 +61,11 @@ export default async function GalleryPage({
     cookie,
     { offset: 0, limit: pageNumber * GALLERY_PAGE_SIZE },
     new Date(),
-    { repositories: contentRepositories(), previews: photoStores().previews },
+    {
+      repositories: contentRepositories(),
+      previews: photoStores().previews,
+      gateway: paymentGatewayFromEnv(),
+    },
   );
   const email = await galleryStudioEmail();
   const withEmail = email === undefined ? {} : { email };
