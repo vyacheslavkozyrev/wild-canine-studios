@@ -34,6 +34,10 @@ export type BalancePayment =
   /** A frozen balance of $0: no Stripe session, no payment document. */
   | { readonly kind: "zero" };
 
+/** The id of the payment kept for a refused charge, so the photographer sees the money to deal with by hand. */
+export const attentionPaymentId = (eventId: string): string =>
+  `balance-attention-${eventId}`;
+
 export type ApplyPaymentResult =
   /** The order is paid; `changed` is false when it already was. */
   | {
@@ -42,7 +46,11 @@ export type ApplyPaymentResult =
       readonly changed: boolean;
     }
   /** The payment does not match the order; the refusal is noted in its history. */
-  | { readonly kind: "rejected" }
+  | {
+      readonly kind: "rejected";
+      /** `invalid_amount`, `invalid_order` (not the current session) or `booking_not_open`. */
+      readonly reason: string;
+    }
   | { readonly kind: "unavailable" };
 
 export interface ApplyPaymentContext {
@@ -83,6 +91,69 @@ async function deliverBooking(
 }
 
 /**
+ * Records a refused charge: a pending payment (keyed on the event, so a replay writes none) and
+ * a note in the order's history, written once. Nothing else changes (AC-024, AC-030, AC-031).
+ */
+async function recordRefusal(
+  order: OrderDocument,
+  payment: Extract<BalancePayment, { kind: "stripe" }>,
+  reason: string,
+  context: ApplyPaymentContext,
+): Promise<ApplyPaymentResult> {
+  const { repositories, now } = context;
+  const at = now.toISOString();
+  const document: PaymentDocument = {
+    id: attentionPaymentId(payment.eventId),
+    type: "payment",
+    bookingId: order.bookingId,
+    kind: "balance",
+    stripeCheckoutSessionId: payment.sessionId,
+    ...(payment.paymentIntentId !== undefined && {
+      stripePaymentIntentId: payment.paymentIntentId,
+    }),
+    stripeEventIds: [payment.eventId],
+    amountCents: payment.amountCents,
+    status: "pending",
+    at,
+    createdAt: at,
+    updatedAt: at,
+  };
+  const recorded = await repositories.payments.putIfAbsent(
+    document,
+    payment.eventId,
+  );
+  if (!recorded.ok) return { kind: "unavailable" };
+  if (recorded.value.applied) {
+    const noted = rejectPayment(order, { reason, at });
+    const written = await repositories.orders.put(
+      { ...noted, version: order.version + 1 },
+      order.version,
+    );
+    if (!written.ok && written.error.code !== "conflict") {
+      return { kind: "unavailable" };
+    }
+  }
+  return { kind: "rejected", reason };
+}
+
+/** True when this charge was already recorded for the order (a replayed event or session). */
+async function alreadyRecorded(
+  bookingId: string,
+  payment: Extract<BalancePayment, { kind: "stripe" }>,
+  repositories: Repositories,
+): Promise<boolean | undefined> {
+  const listed = await repositories.payments.listByBooking(bookingId);
+  if (!listed.ok) return undefined;
+  return listed.value.some(
+    (p) =>
+      p.kind === "balance" &&
+      p.status === "succeeded" &&
+      (p.stripeCheckoutSessionId === payment.sessionId ||
+        p.stripeEventIds.includes(payment.eventId)),
+  );
+}
+
+/**
  * Applies a payment of the balance to the order of `bookingId`: marks the order paid, records
  * the payment of a Stripe charge and moves the booking to `delivered` with actor `payment`.
  * The chosen photos are delivered with the paid order (their flag lives in the order).
@@ -100,6 +171,19 @@ export async function applyBalancePayment(
       if (!stored.ok || stored.value === null) return { kind: "unavailable" };
       const order = stored.value;
       const paymentId = balancePaymentId(order.id);
+      if (payment.kind === "stripe") {
+        if (order.status === "paid") {
+          const known = await alreadyRecorded(bookingId, payment, repositories);
+          if (known === undefined) return { kind: "unavailable" };
+          if (known) return { kind: "paid", order, changed: false };
+          return recordRefusal(order, payment, "invalid_order", context);
+        }
+        const booking = await repositories.bookings.get(bookingId);
+        if (!booking.ok) return { kind: "unavailable" };
+        if (booking.value?.status !== "gallery_open") {
+          return recordRefusal(order, payment, "booking_not_open", context);
+        }
+      }
       const applied =
         payment.kind === "zero"
           ? confirmZeroBalance(order, { paymentId, paidAt: at })
@@ -111,17 +195,20 @@ export async function applyBalancePayment(
               paidAt: at,
             });
       if (!applied.ok) {
+        if (payment.kind === "stripe") {
+          return recordRefusal(order, payment, applied.error.code, context);
+        }
         const noted = rejectPayment(order, { reason: applied.error.code, at });
         await repositories.orders.put(
           { ...noted, version: order.version + 1 },
           order.version,
         );
-        return { kind: "rejected" };
+        return { kind: "rejected", reason: applied.error.code };
       }
       const { changed } = applied.value;
       let paid = applied.value.order;
 
-      if (payment.kind === "stripe") {
+      if (payment.kind === "stripe" && changed) {
         const document: PaymentDocument = {
           id: paymentId,
           type: "payment",

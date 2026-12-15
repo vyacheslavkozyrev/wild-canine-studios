@@ -77,12 +77,14 @@ export function mapStripeEvent(event: Stripe.Event): GatewayEvent {
       const session = event.data.object;
       const paymentIntentId = idOf(session.payment_intent);
       const bookingId = session.metadata?.bookingId;
+      const orderId = session.metadata?.orderId;
       return {
         kind: "checkout_completed",
         eventId: event.id,
         sessionId: session.id,
         ...(paymentIntentId ? { paymentIntentId } : {}),
         ...(bookingId ? { bookingId } : {}),
+        ...(orderId ? { orderId } : {}),
         amountCents: session.amount_total ?? 0,
         currency: session.currency ?? "",
         paid: session.payment_status === "paid",

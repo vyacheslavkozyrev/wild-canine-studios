@@ -325,7 +325,10 @@ describe("F-19 pay and confirm", () => {
       },
       { repositories, now: NOW },
     );
-    expect(result).toEqual({ kind: "rejected" });
+    expect(result).toEqual({
+      kind: "rejected",
+      reason: "invalid_amount",
+    });
     const after = await repositories.orders.getByBooking("b1");
     expect(after.ok && after.value?.status).toBe("awaiting_payment");
     expect(after.ok && after.value?.history.at(-1)?.kind).toBe(

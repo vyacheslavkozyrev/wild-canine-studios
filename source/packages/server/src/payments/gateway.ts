@@ -58,6 +58,8 @@ export type GatewayEvent =
       readonly sessionId: string;
       readonly paymentIntentId?: string;
       readonly bookingId?: string;
+      /** Set on a session opened for a balance (F-19); a deposit session has none. */
+      readonly orderId?: string;
       readonly amountCents: number;
       readonly currency: string;
       readonly paid: boolean;

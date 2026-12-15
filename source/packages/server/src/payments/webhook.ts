@@ -7,6 +7,7 @@ import {
 import type { Revalidate } from "../content/change.js";
 import type { EmailService } from "../email/send.js";
 import type { Repositories } from "../repositories/types.js";
+import { applyBalancePayment } from "../orders/apply-payment.js";
 import { bookingEntity } from "./booking-entity.js";
 import type { GatewayEvent, PaymentGateway } from "./gateway.js";
 import { bookBookingSlot } from "./slot.js";
@@ -28,7 +29,9 @@ export type StripeEventResult =
         | "refund_requested"
         | "refund_succeeded"
         | "refund_failed"
-        | "amount_mismatch";
+        | "amount_mismatch"
+        | "balance_paid"
+        | "balance_refused";
     }
   | { readonly status: "duplicate" }
   | { readonly status: "ignored" }
@@ -245,12 +248,50 @@ async function refund(
     : unavailable;
 }
 
+/**
+ * A paid session of a balance (F-19). A refused charge (wrong amount, an old session, a booking
+ * no longer open) is recorded and answered 200: a retry would be refused the same way.
+ */
+async function handleBalance(
+  event: CheckoutEvent & { readonly bookingId: string },
+  context: StripeEventContext,
+): Promise<StripeEventResult> {
+  const { repositories, now } = context;
+  const stored = await repositories.orders.getByBooking(event.bookingId);
+  if (!stored.ok) return unavailable;
+  if (stored.value === null || stored.value.id !== event.orderId) {
+    return ignored;
+  }
+  const result = await applyBalancePayment(
+    event.bookingId,
+    {
+      kind: "stripe",
+      sessionId: event.sessionId,
+      amountCents: event.amountCents,
+      currency: event.currency,
+      paymentIntentId: event.paymentIntentId,
+      eventId: event.eventId,
+    },
+    { repositories, now },
+  );
+  if (result.kind === "unavailable") return unavailable;
+  if (result.kind === "rejected") {
+    return { status: "processed", outcome: "balance_refused" };
+  }
+  return result.changed
+    ? { status: "processed", outcome: "balance_paid" }
+    : duplicate;
+}
+
 async function handleCheckout(
   event: CheckoutEvent,
   context: StripeEventContext,
 ): Promise<StripeEventResult> {
   const { repositories, now } = context;
   if (!event.paid || event.bookingId === undefined) return ignored;
+  if (event.orderId !== undefined) {
+    return handleBalance({ ...event, bookingId: event.bookingId }, context);
+  }
   if (event.currency.toLowerCase() !== "usd") return ignored;
   const found = await repositories.bookings.get(event.bookingId);
   if (!found.ok) return unavailable;
