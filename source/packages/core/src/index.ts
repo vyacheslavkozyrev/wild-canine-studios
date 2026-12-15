@@ -10,6 +10,7 @@ export * from "./booking-documents.js";
 export * from "./payment-documents.js";
 export * from "./booking-request.js";
 export * from "./order-total.js";
+export * from "./photo-selection.js";
 export * from "./referral.js";
 export * from "./referral-documents.js";
 export * from "./referral-summary.js";
