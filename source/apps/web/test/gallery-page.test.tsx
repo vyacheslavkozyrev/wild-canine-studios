@@ -217,6 +217,11 @@ describe("F-18 the unlocked gallery page", () => {
       closesOn: "x",
       photos: [{ id: "p1", width: 10, height: 10 }],
       total: 30,
+      selection: {
+        chosenPhotoIds: [],
+        includedCount: 25,
+        extraPhotoCents: 1000,
+      },
       page: { offset: 0, limit: 24 },
     },
   };

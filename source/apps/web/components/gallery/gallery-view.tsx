@@ -24,7 +24,7 @@ export function closeDate(closesAt: string, locale: string): string {
 // how many photos to choose, the close date, the back-up advice from the page texts and the
 // rules link), then the grid of previews, 12 at a time. "Show more photos" is a link to the
 // same page with the next `page` number: the page reads the next slice on the server.
-// There is no price and no select control yet (choosing opens with F-19).
+// Each preview has a select control that saves on each tick (F-19 screens 01, 13 and 14).
 export function GalleryView({
   view,
   token,
@@ -77,10 +77,14 @@ export function GalleryView({
         <p className={styles.factsText}>{t("empty")}</p>
       ) : (
         <>
-          <p className={styles.galleryCount}>
-            {t("count", { count: view.total })}
-          </p>
-          <PhotoGrid token={token} photos={gridPhotos} total={view.total} />
+          <PhotoGrid
+            token={token}
+            photos={gridPhotos}
+            total={view.total}
+            chosenIds={view.selection.chosenPhotoIds}
+            includedCount={view.selection.includedCount}
+            extraPhotoCents={view.selection.extraPhotoCents}
+          />
           <p className={styles.showing}>
             {t("showing", { shown, total: view.total })}
           </p>

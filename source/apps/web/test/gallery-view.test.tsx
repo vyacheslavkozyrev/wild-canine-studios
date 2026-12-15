@@ -153,10 +153,8 @@ describe("F-18 the gallery view", () => {
     expect(screen.queryByRole("link", { name: "Show more photos" })).toBeNull();
   });
 
-  it("F-18 AC-026 has no select control, no price and no download", () => {
+  it("F-18 AC-026 has no download link (choosing arrives with F-19)", () => {
     show("en");
-    expect(screen.queryByRole("checkbox")).toBeNull();
-    expect(document.body.textContent).not.toMatch(/\$/);
     expect(document.querySelector("a[download]")).toBeNull();
   });
 
@@ -169,7 +167,7 @@ describe("F-18 the gallery view", () => {
 describe("F-18 the photo viewer", () => {
   function open(index: number) {
     show("en");
-    const buttons = screen.getAllByRole("button");
+    const buttons = screen.getAllByRole("button", { name: /^Photo/ });
     const opener = buttons[index] as HTMLButtonElement;
     opener.focus();
     fireEvent.click(opener);

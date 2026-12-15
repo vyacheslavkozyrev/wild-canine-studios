@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | Approved by the user: 48 criteria (46 auto, 2 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user: 15 screens; usability review (1 major, 1 minor fixed), visual review (1 major, 1 minor fixed); build notes recorded in screens.md |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |      | 13 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 14 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -38,6 +38,7 @@ None.
 | T011 | the referrer share and the paid time in the referred-booking reader | 0 findings | 311 files, 7402 passed |
 | T012 | the client read with the selection, the order lines and the payable state | 0 findings | 311 files, 7413 passed |
 | T013 | the selection, pay and confirm routes | 0 findings | 312 files, 7426 passed |
+| T014 | the selection grid on the client gallery | 1 suggestion fixed | 313 files, 7432 passed |
 
 ---
 

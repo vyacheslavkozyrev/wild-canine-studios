@@ -422,3 +422,63 @@
     gap: calc(var(--space) * 2);
   }
 }
+
+/* The select control and the selected outline (F-19 screens 01, 13 and 14). */
+.gridItem {
+  position: relative;
+}
+
+.gridItemSelected .thumb {
+  border-color: var(--rust);
+  box-shadow: 0 0 0 3px var(--rust);
+}
+
+.selectControl {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--paper);
+  border-radius: var(--radius-sm);
+  background: var(--bark);
+  color: transparent;
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+.selectControl[aria-pressed="true"] {
+  border-color: var(--paper);
+  background: var(--rust);
+  color: var(--paper);
+  opacity: 1;
+}
+
+.selectControl:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.selectMark {
+  width: 24px;
+  height: 24px;
+}
+
+.selectNote {
+  margin: 0 0 var(--space);
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+.selectError {
+  margin: 0 0 var(--space);
+  padding: var(--space) calc(var(--space) * 1.5);
+  border: 1px solid var(--rust);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--rust-dark);
+  font-weight: 700;
+}
