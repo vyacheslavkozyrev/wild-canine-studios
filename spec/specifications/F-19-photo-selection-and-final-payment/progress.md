@@ -7,8 +7,8 @@
 | Research | ➖ Optional |      |       |
 | Specify  | ✅ Complete | 2026-12-15 | Approved by the user: 48 criteria (46 auto, 2 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user: 15 screens; usability review (1 major, 1 minor fixed), visual review (1 major, 1 minor fixed); build notes recorded in screens.md |
-| Plan     | ⏳ Pending  |      | Approved by the user before any code is written |
-| Build    | ⏳ Pending  |      | 0 of N tasks committed |
+| Plan     | ✅ Complete | 2026-12-15 | Approved by the user; 18 tasks |
+| Build    | ⏳ Pending  |      | 0 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
