@@ -134,8 +134,15 @@ export function BookingsList({
                   formatAdminDateTime(row.depositDeadline)
                 )}
               </td>
-              <td className={styles.open} aria-hidden="true">
-                {t("Bookings.open")}
+              <td className={styles.open}>
+                {/* The name already links here; this is the same link for a pointer, kept out of the tab order. */}
+                <Link
+                  href={`/admin/bookings/${encodeURIComponent(row.id)}`}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                >
+                  {t("Bookings.open")}
+                </Link>
               </td>
             </tr>
           ))}

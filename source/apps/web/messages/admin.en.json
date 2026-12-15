@@ -923,6 +923,7 @@
         "awaiting_deposit": "Awaiting deposit ({count})",
         "confirmed": "Confirmed ({count})",
         "declined": "Declined ({count})",
+        "in_progress": "Session and gallery ({count})",
         "cancelled": "Cancelled ({count})",
         "all": "All ({count})"
       },

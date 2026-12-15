@@ -148,6 +148,7 @@ describe("F-16 AC-001 AC-002 the admin list", () => {
       ["Requested (1)", "/admin/bookings?filter=requested"],
       ["Awaiting deposit (2)", "/admin/bookings?filter=awaiting_deposit"],
       ["Confirmed (1)", "/admin/bookings?filter=confirmed"],
+      ["Session and gallery (0)", "/admin/bookings?filter=in_progress"],
       ["Declined (0)", "/admin/bookings?filter=declined"],
       ["Cancelled (1)", "/admin/bookings?filter=cancelled"],
       ["All (5)", "/admin/bookings?filter=all"],

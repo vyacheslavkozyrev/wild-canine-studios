@@ -17,6 +17,7 @@ export const BOOKING_FILTERS = [
   "requested",
   "awaiting_deposit",
   "confirmed",
+  "in_progress",
   "declined",
   "cancelled",
   "all",
@@ -35,6 +36,7 @@ const FILTER_STATUSES: Record<
   requested: ["requested"],
   awaiting_deposit: ["awaiting_deposit"],
   confirmed: ["confirmed"],
+  in_progress: ["in_editing", "gallery_open", "delivered", "closed", "expired"],
   declined: ["declined"],
   cancelled: ["cancelled_by_client", "cancelled_by_studio"],
 };
