@@ -12,12 +12,12 @@ import { parseWith } from "./validate.js";
 
 // The payment document of F-16 (architecture §3, decision 43): the F-04
 // `Payment` stored in the `bookings` container with `type: "payment"`. A
-// deposit or a refund; the Stripe event id and the Checkout Session id are its
+// deposit, a refund or the final balance (F-19); the Stripe event id and the Checkout Session id are its
 // idempotency keys. The amount is the one recorded when the payment was made.
 
 export interface PaymentDocument extends Omit<Payment, "at" | "kind"> {
   readonly type: "payment";
-  readonly kind: "deposit" | "refund";
+  readonly kind: "deposit" | "refund" | "balance";
   readonly at: DocumentTime;
   /** Ids of the verified Stripe events already applied to this payment. */
   readonly stripeEventIds: readonly string[];
@@ -32,7 +32,7 @@ export const paymentDocumentSchema = z.object(
     id: text,
     type: documentType("payment"),
     bookingId: text,
-    kind: z.enum(["deposit", "refund"], "invalid_input"),
+    kind: z.enum(["deposit", "refund", "balance"], "invalid_input"),
     stripeCheckoutSessionId: optionalText,
     stripePaymentIntentId: optionalText,
     stripeRefundId: optionalText,

@@ -51,7 +51,7 @@ describe("F-16 AC-020 payment document", () => {
   it.each([
     [{ type: "booking" }, "invalid_document_type", ["type"]],
     [{ bookingId: " " }, "required", ["bookingId"]],
-    [{ kind: "balance" }, "invalid_input", ["kind"]],
+    [{ kind: "tip" }, "invalid_input", ["kind"]],
     [{ status: "paid" }, "invalid_input", ["status"]],
     [{ at: "yesterday" }, "invalid_time", ["at"]],
     [{ stripeEventIds: undefined }, "required", ["stripeEventIds"]],
@@ -158,5 +158,14 @@ describe("F-16 AC-020 booking document new fields", () => {
       code,
       path,
     });
+  });
+});
+
+describe("F-19 AC-043 balance payment kind", () => {
+  it("accepts a balance payment and still rejects an unknown kind", () => {
+    expect(validatePaymentDocument({ ...payment, kind: "balance" }).ok).toBe(
+      true,
+    );
+    expect(validatePaymentDocument({ ...payment, kind: "tip" }).ok).toBe(false);
   });
 });

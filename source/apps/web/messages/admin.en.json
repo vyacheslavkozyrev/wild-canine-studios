@@ -1020,6 +1020,7 @@
         },
         "kind": {
           "deposit": "Deposit",
+          "balance": "Final payment",
           "refund": "Refund"
         },
         "status": {

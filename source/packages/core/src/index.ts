@@ -13,6 +13,7 @@ export * from "./order-total.js";
 export * from "./order-lines.js";
 export * from "./order-documents.js";
 export * from "./order-state.js";
+export * from "./order-share.js";
 export * from "./photo-selection.js";
 export * from "./referral.js";
 export * from "./referral-documents.js";

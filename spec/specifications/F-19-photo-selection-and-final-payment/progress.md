@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | Approved by the user: 48 criteria (46 auto, 2 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user: 15 screens; usability review (1 major, 1 minor fixed), visual review (1 major, 1 minor fixed); build notes recorded in screens.md |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |      | 4 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 5 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -29,6 +29,7 @@ None.
 | T002 | the selection rule and the counts in core | 0 findings | PASS: 302 files, 7291 passed |
 | T003 | the payable amount and the order lines in core | 1 warning, 1 suggestion fixed | 303 files, 7304 passed |
 | T004 | the order document and its transitions in core | 1 warning fixed | 305 files, 7330 passed |
+| T005 | the balance payment kind and the share rule in core | 0 findings | 306 files, 7336 passed |
 
 ---
 
