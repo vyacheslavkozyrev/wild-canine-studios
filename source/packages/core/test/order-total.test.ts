@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { bookingTerms } from "../src/booking-terms";
 import type { BookingTerms } from "../src/entities";
-import { computeOrderTotals, countExtraPhotos } from "../src/order-total";
+import {
+  computeOrderTotals,
+  countExtraPhotos,
+  payableBalance,
+} from "../src/order-total";
 import { DEFAULT_PRICING_SETTINGS } from "../src/pricing";
 import { LAUNCH_SERVICES } from "../src/services";
 
@@ -195,5 +199,27 @@ describe("order totals", () => {
       ok: false,
       error: { code, path },
     });
+  });
+});
+
+describe("payable balance", () => {
+  it.each([
+    [18000, 50, { kind: "pay", cents: 18000 }],
+    [50, 50, { kind: "pay", cents: 50 }],
+    [49, 50, { kind: "too_small", cents: 49 }],
+    [1, 50, { kind: "too_small", cents: 1 }],
+    [0, 50, { kind: "confirm" }],
+  ] as const)(
+    "F-19 AC-040 AC-042 balance %i with minimum %i",
+    (balanceCents, min, expected) => {
+      const result = payableBalance({ balanceCents }, min);
+      expect(result).toEqual({ ok: true, value: expected });
+    },
+  );
+
+  it("F-19 AC-043 rejects a fractional or negative amount", () => {
+    expect(payableBalance({ balanceCents: 10.5 }, 50).ok).toBe(false);
+    expect(payableBalance({ balanceCents: -1 }, 50).ok).toBe(false);
+    expect(payableBalance({ balanceCents: 100 }, -1).ok).toBe(false);
   });
 });

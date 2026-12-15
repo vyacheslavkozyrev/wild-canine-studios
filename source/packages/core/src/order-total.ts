@@ -85,3 +85,30 @@ export function computeOrderTotals(
     balanceCents,
   });
 }
+
+export type PayableBalance =
+  | { readonly kind: "pay"; readonly cents: number }
+  | { readonly kind: "confirm" }
+  | { readonly kind: "too_small"; readonly cents: number };
+
+/**
+ * What the client can do with a balance (F-19 D5): pay it, confirm without
+ * paying when it is 0, or be refused when it is above 0 but under the
+ * smallest amount Stripe charges. The minimum is passed in by the caller.
+ */
+export function payableBalance(
+  totals: Pick<OrderTotals, "balanceCents">,
+  minChargeCents: number,
+): Result<PayableBalance> {
+  if (!isWholeCents(totals.balanceCents)) {
+    return err("invalid_amount", ["balanceCents"]);
+  }
+  if (!isWholeCents(minChargeCents)) {
+    return err("invalid_amount", ["minChargeCents"]);
+  }
+  if (totals.balanceCents === 0) return ok({ kind: "confirm" });
+  if (totals.balanceCents < minChargeCents) {
+    return ok({ kind: "too_small", cents: totals.balanceCents });
+  }
+  return ok({ kind: "pay", cents: totals.balanceCents });
+}
