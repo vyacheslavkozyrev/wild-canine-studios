@@ -66,3 +66,4 @@ export * from "./gallery/access-change.js";
 export * from "./gallery/open.js";
 export * from "./gallery/view.js";
 export * from "./gallery/preview.js";
+export * from "./orders/selection.js";
