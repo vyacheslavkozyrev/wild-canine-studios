@@ -8,12 +8,12 @@ import {
   type OrderAction,
   type OrderSelectionView,
 } from "./order-card";
+import { OrderNotice } from "./order-notice";
 import {
   noticeKindOf,
-  OrderNotice,
   selectionModeOf,
   type PaymentReturn,
-} from "./order-notice";
+} from "./order-state";
 import { OrderBar } from "./order-sheet";
 import { PhotoGrid } from "./photo-grid";
 import type { GridPhoto } from "./preview-path";

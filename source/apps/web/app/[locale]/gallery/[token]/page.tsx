@@ -15,7 +15,7 @@ import {
   GALLERY_PAGE_SIZE,
   GalleryView,
 } from "../../../../components/gallery/gallery-view";
-import { paymentReturnOf } from "../../../../components/gallery/order-notice";
+import { paymentReturnOf } from "../../../../components/gallery/order-state";
 import { PasswordForm } from "../../../../components/gallery/password-form";
 import { routing } from "../../../../i18n/routing";
 import { contentRepositories } from "../../../../site/content";

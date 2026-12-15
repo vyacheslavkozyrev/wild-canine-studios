@@ -5,7 +5,7 @@ import { Link as LocalizedLink } from "../../i18n/navigation";
 import { Prose } from "../prose/prose";
 import styles from "./gallery.module.css";
 import { GallerySelection } from "./gallery-selection";
-import type { PaymentReturn } from "./order-notice";
+import type { PaymentReturn } from "./order-state";
 
 // The studio's own time zone: the close date is the day in Buffalo Grove (as the email's).
 const STUDIO_ZONE = "America/Chicago";

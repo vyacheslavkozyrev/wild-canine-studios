@@ -188,3 +188,34 @@ describe("F-19 AC-046 the documents name the order design", () => {
     );
   });
 });
+
+describe("F-19 AC-044 a server page calls no function of a client file", () => {
+  const pages = files(join(source, "apps/web/app"), /^page\.tsx$/);
+  const clientFiles = (): Set<string> =>
+    new Set(
+      files(join(source, "apps/web/components"), /\.tsx?$/)
+        .filter((path) => /^\s*["']use client["']/.test(read(path)))
+        .map((path) => path.replace(/\.tsx?$/, "")),
+    );
+
+  it("imports only components, not helper functions, from files marked use client", () => {
+    const client = clientFiles();
+    const offenders = pages.flatMap((page) =>
+      [
+        ...read(page).matchAll(
+          /import\s+(?!type\b)\{([^}]*)\}\s+from\s+["']([^"']*components[^"']+)["']/g,
+        ),
+      ].flatMap((match) => {
+        const target = resolve(join(page, ".."), match[2] ?? "");
+        if (!client.has(target)) return [];
+        // A client component may be rendered; a lower-case name is a function that would fail.
+        return (match[1] ?? "")
+          .split(",")
+          .map((name) => name.trim())
+          .filter((name) => /^[a-z]/.test(name))
+          .map((name) => `${rel(page)} calls ${name} from ${rel(target)}`);
+      }),
+    );
+    expect(offenders).toEqual([]);
+  });
+});

@@ -6,7 +6,7 @@ import {
   noticeKindOf,
   paymentReturnOf,
   selectionModeOf,
-} from "../components/gallery/order-notice";
+} from "../components/gallery/order-state";
 import { messageAt, renderInLocale } from "./intl-helpers";
 
 // The return from Checkout and the states of the payment (F-19 screens 06 to 10).
