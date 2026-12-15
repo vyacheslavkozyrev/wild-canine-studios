@@ -6,7 +6,11 @@ import type {
   PaymentGateway,
   WebhookVerification,
 } from "./gateway.js";
-import { createUnconfiguredGateway, refundIdempotencyKey } from "./gateway.js";
+import {
+  balanceIdempotencyKey,
+  createUnconfiguredGateway,
+  refundIdempotencyKey,
+} from "./gateway.js";
 
 // The `stripe` SDK adapter (F-16, decision 43): the only file that imports the
 // SDK (lint and F-16 AC-037). Errors are reduced to a kind; the SDK's message,
@@ -18,7 +22,9 @@ export interface StripeClientLike {
     sessions: {
       create(
         params: Stripe.Checkout.SessionCreateParams,
+        options?: { idempotencyKey: string },
       ): Promise<{ id: string; url: string | null }>;
+      expire(id: string): Promise<unknown>;
     };
   };
   refunds: {
@@ -157,6 +163,48 @@ export function createStripeGateway(
         ok: true,
         value: { sessionId: result.value.id, url: result.value.url },
       };
+    },
+    async createBalanceCheckout(request) {
+      const result = await attempt(() =>
+        client.checkout.sessions.create(
+          {
+            mode: "payment",
+            customer_email: request.customerEmail,
+            client_reference_id: request.bookingId,
+            locale: request.locale,
+            metadata: {
+              bookingId: request.bookingId,
+              orderId: request.orderId,
+            },
+            line_items: [
+              {
+                quantity: 1,
+                price_data: {
+                  currency: "usd",
+                  unit_amount: request.amountCents,
+                  product_data: { name: "Photo session balance" },
+                },
+              },
+            ],
+            expires_at: request.expiresAt,
+            success_url: `${siteUrl}${request.returnPath}?payment=done`,
+            cancel_url: `${siteUrl}${request.returnPath}?payment=cancelled`,
+          },
+          { idempotencyKey: balanceIdempotencyKey(request.orderId) },
+        ),
+      );
+      if (!result.ok) return result;
+      if (!result.value.url) return { ok: false, error: "rejected" };
+      return {
+        ok: true,
+        value: { sessionId: result.value.id, url: result.value.url },
+      };
+    },
+    async expireCheckout(sessionId) {
+      const result = await attempt(() =>
+        client.checkout.sessions.expire(sessionId),
+      );
+      return result.ok ? { ok: true, value: true } : result;
     },
     async refundDeposit(request) {
       const result = await attempt(() =>

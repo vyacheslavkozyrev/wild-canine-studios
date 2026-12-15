@@ -58,6 +58,8 @@ const refundEvent = (type: string, status: string) => ({
 });
 
 interface Calls {
+  expired: string[];
+  options: ({ idempotencyKey: string } | undefined)[];
   sessions: Stripe.Checkout.SessionCreateParams[];
   refunds: {
     params: Stripe.RefundCreateParams;
@@ -66,14 +68,20 @@ interface Calls {
 }
 
 function harness(failure?: unknown, url: string | null = "https://c.test/x") {
-  const calls: Calls = { sessions: [], refunds: [] };
+  const calls: Calls = { sessions: [], refunds: [], expired: [], options: [] };
   const client: StripeClientLike = {
     checkout: {
       sessions: {
-        create: async (params) => {
+        create: async (params, options) => {
           if (failure) throw failure;
           calls.sessions.push(params);
+          calls.options.push(options);
           return { id: "cs_test_9", url };
+        },
+        expire: async (id) => {
+          if (failure) throw failure;
+          calls.expired.push(id);
+          return {};
         },
       },
     },
@@ -100,6 +108,112 @@ const checkoutRequest = {
   customerEmail: "client@client.test",
   returnPath: "/pay/tok",
 };
+
+const balanceRequest = {
+  bookingId: "b-1",
+  orderId: "o-1",
+  amountCents: 7500,
+  customerEmail: "client@client.test",
+  returnPath: "/en/gallery/tok",
+  locale: "es" as const,
+  expiresAt: 1_800_000_000,
+};
+
+describe("F-19 balance checkout", () => {
+  it("F-19 AC-015 AC-021 creates a session for exactly the balance in USD with booking and order ids as metadata", async () => {
+    const { calls, gateway } = harness();
+    const result = await gateway.createBalanceCheckout(balanceRequest);
+    expect(result).toEqual({
+      ok: true,
+      value: { sessionId: "cs_test_9", url: "https://c.test/x" },
+    });
+    const [params] = calls.sessions;
+    expect(params?.line_items?.[0]?.price_data?.unit_amount).toBe(7500);
+    expect(params?.line_items?.[0]?.price_data?.currency).toBe("usd");
+    expect(params?.metadata).toEqual({ bookingId: "b-1", orderId: "o-1" });
+    expect(params?.customer_email).toBe("client@client.test");
+    expect(params?.locale).toBe("es");
+    expect(JSON.stringify(params)).not.toMatch(/card/i);
+  });
+
+  it("F-19 AC-016 success and cancel return to the gallery page on the site origin", async () => {
+    const { calls, gateway } = harness();
+    await gateway.createBalanceCheckout(balanceRequest);
+    expect(calls.sessions[0]?.success_url).toBe(
+      "https://site.test/en/gallery/tok?payment=done",
+    );
+    expect(calls.sessions[0]?.cancel_url).toBe(
+      "https://site.test/en/gallery/tok?payment=cancelled",
+    );
+  });
+
+  it("F-19 AC-020 the session expires at the time the caller gives", async () => {
+    const { calls, gateway } = harness();
+    await gateway.createBalanceCheckout(balanceRequest);
+    expect(calls.sessions[0]?.expires_at).toBe(1_800_000_000);
+  });
+
+  it("F-19 AC-017 the idempotency key is made from the order id", async () => {
+    const { calls, gateway } = harness();
+    await gateway.createBalanceCheckout(balanceRequest);
+    expect(calls.options[0]).toEqual({ idempotencyKey: "balance-o-1" });
+  });
+
+  it("F-19 AC-019 a refusal, an outage and a missing URL are reduced to a kind", async () => {
+    const refused = harness({ statusCode: 400, message: "secret sk_live_x" });
+    expect(await refused.gateway.createBalanceCheckout(balanceRequest)).toEqual(
+      { ok: false, error: "rejected" },
+    );
+    const down = harness(new Error("ECONNRESET"));
+    expect(await down.gateway.createBalanceCheckout(balanceRequest)).toEqual({
+      ok: false,
+      error: "unreachable",
+    });
+    const noUrl = harness(undefined, null);
+    expect(await noUrl.gateway.createBalanceCheckout(balanceRequest)).toEqual({
+      ok: false,
+      error: "rejected",
+    });
+  });
+
+  it("F-19 AC-023 expires a session by id and reduces a failure to a kind", async () => {
+    const { calls, gateway } = harness();
+    expect(await gateway.expireCheckout("cs_1")).toEqual({
+      ok: true,
+      value: true,
+    });
+    expect(calls.expired).toEqual(["cs_1"]);
+    const failing = harness({ statusCode: 400 });
+    expect(await failing.gateway.expireCheckout("cs_1")).toEqual({
+      ok: false,
+      error: "rejected",
+    });
+  });
+
+  it("F-19 AC-021 the fake keeps one session per order key, records expiries and can fail", async () => {
+    const fake = createFakePaymentGateway();
+    const first = await fake.createBalanceCheckout(balanceRequest);
+    const again = await fake.createBalanceCheckout(balanceRequest);
+    const other = await fake.createBalanceCheckout({
+      ...balanceRequest,
+      orderId: "o-2",
+    });
+    expect(again).toEqual(first);
+    expect(other).not.toEqual(first);
+    expect(fake.balanceCheckouts[0]?.idempotencyKey).toBe("balance-o-1");
+    await fake.expireCheckout("cs_x");
+    expect(fake.expired).toEqual(["cs_x"]);
+    fake.failWith("unreachable");
+    expect(await fake.createBalanceCheckout(balanceRequest)).toEqual({
+      ok: false,
+      error: "unreachable",
+    });
+    expect(await fake.expireCheckout("cs_y")).toEqual({
+      ok: false,
+      error: "unreachable",
+    });
+  });
+});
 
 describe("F-16 payment gateway", () => {
   it("F-16 AC-012 creates a Checkout Session for the deposit in cents and USD with the booking id and the email", async () => {
@@ -303,6 +417,14 @@ describe("F-16 payment gateway", () => {
     ]) {
       expect(gateway.configured).toBe(false);
       expect(await gateway.createDepositCheckout(checkoutRequest)).toEqual({
+        ok: false,
+        error: "not_configured",
+      });
+      expect(await gateway.createBalanceCheckout(balanceRequest)).toEqual({
+        ok: false,
+        error: "not_configured",
+      });
+      expect(await gateway.expireCheckout("cs_1")).toEqual({
         ok: false,
         error: "not_configured",
       });

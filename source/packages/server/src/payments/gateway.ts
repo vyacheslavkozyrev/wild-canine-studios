@@ -23,6 +23,21 @@ export interface DepositCheckout {
   readonly url: string;
 }
 
+export interface BalanceCheckoutRequest {
+  readonly bookingId: string;
+  /** The frozen order; metadata, and the idempotency key is made from it, so a retry never opens two sessions. */
+  readonly orderId: string;
+  /** Integer cents, computed by `core` (the balance); the caller never starts a session below the Stripe minimum. */
+  readonly amountCents: number;
+  readonly customerEmail: string;
+  /** The site path of the gallery page, for example `/en/gallery/<token>`; Stripe returns there on success and on cancel. */
+  readonly returnPath: string;
+  /** The booking's language, for the Checkout page (D9). */
+  readonly locale: "en" | "es";
+  /** Unix seconds, from the caller's clock: between 30 minutes and 24 hours ahead (Stripe's limits). */
+  readonly expiresAt: number;
+}
+
 export interface DepositRefundRequest {
   /** The refund payment's id; the idempotency key is made from it, so a retry never refunds twice. */
   readonly paymentId: string;
@@ -69,6 +84,11 @@ export interface PaymentGateway {
   createDepositCheckout(
     request: DepositCheckoutRequest,
   ): Promise<GatewayResult<DepositCheckout>>;
+  createBalanceCheckout(
+    request: BalanceCheckoutRequest,
+  ): Promise<GatewayResult<DepositCheckout>>;
+  /** Expires an open Checkout Session so it can no longer be paid. */
+  expireCheckout(sessionId: string): Promise<GatewayResult<true>>;
   refundDeposit(
     request: DepositRefundRequest,
   ): Promise<GatewayResult<DepositRefund>>;
@@ -81,6 +101,9 @@ export interface PaymentGateway {
 export const refundIdempotencyKey = (paymentId: string): string =>
   `refund-${paymentId}`;
 
+export const balanceIdempotencyKey = (orderId: string): string =>
+  `balance-${orderId}`;
+
 /** A gateway for no key: every call answers `not_configured`. */
 export function createUnconfiguredGateway(): PaymentGateway {
   return {
@@ -89,6 +112,11 @@ export function createUnconfiguredGateway(): PaymentGateway {
       ok: false,
       error: "not_configured",
     }),
+    createBalanceCheckout: async () => ({
+      ok: false,
+      error: "not_configured",
+    }),
+    expireCheckout: async () => ({ ok: false, error: "not_configured" }),
     refundDeposit: async () => ({ ok: false, error: "not_configured" }),
     verifyWebhook: () => ({ ok: false, error: "not_configured" }),
   };
@@ -96,6 +124,13 @@ export function createUnconfiguredGateway(): PaymentGateway {
 
 export interface FakePaymentGateway extends PaymentGateway {
   readonly checkouts: DepositCheckoutRequest[];
+  /** Every balance checkout request, with its idempotency key. */
+  readonly balanceCheckouts: {
+    readonly request: BalanceCheckoutRequest;
+    readonly idempotencyKey: string;
+  }[];
+  /** The ids of the sessions expired, in order. */
+  readonly expired: string[];
   /** Every refund request, with its idempotency key. */
   readonly refunds: {
     readonly request: DepositRefundRequest;
@@ -118,6 +153,9 @@ const FAKE_SIGNATURE = "fake-valid-signature";
 export function createFakePaymentGateway(): FakePaymentGateway {
   const checkouts: DepositCheckoutRequest[] = [];
   const refunds: FakePaymentGateway["refunds"][number][] = [];
+  const balanceCheckouts: FakePaymentGateway["balanceCheckouts"][number][] = [];
+  const balanceSessions = new Map<string, DepositCheckout>();
+  const expired: string[] = [];
   const answers = new Map<
     string,
     { refundId: string; status: "pending" | "succeeded" | "failed" }
@@ -127,6 +165,8 @@ export function createFakePaymentGateway(): FakePaymentGateway {
   return {
     configured: true,
     checkouts,
+    balanceCheckouts,
+    expired,
     refunds,
     failWith(error) {
       failure = error;
@@ -142,6 +182,23 @@ export function createFakePaymentGateway(): FakePaymentGateway {
         ok: true,
         value: { sessionId, url: `https://checkout.fake.test/${sessionId}` },
       };
+    },
+    async createBalanceCheckout(request) {
+      if (failure) return { ok: false, error: failure };
+      const idempotencyKey = balanceIdempotencyKey(request.orderId);
+      balanceCheckouts.push({ request, idempotencyKey });
+      // Like Stripe, one idempotency key answers the first session.
+      const session = balanceSessions.get(idempotencyKey) ?? {
+        sessionId: `cs_fake_balance_${balanceSessions.size + 1}`,
+        url: `https://checkout.fake.test/cs_fake_balance_${balanceSessions.size + 1}`,
+      };
+      balanceSessions.set(idempotencyKey, session);
+      return { ok: true, value: session };
+    },
+    async expireCheckout(sessionId) {
+      if (failure) return { ok: false, error: failure };
+      expired.push(sessionId);
+      return { ok: true, value: true };
     },
     async refundDeposit(request) {
       if (failure) return { ok: false, error: failure };
