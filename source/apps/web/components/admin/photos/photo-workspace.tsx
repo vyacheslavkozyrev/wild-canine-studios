@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { canPublishGallery } from "@wcs/core";
+import { useCallback, useEffect, useState } from "react";
 import { removeSessionPhoto } from "../../../lib/photo-requests";
 import type { PublishedResult } from "../../../lib/gallery-requests";
 import { GalleryPanel, type GalleryView } from "./gallery-panel";
@@ -44,6 +45,15 @@ export function PhotoWorkspace({
     },
     [router],
   );
+  // The facts of the confirmation are read with the page, and only while
+  // publishing is allowed. When the live counts turn publishable (a failed
+  // photo was removed, the last one became ready) on a page read while it was
+  // blocked, read the page again so the facts arrive.
+  const publishable = canPublishGallery("in_editing", counts).ok;
+  const hasFacts = publishFacts !== undefined;
+  useEffect(() => {
+    if (!readOnly && publishable && !hasFacts) router.refresh();
+  }, [readOnly, publishable, hasFacts, router]);
   const [refreshKey, setRefreshKey] = useState(0);
   const refresh = useCallback(() => setRefreshKey((key) => key + 1), []);
   const removePhoto = useCallback(

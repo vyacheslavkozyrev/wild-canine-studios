@@ -255,17 +255,28 @@
   text-align: center;
 }
 
+/* Justified rows: every photo keeps its own proportions, each row has one height and no gaps.
+   A photo's share of a row is its ratio (--ratio, set from its stored size); the filler after
+   the last photo keeps the final row from stretching. */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  --row: 150px;
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.grid::after {
+  content: "";
+  flex-grow: 100000;
+}
+
 .gridItem {
   min-width: 0;
+  flex: calc(var(--ratio, 1.3333) * 100) 1
+    calc(var(--ratio, 1.3333) * var(--row));
 }
 
 .thumb {
@@ -407,7 +418,7 @@
   }
 
   .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --row: 230px;
     gap: calc(var(--space) * 2);
   }
 }

@@ -1,13 +1,13 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import styles from "./gallery.module.css";
 import { previewPath, type GridPhoto } from "./preview-path";
 import { PhotoViewer } from "./photo-viewer";
 
 // The grid of watermarked previews (F-18 screens 13 and 14; AC-029, AC-030, AC-031). Each
-// photo is a button that opens the viewer. A box has the preview's own proportions from its
+// photo is a button that opens the viewer. The photos sit in justified rows: a box has the preview's own proportions from its
 // width and height, so nothing jumps while the images load; images load lazily. The text
 // alternative is "Photo N of M", never the file name.
 export function PhotoGrid({
@@ -28,7 +28,15 @@ export function PhotoGrid({
     <>
       <ul className={styles.grid} aria-label={t("gridLabel")}>
         {photos.map((photo, index) => (
-          <li key={photo.id} className={styles.gridItem}>
+          <li
+            key={photo.id}
+            className={styles.gridItem}
+            style={
+              photo.width !== undefined && photo.height !== undefined
+                ? ({ "--ratio": photo.width / photo.height } as CSSProperties)
+                : undefined
+            }
+          >
             <button
               type="button"
               className={styles.thumb}
