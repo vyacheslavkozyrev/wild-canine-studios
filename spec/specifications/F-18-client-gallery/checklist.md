@@ -27,7 +27,7 @@ Prepare a gallery published with at least 30 ready photos (a mix of landscape an
 5. Repeat steps 1 to 4 on the desktop; then switch to Spanish (`/es/gallery/<token>`).
    Expected: the same layout, texts in Spanish with "usted", nothing cut off.
 
-Result: _not run yet._
+Result: passed, confirmed by the user on 2026-12-15.
 
 ## AC-046 [device] local walkthrough (Cosmos emulator and Azurite, no Azure)
 
@@ -61,4 +61,4 @@ Use a confirmed booking in `in_editing` whose photos are all Ready (upload as in
 10. A wrong link: change one character of the token.
    Expected: the same "not found" page as any unknown address (it does not say whether the gallery exists).
 
-Result: _not run yet._
+Result: passed, confirmed by the user on 2026-12-15.
