@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | Approved by the user: 48 criteria (46 auto, 2 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user: 15 screens; usability review (1 major, 1 minor fixed), visual review (1 major, 1 minor fixed); build notes recorded in screens.md |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |      | 16 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 17 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -41,6 +41,7 @@ None.
 | T014 | the selection grid on the client gallery | 1 suggestion fixed | 313 files, 7432 passed |
 | T015 | the order card, the pay button and the phone sheet | 0 blockers, 0 warnings, 1 suggestion deferred | 314 files, 7443 passed |
 | T016 | the return from checkout and the order states on the gallery page | 0 blockers, 0 warnings, 1 suggestion deferred | 315 files, 7465 passed |
+| T017 | the setup notes and the manual checklist | 3 warnings fixed | 315 files, 7465 passed |
 
 ---
 
