@@ -7,6 +7,7 @@ import {
   type OrderDocument,
   type PaymentDocument,
 } from "@wcs/core";
+import { recordBalanceShare } from "./share.js";
 import { bookingEntity } from "../payments/booking-entity.js";
 import type { Repositories } from "../repositories/types.js";
 
@@ -88,6 +89,21 @@ async function deliverBooking(
   // Another run delivered it first.
   const again = await repositories.bookings.get(bookingId);
   return again.ok && again.value?.status !== "gallery_open";
+}
+
+/**
+ * What follows a paid order, safe to repeat: the booking is delivered, then the referrer's share
+ * is written. False when a store failed.
+ */
+async function finishPaid(
+  order: OrderDocument,
+  context: ApplyPaymentContext,
+): Promise<boolean> {
+  const { repositories } = context;
+  if (!(await deliverBooking(order.bookingId, context))) return false;
+  const booking = await repositories.bookings.get(order.bookingId);
+  if (!booking.ok || booking.value === null) return false;
+  return recordBalanceShare(order, booking.value, repositories);
 }
 
 /**
@@ -175,7 +191,12 @@ export async function applyBalancePayment(
         if (order.status === "paid") {
           const known = await alreadyRecorded(bookingId, payment, repositories);
           if (known === undefined) return { kind: "unavailable" };
-          if (known) return { kind: "paid", order, changed: false };
+          if (known) {
+            if (!(await finishPaid(order, context))) {
+              return { kind: "unavailable" };
+            }
+            return { kind: "paid", order, changed: false };
+          }
           return recordRefusal(order, payment, "invalid_order", context);
         }
         const booking = await repositories.bookings.get(bookingId);
@@ -243,9 +264,7 @@ export async function applyBalancePayment(
         }
         paid = written.value;
       }
-      if (!(await deliverBooking(bookingId, context))) {
-        return { kind: "unavailable" };
-      }
+      if (!(await finishPaid(paid, context))) return { kind: "unavailable" };
       return { kind: "paid", order: paid, changed };
     }
     return { kind: "unavailable" };

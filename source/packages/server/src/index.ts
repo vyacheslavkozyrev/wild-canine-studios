@@ -69,3 +69,4 @@ export * from "./gallery/preview.js";
 export * from "./orders/selection.js";
 export * from "./orders/pay.js";
 export * from "./orders/apply-payment.js";
+export * from "./orders/share.js";

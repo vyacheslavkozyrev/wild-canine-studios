@@ -30,6 +30,7 @@ export const ORDER_HISTORY_KINDS = [
   "session_voided",
   "paid",
   "payment_rejected",
+  "share_skipped",
 ] as const;
 
 export type OrderHistoryKind = (typeof ORDER_HISTORY_KINDS)[number];

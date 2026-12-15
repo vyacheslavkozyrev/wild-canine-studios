@@ -516,6 +516,7 @@ export const createMemoryPayoutRepository = (): PayoutRepository =>
 /** A set of empty in-memory repositories, one per document type. */
 export function createMemoryRepositories(): Repositories {
   const bookings = createMemoryBookingRepository();
+  const orders = createMemoryOrderRepository();
   return {
     studioSettings: createMemoryStudioSettingsRepository(),
     pageTexts: createMemoryPageTextRepository(),
@@ -534,8 +535,8 @@ export function createMemoryRepositories(): Repositories {
     payments: createMemoryPaymentRepository(),
     photos: createMemoryPhotoRepository(),
     galleries: createMemoryGalleryRepository(),
-    orders: createMemoryOrderRepository(),
-    referredBookings: createReferredBookingReader(bookings),
+    orders,
+    referredBookings: createReferredBookingReader(bookings, orders),
     emailTemplates: createMemoryEmailTemplateRepository(),
   };
 }

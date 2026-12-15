@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | Approved by the user: 48 criteria (46 auto, 2 device); decisions D1–D9 |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user: 15 screens; usability review (1 major, 1 minor fixed), visual review (1 major, 1 minor fixed); build notes recorded in screens.md |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user; 18 tasks |
-| Build    | 🔄 In Progress |      | 10 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 11 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -35,6 +35,7 @@ None.
 | T008 | the selection change functions in server | 0 findings; size guard waived by the user | 308 files, 7372 passed |
 | T009 | pay and confirm the balance in server | 0 findings | 309 files, 7384 passed |
 | T010 | the webhook for the balance payment | 0 findings | 310 files, 7393 passed |
+| T011 | the referrer share and the paid time in the referred-booking reader | 0 findings | 311 files, 7402 passed |
 
 ---
 

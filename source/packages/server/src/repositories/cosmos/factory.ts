@@ -131,6 +131,7 @@ export function repositoriesFromEnv(env: Environment): CosmosRepositories {
         });
   const db = cosmosDatabase(client.database(database));
   const bookings = createCosmosBookingRepository(db);
+  const orders = createCosmosOrderRepository(db);
   return {
     host,
     repositories: {
@@ -151,8 +152,8 @@ export function repositoriesFromEnv(env: Environment): CosmosRepositories {
       payments: createCosmosPaymentRepository(db),
       photos: createCosmosPhotoRepository(db),
       galleries: createCosmosGalleryRepository(db),
-      orders: createCosmosOrderRepository(db),
-      referredBookings: createReferredBookingReader(bookings),
+      orders,
+      referredBookings: createReferredBookingReader(bookings, orders),
       emailTemplates: createCosmosEmailTemplateRepository(db),
     },
     ensureContainers: async () => {

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_PRICING_SETTINGS,
+  type BookingDocument,
+  type OrderDocument,
   PRICING_SETTINGS_ID,
   type PayoutDocument,
   type ReferralShareDocument,
@@ -254,5 +256,46 @@ describe("F-13 AC-006 the public code check", () => {
         error: { code: "unavailable" },
       });
     }
+  });
+});
+
+describe("F-19 AC-039 the referred booking reader", () => {
+  it("F-19 AC-039 returns the paid time of a paid order and none before", async () => {
+    const repositories = createMemoryRepositories();
+    const booking = (id: string) =>
+      ({
+        id,
+        type: "booking",
+        status: "delivered",
+        referral: { referrerId: "r1", discountPercent: 10 },
+        terms: { name: { en: "Mini", es: "Mini" } },
+        createdAt: at,
+        updatedAt: at,
+      }) as unknown as BookingDocument;
+    await repositories.bookings.put(booking("b1"));
+    await repositories.bookings.put(booking("b2"));
+    const order = {
+      id: "order-b1",
+      type: "order",
+      bookingId: "b1",
+      galleryId: "g",
+      chosenPhotoIds: [],
+      status: "paid",
+      paidAt: "2026-12-20T10:00:00.000Z",
+      history: [],
+      updatedAt: at,
+      version: 1,
+    } as unknown as OrderDocument;
+    await repositories.orders.put(order, null);
+    const listed = await repositories.referredBookings.listByReferrer("r1");
+    expect(
+      listed.ok &&
+        [...listed.value]
+          .sort((a, b) => (a.id < b.id ? -1 : 1))
+          .map((b) => [b.id, b.paidAt]),
+    ).toEqual([
+      ["b1", "2026-12-20T10:00:00.000Z"],
+      ["b2", undefined],
+    ]);
   });
 });

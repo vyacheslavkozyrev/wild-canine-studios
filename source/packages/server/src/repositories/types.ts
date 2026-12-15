@@ -171,6 +171,8 @@ export interface ReferredBooking {
   readonly requestedAt: string;
   /** The English name of the service in the booking terms. */
   readonly serviceName: string;
+  /** When the balance was paid (an instant); absent until the order is paid (F-19). */
+  readonly paidAt?: string;
 }
 
 /** The booking requests (F-14), listed newest first, then by id. */
