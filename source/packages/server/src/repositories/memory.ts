@@ -8,6 +8,7 @@ import {
   type PaymentDocument,
   type PayoutDocument,
   type GalleryDocument,
+  type OrderDocument,
   type PhotoDocument,
   type PortfolioPhotoDocument,
   type ReferralShareDocument,
@@ -27,6 +28,7 @@ import type {
   PaymentRepository,
   PayoutRepository,
   GalleryRepository,
+  OrderRepository,
   PhotoRepository,
   PortfolioPhotoRepository,
   PortfolioFilterListRepository,
@@ -410,6 +412,47 @@ export function createMemoryGalleryRepository(): GalleryRepository {
   };
 }
 
+export function createMemoryOrderRepository(): OrderRepository {
+  const collection = memoryCollection<OrderDocument, string>(byId);
+  // The check and the write run one at a time, as one conditional write does.
+  let queue: Promise<unknown> = Promise.resolve();
+  const where = async (
+    match: (order: OrderDocument) => boolean,
+  ): Promise<Found<OrderDocument>> => {
+    const listed = await collection.list();
+    return listed.ok ? succeed(listed.value.find(match) ?? null) : listed;
+  };
+  return {
+    getByBooking: (bookingId) =>
+      where((order) => order.bookingId === bookingId),
+    getBySession: (sessionId) =>
+      where(
+        (order) =>
+          order.checkoutSessionId === sessionId ||
+          order.voided?.sessionId === sessionId,
+      ),
+    put: (document, expectedVersion) => {
+      const run = async () => {
+        const found = await collection.get(document.id);
+        if (!found.ok) return found;
+        if ((found.value?.version ?? null) !== expectedVersion) {
+          return {
+            ok: false as const,
+            error: {
+              code: "conflict" as const,
+              documentType: "order" as const,
+            },
+          };
+        }
+        return collection.put(document);
+      };
+      const result = queue.then(run);
+      queue = result.catch(() => undefined);
+      return result;
+    },
+  };
+}
+
 export const createMemoryEmailTemplateRepository =
   (): EmailTemplateRepository =>
     memoryCollection<EmailTemplateDocument, string>(
@@ -491,6 +534,7 @@ export function createMemoryRepositories(): Repositories {
     payments: createMemoryPaymentRepository(),
     photos: createMemoryPhotoRepository(),
     galleries: createMemoryGalleryRepository(),
+    orders: createMemoryOrderRepository(),
     referredBookings: createReferredBookingReader(bookings),
     emailTemplates: createMemoryEmailTemplateRepository(),
   };

@@ -88,6 +88,7 @@ describe("F-33 AC-001 the container map", () => {
         [
           "booking",
           "gallery",
+          "order",
           "payment",
           "photo",
           "release",

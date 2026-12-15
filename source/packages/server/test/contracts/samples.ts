@@ -8,6 +8,7 @@ import {
   type BookingDocument,
   type EmailTemplateDocument,
   type GalleryDocument,
+  type OrderDocument,
   type HolidayDateDocument,
   type PageTextDocument,
   type PayoutDocument,
@@ -442,4 +443,51 @@ const gallery = (bookingId: string, hash: string): GalleryDocument => ({
 export const galleries: readonly GalleryDocument[] = [
   gallery("booking-a", "hash-a"),
   gallery("booking-b", "hash-b"),
+];
+
+const order = (bookingId: string, sessionId: string): OrderDocument => ({
+  id: `order-${bookingId}`,
+  type: "order",
+  bookingId,
+  galleryId: `gallery-${bookingId}`,
+  chosenPhotoIds: ["photo-1", "photo-2"],
+  status: "awaiting_payment",
+  frozen: {
+    photoIds: ["photo-1", "photo-2"],
+    includedCount: 1,
+    extraCount: 1,
+    totals: {
+      serviceCents: 20000,
+      referralDiscountCents: 0,
+      depositCreditedCents: 2000,
+      extrasCents: 2500,
+      balanceCents: 20500,
+    },
+  },
+  checkoutSessionId: sessionId,
+  checkoutExpiresAt: "2026-12-11T10:30:00.000Z",
+  voided: {
+    sessionId: `${sessionId}-old`,
+    frozen: {
+      photoIds: ["photo-1"],
+      includedCount: 1,
+      extraCount: 0,
+      totals: {
+        serviceCents: 20000,
+        referralDiscountCents: 0,
+        depositCreditedCents: 2000,
+        extrasCents: 0,
+        balanceCents: 18000,
+      },
+    },
+  },
+  history: [{ kind: "frozen", at: "2026-12-11T10:00:00.000Z" }],
+  updatedAt: "2026-12-11T10:00:00.000Z",
+  version: 1,
+});
+
+/** Two orders, one per booking, each with its own Checkout Session. */
+export const orders: readonly OrderDocument[] = [
+  order("booking-a", "cs_a"),
+  order("booking-b", "cs_b"),
 ];

@@ -6,6 +6,7 @@ import type {
   EmailTemplateDocument,
   GalleryDocument,
   HolidayDateDocument,
+  OrderDocument,
   PageTextDocument,
   PageTextId,
   PhotoDocument,
@@ -48,6 +49,7 @@ export type DocumentType =
   | "payment"
   | "photo"
   | "gallery"
+  | "order"
   | "referrer"
   | "referralShare"
   | "payout"
@@ -328,6 +330,27 @@ export interface GalleryRepository {
   ): Promise<RepositoryResult<GalleryDocument>>;
 }
 
+/** The orders of F-19 (decision 46), in the `bookings` container. */
+export interface OrderRepository {
+  /** The order of a booking, or `null`. */
+  getByBooking(bookingId: string): Promise<Found<OrderDocument>>;
+  /**
+   * The order whose current or voided Checkout Session is this id, or `null`
+   * (a session voided by a selection change can still complete).
+   */
+  getBySession(sessionId: string): Promise<Found<OrderDocument>>;
+  /**
+   * Writes the order only while the stored `version` is `expectedVersion`
+   * (`null`: no order of this booking is stored yet). An order that moved or
+   * already exists is refused as `conflict` and nothing is written. The
+   * document is stored as given: the caller raises its version.
+   */
+  put(
+    document: OrderDocument,
+    expectedVersion: number | null,
+  ): Promise<RepositoryResult<OrderDocument>>;
+}
+
 /**
  * The bookings that used a referrer's code, read from the bookings with a
  * referral (F-14); F-19 fills the shares (F-13 D1). F-13 only reads.
@@ -405,6 +428,7 @@ export interface Repositories {
   readonly payments: PaymentRepository;
   readonly photos: PhotoRepository;
   readonly galleries: GalleryRepository;
+  readonly orders: OrderRepository;
   readonly referrers: ReferrerRepository;
   readonly referralShares: ReferralShareRepository;
   readonly payouts: PayoutRepository;

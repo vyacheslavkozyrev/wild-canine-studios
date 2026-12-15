@@ -144,6 +144,7 @@ describe("F-07 AC-009 repositories from the environment", () => {
         "emailTemplates",
         "galleries",
         "holidayDates",
+        "orders",
         "pageTexts",
         "payments",
         "payouts",

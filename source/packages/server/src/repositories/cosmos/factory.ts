@@ -19,6 +19,7 @@ import {
   createCosmosStudioSettingsRepository,
 } from "./documents.js";
 import { createCosmosGalleryRepository } from "./galleries.js";
+import { createCosmosOrderRepository } from "./orders.js";
 import { createCosmosPhotoRepository } from "./photos.js";
 import { createCosmosPolicyVersionRepository } from "./policy-versions.js";
 import { createReferredBookingReader } from "../referred-bookings.js";
@@ -150,6 +151,7 @@ export function repositoriesFromEnv(env: Environment): CosmosRepositories {
       payments: createCosmosPaymentRepository(db),
       photos: createCosmosPhotoRepository(db),
       galleries: createCosmosGalleryRepository(db),
+      orders: createCosmosOrderRepository(db),
       referredBookings: createReferredBookingReader(bookings),
       emailTemplates: createCosmosEmailTemplateRepository(db),
     },

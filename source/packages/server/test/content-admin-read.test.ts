@@ -105,6 +105,11 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
       getByLinkTokenHash: answer,
       put: answer,
     },
+    orders: {
+      getByBooking: answer,
+      getBySession: answer,
+      put: answer,
+    },
     payments: {
       get: answer,
       put: answer,

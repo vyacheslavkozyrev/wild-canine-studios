@@ -100,6 +100,7 @@ export const COSMOS_CONTAINERS = {
       "payment",
       "photo",
       "gallery",
+      "order",
     ],
   },
   referrers: {
