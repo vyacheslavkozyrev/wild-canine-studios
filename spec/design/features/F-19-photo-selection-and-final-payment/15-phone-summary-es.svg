@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1100" viewBox="0 0 390 1100" role="img" aria-labelledby="t d">
+<title id="t">F-19 15 Order summary sheet (phone, Spanish)</title>
+<desc id="d">Spanish: bottom sheet with the lines, Pay and Back to photos.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#A4471F"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/><path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/><ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/><path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/></symbol></defs>
+<rect width="390" height="1100" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="64" rx="0" fill="#FBF6EE"/>
+<line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" x="16" y="12" width="40" height="40"/>
+<text x="66" y="36" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="67" y="50" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="9" font-weight="800" fill="#A4471F" text-anchor="start">STUDIOS</text>
+<rect x="190" y="17" width="72" height="30" rx="15" fill="none" stroke="#E2D4C1" stroke-width="1"/>
+<rect x="226" y="17" width="36" height="30" rx="15" fill="#2B2118"/>
+<text x="208" y="36" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle">EN</text>
+<text x="244" y="36" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">ES</text>
+<rect x="278" y="10" width="96" height="44" rx="22" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="326" y="38" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Menú</text>
+<rect x="0" y="1020" width="390" height="80" rx="0" fill="#2B2118"/>
+<text x="16" y="1064" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#FBF6EE" text-anchor="start">Footer as the F-05 frame</text>
+<text x="20" y="116" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" fill="#2B2118" text-anchor="start">Galería de Sam</text>
+<text x="20" y="142" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Biscuit · Sesión Estándar</text>
+<text x="20" y="176" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5E4D40" text-anchor="start">27 elegidas · 25 incluidas · 2 extra</text>
+<rect x="20" y="196" width="171" height="128" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M26 318 L71.3 240.8 L105.5 279.2 L131.15 260.0 L185 318 Z" fill="#B9A185"/>
+<text x="105.5" y="266.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<rect x="20" y="196" width="171" height="128" rx="6" fill="none" stroke="#A4471F" stroke-width="3"/>
+<rect x="28" y="204" width="44" height="44" rx="10" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<rect x="28" y="204" width="44" height="44" rx="10" fill="#A4471F" stroke="#A4471F" stroke-width="1.5"/>
+<path d="M38 227 L48 237 L64 216" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="338" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<rect x="199" y="196" width="171" height="128" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M205 318 L250.3 240.8 L284.5 279.2 L310.15 260.0 L364 318 Z" fill="#B9A185"/>
+<text x="284.5" y="266.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<rect x="199" y="196" width="171" height="128" rx="6" fill="none" stroke="#A4471F" stroke-width="3"/>
+<rect x="207" y="204" width="44" height="44" rx="10" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<rect x="207" y="204" width="44" height="44" rx="10" fill="#A4471F" stroke="#A4471F" stroke-width="1.5"/>
+<path d="M217 227 L227 237 L243 216" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="201" y="338" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<rect x="20" y="336" width="171" height="128" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M26 458 L71.3 380.8 L105.5 419.2 L131.15 400.0 L185 458 Z" fill="#B9A185"/>
+<text x="105.5" y="406.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<rect x="20" y="336" width="171" height="128" rx="6" fill="none" stroke="#A4471F" stroke-width="3"/>
+<rect x="28" y="344" width="44" height="44" rx="10" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<rect x="28" y="344" width="44" height="44" rx="10" fill="#A4471F" stroke="#A4471F" stroke-width="1.5"/>
+<path d="M38 367 L48 377 L64 356" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="478" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<rect x="199" y="336" width="171" height="128" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M205 458 L250.3 380.8 L284.5 419.2 L310.15 400.0 L364 458 Z" fill="#B9A185"/>
+<text x="284.5" y="406.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<rect x="199" y="336" width="171" height="128" rx="6" fill="none" stroke="#A4471F" stroke-width="3"/>
+<rect x="207" y="344" width="44" height="44" rx="10" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<rect x="207" y="344" width="44" height="44" rx="10" fill="#A4471F" stroke="#A4471F" stroke-width="1.5"/>
+<path d="M217 367 L227 377 L243 356" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="201" y="478" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<rect x="20" y="476" width="171" height="128" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M26 598 L71.3 520.8 L105.5 559.2 L131.15 540.0 L185 598 Z" fill="#B9A185"/>
+<text x="105.5" y="546.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<rect x="20" y="476" width="171" height="128" rx="6" fill="none" stroke="#A4471F" stroke-width="3"/>
+<rect x="28" y="484" width="44" height="44" rx="10" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<rect x="28" y="484" width="44" height="44" rx="10" fill="#A4471F" stroke="#A4471F" stroke-width="1.5"/>
+<path d="M38 507 L48 517 L64 496" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="618" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<rect x="199" y="476" width="171" height="128" rx="6" fill="#D9C7AE" stroke="#CBBBA5" stroke-width="1.2"/>
+<path d="M205 598 L250.3 520.8 L284.5 559.2 L310.15 540.0 L364 598 Z" fill="#B9A185"/>
+<text x="284.5" y="546.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">WCS</text>
+<rect x="199" y="476" width="171" height="128" rx="6" fill="none" stroke="#A4471F" stroke-width="3"/>
+<rect x="207" y="484" width="44" height="44" rx="10" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<rect x="207" y="484" width="44" height="44" rx="10" fill="#A4471F" stroke="#A4471F" stroke-width="1.5"/>
+<path d="M217 507 L227 517 L243 496" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="201" y="618" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="1" font-weight="400" fill="#2B2118" text-anchor="start"></text>
+<rect x="20" y="630" width="160" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="100.0" y="657.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Más fotos</text>
+<rect x="0" y="936" width="390" height="84" rx="0" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="16" y="964" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#5E4D40" text-anchor="start">Saldo a pagar</text>
+<text x="16" y="992" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="800" fill="#2B2118" text-anchor="start">$180.00</text>
+<rect x="180" y="952" width="194" height="52" rx="26.0" fill="#A4471F"/>
+<text x="277.0" y="983.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Revisar y pagar</text>
+<rect x="0" y="0" width="390" height="1100" rx="0" fill="#2B2118" opacity="0.55"/>
+<rect x="0" y="470" width="390" height="550" rx="16" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="20" y="506" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="20" font-weight="800" fill="#2B2118" text-anchor="start">Su pedido</text>
+<text x="20" y="546" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Sesión Estándar</text>
+<text x="370" y="546" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="end">$200.00</text>
+<text x="20" y="578" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2F4A3A" text-anchor="start">Descuento por referido (10%)</text>
+<text x="370" y="578" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2F4A3A" text-anchor="end">−$20.00</text>
+<text x="20" y="642" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Depósito pagado</text>
+<text x="370" y="642" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="end">−$20.00</text>
+<text x="20" y="610" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Extras: 2 × $10.00</text>
+<text x="370" y="610" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="end">$20.00</text>
+<text x="20" y="674" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Saldo a pagar</text>
+<text x="370" y="674" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="end">$180.00</text>
+<text x="20" y="710" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Los extras no tienen descuento.</text>
+<rect x="20" y="770" width="350" height="52" rx="26.0" fill="#A4471F"/>
+<text x="195.0" y="801.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Pagar $180.00</text>
+<text x="195" y="846" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="400" fill="#5E4D40" text-anchor="middle">Puede cambiar su selección hasta pagar.</text>
+<rect x="20" y="862" width="350" height="44" rx="22.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="195.0" y="889.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Volver a las fotos</text>
+</svg>
