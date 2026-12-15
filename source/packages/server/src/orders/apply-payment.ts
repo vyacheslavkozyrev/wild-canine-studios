@@ -1,0 +1,168 @@
+import {
+  applyOrderPayment,
+  changeBooking,
+  confirmZeroBalance,
+  rejectPayment,
+  type BookingDocument,
+  type OrderDocument,
+  type PaymentDocument,
+} from "@wcs/core";
+import { bookingEntity } from "../payments/booking-entity.js";
+import type { Repositories } from "../repositories/types.js";
+
+// The one place an order becomes paid (F-19, architecture decision 46): the verified Stripe
+// webhook and the zero-balance confirm both come here, so paid, delivered and what follows
+// behave the same on both. Every step is safe to repeat: a retry finishes what a first run left
+// half done. Nothing here logs and no result carries a value.
+
+/** How many times a write is retried when another write came first. */
+const MAX_ATTEMPTS = 4;
+
+/** The id of the payment of an order's balance: one per order, so a retry finds it. */
+export const balancePaymentId = (orderId: string): string =>
+  `balance-${orderId}`;
+
+export type BalancePayment =
+  | {
+      readonly kind: "stripe";
+      readonly sessionId: string;
+      readonly amountCents: number;
+      readonly currency: string;
+      readonly paymentIntentId?: string | undefined;
+      readonly eventId: string;
+    }
+  /** A frozen balance of $0: no Stripe session, no payment document. */
+  | { readonly kind: "zero" };
+
+export type ApplyPaymentResult =
+  /** The order is paid; `changed` is false when it already was. */
+  | {
+      readonly kind: "paid";
+      readonly order: OrderDocument;
+      readonly changed: boolean;
+    }
+  /** The payment does not match the order; the refusal is noted in its history. */
+  | { readonly kind: "rejected" }
+  | { readonly kind: "unavailable" };
+
+export interface ApplyPaymentContext {
+  readonly repositories: Repositories;
+  readonly now: Date;
+}
+
+/** Moves the booking to `delivered`; a booking already past `gallery_open` is left as it is. */
+async function deliverBooking(
+  bookingId: string,
+  context: ApplyPaymentContext,
+): Promise<boolean> {
+  const { repositories, now } = context;
+  const found = await repositories.bookings.get(bookingId);
+  if (!found.ok || found.value === null) return false;
+  const document = found.value;
+  if (document.status !== "gallery_open") return true;
+  const changed = changeBooking({
+    booking: bookingEntity(document),
+    event: "balancePaid",
+    actor: "payment",
+    now,
+  });
+  if (!changed.ok) return false;
+  const delivered: BookingDocument = {
+    ...document,
+    status: changed.value.booking.status,
+    updatedAt: now.toISOString(),
+  };
+  const stored = await repositories.bookings.putIfStatus(
+    delivered,
+    document.status,
+  );
+  if (stored.ok) return true;
+  // Another run delivered it first.
+  const again = await repositories.bookings.get(bookingId);
+  return again.ok && again.value?.status !== "gallery_open";
+}
+
+/**
+ * Applies a payment of the balance to the order of `bookingId`: marks the order paid, records
+ * the payment of a Stripe charge and moves the booking to `delivered` with actor `payment`.
+ * The chosen photos are delivered with the paid order (their flag lives in the order).
+ */
+export async function applyBalancePayment(
+  bookingId: string,
+  payment: BalancePayment,
+  context: ApplyPaymentContext,
+): Promise<ApplyPaymentResult> {
+  const { repositories, now } = context;
+  const at = now.toISOString();
+  try {
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+      const stored = await repositories.orders.getByBooking(bookingId);
+      if (!stored.ok || stored.value === null) return { kind: "unavailable" };
+      const order = stored.value;
+      const paymentId = balancePaymentId(order.id);
+      const applied =
+        payment.kind === "zero"
+          ? confirmZeroBalance(order, { paymentId, paidAt: at })
+          : applyOrderPayment(order, {
+              sessionId: payment.sessionId,
+              amountCents: payment.amountCents,
+              currency: payment.currency,
+              paymentId,
+              paidAt: at,
+            });
+      if (!applied.ok) {
+        const noted = rejectPayment(order, { reason: applied.error.code, at });
+        await repositories.orders.put(
+          { ...noted, version: order.version + 1 },
+          order.version,
+        );
+        return { kind: "rejected" };
+      }
+      const { changed } = applied.value;
+      let paid = applied.value.order;
+
+      if (payment.kind === "stripe") {
+        const document: PaymentDocument = {
+          id: paymentId,
+          type: "payment",
+          bookingId,
+          kind: "balance",
+          stripeCheckoutSessionId: payment.sessionId,
+          ...(payment.paymentIntentId !== undefined && {
+            stripePaymentIntentId: payment.paymentIntentId,
+          }),
+          stripeEventIds: [payment.eventId],
+          amountCents: payment.amountCents,
+          status: "succeeded",
+          at,
+          createdAt: at,
+          updatedAt: at,
+        };
+        const recorded = await repositories.payments.putIfAbsent(
+          document,
+          payment.eventId,
+        );
+        if (!recorded.ok) return { kind: "unavailable" };
+      }
+
+      if (changed) {
+        const written = await repositories.orders.put(
+          { ...paid, version: order.version + 1 },
+          order.version,
+        );
+        if (!written.ok) {
+          if (written.error.code === "conflict") continue;
+          return { kind: "unavailable" };
+        }
+        paid = written.value;
+      }
+      if (!(await deliverBooking(bookingId, context))) {
+        return { kind: "unavailable" };
+      }
+      return { kind: "paid", order: paid, changed };
+    }
+    return { kind: "unavailable" };
+  } catch {
+    return { kind: "unavailable" };
+  }
+}

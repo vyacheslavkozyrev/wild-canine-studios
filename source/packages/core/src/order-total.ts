@@ -86,6 +86,9 @@ export function computeOrderTotals(
   });
 }
 
+/** The smallest amount Stripe charges in USD, in cents; a balance under it is not payable online (F-19 D5). */
+export const STRIPE_MIN_CHARGE_CENTS = 50;
+
 export type PayableBalance =
   | { readonly kind: "pay"; readonly cents: number }
   | { readonly kind: "confirm" }

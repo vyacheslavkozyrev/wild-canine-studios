@@ -67,3 +67,5 @@ export * from "./gallery/open.js";
 export * from "./gallery/view.js";
 export * from "./gallery/preview.js";
 export * from "./orders/selection.js";
+export * from "./orders/pay.js";
+export * from "./orders/apply-payment.js";
