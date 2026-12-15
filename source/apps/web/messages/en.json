@@ -544,6 +544,37 @@
         "previous": "Previous",
         "next": "Next",
         "close": "Close"
+      },
+      "order": {
+        "title": "Your order",
+        "chosen": "{count} chosen · {included} included",
+        "chooseMore": "Choose {count, plural, one {# more photo} other {# more photos}} to continue.",
+        "includes": "Your service includes {included} photos.",
+        "totalLater": "The total appears once you have chosen {needed}.",
+        "needMore": "Choose {count} more to pay",
+        "payBalance": "Pay balance",
+        "pay": "Pay {amount}",
+        "confirm": "Confirm selection",
+        "opening": "Opening payment…",
+        "confirming": "Confirming…",
+        "discount": "Referral discount ({percent}%)",
+        "extras": "Extras: {count} × {price}",
+        "extrasNone": "Extras: none",
+        "deposit": "Deposit paid",
+        "balance": "Balance due",
+        "notDiscounted": "Extras are not discounted.",
+        "eachPrice": "Photos above {included} cost {price} each.",
+        "nothingDue": "Nothing is due. Confirm to receive your photos.",
+        "tooSmall": "Amount too small to charge",
+        "tooSmallNote": "Please contact the studio to finish this order.",
+        "changeUntilPay": "You can change your selection until you pay.",
+        "notSetUp": "Payments are not set up yet. Please contact the studio.",
+        "failed": "We could not complete that. Please try again.",
+        "review": "Review and pay",
+        "back": "Back to photos",
+        "sheet": "Order summary",
+        "bar": "Your order",
+        "eachPriceShort": "Each photo above {included} costs {price}."
       }
     }
   }

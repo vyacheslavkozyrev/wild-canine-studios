@@ -219,8 +219,13 @@ describe("F-18 the unlocked gallery page", () => {
       total: 30,
       selection: {
         chosenPhotoIds: [],
+        selectedCount: 0,
         includedCount: 25,
         extraPhotoCents: 1000,
+        missing: 25,
+        lines: [],
+        payable: "pay",
+        balanceCents: 0,
       },
       page: { offset: 0, limit: 24 },
     },

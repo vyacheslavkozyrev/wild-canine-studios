@@ -544,6 +544,37 @@
         "previous": "Anterior",
         "next": "Siguiente",
         "close": "Cerrar"
+      },
+      "order": {
+        "title": "Su pedido",
+        "chosen": "{count} elegidas · {included} incluidas",
+        "chooseMore": "Elija {count, plural, one {# foto más} other {# fotos más}} para continuar.",
+        "includes": "Su servicio incluye {included} fotos.",
+        "totalLater": "El total aparece cuando haya elegido {needed}.",
+        "needMore": "Elija {count} más para pagar",
+        "payBalance": "Pagar saldo",
+        "pay": "Pagar {amount}",
+        "confirm": "Confirmar selección",
+        "opening": "Abriendo el pago…",
+        "confirming": "Confirmando…",
+        "discount": "Descuento por referido ({percent}%)",
+        "extras": "Extras: {count} × {price}",
+        "extrasNone": "Extras: ninguno",
+        "deposit": "Depósito pagado",
+        "balance": "Saldo a pagar",
+        "notDiscounted": "Los extras no tienen descuento.",
+        "eachPrice": "Las fotos por encima de {included} cuestan {price} cada una.",
+        "nothingDue": "No hay nada que pagar. Confirme para recibir sus fotos.",
+        "tooSmall": "Importe demasiado pequeño para cobrar",
+        "tooSmallNote": "Póngase en contacto con el estudio para terminar este pedido.",
+        "changeUntilPay": "Puede cambiar su selección hasta pagar.",
+        "notSetUp": "El pago aún no está configurado. Póngase en contacto con el estudio.",
+        "failed": "No pudimos completarlo. Inténtelo de nuevo.",
+        "review": "Revisar y pagar",
+        "back": "Volver a las fotos",
+        "sheet": "Resumen del pedido",
+        "bar": "Su pedido",
+        "eachPriceShort": "Cada foto por encima de {included} cuesta {price}."
       }
     }
   }

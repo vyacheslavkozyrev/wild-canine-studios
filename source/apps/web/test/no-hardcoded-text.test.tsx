@@ -187,7 +187,7 @@ function englishIn(text: string): string[] {
 
 /** Whether what is left of a shown text holds nothing written in a
  * component: no letter, and only spaces and the digits and signs the sources
- * themselves hold (a "×" or "→" no message writes is not left over). */
+ * themselves hold (a "÷" no message writes is not left over). */
 function onlyGlue(rest: string, glue: ReadonlySet<string>): boolean {
   return [...rest].every((char) => /\s/u.test(char) || glue.has(char));
 }
@@ -359,7 +359,7 @@ describe("F-05 F-06 no text written in the code", () => {
             {formatUsd(service.priceCents)}
           </button>
           <span>{`${meta} extra`}</span>
-          <span>{`${formatUsd(service.priceCents)} ×`}</span>
+          <span>{`${formatUsd(service.priceCents)} ÷`}</span>
           <span aria-label={`${label} ahora`}>{service.name[locale]}</span>
         </p>,
       );
@@ -368,12 +368,12 @@ describe("F-05 F-06 no text written in the code", () => {
           meta,
           formatUsd(service.priceCents),
           `${meta} extra`,
-          `${formatUsd(service.priceCents)} ×`,
+          `${formatUsd(service.priceCents)} ÷`,
           service.name[locale],
           label,
           `${label} ahora`,
         ],
-        texts: [`${meta} extra`, `${formatUsd(service.priceCents)} ×`],
+        texts: [`${meta} extra`, `${formatUsd(service.priceCents)} ÷`],
         names: [`${label} ahora`],
       });
     },

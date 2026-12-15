@@ -6,6 +6,9 @@ import { messageAt, renderInLocale } from "./intl-helpers";
 
 // The unlocked gallery and the viewer (F-18 screens 13, 14 and 15; AC-026 to AC-032, AC-034).
 
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: () => undefined }),
+}));
 vi.mock("../i18n/navigation", () => ({
   Link: ({
     href,

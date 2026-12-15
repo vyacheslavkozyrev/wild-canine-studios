@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Link as LocalizedLink } from "../../i18n/navigation";
 import { Prose } from "../prose/prose";
 import styles from "./gallery.module.css";
-import { PhotoGrid } from "./photo-grid";
+import { GallerySelection } from "./gallery-selection";
 
 // The studio's own time zone: the close date is the day in Buffalo Grove (as the email's).
 const STUDIO_ZONE = "America/Chicago";
@@ -77,26 +77,26 @@ export function GalleryView({
         <p className={styles.factsText}>{t("empty")}</p>
       ) : (
         <>
-          <PhotoGrid
+          <GallerySelection
             token={token}
             photos={gridPhotos}
             total={view.total}
-            chosenIds={view.selection.chosenPhotoIds}
-            includedCount={view.selection.includedCount}
-            extraPhotoCents={view.selection.extraPhotoCents}
-          />
-          <p className={styles.showing}>
-            {t("showing", { shown, total: view.total })}
-          </p>
-          {shown < view.total && (
-            <Link
-              className={styles.moreButton}
-              href={`?page=${pageNumber + 1}`}
-              scroll={false}
-            >
-              {t("more")}
-            </Link>
-          )}
+            selection={view.selection}
+            serviceName={view.serviceName}
+          >
+            <p className={styles.showing}>
+              {t("showing", { shown, total: view.total })}
+            </p>
+            {shown < view.total && (
+              <Link
+                className={styles.moreButton}
+                href={`?page=${pageNumber + 1}`}
+                scroll={false}
+              >
+                {t("more")}
+              </Link>
+            )}
+          </GallerySelection>
         </>
       )}
     </section>

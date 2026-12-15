@@ -14,6 +14,9 @@ vi.mock("../components/gallery/photo-grid", () => ({
     return null;
   },
 }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: () => undefined }),
+}));
 vi.mock("../i18n/navigation", () => ({
   Link: ({ href, children }: { href: string; children: React.ReactNode }) => (
     <a href={href}>{children}</a>

@@ -6,6 +6,9 @@ import { renderInLocale } from "./intl-helpers";
 
 // The selection grid (F-19 screens 01, 13 and 14).
 
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: () => undefined }),
+}));
 vi.mock("../i18n/navigation", () => ({
   Link: ({ href, children }: { href: string; children: React.ReactNode }) => (
     <a href={href}>{children}</a>
