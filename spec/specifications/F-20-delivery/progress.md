@@ -88,3 +88,9 @@ Verify is not complete: AC-034 open and the manual checklist not run.
 **Changed**: `stories.md` AC-023 (the admin can build the zip when its state is `none` or `failed`, not only `failed`) and the D5 text; `plan.md` T019.
 **Reason**: during Verify the owner's paid order had zip state `none` (history: paid, delivery_email_sent, no zip_queued); the button was disabled and the gallery showed no Download all card, so there was no way to get the zip.
 **Impact**: one new task T019 (Build re-opens: 19 tasks); Verify re-runs after it. Screens 01/09 keep their layout; the disabled reason text and a `none` notice are new wording only.
+
+### Amendment — 2026-12-15 (T020)
+**Changed**: `plan.md` T020.
+**Reason**: the owner's jobs log showed `TypeError: source.copy is not a function` from the Azure storage SDK when the zip job uploaded the zip: the store passed `Uint8Array` pieces where the SDK needs `Buffer`, and the error was thrown inside the SDK's stream handling, so it crashed the worker. T004's tests used a fake blob client and never touched the SDK.
+**Impact**: one new task T020; Verify re-runs after it.
+
