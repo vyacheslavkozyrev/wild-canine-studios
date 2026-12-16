@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | 46 criteria (42 auto, 4 device) |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user |
-| Build    | 🔄 In Progress |      | 17 of 18 tasks committed |
+| Build    | ✅ Complete |      | 18 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -42,6 +42,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T015 | Download all card and closed state | 1 warning fixed | 328 files, 7700 passed |
 | T016 | Admin delivery panel | 1 warning fixed | 329 files, 7710 passed |
 | T017 | Setup notes and manual checklist | 1 suggestion fixed | 329 files, 7710 passed |
+| T018 | Delivery layer tests | 1 blocker fixed (purity covered the wrong core files) | 330 files, 7718 passed |
 
 ---
 
