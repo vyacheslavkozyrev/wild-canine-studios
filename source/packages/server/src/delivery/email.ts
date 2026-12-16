@@ -1,4 +1,9 @@
-import { markEmailFailed, markEmailSent, type OrderDocument } from "@wcs/core";
+import {
+  markEmailFailed,
+  markEmailResent,
+  markEmailSent,
+  type OrderDocument,
+} from "@wcs/core";
 import type { EmailService, SendEmailReason } from "../email/send.js";
 import {
   formatStudioDate,
@@ -31,6 +36,8 @@ export interface DeliveryEmailContext {
   readonly siteUrl?: string | undefined;
   /** The secret the gallery link token is derived from; defaults to `GALLERY_COOKIE_SECRET`. */
   readonly linkSecret?: string | undefined;
+  /** The admin's resend: sends even when the email was sent before and records the new time (AC-029). */
+  readonly resend?: boolean | undefined;
 }
 
 function failureOf(reason: SendEmailReason): DeliveryEmailFailure {
@@ -47,6 +54,7 @@ async function record(
   repositories: Repositories,
   at: string,
   outcome: { readonly sent: true } | { readonly reason: string },
+  resend: boolean,
 ): Promise<void> {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const found = await repositories.orders.getByBooking(bookingId);
@@ -54,7 +62,7 @@ async function record(
     const order: OrderDocument = found.value;
     const marked =
       "sent" in outcome
-        ? markEmailSent(order, { at })
+        ? (resend ? markEmailResent : markEmailSent)(order, { at })
         : markEmailFailed(order, { reason: outcome.reason, at });
     if (!marked.ok || !marked.value.changed) return;
     const written = await repositories.orders.put(
@@ -71,11 +79,12 @@ export async function sendDeliveryEmail(
 ): Promise<DeliveryEmailResult> {
   const { repositories } = context;
   const at = context.now.toISOString();
+  const resend = context.resend === true;
   const failed = async (
     reason: DeliveryEmailFailure,
   ): Promise<DeliveryEmailResult> => {
     try {
-      await record(bookingId, repositories, at, { reason });
+      await record(bookingId, repositories, at, { reason }, resend);
     } catch {
       // The failure stays unrecorded; the next call tries again.
     }
@@ -88,7 +97,7 @@ export async function sendDeliveryEmail(
     if (
       order === null ||
       order.status !== "paid" ||
-      order.delivery?.emailState === "sent"
+      (!resend && order.delivery?.emailState === "sent")
     ) {
       return { result: "skipped" };
     }
@@ -127,7 +136,7 @@ export async function sendDeliveryEmail(
       },
     });
     if (!sent.ok) return failed(failureOf(sent.reason));
-    await record(bookingId, repositories, at, { sent: true });
+    await record(bookingId, repositories, at, { sent: true }, resend);
     return { result: "sent" };
   } catch {
     return { result: "failed", reason: "send_failed" };

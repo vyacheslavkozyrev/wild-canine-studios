@@ -74,9 +74,9 @@ export interface ApplyPaymentContext {
 }
 
 /** Marks the zip `failed` (`storage_error`) with the versioned put; never touches the payment. */
-async function failZip(
+export async function failZip(
   bookingId: string,
-  context: ApplyPaymentContext,
+  context: Pick<ApplyPaymentContext, "repositories" | "now">,
 ): Promise<void> {
   const { repositories, now } = context;
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {

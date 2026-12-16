@@ -77,3 +77,4 @@ export * from "./delivery/queue.js";
 export * from "./delivery/build-zip.js";
 export * from "./delivery/email.js";
 export * from "./delivery/download.js";
+export * from "./delivery/admin.js";

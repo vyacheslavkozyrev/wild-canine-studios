@@ -6,6 +6,7 @@ import {
   confirmZeroBalance,
   freezeOrder,
   markEmailFailed,
+  markEmailResent,
   markEmailSent,
   markZipFailed,
   markZipReady,
@@ -333,6 +334,15 @@ describe("F-20 order delivery", () => {
       ok(markEmailFailed(sent.order, { reason: "send_failed", at: t1 }))
         .changed,
     ).toBe(false);
+  });
+
+  it("F-20 AC-029 a resend records the new time on a sent email and refuses an unpaid order", () => {
+    const sent = ok(markEmailSent(paid(), { at: t1 })).order;
+    const again = ok(markEmailResent(sent, { at: "2026-12-21T10:00:00.000Z" }));
+    expect(again.changed).toBe(true);
+    expect(again.order.delivery?.emailSentAt).toBe("2026-12-21T10:00:00.000Z");
+    expect(again.order.history.at(-1)?.kind).toBe("delivery_email_sent");
+    expect(markEmailResent(awaiting(), { at: t1 }).ok).toBe(false);
   });
 
   it("F-20 AC-028 records a failed email with a code, and a later send clears it", () => {

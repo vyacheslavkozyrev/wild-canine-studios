@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | 46 criteria (42 auto, 4 device) |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user |
-| Build    | 🔄 In Progress |      | 9 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 10 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -34,6 +34,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T007 | Delivery email and seeded texts | 1 suggestion fixed | 321 files, 7602 passed |
 | T008 | Delivery in the shared paid path (zip queue and email) | 1 blocker fixed (stuck zip) | 321 files, 7607 passed |
 | T009 | Client download functions and delivery in the gallery view | 0 findings | 322 files, 7625 passed |
+| T010 | Admin delivery functions (read, rebuild zip, resend email) | 1 suggestion fixed | 323 files, 7640 passed |
 
 ---
 

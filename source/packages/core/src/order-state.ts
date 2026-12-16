@@ -423,6 +423,36 @@ export function markEmailSent(
   );
 }
 
+/** The admin sent the delivery email again: records the new time, even when it was sent before. */
+export function markEmailResent(
+  order: OrderDocument,
+  input: { readonly at: DocumentTime },
+): Result<OrderDeliveryChange> {
+  if (order.status !== "paid") return err("invalid_status", ["status"]);
+  const current = deliveryOf(order);
+  return ok(
+    withDelivery(
+      order,
+      {
+        zipState: current.zipState,
+        ...(current.zipReason === undefined
+          ? {}
+          : { zipReason: current.zipReason }),
+        ...(current.zipReadyAt === undefined
+          ? {}
+          : { zipReadyAt: current.zipReadyAt }),
+        ...(current.zipSizeBytes === undefined
+          ? {}
+          : { zipSizeBytes: current.zipSizeBytes }),
+        emailState: "sent",
+        emailSentAt: input.at,
+      },
+      "delivery_email_sent",
+      input.at,
+    ),
+  );
+}
+
 /** The delivery email could not be sent; an email already sent is never marked failed. */
 export function markEmailFailed(
   order: OrderDocument,
