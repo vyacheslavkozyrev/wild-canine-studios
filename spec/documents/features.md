@@ -26,7 +26,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 | F-16 | Booking approval and deposit: approve, decline, Stripe deposit, cancellations and refund | ✅ Complete | F-08, F-15 |
 | F-17 | Session upload and watermarked previews | ✅ Complete | F-03, F-16 |
 | F-18 | Client gallery: private link and password, previews, publish and email | ✅ Complete | F-17 |
-| F-19 | Photo selection and final payment: service, extras, Stripe balance | ⏳ Pending | F-11, F-18 |
+| F-19 | Photo selection and final payment: service, extras, Stripe balance | ✅ Complete | F-11, F-18 |
 | F-20 | Delivery: downloads while the gallery is open, single photos and zip, delivery email | ⏳ Pending | F-19 |
 | F-21 | Gallery closing, restoring and retention | ⏳ Pending | F-20 |
 | F-22 | Reviews: invitation, submission, moderation by the policy, public reviews page | ⏳ Pending | F-09, F-20 |
