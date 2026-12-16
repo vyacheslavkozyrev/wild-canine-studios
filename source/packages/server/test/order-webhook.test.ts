@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   normalisePassword,
   type BookingDocument,
@@ -9,6 +9,8 @@ import {
 import {
   handleStripeEvent,
   createFakePaymentGateway,
+  createInMemoryDeliveryZipQueue,
+  notConfiguredDeliveryZipQueue,
   createMemoryRepositories,
   deriveLinkToken,
   hashSecret,
@@ -149,12 +151,9 @@ async function started(options: Parameters<typeof setup>[0] = {}) {
     return handleStripeEvent(signed.rawBody, signature ?? signed.signature, {
       repositories: s.repositories,
       gateway: s.fake,
-      email: {
-        sendEmail: async () => ({
-          ok: false as const,
-          reason: "not_configured" as const,
-        }),
-      },
+      email: { sendEmail: async () => ({ ok: true as const }) },
+      siteUrl: "https://wild.example",
+      linkSecret: SECRET,
       now: NOW,
       newId: () => "new-id",
     });
@@ -304,5 +303,81 @@ describe("F-19 balance webhook", () => {
     expect(text).not.toContain(TOKEN);
     expect(text).not.toContain("ABCD2345");
     expect(text).not.toMatch(/card|4242/i);
+  });
+});
+
+describe("F-20 delivery after the paid webhook", () => {
+  async function paying(
+    options: {
+      zipQueue?: Parameters<typeof handleStripeEvent>[2]["zipQueue"];
+      sendEmail?: ReturnType<typeof vi.fn>;
+    } = {},
+  ) {
+    const s = await started();
+    const sendEmail = options.sendEmail ?? vi.fn(async () => ({ ok: true }));
+    const send = () => {
+      const signed = s.fake.signedWebhook(s.good());
+      return handleStripeEvent(signed.rawBody, signed.signature, {
+        repositories: s.repositories,
+        gateway: s.fake,
+        email: { sendEmail } as never,
+        ...(options.zipQueue === undefined
+          ? {}
+          : { zipQueue: options.zipQueue }),
+        now: NOW,
+        newId: () => "new-id",
+        siteUrl: "https://wild.example",
+        linkSecret: SECRET,
+      } as never);
+    };
+    return { ...s, sendEmail, send };
+  }
+
+  it("F-20 AC-012 AC-013 a paid order becomes preparing, one zip message is sent, and a replay sends no second", async () => {
+    const zipQueue = createInMemoryDeliveryZipQueue();
+    const { repositories, send } = await paying({ zipQueue });
+    expect((await send()).status).toBe("processed");
+    expect((await orderOf(repositories))?.delivery?.zipState).toBe("preparing");
+    expect(zipQueue.messages).toEqual([JSON.stringify({ bookingId: "b1" })]);
+    await send();
+    expect(zipQueue.messages).toHaveLength(1);
+  });
+
+  it("F-20 AC-024 AC-025 AC-027 the delivery email is sent once and recorded", async () => {
+    const { repositories, send, sendEmail } = await paying({
+      zipQueue: createInMemoryDeliveryZipQueue(),
+    });
+    await send();
+    await send();
+    expect(sendEmail).toHaveBeenCalledTimes(1);
+    expect((await orderOf(repositories))?.delivery?.emailState).toBe("sent");
+  });
+
+  it("F-20 AC-046 with no queue configured the order is paid and stays preparing", async () => {
+    const { repositories, send } = await paying({
+      zipQueue: notConfiguredDeliveryZipQueue,
+    });
+    expect((await send()).status).toBe("processed");
+    const order = await orderOf(repositories);
+    expect(order?.status).toBe("paid");
+    expect(order?.delivery?.zipState).toBe("preparing");
+  });
+
+  it("F-20 AC-028 a failed queue send marks the zip failed (storage_error) and, with a failed email, the payment stands", async () => {
+    const zipQueue = createInMemoryDeliveryZipQueue();
+    zipQueue.failWith = "unavailable";
+    const { repositories, send } = await paying({
+      zipQueue,
+      sendEmail: vi.fn(async () => {
+        throw new Error("boom");
+      }),
+    });
+    expect((await send()).status).toBe("processed");
+    const order = await orderOf(repositories);
+    expect(order?.status).toBe("paid");
+    expect(order?.delivery?.zipState).toBe("failed");
+    expect(order?.delivery?.zipReason).toBe("storage_error");
+    const booking = await repositories.bookings.get("b1");
+    expect(booking.ok && booking.value?.status).toBe("delivered");
   });
 });

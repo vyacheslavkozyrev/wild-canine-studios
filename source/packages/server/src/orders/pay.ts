@@ -11,7 +11,10 @@ import {
   type PayableBalance,
 } from "@wcs/core";
 import type { Repositories } from "../repositories/types.js";
-import { applyBalancePayment } from "./apply-payment.js";
+import {
+  applyBalancePayment,
+  type ApplyPaymentContext,
+} from "./apply-payment.js";
 import { resolveOpenGallery, type SelectionContext } from "./selection.js";
 
 // Pay and confirm (F-19 AC-015 to AC-019, AC-040 to AC-042). The routes call these; nobody
@@ -26,6 +29,10 @@ const SESSION_LIFETIME_MS = 23 * 60 * 60 * 1000;
 const PAGE_SIZE = 100;
 
 export type PayContext = SelectionContext;
+
+/** What Confirm needs besides a pay context: the paid path of F-20 sends the zip message and the email. */
+export type ConfirmContext = PayContext &
+  Pick<ApplyPaymentContext, "zipQueue" | "email" | "siteUrl">;
 
 type Refusal =
   | { readonly kind: "locked" }
@@ -253,7 +260,7 @@ export async function confirmBalanceOrder(
   token: string,
   cookie: string | undefined,
   now: Date,
-  context: PayContext,
+  context: ConfirmContext,
 ): Promise<ConfirmResult> {
   try {
     const prepared = await prepare(token, cookie, now, context);
@@ -269,7 +276,14 @@ export async function confirmBalanceOrder(
     const applied = await applyBalancePayment(
       prepared.booking.id,
       { kind: "zero" },
-      { repositories: context.repositories, now },
+      {
+        repositories: context.repositories,
+        now,
+        zipQueue: context.zipQueue,
+        email: context.email,
+        siteUrl: context.siteUrl,
+        linkSecret: context.linkSecret,
+      },
     );
     return applied.kind === "paid"
       ? { kind: "confirmed" }

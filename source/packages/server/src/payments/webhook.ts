@@ -6,6 +6,10 @@ import {
 } from "@wcs/core";
 import type { Revalidate } from "../content/change.js";
 import type { EmailService } from "../email/send.js";
+import {
+  notConfiguredDeliveryZipQueue,
+  type DeliveryZipQueue,
+} from "../delivery/queue.js";
 import type { Repositories } from "../repositories/types.js";
 import { applyBalancePayment } from "../orders/apply-payment.js";
 import { bookingEntity } from "./booking-entity.js";
@@ -43,6 +47,11 @@ export interface StripeEventContext {
   readonly repositories: Repositories;
   readonly gateway: PaymentGateway;
   readonly email: Pick<EmailService, "sendEmail">;
+  /** The zip queue of F-20; without it a paid order's zip stays `preparing`. */
+  readonly zipQueue?: DeliveryZipQueue;
+  /** Origin of the delivery email links; defaults to the studio settings. */
+  readonly siteUrl?: string;
+  readonly linkSecret?: string;
   readonly now: Date;
   readonly newId: () => string;
   readonly revalidate?: Revalidate;
@@ -272,7 +281,14 @@ async function handleBalance(
       paymentIntentId: event.paymentIntentId,
       eventId: event.eventId,
     },
-    { repositories, now },
+    {
+      repositories,
+      now,
+      email: context.email,
+      siteUrl: context.siteUrl,
+      linkSecret: context.linkSecret,
+      zipQueue: context.zipQueue ?? notConfiguredDeliveryZipQueue,
+    },
   );
   if (result.kind === "unavailable") return unavailable;
   if (result.kind === "rejected") {

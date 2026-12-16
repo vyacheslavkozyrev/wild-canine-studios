@@ -1,5 +1,9 @@
 import { randomUUID } from "node:crypto";
-import { handleStripeEvent, paymentGatewayFromEnv } from "@wcs/server";
+import {
+  createDeliveryZipQueue,
+  handleStripeEvent,
+  paymentGatewayFromEnv,
+} from "@wcs/server";
 import { contentRepositories } from "../../../../site/content";
 import { revalidateContent } from "../../../../site/revalidate";
 import { emailService } from "../../book/book-endpoint";
@@ -40,6 +44,7 @@ export async function POST(request: Request): Promise<Response> {
       repositories: contentRepositories(),
       gateway: paymentGatewayFromEnv(),
       email: emailService(),
+      zipQueue: createDeliveryZipQueue(process.env),
       now: new Date(),
       newId: randomUUID,
       revalidate: revalidateContent,

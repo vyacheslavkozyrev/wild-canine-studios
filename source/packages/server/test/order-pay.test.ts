@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   normalisePassword,
   type BookingDocument,
@@ -9,6 +9,7 @@ import {
 import {
   applyBalancePayment,
   confirmBalanceOrder,
+  createInMemoryDeliveryZipQueue,
   createFakePaymentGateway,
   createMemoryRepositories,
   createUnconfiguredGateway,
@@ -257,6 +258,24 @@ describe("F-19 pay and confirm", () => {
     const after = await repositories.orders.getByBooking("b1");
     expect(after.ok && after.value?.version).toBe(version);
     expect(fake.balanceCheckouts).toHaveLength(0);
+  });
+
+  it("F-20 AC-012 AC-025 confirming a zero balance queues the zip and sends the delivery email once", async () => {
+    const { repositories, context } = await setup({ depositCents: 10000 });
+    const zipQueue = createInMemoryDeliveryZipQueue();
+    const sendEmail = vi.fn(async () => ({ ok: true }));
+    const full = {
+      ...context,
+      siteUrl: "https://wild.example",
+      zipQueue,
+      email: { sendEmail } as never,
+    };
+    await confirmBalanceOrder(TOKEN, cookie(), NOW, full);
+    await confirmBalanceOrder(TOKEN, cookie(), NOW, full);
+    const order = await repositories.orders.getByBooking("b1");
+    expect(order.ok && order.value?.delivery?.zipState).toBe("preparing");
+    expect(zipQueue.messages).toHaveLength(1);
+    expect(sendEmail).toHaveBeenCalledTimes(1);
   });
 
   it("F-19 AC-041 a balance above 0 cannot be confirmed", async () => {

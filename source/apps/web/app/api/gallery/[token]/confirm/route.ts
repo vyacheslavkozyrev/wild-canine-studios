@@ -1,4 +1,9 @@
-import { confirmBalanceOrder, paymentGatewayFromEnv } from "@wcs/server";
+import {
+  confirmBalanceOrder,
+  createDeliveryZipQueue,
+  paymentGatewayFromEnv,
+} from "@wcs/server";
+import { emailService } from "../../../book/book-endpoint";
 import { contentRepositories } from "../../../../../site/content";
 import {
   galleryCookie,
@@ -22,6 +27,8 @@ export async function POST(
     {
       repositories: contentRepositories(),
       gateway: paymentGatewayFromEnv(),
+      zipQueue: createDeliveryZipQueue(process.env),
+      email: emailService(),
     },
   );
   switch (result.kind) {

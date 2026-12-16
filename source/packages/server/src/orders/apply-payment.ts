@@ -2,12 +2,20 @@ import {
   applyOrderPayment,
   changeBooking,
   confirmZeroBalance,
+  markZipFailed,
+  queueZip,
   rejectPayment,
   type BookingDocument,
   type OrderDocument,
   type PaymentDocument,
 } from "@wcs/core";
 import { recordBalanceShare } from "./share.js";
+import {
+  notConfiguredDeliveryZipQueue,
+  type DeliveryZipQueue,
+} from "../delivery/queue.js";
+import { sendDeliveryEmail } from "../delivery/email.js";
+import type { EmailService } from "../email/send.js";
 import { bookingEntity } from "../payments/booking-entity.js";
 import type { Repositories } from "../repositories/types.js";
 
@@ -57,6 +65,87 @@ export type ApplyPaymentResult =
 export interface ApplyPaymentContext {
   readonly repositories: Repositories;
   readonly now: Date;
+  /** Where the zip message goes; without it the zip stays `preparing` (F-20 AC-046). */
+  readonly zipQueue?: DeliveryZipQueue | undefined;
+  /** Sends the delivery email; without it the email is left for the admin to send. */
+  readonly email?: Pick<EmailService, "sendEmail"> | undefined;
+  readonly siteUrl?: string | undefined;
+  readonly linkSecret?: string | undefined;
+}
+
+/** Marks the zip `failed` (`storage_error`) with the versioned put; never touches the payment. */
+async function failZip(
+  bookingId: string,
+  context: ApplyPaymentContext,
+): Promise<void> {
+  const { repositories, now } = context;
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+    const found = await repositories.orders.getByBooking(bookingId);
+    if (!found.ok || found.value === null) return;
+    const current = found.value;
+    const marked = markZipFailed(current, {
+      reason: "storage_error",
+      at: now.toISOString(),
+    });
+    if (!marked.ok || !marked.value.changed) return;
+    const written = await repositories.orders.put(
+      { ...marked.value.order, version: current.version + 1 },
+      current.version,
+    );
+    if (written.ok || written.error.code !== "conflict") return;
+  }
+}
+
+/**
+ * F-20: the zip becomes `preparing` and its message is sent (once, when the state changed), then
+ * the delivery email goes out (once per order). Neither step can fail the payment: a failure
+ * leaves the zip `preparing` (not configured) or `failed` (a send failure), or the email marked failed, and the admin page shows both.
+ */
+async function startDelivery(
+  order: OrderDocument,
+  context: ApplyPaymentContext,
+): Promise<void> {
+  const { repositories, now } = context;
+  try {
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+      const found = await repositories.orders.getByBooking(order.bookingId);
+      if (!found.ok || found.value === null) break;
+      const current = found.value;
+      const queued = queueZip(current, { at: now.toISOString() });
+      if (!queued.ok || !queued.value.changed) break;
+      const written = await repositories.orders.put(
+        { ...queued.value.order, version: current.version + 1 },
+        current.version,
+      );
+      if (written.ok) {
+        const sent = await (
+          context.zipQueue ?? notConfiguredDeliveryZipQueue
+        ).enqueue(order.bookingId);
+        // A real send failure leaves nothing to build the zip: mark it failed so the admin can
+        // build it again. Not configured stays preparing (AC-046).
+        if (!sent.ok && sent.reason === "unavailable") {
+          await failZip(order.bookingId, context);
+        }
+        break;
+      }
+      if (written.error.code !== "conflict") break;
+    }
+  } catch {
+    // The zip stays as it was; the payment stands.
+  }
+  const { email } = context;
+  if (email === undefined) return;
+  try {
+    await sendDeliveryEmail(order.bookingId, {
+      repositories,
+      email,
+      now,
+      siteUrl: context.siteUrl,
+      linkSecret: context.linkSecret,
+    });
+  } catch {
+    // Recorded by the sender where it can be; the payment stands.
+  }
 }
 
 /** Moves the booking to `delivered`; a booking already past `gallery_open` is left as it is. */
@@ -103,7 +192,9 @@ async function finishPaid(
   if (!(await deliverBooking(order.bookingId, context))) return false;
   const booking = await repositories.bookings.get(order.bookingId);
   if (!booking.ok || booking.value === null) return false;
-  return recordBalanceShare(order, booking.value, repositories);
+  const shared = await recordBalanceShare(order, booking.value, repositories);
+  await startDelivery(order, context);
+  return shared;
 }
 
 /**
