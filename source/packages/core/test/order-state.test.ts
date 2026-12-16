@@ -269,6 +269,7 @@ describe("F-20 order delivery", () => {
     expect(ok(queueZip(queued.order, { at: t1 })).changed).toBe(false);
     const ready = ok(markZipReady(queued.order, { at: t1 }));
     expect(ready.order.delivery?.zipReadyAt).toBe(t1);
+    expect(ready.order.delivery?.zipSizeBytes).toBeUndefined();
     expect(ok(markZipReady(ready.order, { at: t1 })).changed).toBe(false);
     expect(ok(queueZip(ready.order, { at: t1 })).changed).toBe(false);
   });
@@ -294,6 +295,19 @@ describe("F-20 order delivery", () => {
     const rebuilt = ok(queueZip(failed.order, { at: t1 })).order;
     expect(orderZipState(rebuilt)).toBe("preparing");
     expect(rebuilt.delivery?.zipReason).toBeUndefined();
+  });
+
+  it("F-20 AC-014 records the zip size and rejects a bad one", () => {
+    const queued = ok(queueZip(paid(), { at: t1 })).order;
+    const ready = ok(markZipReady(queued, { sizeBytes: 412, at: t1 })).order;
+    expect(ready.delivery?.zipSizeBytes).toBe(412);
+    expect(
+      ok(markZipReady(queued, { sizeBytes: 0, at: t1 })).order.delivery
+        ?.zipSizeBytes,
+    ).toBe(0);
+    for (const bad of [-1, 1.5, Number.NaN]) {
+      expect(markZipReady(queued, { sizeBytes: bad, at: t1 }).ok).toBe(false);
+    }
   });
 
   it("F-20 AC-017 refuses ready or failed from none, and failed from ready", () => {

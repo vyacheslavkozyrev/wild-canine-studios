@@ -78,6 +78,8 @@ export interface OrderDelivery {
   readonly zipState: ZipState;
   readonly zipReason?: ZipFailureReason | undefined;
   readonly zipReadyAt?: DocumentTime | undefined;
+  /** The finished zip's size in bytes; absent on a zip made before it was recorded. */
+  readonly zipSizeBytes?: number | undefined;
   readonly emailState?: DeliveryEmailState | undefined;
   /** A short code such as `send_failed`; never free text. */
   readonly emailReason?: string | undefined;
@@ -151,6 +153,11 @@ const deliverySchema = z.object(
     zipState: z.enum(ZIP_STATES, "invalid_input"),
     zipReason: z.enum(ZIP_FAILURE_REASONS, "invalid_input").optional(),
     zipReadyAt: documentTime.optional(),
+    zipSizeBytes: z
+      .number("invalid_input")
+      .int("invalid_input")
+      .min(0, "invalid_input")
+      .optional(),
     emailState: z.enum(DELIVERY_EMAIL_STATES, "invalid_input").optional(),
     emailReason: z
       .string("invalid_input")

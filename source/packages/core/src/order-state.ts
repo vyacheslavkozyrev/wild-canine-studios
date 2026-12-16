@@ -346,15 +346,27 @@ function emailPart(order: OrderDocument): Partial<OrderDelivery> {
 /** The job finished the zip: `preparing` becomes `ready`; `ready` again changes nothing. */
 export function markZipReady(
   order: OrderDocument,
-  input: { readonly at: DocumentTime },
+  input: { readonly sizeBytes?: number; readonly at: DocumentTime },
 ): Result<OrderDeliveryChange> {
   const state = orderZipState(order);
   if (state === "ready") return ok({ order, changed: false });
+  if (
+    input.sizeBytes !== undefined &&
+    (!Number.isSafeInteger(input.sizeBytes) || input.sizeBytes < 0)
+  )
+    return err("invalid_input", ["delivery", "zipSizeBytes"]);
   if (state !== "preparing") return err("invalid_status", ["delivery"]);
   return ok(
     withDelivery(
       order,
-      { zipState: "ready", zipReadyAt: input.at, ...emailPart(order) },
+      {
+        zipState: "ready",
+        zipReadyAt: input.at,
+        ...(input.sizeBytes === undefined
+          ? {}
+          : { zipSizeBytes: input.sizeBytes }),
+        ...emailPart(order),
+      },
       "zip_ready",
       input.at,
     ),
@@ -399,6 +411,9 @@ export function markEmailSent(
         ...(current.zipReadyAt === undefined
           ? {}
           : { zipReadyAt: current.zipReadyAt }),
+        ...(current.zipSizeBytes === undefined
+          ? {}
+          : { zipSizeBytes: current.zipSizeBytes }),
         emailState: "sent",
         emailSentAt: input.at,
       },
