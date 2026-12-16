@@ -63,7 +63,7 @@ afterEach(() => {
 });
 
 describe("F-20 admin delivery panel", () => {
-  it("F-20 AC-023 a ready zip disables Build again with its reason", () => {
+  it("F-20 AC-023 a ready zip disables Build the zip with its reason", () => {
     show(ready);
     const button = screen.getByRole("button", { name: texts.rebuild.button });
     expect((button as HTMLButtonElement).disabled).toBe(true);
@@ -89,7 +89,7 @@ describe("F-20 admin delivery panel", () => {
     expect(screen.getByText("reason: original_missing")).toBeTruthy();
     expect(screen.getByText(/Zip failed \(original_missing\)/)).toBeTruthy();
     reply(200, { status: "queued" });
-    fireEvent.click(screen.getByRole("button", { name: texts.rebuild.button }));
+    fireEvent.click(screen.getByRole("button", { name: texts.rebuild.again }));
     await waitFor(() => expect(refresh).toHaveBeenCalled());
     expect(fetchMock.mock.calls[0]?.[0]).toBe(
       "/api/admin/bookings/b1/delivery/rebuild",
@@ -97,10 +97,23 @@ describe("F-20 admin delivery panel", () => {
     expect(screen.getByText(texts.rebuild.done)).toBeTruthy();
   });
 
+  it("F-20 AC-023 a zip not started enables Build the zip and posts", async () => {
+    show({ ...ready, zipState: "none", history: [] });
+    const button = screen.getByRole("button", { name: texts.rebuild.button });
+    expect((button as HTMLButtonElement).disabled).toBe(false);
+    expect(screen.queryByText(texts.rebuild.disabled)).toBeNull();
+    reply(200, { status: "queued" });
+    fireEvent.click(button);
+    await waitFor(() => expect(refresh).toHaveBeenCalled());
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      "/api/admin/bookings/b1/delivery/rebuild",
+    );
+  });
+
   it("F-20 AC-023 a refused rebuild shows its message and does not refresh", async () => {
     show({ ...ready, zipState: "failed", zipReason: "storage_error" });
     reply(409, { error: "not_failed" });
-    fireEvent.click(screen.getByRole("button", { name: texts.rebuild.button }));
+    fireEvent.click(screen.getByRole("button", { name: texts.rebuild.again }));
     await waitFor(() =>
       expect(screen.getByText(texts.rebuild.errors.not_failed)).toBeTruthy(),
     );

@@ -195,9 +195,17 @@ describe("F-20 Download all", () => {
     expect(screen.queryByRole("button", { name: "Refresh" })).toBeNull();
   });
 
-  it("F-20 AC-019 no zip state shows no Download all card", () => {
+  it("F-20 AC-019 AC-012 a zip not started shows a plain notice and no button", () => {
     show({ zipState: "none" });
-    expect(screen.queryByText("Download all")).toBeNull();
+    expect(screen.getByText("Download all")).toBeTruthy();
+    expect(screen.getByText(/has not been prepared yet/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Download all/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Refresh" })).toBeNull();
+  });
+
+  it("F-20 AC-019 the Spanish notice for a zip not started uses usted", () => {
+    show({ zipState: "none" }, "es");
+    expect(screen.getByText(/Escríbanos/)).toBeTruthy();
   });
 
   it("F-20 AC-037 the Spanish card uses usted", () => {

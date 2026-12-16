@@ -121,7 +121,7 @@ export function DeliveryPanel({
     ["not_paid", "not_configured", "send_failed"],
   );
   const { zipState, emailState } = delivery;
-  const canRebuild = zipState === "failed";
+  const canRebuild = zipState === "failed" || zipState === "none";
   const preparingStuck = zipState === "preparing" && !delivery.queueConfigured;
   const zipDetail =
     zipState === "ready" && delivery.zipReadyAt !== undefined
@@ -185,7 +185,7 @@ export function DeliveryPanel({
           >
             {rebuild.result.kind === "sending"
               ? t("rebuild.sending")
-              : t("rebuild.button")}
+              : t(zipState === "failed" ? "rebuild.again" : "rebuild.button")}
           </button>
           {canRebuild ? null : (
             <p id={reasonId} className={styles.muted}>

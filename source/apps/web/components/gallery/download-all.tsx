@@ -28,7 +28,8 @@ export function formatSize(bytes: number, locale: string): string {
 // The Download all card of a delivered gallery (F-20 screens 01, 02, 03 and 06; AC-019,
 // AC-020, AC-022, AC-037, AC-041). Ready: a button that asks the route for a link and goes
 // to it. Preparing: a pill, a Refresh button and a bounded self-refresh. Failed: plain
-// words and the studio contact, no button. No zip state: nothing.
+// words and the studio contact, no button. Not started (`none`): a plain notice to write to
+// the studio.
 export function DownloadAll({
   token,
   zip,
@@ -54,8 +55,6 @@ export function DownloadAll({
     }, ZIP_REFRESH_MS);
     return () => clearInterval(timer);
   }, [zip.state, router]);
-
-  if (zip.state === "none") return null;
 
   async function download() {
     setBusy(true);
@@ -134,6 +133,11 @@ export function DownloadAll({
           </button>
           <p className={styles.factsText}>{t("oneByOne")}</p>
         </>
+      )}
+      {zip.state === "none" && (
+        <p className={styles.zipStatus} role="status">
+          {t("notStarted")}
+        </p>
       )}
       {zip.state === "failed" && (
         <p className={styles.zipStatus} role="alert">

@@ -613,6 +613,7 @@
           "preparing": "Your zip is being prepared. This page updates by itself.",
           "refresh": "Refresh",
           "oneByOne": "You can download photos one by one now.",
+          "notStarted": "Your zip has not been prepared yet. Please write to us at hello@wildcaninestudios.com.",
           "pillFailed": "Zip unavailable",
           "failed": "We could not prepare the zip. Please download the photos one by one, or write to us at hello@wildcaninestudios.com and we will fix it."
         }

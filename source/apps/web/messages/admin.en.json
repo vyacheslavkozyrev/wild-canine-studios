@@ -1225,13 +1225,14 @@
           }
         },
         "rebuild": {
-          "button": "Build the zip again",
+          "button": "Build the zip",
+          "again": "Build the zip again",
           "sending": "Building…",
-          "disabled": "Only available when the zip failed.",
+          "disabled": "Only available when the zip is not started or failed.",
           "done": "The zip is being built again.",
           "errors": {
             "not_paid": "This booking has no paid order.",
-            "not_failed": "The zip did not fail, so it is not built again.",
+            "not_failed": "The zip is already being prepared or ready, so it is not built.",
             "unavailable": "Couldn't start the zip. Try again."
           }
         },

@@ -343,6 +343,28 @@ describe("F-20 delivery after the paid webhook", () => {
     expect(zipQueue.messages).toHaveLength(1);
   });
 
+  it("F-20 AC-012 a replay queues the zip of a paid order that has none, even after the email was sent", async () => {
+    const zipQueue = createInMemoryDeliveryZipQueue();
+    const { repositories, send } = await paying({ zipQueue });
+    await send();
+    const found = await repositories.orders.getByBooking("b1");
+    if (!found.ok || found.value === null) throw new Error("no order");
+    // An order paid by a build that had no zip step: delivery email recorded, no zip state.
+    await repositories.orders.put(
+      {
+        ...found.value,
+        delivery: { ...found.value.delivery, zipState: "none" },
+        history: found.value.history.filter((e) => e.kind !== "zip_queued"),
+        version: found.value.version + 1,
+      },
+      found.value.version,
+    );
+    zipQueue.messages.length = 0;
+    await send();
+    expect((await orderOf(repositories))?.delivery?.zipState).toBe("preparing");
+    expect(zipQueue.messages).toHaveLength(1);
+  });
+
   it("F-20 AC-024 AC-025 AC-027 the delivery email is sent once and recorded", async () => {
     const { repositories, send, sendEmail } = await paying({
       zipQueue: createInMemoryDeliveryZipQueue(),

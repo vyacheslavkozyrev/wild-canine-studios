@@ -87,10 +87,11 @@ export async function readDelivery(
 export type RebuildZipResult =
   | { readonly kind: "queued" }
   | { readonly kind: "not_paid" }
+  /** The zip is already `preparing` or `ready`. */
   | { readonly kind: "not_failed" }
   | { readonly kind: "unavailable" };
 
-/** Builds the zip again: only a `failed` zip becomes `preparing` and gets one message (AC-023). */
+/** Builds the zip: a `none` or `failed` zip becomes `preparing` and gets one message (AC-023). */
 export async function rebuildZip(
   bookingId: string,
   context: DeliveryAdminContext,
@@ -104,7 +105,8 @@ export async function rebuildZip(
       if (current === null || current.status !== "paid") {
         return { kind: "not_paid" };
       }
-      if (orderZipState(current) !== "failed") return { kind: "not_failed" };
+      const state = orderZipState(current);
+      if (state !== "failed" && state !== "none") return { kind: "not_failed" };
       const queued = queueZip(current, { at: now.toISOString() });
       if (!queued.ok || !queued.value.changed) return { kind: "not_failed" };
       const written = await repositories.orders.put(

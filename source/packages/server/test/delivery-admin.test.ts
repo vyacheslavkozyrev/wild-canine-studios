@@ -151,7 +151,14 @@ describe("rebuildZip", () => {
     expect((await s.saved())?.delivery?.zipState).toBe("preparing");
   });
 
-  it.each(["none", "preparing", "ready"] as const)(
+  it("F-20 AC-023 a zip not started becomes preparing and one message is queued", async () => {
+    const s = await setup(order({ delivery: { zipState: "none" } }));
+    expect(await rebuildZip("b1", s.context)).toEqual({ kind: "queued" });
+    expect(s.queue.messages).toHaveLength(1);
+    expect((await s.saved())?.delivery?.zipState).toBe("preparing");
+  });
+
+  it.each(["preparing", "ready"] as const)(
     "F-20 AC-023 is refused for a %s zip and queues nothing",
     async (zipState) => {
       const s = await setup(order({ delivery: { zipState } }));
