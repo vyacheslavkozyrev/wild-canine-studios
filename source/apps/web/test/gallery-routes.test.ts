@@ -139,11 +139,12 @@ describe("gallery open route", () => {
     expect(cookie).not.toContain(PASSWORD);
   });
 
-  it("F-18 AC-015 AC-018 sets the cookie on the gallery path of each language and nowhere else", async () => {
+  it("F-18 AC-015 AC-018 sets the cookie on the gallery path of each language and on the gallery API and nowhere else", async () => {
     const cookies = (await open(TOKEN)).headers.getSetCookie();
     expect(cookies.map((line) => /Path=([^;]+)/.exec(line)?.[1])).toEqual([
       "/gallery",
       "/es/gallery",
+      "/api/gallery",
     ]);
   });
 

@@ -504,16 +504,6 @@
   font-size: var(--text-sm);
 }
 
-.selectError {
-  margin: 0 0 var(--space);
-  padding: var(--space) calc(var(--space) * 1.5);
-  border: 1px solid var(--rust);
-  border-radius: var(--radius-sm);
-  background: var(--paper);
-  color: var(--rust-dark);
-  font-weight: 700;
-}
-
 /* The order card, the phone bar and the order sheet (F-19 screens 02 to 05, 11, 12, 14, 15).
    Phone first: the card is hidden and the sticky bar and sheet carry the order; from 1024 px
    the card sits at the right of the grid and the bar is hidden. */

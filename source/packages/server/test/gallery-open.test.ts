@@ -82,6 +82,7 @@ describe("F-18 openGallery", () => {
     expect(result.cookies.map((cookie) => cookie.path)).toEqual([
       "/gallery",
       "/es/gallery",
+      "/api/gallery",
     ]);
     expect(result.cookies.every((cookie) => cookie.httpOnly)).toBe(true);
     expect(

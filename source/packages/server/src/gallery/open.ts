@@ -47,9 +47,14 @@ export interface OpenGalleryContext {
 
 /**
  * The gallery paths of both languages. The unlock cookie is set on each, so the language
- * switch keeps the visitor unlocked (F-18 AC-018) and no other path receives it (AC-015).
+ * switch keeps the visitor unlocked (F-18 AC-018) and no other path receives it (AC-015). The
+ * third path is the gallery's own API, which the selection and payment calls (F-19) use.
  */
-export const GALLERY_COOKIE_PATHS = ["/gallery", "/es/gallery"] as const;
+export const GALLERY_COOKIE_PATHS = [
+  "/gallery",
+  "/es/gallery",
+  "/api/gallery",
+] as const;
 
 type Reopenable = GalleryDocument & { readonly reopenedUntil?: string };
 

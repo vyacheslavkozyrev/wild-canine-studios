@@ -75,7 +75,11 @@ export function GallerySelection({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ photoId, selected }),
       });
-      if (!response.ok) throw new Error("not saved");
+      if (!response.ok) {
+        // A refused unlock: the page shows the password form again.
+        if (response.status === 403) router.refresh();
+        throw new Error("not saved");
+      }
       router.refresh();
     } catch {
       apply(!selected);

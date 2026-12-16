@@ -64,7 +64,10 @@ export function PhotoGrid({
         </p>
       )}
       {failed && (
-        <p className={styles.selectError} role="alert">
+        <p
+          className={`${styles.banner} ${styles.orderBanner} ${styles.errorBanner}`}
+          role="alert"
+        >
           {t("saveFailed")}
         </p>
       )}
