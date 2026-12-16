@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | 46 criteria (42 auto, 4 device) |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user |
-| Build    | ✅ Complete |      | 18 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 18 of 19 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -58,6 +58,15 @@ _Review suggestions intentionally not applied, with the reason._
 
 _Criteria coverage matrix and manual checklist outcome._
 
+Verify run 2026-12-15: `source/scripts/task-check.sh` PASS, 330 files, 7718 tests passed; type check, lint, format and build clean.
+
+- AC-001 to AC-046 `[auto]` (42 criteria): each is named by at least one passing test (`F-20 AC-0xx` in `source/{apps,packages,scripts}/**/test`), searched per criterion. Several tests name more than one criterion (AC-026 and AC-030 in `packages/server/test/delivery-email.test.ts`; AC-033 in `packages/core/test/delivery-rules.test.ts` and `delivery-download.test.ts`; AC-038 and AC-040 in `apps/web/test/gallery-delivered.test.tsx`).
+- AC-034 GAP, needs the owner: tests pass (`scripts/test/infra-delivery.test.ts`, `delivery-layers.test.ts`) but they check the runbook text and private containers only. The "zip job identity has read on `originals` and write on `deliveries` only" clause is not met: both identities keep account-wide Storage Blob Data Contributor (see Deferred Findings). Decision needed: accept and amend AC-034, or narrow the roles in a separate task.
+- AC-031, AC-036, AC-042, AC-043 `[device]`: in `checklist.md` (written in T017, covers all four, results empty).
+- Feature scope in `features.md` F-20 is covered (Requirement Coverage table).
+
+Verify is not complete: AC-034 open and the manual checklist not run.
+
 ---
 
 ## Amendments
@@ -73,3 +82,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: none in the documents; the 400-line size guard of the pipeline is waived for T004 and for every task of F-20.
 **Reason**: the owner asked for it after T004 (delivery store, 763 changed lines) hit the guard.
 **Impact**: none; review and commit proceed as usual, and tasks are not split for size.
+
+### Amendment — 2026-12-15 (T019)
+**Changed**: `stories.md` AC-023 (the admin can build the zip when its state is `none` or `failed`, not only `failed`) and the D5 text; `plan.md` T019.
+**Reason**: during Verify the owner's paid order had zip state `none` (history: paid, delivery_email_sent, no zip_queued); the button was disabled and the gallery showed no Download all card, so there was no way to get the zip.
+**Impact**: one new task T019 (Build re-opens: 19 tasks); Verify re-runs after it. Screens 01/09 keep their layout; the disabled reason text and a `none` notice are new wording only.
