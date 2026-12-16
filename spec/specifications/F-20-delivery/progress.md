@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | 46 criteria (42 auto, 4 device) |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user |
-| Build    | 🔄 In Progress |      | 4 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 5 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -29,6 +29,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T002 | Core delivery rules | 0 findings | 317 files, 7518 passed |
 | T003 | Order delivery part and transitions | 1 suggestion fixed | 317 files, 7531 passed |
 | T004 | Delivery store (interface, memory, Blob adapter) | 2 warnings fixed | 318 files, 7564 passed |
+| T005 | Zip queue sender | 0 findings | 319 files, 7577 passed |
 
 ---
 
