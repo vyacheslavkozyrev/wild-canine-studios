@@ -67,7 +67,8 @@ _Criteria coverage matrix and manual checklist outcome._
 Verified 2026-12-15: `task-check.sh` PASS, 316 files, 7476 tests passed.
 
 - AC-001 to AC-046 `[auto]`: each named by at least one passing test (`F-19 AC-0NN` in source/*/test). AC-034 is named together with AC-028 in packages/server/test/order-webhook.test.ts.
-- AC-047, AC-048 `[device]`: in checklist.md, results pending.
+- AC-048 `[device]`: passed 2026-12-15 (local Stripe test mode).
+- AC-047 `[device]`: result pending (phone).
 - Feature scope in features.md covered by the criteria (stories.md traceability table).
 
 ---

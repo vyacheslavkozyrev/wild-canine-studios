@@ -44,4 +44,4 @@ Result: pending.
 5. Select only the included count and press Confirm.
    Expected: delivered at once, no Stripe page.
 
-Result: pending.
+Result: passed 2026-12-15 (user: selection and payments look OK locally; the walkthrough found and fixed three defects: the unlock cookie did not reach the API, the tick error style, the Show more hover).
