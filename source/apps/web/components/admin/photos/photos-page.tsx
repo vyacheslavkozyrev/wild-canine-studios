@@ -17,11 +17,14 @@ export function PhotosPage({
   result,
   bookingId,
   previewsConfigured,
+  delivery,
   children,
 }: {
   result: Shown;
   bookingId: string;
   previewsConfigured: boolean;
+  /** The delivery section of a paid booking (F-20 screens 09 to 11). */
+  delivery?: ReactNode;
   children?: ReactNode;
 }) {
   const t = adminTranslator();
@@ -57,6 +60,7 @@ export function PhotosPage({
           <h2 className={styles.noticeTitle}>{t("Photos.published.title")}</h2>
           <p className={styles.noticeText}>{t("Photos.published.text")}</p>
         </section>
+        {delivery}
         <div key="workspace" className={styles.workspace}>
           {children}
         </div>

@@ -1209,6 +1209,63 @@
         "notConfigured": "Payments are not set up (no Stripe key), so the link cannot be resent.",
         "disabledReason": "Disabled until payments are set up.",
         "failed": "The link was not sent. Please try again."
+      },
+      "delivery": {
+        "title": "Delivery",
+        "reason": "reason: {code}",
+        "zip": {
+          "label": "Zip of delivered photos",
+          "ready": "{size} · built {at}",
+          "queueOff": "queue not set up",
+          "states": {
+            "none": "Not started",
+            "preparing": "Preparing",
+            "ready": "Ready",
+            "failed": "Failed"
+          }
+        },
+        "rebuild": {
+          "button": "Build the zip again",
+          "sending": "Building…",
+          "disabled": "Only available when the zip failed.",
+          "done": "The zip is being built again.",
+          "errors": {
+            "not_paid": "This booking has no paid order.",
+            "not_failed": "The zip did not fail, so it is not built again.",
+            "unavailable": "Couldn't start the zip. Try again."
+          }
+        },
+        "email": {
+          "label": "Delivery email",
+          "states": {
+            "none": "Not sent yet",
+            "sent": "Sent",
+            "failed": "Not sent"
+          },
+          "notSent": "The delivery email was not sent (reason: {code}). The client can still download. Press Resend when email is set up."
+        },
+        "resend": {
+          "button": "Resend the delivery email",
+          "sending": "Sending…",
+          "done": "The delivery email was sent again.",
+          "errors": {
+            "not_paid": "This booking has no paid order.",
+            "not_configured": "Email is not set up, so nothing was sent.",
+            "send_failed": "The email could not be sent. Try again.",
+            "unavailable": "Couldn't send the email. Try again."
+          }
+        },
+        "queueOff": "The zip queue is not set up (DELIVERY_QUEUE_CONNECTION is missing), so the zip stays Preparing. Single downloads work.",
+        "history": {
+          "title": "History",
+          "paid": "Balance paid, order delivered",
+          "zip_queued": "Zip queued",
+          "zip_ready": "Zip ready",
+          "zip_failed": "Zip failed ({code})",
+          "delivery_email_sent": "Delivery email sent",
+          "delivery_email_failed": "Delivery email not sent",
+          "zip_not_started": "Zip not started (queue not set up)"
+        }
       }
     },
     "Markdown": {

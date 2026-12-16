@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdminPage } from "../../../../../../auth/guard";
+import { DeliveryPanel } from "../../../../../../components/admin/bookings/delivery-panel";
 import { MessageBand } from "../../../../../../components/admin/form/message-band";
 import { PhotoWorkspace } from "../../../../../../components/admin/photos/photo-workspace";
 import { PhotosPage } from "../../../../../../components/admin/photos/photos-page";
@@ -8,6 +9,7 @@ import styles from "../../../../../../components/admin/photos/photos.module.css"
 import { adminTranslator } from "../../../../../../i18n/admin";
 import {
   PHOTO_PAGE_SIZE,
+  storedDelivery,
   storedSessionPhotos,
 } from "../../../../../../site/admin-photos";
 
@@ -45,11 +47,17 @@ export default async function SessionPhotosPage({ params }: PhotosProps) {
       </>
     );
   }
+  const delivery = await storedDelivery(id);
   return (
     <PhotosPage
       result={result}
       bookingId={id}
       previewsConfigured={previewsConfigured}
+      delivery={
+        delivery === null ? null : (
+          <DeliveryPanel bookingId={id} delivery={delivery} />
+        )
+      }
     >
       {result.kind === "photos" ? (
         <PhotoWorkspace

@@ -1,4 +1,8 @@
-import { sessionPhotos } from "@wcs/server";
+import {
+  createDeliveryZipQueue,
+  readDelivery,
+  sessionPhotos,
+} from "@wcs/server";
 import { photoStores } from "../app/api/admin/photo-endpoint";
 import { contentRepositories } from "./content";
 
@@ -26,4 +30,13 @@ export async function storedSessionPhotos(
     },
   );
   return { result, previewsConfigured: stores.queue.configured };
+}
+
+/** The delivery section of a paid booking (F-20 AC-023, AC-046); `null` while it has no paid order. */
+export async function storedDelivery(bookingId: string) {
+  return readDelivery(bookingId, {
+    repositories: contentRepositories(),
+    now: new Date(),
+    zipQueue: createDeliveryZipQueue(process.env),
+  });
 }
