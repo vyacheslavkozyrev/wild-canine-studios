@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | 46 criteria (42 auto, 4 device) |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user |
-| Build    | ⏳ Pending  |      | 0 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 1 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -25,6 +25,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
+| T001 | Record F-20 decisions in architecture.md | 0 findings | 316 files, 7477 passed |
 
 ---
 
