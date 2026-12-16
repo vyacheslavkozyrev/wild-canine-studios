@@ -6,6 +6,8 @@ import {
   missingOr,
   text,
 } from "./document-schema.js";
+import { ZIP_FAILURE_REASONS, ZIP_STATES } from "./delivery-rules.js";
+import type { ZipFailureReason, ZipState } from "./delivery-rules.js";
 import type { OrderTotals } from "./entities.js";
 import type { Result } from "./result.js";
 import { parseWith } from "./validate.js";
@@ -31,6 +33,11 @@ export const ORDER_HISTORY_KINDS = [
   "paid",
   "payment_rejected",
   "share_skipped",
+  "zip_queued",
+  "zip_ready",
+  "zip_failed",
+  "delivery_email_sent",
+  "delivery_email_failed",
 ] as const;
 
 export type OrderHistoryKind = (typeof ORDER_HISTORY_KINDS)[number];
@@ -58,6 +65,25 @@ export interface OrderHistoryEntry {
   readonly reason?: string | undefined;
 }
 
+/** The delivery email after payment (F-20): sent, or failed with a code. */
+export const DELIVERY_EMAIL_STATES = ["sent", "failed"] as const;
+
+/** The shape of a short reason code such as `send_failed`. */
+export const REASON_CODE = /^[a-z][a-z0-9_]*$/;
+
+export type DeliveryEmailState = (typeof DELIVERY_EMAIL_STATES)[number];
+
+/** The delivery part of a paid order (F-20); absent on an order made before it. */
+export interface OrderDelivery {
+  readonly zipState: ZipState;
+  readonly zipReason?: ZipFailureReason | undefined;
+  readonly zipReadyAt?: DocumentTime | undefined;
+  readonly emailState?: DeliveryEmailState | undefined;
+  /** A short code such as `send_failed`; never free text. */
+  readonly emailReason?: string | undefined;
+  readonly emailSentAt?: DocumentTime | undefined;
+}
+
 export interface OrderDocument {
   readonly id: string;
   readonly type: "order";
@@ -72,6 +98,7 @@ export interface OrderDocument {
   readonly voided?: VoidedSession | undefined;
   readonly paidAt?: DocumentTime | undefined;
   readonly balancePaymentId?: string | undefined;
+  readonly delivery?: OrderDelivery | undefined;
   readonly history: readonly OrderHistoryEntry[];
   readonly updatedAt: DocumentTime;
   readonly version: number;
@@ -119,13 +146,28 @@ const voidedSchema = z.object(
   "required",
 );
 
+const deliverySchema = z.object(
+  {
+    zipState: z.enum(ZIP_STATES, "invalid_input"),
+    zipReason: z.enum(ZIP_FAILURE_REASONS, "invalid_input").optional(),
+    zipReadyAt: documentTime.optional(),
+    emailState: z.enum(DELIVERY_EMAIL_STATES, "invalid_input").optional(),
+    emailReason: z
+      .string("invalid_input")
+      .regex(REASON_CODE, "invalid_input")
+      .optional(),
+    emailSentAt: documentTime.optional(),
+  },
+  "required",
+);
+
 const historySchema = z.object(
   {
     kind: z.enum(ORDER_HISTORY_KINDS, "invalid_input"),
     at: documentTime,
     reason: z
       .string("invalid_input")
-      .regex(/^[a-z][a-z0-9_]*$/, "invalid_input")
+      .regex(REASON_CODE, "invalid_input")
       .optional(),
   },
   "required",
@@ -146,6 +188,7 @@ export const orderDocumentSchema = z
       voided: voidedSchema.optional(),
       paidAt: documentTime.optional(),
       balancePaymentId: text.optional(),
+      delivery: deliverySchema.optional(),
       history: z.array(historySchema, "required"),
       updatedAt: documentTime,
       version: count,
@@ -173,6 +216,11 @@ export const orderDocumentSchema = z
 /** Checks the shape of a stored order document. */
 export function validateOrderDocument(input: unknown): Result<OrderDocument> {
   return parseWith(orderDocumentSchema, input) as Result<OrderDocument>;
+}
+
+/** The zip state of an order; an order without the delivery part reads as `none`. */
+export function orderZipState(order: OrderDocument): ZipState {
+  return order.delivery?.zipState ?? "none";
 }
 
 /** The id of a booking's order document. */

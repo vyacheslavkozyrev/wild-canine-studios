@@ -1,8 +1,12 @@
 import type { BookingTerms } from "./entities.js";
 import type { DocumentTime } from "./content-documents.js";
+import type { ZipFailureReason } from "./delivery-rules.js";
 import {
   orderDocumentId,
+  orderZipState,
+  REASON_CODE,
   type FrozenOrder,
+  type OrderDelivery,
   type OrderDocument,
   type OrderHistoryEntry,
   type OrderHistoryKind,
@@ -276,4 +280,152 @@ export function rejectPayment(
     history: note(order, "payment_rejected", input.at, input.reason),
     updatedAt: input.at,
   };
+}
+
+export interface OrderDeliveryChange {
+  readonly order: OrderDocument;
+  /** False when the order was already in the asked state (a retry). */
+  readonly changed: boolean;
+}
+
+function withDelivery(
+  order: OrderDocument,
+  delivery: OrderDelivery,
+  kind: OrderHistoryKind,
+  at: DocumentTime,
+  reason?: string,
+): OrderDeliveryChange {
+  return {
+    order: {
+      ...order,
+      delivery,
+      history: note(order, kind, at, reason),
+      updatedAt: at,
+    },
+    changed: true,
+  };
+}
+
+/** The delivery part of a paid order; `none` while it has none. */
+function deliveryOf(order: OrderDocument): OrderDelivery {
+  return order.delivery ?? { zipState: "none" };
+}
+
+/**
+ * Queues the zip of a paid order: `none` or `failed` (the rebuild) becomes
+ * `preparing`. An order already `preparing` or `ready` is returned unchanged.
+ */
+export function queueZip(
+  order: OrderDocument,
+  input: { readonly at: DocumentTime },
+): Result<OrderDeliveryChange> {
+  if (order.status !== "paid") return err("invalid_status", ["status"]);
+  const state = orderZipState(order);
+  if (state === "preparing" || state === "ready") {
+    return ok({ order, changed: false });
+  }
+  return ok(
+    withDelivery(
+      order,
+      { zipState: "preparing", ...emailPart(order) },
+      "zip_queued",
+      input.at,
+    ),
+  );
+}
+
+function emailPart(order: OrderDocument): Partial<OrderDelivery> {
+  const { emailState, emailReason, emailSentAt } = deliveryOf(order);
+  return {
+    ...(emailState === undefined ? {} : { emailState }),
+    ...(emailReason === undefined ? {} : { emailReason }),
+    ...(emailSentAt === undefined ? {} : { emailSentAt }),
+  };
+}
+
+/** The job finished the zip: `preparing` becomes `ready`; `ready` again changes nothing. */
+export function markZipReady(
+  order: OrderDocument,
+  input: { readonly at: DocumentTime },
+): Result<OrderDeliveryChange> {
+  const state = orderZipState(order);
+  if (state === "ready") return ok({ order, changed: false });
+  if (state !== "preparing") return err("invalid_status", ["delivery"]);
+  return ok(
+    withDelivery(
+      order,
+      { zipState: "ready", zipReadyAt: input.at, ...emailPart(order) },
+      "zip_ready",
+      input.at,
+    ),
+  );
+}
+
+/** The job gave up: `preparing` becomes `failed` with a code; `failed` again changes nothing. */
+export function markZipFailed(
+  order: OrderDocument,
+  input: { readonly reason: ZipFailureReason; readonly at: DocumentTime },
+): Result<OrderDeliveryChange> {
+  const state = orderZipState(order);
+  if (state === "failed") return ok({ order, changed: false });
+  if (state !== "preparing") return err("invalid_status", ["delivery"]);
+  return ok(
+    withDelivery(
+      order,
+      { zipState: "failed", zipReason: input.reason, ...emailPart(order) },
+      "zip_failed",
+      input.at,
+      input.reason,
+    ),
+  );
+}
+
+/** The delivery email went out; sent again changes nothing. */
+export function markEmailSent(
+  order: OrderDocument,
+  input: { readonly at: DocumentTime },
+): Result<OrderDeliveryChange> {
+  if (order.status !== "paid") return err("invalid_status", ["status"]);
+  const current = deliveryOf(order);
+  if (current.emailState === "sent") return ok({ order, changed: false });
+  return ok(
+    withDelivery(
+      order,
+      {
+        zipState: current.zipState,
+        ...(current.zipReason === undefined
+          ? {}
+          : { zipReason: current.zipReason }),
+        ...(current.zipReadyAt === undefined
+          ? {}
+          : { zipReadyAt: current.zipReadyAt }),
+        emailState: "sent",
+        emailSentAt: input.at,
+      },
+      "delivery_email_sent",
+      input.at,
+    ),
+  );
+}
+
+/** The delivery email could not be sent; an email already sent is never marked failed. */
+export function markEmailFailed(
+  order: OrderDocument,
+  input: { readonly reason: string; readonly at: DocumentTime },
+): Result<OrderDeliveryChange> {
+  if (order.status !== "paid") return err("invalid_status", ["status"]);
+  if (!REASON_CODE.test(input.reason)) {
+    return err("invalid_input", ["reason"]);
+  }
+  const current = deliveryOf(order);
+  if (current.emailState === "sent") return ok({ order, changed: false });
+  return ok(
+    withDelivery(
+      order,
+      { ...current, emailState: "failed", emailReason: input.reason },
+      "delivery_email_failed",
+      input.at,
+      input.reason,
+    ),
+  );
 }

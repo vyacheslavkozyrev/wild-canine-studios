@@ -5,6 +5,12 @@ import {
   changeSelection,
   confirmZeroBalance,
   freezeOrder,
+  markEmailFailed,
+  markEmailSent,
+  markZipFailed,
+  markZipReady,
+  queueZip,
+  orderZipState,
   newOrder,
   rejectPayment,
   type OrderDocument,
@@ -238,5 +244,102 @@ describe("F-19 order state", () => {
       reason: "amount_mismatch",
     });
     expect(o.status).toBe("awaiting_payment");
+  });
+});
+
+function paid(): OrderDocument {
+  const order = awaiting();
+  return ok(
+    applyOrderPayment(order, {
+      sessionId: "cs_1",
+      amountCents: order.frozen?.totals.balanceCents ?? 0,
+      currency: "usd",
+      paymentId: "pi_1",
+      paidAt: t1,
+    }),
+  ).order;
+}
+
+describe("F-20 order delivery", () => {
+  it("F-20 AC-017 queues the zip once and never rebuilds a ready one", () => {
+    const queued = ok(queueZip(paid(), { at: t1 }));
+    expect(queued.changed).toBe(true);
+    expect(orderZipState(queued.order)).toBe("preparing");
+    expect(queued.order.history.at(-1)?.kind).toBe("zip_queued");
+    expect(ok(queueZip(queued.order, { at: t1 })).changed).toBe(false);
+    const ready = ok(markZipReady(queued.order, { at: t1 }));
+    expect(ready.order.delivery?.zipReadyAt).toBe(t1);
+    expect(ok(markZipReady(ready.order, { at: t1 })).changed).toBe(false);
+    expect(ok(queueZip(ready.order, { at: t1 })).changed).toBe(false);
+  });
+
+  it("F-20 AC-017 refuses to queue a zip for an unpaid order", () => {
+    expect(queueZip(awaiting(), { at: t1 }).ok).toBe(false);
+  });
+
+  it("F-20 AC-018 a failed zip keeps its code and is rebuilt by queueing again", () => {
+    const queued = ok(queueZip(paid(), { at: t1 })).order;
+    const failed = ok(
+      markZipFailed(queued, { reason: "storage_error", at: t1 }),
+    );
+    expect(failed.order.delivery?.zipReason).toBe("storage_error");
+    expect(failed.order.history.at(-1)).toEqual({
+      kind: "zip_failed",
+      at: t1,
+      reason: "storage_error",
+    });
+    expect(
+      ok(markZipFailed(failed.order, { reason: "unexpected", at: t1 })).changed,
+    ).toBe(false);
+    const rebuilt = ok(queueZip(failed.order, { at: t1 })).order;
+    expect(orderZipState(rebuilt)).toBe("preparing");
+    expect(rebuilt.delivery?.zipReason).toBeUndefined();
+  });
+
+  it("F-20 AC-017 refuses ready or failed from none, and failed from ready", () => {
+    expect(markZipReady(paid(), { at: t1 }).ok).toBe(false);
+    expect(markZipFailed(paid(), { reason: "unexpected", at: t1 }).ok).toBe(
+      false,
+    );
+    const queued = ok(queueZip(paid(), { at: t1 })).order;
+    const ready = ok(markZipReady(queued, { at: t1 })).order;
+    expect(markZipFailed(ready, { reason: "unexpected", at: t1 }).ok).toBe(
+      false,
+    );
+  });
+
+  it("F-20 AC-027 records the email sent once and keeps the zip state", () => {
+    const queued = ok(queueZip(paid(), { at: t1 })).order;
+    const sent = ok(markEmailSent(queued, { at: t1 }));
+    expect(sent.changed).toBe(true);
+    expect(sent.order.delivery?.zipState).toBe("preparing");
+    expect(sent.order.delivery?.emailState).toBe("sent");
+    expect(ok(markEmailSent(sent.order, { at: t1 })).changed).toBe(false);
+    expect(
+      ok(markEmailFailed(sent.order, { reason: "send_failed", at: t1 }))
+        .changed,
+    ).toBe(false);
+  });
+
+  it("F-20 AC-028 records a failed email with a code, and a later send clears it", () => {
+    const failed = ok(
+      markEmailFailed(paid(), { reason: "send_failed", at: t1 }),
+    );
+    expect(failed.order.delivery?.emailReason).toBe("send_failed");
+    expect(failed.order.history.at(-1)?.kind).toBe("delivery_email_failed");
+    const sent = ok(markEmailSent(failed.order, { at: t1 })).order;
+    expect(sent.delivery?.emailState).toBe("sent");
+    expect(sent.delivery?.emailReason).toBeUndefined();
+  });
+
+  it("F-20 AC-028 refuses a free-text reason and an unpaid order", () => {
+    expect(markEmailFailed(paid(), { reason: "Bad: x", at: t1 }).ok).toBe(
+      false,
+    );
+    expect(markEmailSent(awaiting(), { at: t1 }).ok).toBe(false);
+  });
+
+  it("F-20 AC-013 an old order without the part reads as none", () => {
+    expect(orderZipState(paid())).toBe("none");
   });
 });

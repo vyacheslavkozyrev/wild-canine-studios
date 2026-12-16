@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   orderDocumentId,
+  orderZipState,
   validateOrderDocument,
   type OrderDocument,
 } from "../src/index";
@@ -75,5 +76,39 @@ describe("F-19 order document", () => {
   ])("F-19 AC-015 refuses %s", (_name, change, code) => {
     const r = check(change);
     expect(!r.ok && r.error.code).toBe(code);
+  });
+
+  it("F-20 AC-017 an order without the delivery part reads as none", () => {
+    const r = validateOrderDocument(order);
+    expect(r.ok && orderZipState(r.value)).toBe("none");
+  });
+
+  it("F-20 AC-018 accepts a delivery part with a reason code and new history kinds", () => {
+    const r = check({
+      status: "paid",
+      frozen,
+      paidAt: time,
+      delivery: {
+        zipState: "failed",
+        zipReason: "original_missing",
+        emailState: "failed",
+        emailReason: "send_failed",
+      },
+      history: [
+        { kind: "zip_queued", at: time },
+        { kind: "zip_failed", at: time, reason: "original_missing" },
+        { kind: "delivery_email_failed", at: time, reason: "send_failed" },
+      ],
+    });
+    expect(r.ok).toBe(true);
+  });
+
+  it.each([
+    ["unknown zip state", { zipState: "done" }],
+    ["free text zip reason", { zipState: "failed", zipReason: "Disk full" }],
+    ["free text email reason", { zipState: "none", emailReason: "Bad: x" }],
+  ])("F-20 AC-018 refuses %s", (_name, delivery) => {
+    const r = check({ status: "paid", frozen, paidAt: time, delivery });
+    expect(r.ok).toBe(false);
   });
 });
