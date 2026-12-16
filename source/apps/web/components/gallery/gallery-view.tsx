@@ -52,6 +52,36 @@ export function GalleryView({
     ...(width === undefined ? {} : { width }),
     ...(height === undefined ? {} : { height }),
   }));
+  const factsCard = (
+    <div className={styles.facts}>
+      {delivered ? (
+        <p className={styles.factsHead}>{t("delivered.keepSafe")}</p>
+      ) : (
+        <>
+          <p className={styles.factsHead}>
+            {t("choose", { count: view.photoCount })}
+          </p>
+          <p className={styles.factsText}>{t("next")}</p>
+        </>
+      )}
+      <p className={styles.factsText}>
+        {delivered
+          ? t("delivered.closesOn", {
+              date: closeDate(view.closesAt, locale),
+            })
+          : t("opensOn", { date: closeDate(view.closesAt, locale) })}
+      </p>
+      {advice !== "" && (
+        <Prose markdown={advice} file={`${locale}/gallery.md`} />
+      )}
+      <LocalizedLink href="/policies/gallery" className={styles.rulesLink}>
+        {t("rules")}
+      </LocalizedLink>
+      {delivered && (
+        <p className={styles.factsText}>{t("delivered.previews")}</p>
+      )}
+    </div>
+  );
   const more = (
     <>
       <p className={styles.showing}>
@@ -88,34 +118,7 @@ export function GalleryView({
           {t("delivered.banner")}
         </p>
       )}
-      <div className={styles.facts}>
-        {delivered ? (
-          <p className={styles.factsHead}>{t("delivered.keepSafe")}</p>
-        ) : (
-          <>
-            <p className={styles.factsHead}>
-              {t("choose", { count: view.photoCount })}
-            </p>
-            <p className={styles.factsText}>{t("next")}</p>
-          </>
-        )}
-        <p className={styles.factsText}>
-          {delivered
-            ? t("delivered.closesOn", {
-                date: closeDate(view.closesAt, locale),
-              })
-            : t("opensOn", { date: closeDate(view.closesAt, locale) })}
-        </p>
-        {advice !== "" && (
-          <Prose markdown={advice} file={`${locale}/gallery.md`} />
-        )}
-        <LocalizedLink href="/policies/gallery" className={styles.rulesLink}>
-          {t("rules")}
-        </LocalizedLink>
-        {delivered && (
-          <p className={styles.factsText}>{t("delivered.previews")}</p>
-        )}
-      </div>
+      {delivered && view.total !== 0 ? null : factsCard}
       {view.total === 0 ? (
         <p className={styles.factsText}>{t("empty")}</p>
       ) : delivered ? (
@@ -125,6 +128,11 @@ export function GalleryView({
           total={view.total}
           deliveredIds={view.delivery.deliveredPhotoIds}
           deliveredCount={view.delivery.deliveredCount}
+          zip={{
+            state: view.delivery.zipState,
+            sizeBytes: view.delivery.zipSizeBytes,
+          }}
+          facts={factsCard}
         >
           {more}
         </DeliveredGrid>

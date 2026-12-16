@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import styles from "./gallery.module.css";
+import { DownloadAll, type ZipView } from "./download-all";
 import { PhotoGrid } from "./photo-grid";
 import type { GridPhoto } from "./preview-path";
 
@@ -16,13 +17,15 @@ type DownloadError = "missing" | "failed";
 // The grid of a delivered gallery (F-20 screens 01, 04 and 07; AC-001, AC-009, AC-039,
 // AC-040, AC-041). A press asks the site's route for a short-lived link and goes to it; a
 // refusal because the gallery changed (403, 409, 410) reloads the page state, a missing
-// original is said in a banner, and any other failure offers to try again. The page stays usable.
+// original is said in a banner above Download all, and any other failure offers to try again. The page stays usable.
 export function DeliveredGrid({
   token,
   photos,
   total,
   deliveredIds,
   deliveredCount,
+  zip,
+  facts,
   children,
 }: {
   token: string;
@@ -30,6 +33,10 @@ export function DeliveredGrid({
   total: number;
   deliveredIds: readonly string[];
   deliveredCount: number;
+  /** The state of the zip, for the Download all card. */
+  zip: ZipView;
+  /** The back-up advice card, drawn under Download all. */
+  facts: ReactNode;
   /** The "Showing N of M" line and the "Show more photos" link, below the grid. */
   children: ReactNode;
 }) {
@@ -79,6 +86,8 @@ export function DeliveredGrid({
           {t(error === "missing" ? "missing" : "failed")}
         </p>
       )}
+      <DownloadAll token={token} zip={zip} count={deliveredCount} />
+      {facts}
       <p className={styles.galleryCount}>
         {t("counter", {
           delivered: deliveredCount,

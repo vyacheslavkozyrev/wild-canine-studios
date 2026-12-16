@@ -510,7 +510,7 @@
       "closed": {
         "title": "Esta galería está cerrada",
         "text1": "Su galería se cerró el {date}.",
-        "text2": "Escríbanos para preguntar si se puede abrir de nuevo.",
+        "text2": "Las descargas han terminado. Escríbanos para preguntar si se puede restaurar.",
         "text3": "Reabrirla tiene un costo y no está garantizada."
       },
       "unavailable": {
@@ -601,7 +601,21 @@
         "preparing": "Preparando…",
         "downloadPhoto": "Descargar la foto {number} de {total}",
         "missing": "Esta foto no está disponible. Por favor, escríbanos a hello@wildcaninestudios.com.",
-        "failed": "No pudimos preparar esa descarga. No se perdió nada; inténtelo de nuevo en un momento."
+        "failed": "No pudimos preparar esa descarga. No se perdió nada; inténtelo de nuevo en un momento.",
+        "all": {
+          "title": "Descargar todo",
+          "text": "{count, plural, one {# foto} other {# fotos}} a tamaño completo, sin marca de agua, en un archivo zip.",
+          "button": "Descargar todo (.zip, {size})",
+          "preparingLink": "Preparando…",
+          "linkNote": "El enlace dura 15 minutos; vuelva a pulsar para otro.",
+          "error": "No pudimos preparar el enlace del zip. No se perdió nada; inténtelo de nuevo en un momento.",
+          "pillPreparing": "Preparando",
+          "preparing": "Su zip se está preparando. Esta página se actualiza sola.",
+          "refresh": "Actualizar",
+          "oneByOne": "Ya puede descargar las fotos una por una.",
+          "pillFailed": "Zip no disponible",
+          "failed": "No pudimos preparar el zip. Descargue las fotos una por una o escríbanos a hello@wildcaninestudios.com y lo resolveremos."
+        }
       }
     }
   }

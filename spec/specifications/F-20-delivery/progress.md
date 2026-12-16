@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | 46 criteria (42 auto, 4 device) |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user |
-| Build    | 🔄 In Progress |      | 14 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 15 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -18,12 +18,6 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 ## Current Task
 
 _None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
-
-_While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
-
-_While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
-
-_While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
 ---
 
@@ -45,6 +39,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T012 | Infra: delivery-zip queues, settings and runbook | 2 warnings fixed; AC-034 role scope deferred to Verify | 325 files, 7658 passed |
 | T013 | Download and admin delivery routes | 1 warning fixed (photo_missing code) | 326 files, 7675 passed |
 | T014 | Delivered grid and Download buttons | 1 suggestion fixed | 327 files, 7687 passed |
+| T015 | Download all card and closed state | 1 warning fixed | 328 files, 7700 passed |
 
 ---
 
