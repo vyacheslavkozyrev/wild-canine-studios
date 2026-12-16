@@ -29,7 +29,7 @@ Run the dev server with `npx next dev -H 0.0.0.0` in `source/apps/web` and open 
 4. Repeat in Spanish (`/es/gallery/<token>`).
    Expected: the same layout, texts with "usted", nothing cut off.
 
-Result: pending.
+Result: passed 2026-12-15 (user).
 
 ## AC-048 [device] local walkthrough in Stripe test mode
 

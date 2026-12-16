@@ -9,7 +9,7 @@
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user: 15 screens; usability review (1 major, 1 minor fixed), visual review (1 major, 1 minor fixed); build notes recorded in screens.md |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user; 18 tasks |
 | Build    | ✅ Complete |      | 18 of 18 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | ✅ Complete | 2026-12-15 | 46 auto criteria covered by passing tests; AC-047 and AC-048 passed by the user |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -68,7 +68,7 @@ Verified 2026-12-15: `task-check.sh` PASS, 316 files, 7476 tests passed.
 
 - AC-001 to AC-046 `[auto]`: each named by at least one passing test (`F-19 AC-0NN` in source/*/test). AC-034 is named together with AC-028 in packages/server/test/order-webhook.test.ts.
 - AC-048 `[device]`: passed 2026-12-15 (local Stripe test mode).
-- AC-047 `[device]`: result pending (phone).
+- AC-047 `[device]`: passed 2026-12-15 (phone).
 - Feature scope in features.md covered by the criteria (stories.md traceability table).
 
 ---
