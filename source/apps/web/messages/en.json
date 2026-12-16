@@ -589,6 +589,19 @@
         "failed": "We could not start the payment. Nothing was charged. Please try again in a moment.",
         "voided": "Your earlier payment page is no longer valid because the selection changed or it expired. Use Pay to start a new one.",
         "paid": "Payment received. Thank you! Your selection is final. Downloads come next."
+      },
+      "notIncluded": "Not included",
+      "delivered": {
+        "banner": "Payment received. Your photos are ready to download.",
+        "keepSafe": "Keep your photos safe",
+        "closesOn": "This gallery closes on {date}. Please back up your photos in at least two places before then.",
+        "previews": "Downloaded files have no watermark. The photos below are previews.",
+        "counter": "{delivered} delivered · {rest} not included",
+        "download": "Download",
+        "preparing": "Preparing…",
+        "downloadPhoto": "Download photo {number} of {total}",
+        "missing": "This photo is not available. Please write to us at hello@wildcaninestudios.com.",
+        "failed": "We could not prepare that download. Nothing was lost; please try again in a moment."
       }
     }
   }

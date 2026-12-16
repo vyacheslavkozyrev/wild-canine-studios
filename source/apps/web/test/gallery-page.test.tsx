@@ -227,6 +227,12 @@ describe("F-18 the unlocked gallery page", () => {
         payable: "pay",
         balanceCents: 0,
       },
+      delivery: {
+        delivered: false,
+        deliveredPhotoIds: [],
+        deliveredCount: 0,
+        zipState: "none",
+      },
       page: { offset: 0, limit: 24 },
     },
   };

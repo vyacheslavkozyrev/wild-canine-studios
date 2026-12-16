@@ -589,6 +589,19 @@
         "failed": "No pudimos iniciar el pago. No se ha cobrado nada. Inténtelo de nuevo en un momento.",
         "voided": "Su página de pago anterior ya no es válida porque la selección cambió o caducó. Use Pagar para iniciar una nueva.",
         "paid": "Pago recibido. ¡Gracias! Su selección es definitiva. Las descargas vienen a continuación."
+      },
+      "notIncluded": "No incluida",
+      "delivered": {
+        "banner": "Pago recibido. Sus fotos están listas para descargar.",
+        "keepSafe": "Guarde sus fotos",
+        "closesOn": "Esta galería se cierra el {date}. Guarde sus fotos en al menos dos lugares antes de esa fecha.",
+        "previews": "Los archivos descargados no llevan marca de agua. Las fotos de abajo son vistas previas.",
+        "counter": "{delivered} entregadas · {rest} no incluidas",
+        "download": "Descargar",
+        "preparing": "Preparando…",
+        "downloadPhoto": "Descargar la foto {number} de {total}",
+        "missing": "Esta foto no está disponible. Por favor, escríbanos a hello@wildcaninestudios.com.",
+        "failed": "No pudimos preparar esa descarga. No se perdió nada; inténtelo de nuevo en un momento."
       }
     }
   }

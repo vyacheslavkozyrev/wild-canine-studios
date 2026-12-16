@@ -710,3 +710,44 @@
     display: none;
   }
 }
+
+/* The delivered grid (F-20 screens 01, 04 and 07): a Download button under each delivered
+   photo, a faded preview marked "Not included" for the others. */
+.downloadButton {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: calc(var(--space) / 2) 0 0;
+  padding: 0 var(--space);
+  border: 2px solid var(--rust);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--rust);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.downloadButton:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.downloadButton:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.gridItemFaded .thumb {
+  opacity: 0.45;
+}
+
+.notIncluded {
+  display: block;
+  margin: calc(var(--space) / 2) 0 0;
+  color: var(--bark);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  text-align: center;
+}

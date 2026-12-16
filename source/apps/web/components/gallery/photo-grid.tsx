@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState, type CSSProperties } from "react";
+import { PhotoDownload, type DownloadHandlers } from "./photo-download-button";
 import { PhotoSelect } from "./photo-select";
 import styles from "./gallery.module.css";
 import { previewPath, type GridPhoto } from "./preview-path";
@@ -21,6 +22,7 @@ export function PhotoGrid({
   includedCount,
   extraPhotoCents,
   mode,
+  download,
 }: {
   token: string;
   photos: readonly GridPhoto[];
@@ -33,13 +35,16 @@ export function PhotoGrid({
   includedCount: number;
   extraPhotoCents: number;
   /** `final`: paid, no controls, the chosen photos marked; `locked`: controls drawn, disabled. */
-  mode: "edit" | "locked" | "final";
+  mode: "edit" | "locked" | "final" | "delivered";
+  /** `delivered` only: `chosen` holds the delivered photos; they get a Download button. */
+  download?: DownloadHandlers;
 }) {
   const t = useTranslations("Gallery.view");
   const locale = useLocale();
   const [open, setOpen] = useState<number | undefined>(undefined);
   const opener = useRef<HTMLButtonElement | null>(null);
-  const final = mode === "final";
+  const delivered = mode === "delivered";
+  const final = mode === "final" || delivered;
   const count = chosen.size;
   const extra = Math.max(0, count - includedCount);
   const price = new Intl.NumberFormat(locale, {
@@ -50,15 +55,19 @@ export function PhotoGrid({
 
   return (
     <>
-      <p className={styles.galleryCount}>
-        {t("counter", { count, included: includedCount })}
-        {extra > 0 && ` · ${t("extra", { count: extra })}`}
-        {` · ${t("watermark")}`}
-      </p>
-      <p className={styles.selectNote}>
-        {t("extraPrice", { included: includedCount, price })}
-      </p>
-      {total < includedCount && (
+      {!delivered && (
+        <>
+          <p className={styles.galleryCount}>
+            {t("counter", { count, included: includedCount })}
+            {extra > 0 && ` · ${t("extra", { count: extra })}`}
+            {` · ${t("watermark")}`}
+          </p>
+          <p className={styles.selectNote}>
+            {t("extraPrice", { included: includedCount, price })}
+          </p>
+        </>
+      )}
+      {!delivered && total < includedCount && (
         <p className={styles.selectNote}>
           {t("fewer", { total, included: includedCount })}
         </p>
@@ -75,7 +84,7 @@ export function PhotoGrid({
         {photos.map((photo, index) => (
           <li
             key={photo.id}
-            className={`${styles.gridItem} ${chosen.has(photo.id) && !final ? styles.gridItemSelected : ""}`}
+            className={`${styles.gridItem} ${chosen.has(photo.id) && !final ? styles.gridItemSelected : ""} ${delivered && !chosen.has(photo.id) ? styles.gridItemFaded : ""}`}
             style={
               photo.width !== undefined && photo.height !== undefined
                 ? ({ "--ratio": photo.width / photo.height } as CSSProperties)
@@ -114,7 +123,18 @@ export function PhotoGrid({
                 decoding="async"
               />
             </button>
-            {final ? (
+            {delivered ? (
+              chosen.has(photo.id) && download !== undefined ? (
+                <PhotoDownload
+                  photoId={photo.id}
+                  number={index + 1}
+                  total={total}
+                  {...download}
+                />
+              ) : (
+                <span className={styles.notIncluded}>{t("notIncluded")}</span>
+              )
+            ) : final ? (
               chosen.has(photo.id) && (
                 <span className={styles.chosenTag}>{t("chosenTag")}</span>
               )

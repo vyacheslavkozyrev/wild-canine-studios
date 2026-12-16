@@ -5,6 +5,7 @@ import { Link as LocalizedLink } from "../../i18n/navigation";
 import { Prose } from "../prose/prose";
 import styles from "./gallery.module.css";
 import { GallerySelection } from "./gallery-selection";
+import { DeliveredGrid } from "./photo-download";
 import type { PaymentReturn } from "./order-state";
 
 // The studio's own time zone: the close date is the day in Buffalo Grove (as the email's).
@@ -43,6 +44,7 @@ export function GalleryView({
   const t = useTranslations("Gallery.view");
   const locale = useLocale();
   const shown = view.photos.length;
+  const delivered = view.delivery.delivered;
   // Only the id and the size cross to the client component: the read links of the server
   // view (`previewUrl`) must not reach the browser (previews load from the cookie-checked route).
   const gridPhotos = view.photos.map(({ id, width, height }) => ({
@@ -50,6 +52,22 @@ export function GalleryView({
     ...(width === undefined ? {} : { width }),
     ...(height === undefined ? {} : { height }),
   }));
+  const more = (
+    <>
+      <p className={styles.showing}>
+        {t("showing", { shown, total: view.total })}
+      </p>
+      {shown < view.total && (
+        <Link
+          className={styles.moreButton}
+          href={`?page=${pageNumber + 1}`}
+          scroll={false}
+        >
+          {t("more")}
+        </Link>
+      )}
+    </>
+  );
   return (
     <section className={styles.galleryPage}>
       <h1 className={styles.galleryTitle}>
@@ -62,13 +80,31 @@ export function GalleryView({
           ? view.serviceName
           : t("subtitle", { pet: view.petName, service: view.serviceName })}
       </p>
-      <div className={styles.facts}>
-        <p className={styles.factsHead}>
-          {t("choose", { count: view.photoCount })}
+      {delivered && (
+        <p
+          className={`${styles.banner} ${styles.orderBanner} ${styles.paidBanner}`}
+          role="status"
+        >
+          {t("delivered.banner")}
         </p>
-        <p className={styles.factsText}>{t("next")}</p>
+      )}
+      <div className={styles.facts}>
+        {delivered ? (
+          <p className={styles.factsHead}>{t("delivered.keepSafe")}</p>
+        ) : (
+          <>
+            <p className={styles.factsHead}>
+              {t("choose", { count: view.photoCount })}
+            </p>
+            <p className={styles.factsText}>{t("next")}</p>
+          </>
+        )}
         <p className={styles.factsText}>
-          {t("opensOn", { date: closeDate(view.closesAt, locale) })}
+          {delivered
+            ? t("delivered.closesOn", {
+                date: closeDate(view.closesAt, locale),
+              })
+            : t("opensOn", { date: closeDate(view.closesAt, locale) })}
         </p>
         {advice !== "" && (
           <Prose markdown={advice} file={`${locale}/gallery.md`} />
@@ -76,33 +112,33 @@ export function GalleryView({
         <LocalizedLink href="/policies/gallery" className={styles.rulesLink}>
           {t("rules")}
         </LocalizedLink>
+        {delivered && (
+          <p className={styles.factsText}>{t("delivered.previews")}</p>
+        )}
       </div>
       {view.total === 0 ? (
         <p className={styles.factsText}>{t("empty")}</p>
+      ) : delivered ? (
+        <DeliveredGrid
+          token={token}
+          photos={gridPhotos}
+          total={view.total}
+          deliveredIds={view.delivery.deliveredPhotoIds}
+          deliveredCount={view.delivery.deliveredCount}
+        >
+          {more}
+        </DeliveredGrid>
       ) : (
-        <>
-          <GallerySelection
-            token={token}
-            photos={gridPhotos}
-            total={view.total}
-            selection={view.selection}
-            serviceName={view.serviceName}
-            payment={payment}
-          >
-            <p className={styles.showing}>
-              {t("showing", { shown, total: view.total })}
-            </p>
-            {shown < view.total && (
-              <Link
-                className={styles.moreButton}
-                href={`?page=${pageNumber + 1}`}
-                scroll={false}
-              >
-                {t("more")}
-              </Link>
-            )}
-          </GallerySelection>
-        </>
+        <GallerySelection
+          token={token}
+          photos={gridPhotos}
+          total={view.total}
+          selection={view.selection}
+          serviceName={view.serviceName}
+          payment={payment}
+        >
+          {more}
+        </GallerySelection>
       )}
     </section>
   );
