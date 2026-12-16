@@ -188,11 +188,11 @@ describe("F-20 downloadPhoto", () => {
     ).toBe("closed");
   });
 
-  it("F-20 AC-009 a missing original is unavailable and issues no link", async () => {
+  it("F-20 AC-009 a missing original is photo_missing, distinct from unavailable, and issues no link", async () => {
     const context = await setup({ withOriginal: false });
     expect(
       (await downloadPhoto(TOKEN, cookie(), "p1", NOW, context)).kind,
-    ).toBe("unavailable");
+    ).toBe("photo_missing");
   });
 
   it("F-20 AC-010 answers unavailable when the repository fails", async () => {

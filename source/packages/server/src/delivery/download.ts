@@ -19,10 +19,16 @@ import { zipBlobName, type DeliveryStore } from "./store.js";
 // (`closed`, as the gallery view does), the unlocked cookie (`locked`), the paid order
 // (`not_paid`), and then the delivered list. The answer is a short-lived read link from the
 // delivery store; the link, a file name and the token are never logged and never stored. An
-// original that is missing or cannot be linked is `unavailable`, and the page stays usable.
+// original that is missing is `photo_missing` (AC-009), one that cannot be linked for another reason
+// is `unavailable`, and the page stays usable.
 
 export type DownloadRefusal =
-  "locked" | "not_paid" | "closed" | "not_found" | "unavailable";
+  | "locked"
+  | "not_paid"
+  | "closed"
+  | "not_found"
+  | "photo_missing"
+  | "unavailable";
 
 export type DownloadResult =
   | { readonly kind: "link"; readonly url: string }
@@ -121,7 +127,8 @@ export async function downloadPhoto(
       photo.value.fileName,
       now,
     );
-    return link.ok ? { kind: "link", url: link.value } : refuse("unavailable");
+    if (link.ok) return { kind: "link", url: link.value };
+    return refuse(link.error === "not_found" ? "photo_missing" : "unavailable");
   } catch {
     return refuse("unavailable");
   }

@@ -86,3 +86,35 @@ export function galleryNotAllowed(allow: string): () => Response {
       headers: { ...GALLERY_HEADERS, Allow: allow },
     });
 }
+
+/**
+ * The answer to a download (F-20 AC-005, AC-006, AC-007, AC-021): the short-lived link in
+ * JSON, which the client then opens; 403 `locked`, 409 `not_paid`, 410 `closed`, 404
+ * `not_found`, 404 `photo_missing` (the original is gone, AC-009), 503 `unavailable`. No answer holds an id, a name or a gallery link.
+ */
+export function galleryDownloadResult(
+  result:
+    | { readonly kind: "link"; readonly url: string }
+    | {
+        readonly kind:
+          | "locked"
+          | "not_paid"
+          | "closed"
+          | "not_found"
+          | "photo_missing"
+          | "unavailable";
+      },
+): Response {
+  switch (result.kind) {
+    case "link":
+      return galleryJson({ url: result.url });
+    case "not_paid":
+      return galleryJson({ error: "not_paid" }, 409);
+    case "photo_missing":
+      return galleryJson({ error: "photo_missing" }, 404);
+    case "not_found":
+      return galleryRefusal("unknown_link");
+    default:
+      return galleryRefusal(result.kind);
+  }
+}
