@@ -61,6 +61,12 @@ function viewOf(count: number, chosen: readonly string[]): GalleryPageView {
       orderStatus: "selecting",
       sessionVoid: false,
     },
+    delivery: {
+      delivered: false,
+      deliveredPhotoIds: [],
+      deliveredCount: 0,
+      zipState: "none",
+    },
     page: { offset: 0, limit: 12 },
   };
 }

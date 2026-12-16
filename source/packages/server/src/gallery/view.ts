@@ -1,5 +1,10 @@
 import {
   STRIPE_MIN_CHARGE_CENTS,
+  canDownload,
+  deliveredPhotoIds,
+  orderZipState,
+  type ZipFailureReason,
+  type ZipState,
   computeOrderTotals,
   orderLines,
   payableBalance,
@@ -11,6 +16,7 @@ import {
   type OrderLine,
   type OrderTotals,
 } from "@wcs/core";
+import { galleryDatesOf } from "../delivery/download.js";
 import type { PaymentGateway } from "../payments/gateway.js";
 import type { PreviewStore } from "../photos/preview-store.js";
 import { allPhotos } from "../photos/all-photos.js";
@@ -74,6 +80,22 @@ export interface GallerySelectionView {
   readonly sessionVoid: boolean;
 }
 
+/**
+ * What the client may download (F-20). Never a link: a download is asked for by photo id and
+ * the answer is a short-lived link from `downloadPhoto` or `downloadZip` (AC-020).
+ */
+export interface GalleryDeliveryView {
+  /** The order is paid and the gallery is open: downloads are allowed (AC-001, AC-006). */
+  readonly delivered: boolean;
+  /** The delivered photos that are ready; empty until the order is paid (AC-033). */
+  readonly deliveredPhotoIds: readonly string[];
+  readonly deliveredCount: number;
+  readonly zipState: ZipState;
+  readonly zipReason?: ZipFailureReason;
+  /** The finished zip's size in bytes, when known. */
+  readonly zipSizeBytes?: number;
+}
+
 export interface GalleryPageView {
   readonly firstName: string;
   readonly petName?: string;
@@ -87,6 +109,7 @@ export interface GalleryPageView {
   readonly photos: readonly GalleryPhoto[];
   readonly total: number;
   readonly selection: GallerySelectionView;
+  readonly delivery: GalleryDeliveryView;
   readonly page: { readonly offset: number; readonly limit: number };
 }
 
@@ -183,6 +206,39 @@ async function selectionOf(
     balanceCents: totals.balanceCents,
     orderStatus: order?.status ?? "selecting",
     sessionVoid: sessionIsVoid(order, now),
+  };
+}
+
+/** The delivery part of the page: delivered ids and the zip, only while downloads are allowed. */
+function deliveryOf(
+  order: OrderDocument | null,
+  gallery: Parameters<typeof galleryDatesOf>[0],
+  status: BookingDocument["status"],
+  readyIds: ReadonlySet<string>,
+  now: Date,
+): GalleryDeliveryView {
+  if (
+    order === null ||
+    canDownload(order, galleryDatesOf(gallery), status, now) !== "allowed"
+  )
+    return {
+      delivered: false,
+      deliveredPhotoIds: [],
+      deliveredCount: 0,
+      zipState: "none",
+    };
+  const ids = deliveredPhotoIds(order).filter((id) => readyIds.has(id));
+  const zipState = orderZipState(order);
+  const { zipReason, zipSizeBytes } = order.delivery ?? {};
+  return {
+    delivered: true,
+    deliveredPhotoIds: ids,
+    deliveredCount: ids.length,
+    zipState,
+    ...(zipState === "failed" && zipReason !== undefined ? { zipReason } : {}),
+    ...(zipState === "ready" && zipSizeBytes !== undefined
+      ? { zipSizeBytes }
+      : {}),
   };
 }
 
@@ -289,6 +345,7 @@ export async function galleryView(
         photos: listed,
         total: ready.length,
         selection,
+        delivery: deliveryOf(order, gallery, document.status, readyIds, now),
         page: { offset, limit },
       },
     };

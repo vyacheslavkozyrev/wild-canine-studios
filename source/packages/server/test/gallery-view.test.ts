@@ -4,6 +4,7 @@ import {
   previewBlobName,
   type BookingDocument,
   type GalleryDocument,
+  type OrderDocument,
   type PaymentDocument,
   type PhotoDocument,
 } from "@wcs/core";
@@ -499,4 +500,80 @@ describe("F-19 galleryView selection", () => {
       expect(view.selection.sessionVoid).toBe(expected);
     },
   );
+
+  it("F-20 AC-001 AC-033 AC-035 lists the delivered ids, the zip state and size for a paid order, never a link", async () => {
+    const context = await setup({
+      photos: [
+        photo("p1", "ready", at),
+        photo("p2", "ready", at),
+        photo("p3", "processing", at),
+      ],
+    });
+    await context.repositories.orders.put(
+      {
+        id: "order-b1",
+        type: "order",
+        bookingId: "b1",
+        galleryId: "gallery-b1",
+        chosenPhotoIds: ["p2", "p3"],
+        status: "paid",
+        paidAt: at,
+        delivery: { zipState: "ready", zipSizeBytes: 1234 },
+        history: [],
+        createdAt: at,
+        updatedAt: at,
+        version: 1,
+      } as unknown as OrderDocument,
+      null,
+    );
+    const result = await galleryView(TOKEN, cookieFor(), page, NOW, context);
+    if (result.kind !== "gallery") throw new Error("expected gallery");
+    expect(result.value.delivery).toEqual({
+      delivered: true,
+      deliveredPhotoIds: ["p2"],
+      deliveredCount: 1,
+      zipState: "ready",
+      zipSizeBytes: 1234,
+    });
+    expect(JSON.stringify(result.value.delivery)).not.toContain("http");
+  });
+
+  it("F-20 AC-006 delivers nothing before payment", async () => {
+    const context = await setup({ photos: [photo("p1", "ready", at)] });
+    const result = await galleryView(TOKEN, cookieFor(), page, NOW, context);
+    if (result.kind !== "gallery") throw new Error("expected gallery");
+    expect(result.value.delivery).toEqual({
+      delivered: false,
+      deliveredPhotoIds: [],
+      deliveredCount: 0,
+      zipState: "none",
+    });
+  });
+
+  it("F-20 AC-022 shows a failed zip with its reason code", async () => {
+    const context = await setup({ photos: [photo("p1", "ready", at)] });
+    await context.repositories.orders.put(
+      {
+        id: "order-b1",
+        type: "order",
+        bookingId: "b1",
+        galleryId: "gallery-b1",
+        chosenPhotoIds: ["p1"],
+        status: "paid",
+        paidAt: at,
+        delivery: { zipState: "failed", zipReason: "original_missing" },
+        history: [],
+        createdAt: at,
+        updatedAt: at,
+        version: 1,
+      } as unknown as OrderDocument,
+      null,
+    );
+    const result = await galleryView(TOKEN, cookieFor(), page, NOW, context);
+    if (result.kind !== "gallery") throw new Error("expected gallery");
+    expect(result.value.delivery).toMatchObject({
+      zipState: "failed",
+      zipReason: "original_missing",
+    });
+  });
 });

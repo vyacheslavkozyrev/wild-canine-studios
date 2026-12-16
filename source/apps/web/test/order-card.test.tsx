@@ -72,6 +72,12 @@ function show(locale: string, selection: Selection) {
     })),
     total: 40,
     selection,
+    delivery: {
+      delivered: false,
+      deliveredPhotoIds: [],
+      deliveredCount: 0,
+      zipState: "none",
+    },
     page: { offset: 0, limit: 12 },
   };
   renderInLocale(
