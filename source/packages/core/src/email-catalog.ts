@@ -71,7 +71,8 @@ const SAMPLE: Readonly<Record<string, string>> = {
   paymentLink: "https://checkout.stripe.com/c/pay/sample",
   galleryLink: "https://wildcaninestudios.com/gallery/sample-token",
   password: "K7M2QX4P",
-  downloadLink: "https://wildcaninestudios.com/gallery/sample-token/download",
+  photoCount: "25",
+  rulesLink: "https://wildcaninestudios.com/policies/gallery",
   reviewLink: "https://wildcaninestudios.com/review/sample-token",
   adminLink: "https://wildcaninestudios.com/admin/bookings/sample",
 };
@@ -213,8 +214,10 @@ export const EMAIL_MESSAGES: readonly EmailMessageDefinition[] = [
     [
       text("clientName", true),
       text("petName"),
-      link("downloadLink", true),
+      link("galleryLink", true),
+      text("photoCount"),
       text("closesOn"),
+      link("rulesLink"),
     ],
   ),
   message(
