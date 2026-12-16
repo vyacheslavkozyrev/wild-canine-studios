@@ -12,6 +12,7 @@ import {
   createBlobDeliveryStore,
   createBlobDeliveryStoreFromConnection,
   createDeliveryStore,
+  uploadCounted,
   type DeliveryBlobs,
 } from "../src/delivery/store-blob";
 
@@ -284,5 +285,49 @@ describe("F-20 AC-002 the disposition header and names", () => {
   it("the zip blob name comes from the booking id only", () => {
     expect(isZipBlobName(zipBlobName("bk-1"))).toBe(true);
     expect(() => zipBlobName("../x")).toThrow();
+  });
+});
+
+describe("F-20 blob upload pieces", () => {
+  it("F-20 AC-014 AC-016 AC-018 hands Buffer pieces to the SDK upload and counts the size", async () => {
+    const seen: unknown[] = [];
+    const client = {
+      async uploadStream(stream: AsyncIterable<unknown>) {
+        for await (const piece of stream) seen.push(piece);
+      },
+    };
+    const whole = Uint8Array.from([1, 2, 3, 4, 5, 6]);
+    const size = await uploadCounted(
+      client,
+      (async function* () {
+        yield whole.subarray(1, 4);
+        yield Uint8Array.from([9, 9]);
+      })(),
+    );
+    expect(size).toBe(5);
+    expect(seen).toHaveLength(2);
+    for (const piece of seen) expect(Buffer.isBuffer(piece)).toBe(true);
+    expect([...(seen[0] as Buffer)]).toEqual([2, 3, 4]);
+  });
+
+  it("F-20 AC-014 a source error reaches the upload as a stream error and rejects it", async () => {
+    const client = {
+      uploadStream(stream: import("node:stream").Readable) {
+        return new Promise<void>((resolve, reject) => {
+          stream.on("error", reject);
+          stream.on("end", resolve);
+          stream.resume();
+        });
+      },
+    };
+    await expect(
+      uploadCounted(
+        client,
+        (async function* () {
+          yield Uint8Array.from([1]);
+          throw new Error("source_failed");
+        })(),
+      ),
+    ).rejects.toThrow("source_failed");
   });
 });

@@ -119,6 +119,26 @@ export function createBlobDeliveryStore(blobs: DeliveryBlobs): DeliveryStore {
   };
 }
 
+/**
+ * Streams the source into the blob and gives its size. The SDK's pooled
+ * buffer copies from Node `Buffer` pieces only, so each `Uint8Array` piece is
+ * handed over as a `Buffer` view of the same memory.
+ */
+export async function uploadCounted(
+  client: { uploadStream(stream: Readable): Promise<unknown> },
+  source: AsyncIterable<Uint8Array>,
+): Promise<number> {
+  let size = 0;
+  const counted = async function* () {
+    for await (const chunk of source) {
+      size += chunk.byteLength;
+      yield Buffer.from(chunk.buffer, chunk.byteOffset, chunk.byteLength);
+    }
+  };
+  await client.uploadStream(Readable.from(counted()));
+  return size;
+}
+
 function blobsOf(
   service: BlobServiceClient,
   sign: (
@@ -154,18 +174,8 @@ function blobsOf(
       if (body === undefined) throw new Error("no_body");
       return Readable.from(body) as AsyncIterable<Uint8Array>;
     },
-    async upload(blobName, source) {
-      const client = deliveries.getBlockBlobClient(blobName);
-      let size = 0;
-      const counted = async function* () {
-        for await (const chunk of source) {
-          size += chunk.byteLength;
-          yield chunk;
-        }
-      };
-      await client.uploadStream(Readable.from(counted()));
-      return size;
-    },
+    upload: (blobName, source) =>
+      uploadCounted(deliveries.getBlockBlobClient(blobName), source),
     async rename(from, to) {
       const target = deliveries.getBlockBlobClient(to);
       const source = deliveries.getBlockBlobClient(from);

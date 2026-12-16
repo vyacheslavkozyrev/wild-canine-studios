@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | 46 criteria (42 auto, 4 device) |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user |
-| Build    | 🔄 In Progress |      | 19 of 20 tasks committed |
+| Build    | ✅ Complete |      | 20 of 20 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -44,6 +44,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T017 | Setup notes and manual checklist | 1 suggestion fixed | 329 files, 7710 passed |
 | T018 | Delivery layer tests | 1 blocker fixed (purity covered the wrong core files) | 330 files, 7718 passed |
 | T019 | Build the zip from state none; notice for an unstarted zip | 1 suggestion fixed | 330 files, 7721 passed |
+| T020 | Fix the zip upload crash (Buffer pieces for the Azure SDK) | 1 suggestion fixed | 330 files, 7723 passed |
 
 ---
 
