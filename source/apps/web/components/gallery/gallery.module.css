@@ -337,6 +337,7 @@
 
 .moreButton:hover {
   background: var(--rust-dark);
+  color: var(--paper); /* the global a:hover would make the text rust */
 }
 
 .viewerBackdrop {
