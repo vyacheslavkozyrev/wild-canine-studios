@@ -6,6 +6,7 @@
     "RELEASE_QUEUE": "UseDevelopmentStorage=true",
     "PHOTOS_QUEUE": "UseDevelopmentStorage=true",
     "PHOTOS_BLOB_CONNECTION": "UseDevelopmentStorage=true",
+    "DELIVERY_QUEUE": "UseDevelopmentStorage=true",
     "COSMOS_ENDPOINT": "http://localhost:8081",
     "COSMOS_DATABASE": "wcs",
     "COSMOS_KEY": "",

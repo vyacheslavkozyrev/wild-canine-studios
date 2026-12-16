@@ -127,6 +127,40 @@ describe("jobs built entry under Node.js", () => {
     ).toBe(true);
   });
 
+  it("F-20 AC-018 registers the delivery-zip queue trigger", () => {
+    const result = spawnSync(process.execPath, ["--import", stub, entry], {
+      cwd: jobsDir,
+      env: { PATH: process.env["PATH"] ?? "" },
+      encoding: "utf8",
+      timeout: 30_000,
+    });
+
+    expect(result.status, `${result.stderr}`.slice(-600)).toBe(0);
+    const registered = result.stdout
+      .split("\n")
+      .filter((line) => line.startsWith("REGISTERED "))
+      .map(
+        (line) =>
+          JSON.parse(line.slice("REGISTERED ".length)) as {
+            name: string;
+            bindings: Record<
+              string,
+              { type: string; queueName?: string; connection?: string }
+            >;
+          },
+      );
+    const trigger = registered.find((fn) => fn.name === "delivery-zip");
+    const bindings = Object.values(trigger?.bindings ?? {});
+    expect(
+      bindings.some(
+        (b) =>
+          b.type.toLowerCase() === "queuetrigger" &&
+          b.queueName === "delivery-zip" &&
+          b.connection === "DELIVERY_QUEUE",
+      ),
+    ).toBe(true);
+  });
+
   it("F-17 AC-021 the built server finds the watermark artwork", () => {
     const result = spawnSync(
       process.execPath,

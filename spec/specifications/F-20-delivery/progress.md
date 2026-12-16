@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | 46 criteria (42 auto, 4 device) |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user |
-| Build    | 🔄 In Progress |      | 10 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 11 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -18,6 +18,8 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 ## Current Task
 
 _None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
+
+_While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
 ---
 
@@ -35,6 +37,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T008 | Delivery in the shared paid path (zip queue and email) | 1 blocker fixed (stuck zip) | 321 files, 7607 passed |
 | T009 | Client download functions and delivery in the gallery view | 0 findings | 322 files, 7625 passed |
 | T010 | Admin delivery functions (read, rebuild zip, resend email) | 1 suggestion fixed | 323 files, 7640 passed |
+| T011 | The delivery-zip queue job | 0 findings | 324 files, 7655 passed |
 
 ---
 
