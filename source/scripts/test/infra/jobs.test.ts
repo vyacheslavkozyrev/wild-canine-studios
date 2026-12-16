@@ -121,6 +121,9 @@ describe("F-03 Functions app for jobs", () => {
       PHOTOS_QUEUE__credential: "managedidentity",
       PHOTOS_QUEUE__clientId: "[parameters('clientId')]",
       PHOTOS_BLOB_ENDPOINT: "[parameters('blobEndpoint')]",
+      DELIVERY_QUEUE__queueServiceUri: "[parameters('queueEndpoint')]",
+      DELIVERY_QUEUE__credential: "managedidentity",
+      DELIVERY_QUEUE__clientId: "[parameters('clientId')]",
       EMAIL_CONNECTION:
         "[format('@Microsoft.KeyVault(SecretUri={0}secrets/email-connection)', parameters('vaultUri'))]",
     });

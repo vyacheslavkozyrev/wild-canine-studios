@@ -176,6 +176,9 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployed) {
             // all with the managed identity; the queue name is the code's default, photo-previews.
             { name: 'PHOTOS_BLOB_ENDPOINT', value: portfolioBlobEndpoint }
             { name: 'PHOTOS_QUEUE_ENDPOINT', value: releaseQueueEndpoint }
+            // Delivery (F-20 AC-034): the zip queue the web app sends to (name is the code's
+            // default, delivery-zip); the zip and the originals use PHOTOS_BLOB_ENDPOINT.
+            { name: 'DELIVERY_QUEUE_ENDPOINT', value: releaseQueueEndpoint }
             // Deposit payment (F-16): the two Stripe secrets as Key Vault references (values
             // entered by the owner in the runbook) and the public origin of the pay link.
             { name: 'STRIPE_SECRET_KEY', secretRef: 'stripe-secret-key' }

@@ -191,6 +191,8 @@ describe("F-03 Storage", () => {
       "release-copies-poison",
       "photo-previews",
       "photo-previews-poison",
+      "delivery-zip",
+      "delivery-zip-poison",
     ]);
   });
 

@@ -44,6 +44,9 @@ var queueNames = [
   // The photo preview queue (F-17 AC-028) and its poison queue, as above.
   'photo-previews'
   'photo-previews-poison'
+  // The delivery zip queue (F-20 AC-034) and its poison queue, as above.
+  'delivery-zip'
+  'delivery-zip-poison'
 ]
 
 var containerNames = [

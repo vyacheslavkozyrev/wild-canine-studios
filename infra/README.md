@@ -164,6 +164,15 @@ The photographer uploads session photos from the browser straight into the priva
 - **CORS.** The blob service allows `PUT` and `OPTIONS` (Put Block, Put Block List and their preflight) with the headers `content-type`, `x-ms-blob-content-type`, `x-ms-blob-type`, `x-ms-version`, `x-ms-date` and `x-ms-client-request-id`, from `https://<domain>` and `https://www.<domain>` only, with a max age of 600 seconds. The upload link is a short-lived user-delegation SAS that `web` issues.
 - **Limitation.** CORS is set for the custom domain only. Open the admin area on the custom domain; uploads from the Container App's own `*.azurecontainerapps.io` address are refused by the browser. To test on that address, add it temporarily as an allowed origin in the portal (Storage account, Resource sharing (CORS)) and remove it afterwards: the next deployment resets the rules.
 
+## Delivery (F-20)
+
+After the balance is paid the client downloads the photos one by one or as a zip. The zip is built by a job. All of it is in `infra/main.bicep`; nothing is created by hand.
+
+- **Queue.** `delivery-zip` and its poison queue `delivery-zip-poison` on the photo storage account. `web` sends (`DELIVERY_QUEUE_ENDPOINT`), `jobs` reads (`DELIVERY_QUEUE__queueServiceUri`, `DELIVERY_QUEUE__credential`, `DELIVERY_QUEUE__clientId`). A message holds only a booking id. After 3 tries (`maxDequeueCount` in `source/apps/jobs/host.json`) it moves to `delivery-zip-poison`.
+- **Containers.** The private `originals` container (read by `jobs` for the zip and by `web` for single downloads) and `deliveries` (the zip, written by `jobs`, read by `web`). Both use `PHOTOS_BLOB_ENDPOINT`. Public blob access is off; the client gets a short-lived user-delegation SAS from `web`, which needs no key.
+- **Roles.** The identities of `web` and `jobs` hold the data roles of [Signed release copies](#signed-release-copies) on the whole storage account (Storage Blob Data Contributor, which also allows the delegation key; queue roles), as for session photos. No new role is created, and no role is narrowed to one container: the zip job's identity can in principle write to `originals` too. The code only reads `originals` and writes `deliveries`; narrowing the roles is an open owner decision (F-20 progress, Deferred Findings).
+- **Look at the poison queue.** Portal: the storage account, Queues, `delivery-zip-poison`, Peek. A message is a booking id; the admin booking page shows the zip as failed and can queue it again. Delete the poison message afterwards.
+
 ## Stripe
 
 The $20 deposit (F-16) is paid through Stripe Checkout. The web app reads `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` from the Key Vault secrets `stripe-secret-key` and `stripe-webhook-secret` ([Secrets](#secrets)). `jobs` needs no Stripe setting. The hourly job `expire-deposits` needs nothing extra: it runs with the existing settings. `SITE_URL` is described under [Secrets](#secrets).

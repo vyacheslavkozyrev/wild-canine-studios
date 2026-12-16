@@ -55,6 +55,7 @@ describe("F-03 infrastructure runbook", () => {
       "Email sending",
       "Signed release copies",
       "Session photos (F-17)",
+      "Delivery (F-20)",
       "Stripe",
       "GitHub setup",
       "Admin sign-in",

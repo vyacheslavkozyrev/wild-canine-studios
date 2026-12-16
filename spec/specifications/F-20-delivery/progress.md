@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-15 | 46 criteria (42 auto, 4 device) |
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user |
-| Build    | 🔄 In Progress |      | 11 of 18 tasks committed |
+| Build    | 🔄 In Progress |      | 12 of 18 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -18,6 +18,8 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 ## Current Task
 
 _None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
+
+_While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
 _While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
@@ -38,12 +40,15 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T009 | Client download functions and delivery in the gallery view | 0 findings | 322 files, 7625 passed |
 | T010 | Admin delivery functions (read, rebuild zip, resend email) | 1 suggestion fixed | 323 files, 7640 passed |
 | T011 | The delivery-zip queue job | 0 findings | 324 files, 7655 passed |
+| T012 | Infra: delivery-zip queues, settings and runbook | 2 warnings fixed; AC-034 role scope deferred to Verify | 325 files, 7658 passed |
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- T012, `infra/modules/storage.bicep` and `infra/README.md` "Delivery (F-20)": AC-034 says the zip job's identity has read on `originals` and write on `deliveries` only. Not met by roles: T012 added no role assignments; both identities keep the account-wide Storage Blob Data Contributor and queue roles of F-15/F-17, which cover both containers. Narrowing would change earlier features. The code only reads `originals` and writes `deliveries`, and the runbook and test say the roles are account-wide. Needs an owner decision at Verify (accept as is, or narrow roles in a separate task). Counts as unresolved for AC-034.
 
 ---
 

@@ -165,6 +165,12 @@ resource app 'Microsoft.Web/sites@2024-04-01' = {
         { name: 'PHOTOS_QUEUE__credential', value: 'managedidentity' }
         { name: 'PHOTOS_QUEUE__clientId', value: clientId }
         { name: 'PHOTOS_BLOB_ENDPOINT', value: blobEndpoint }
+        // Delivery zip (F-20 AC-034): the queue trigger's connection by identity (setting prefix
+        // DELIVERY_QUEUE); the zip is read from originals and written to deliveries through
+        // PHOTOS_BLOB_ENDPOINT.
+        { name: 'DELIVERY_QUEUE__queueServiceUri', value: queueEndpoint }
+        { name: 'DELIVERY_QUEUE__credential', value: 'managedidentity' }
+        { name: 'DELIVERY_QUEUE__clientId', value: clientId }
         // Secrets as Key Vault references read by the jobs identity; never values.
         { name: 'EMAIL_CONNECTION', value: '@Microsoft.KeyVault(SecretUri=${vaultUri}secrets/email-connection)' }
       ]

@@ -339,6 +339,10 @@ describe("F-08 admin sign-in settings", () => {
         name: "PHOTOS_QUEUE_ENDPOINT",
         value: "[parameters('releaseQueueEndpoint')]",
       },
+      {
+        name: "DELIVERY_QUEUE_ENDPOINT",
+        value: "[parameters('releaseQueueEndpoint')]",
+      },
       { name: "STRIPE_SECRET_KEY", secretRef: "stripe-secret-key" },
       { name: "STRIPE_WEBHOOK_SECRET", secretRef: "stripe-webhook-secret" },
       { name: "SITE_URL", value: siteUrl },
