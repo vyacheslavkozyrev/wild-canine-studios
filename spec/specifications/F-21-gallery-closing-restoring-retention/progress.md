@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | 🔄 In Progress |      | 13 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 14 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -40,6 +40,7 @@ _Format: While a task is in flight, this holds its ID and the step reached: `imp
 | T011 | startRestoring and closed-page data | 1 warning fixed (void unstored session) | 340 files, 7911 passed |
 | T012 | Webhook restoring branch | 1 warning, 1 suggestion fixed (AC-029 test, architecture.md) | 341 files, 7929 passed |
 | T013 | Admin lifecycle read and list rows | 1 warning fixed (plan file list) | 342 files, 7943 passed |
+| T014 | Daily timer gallery-lifecycle | 0 findings | 343 files, 7950 passed (one unexplained failure on the orchestrator's first run, not reproduced in 4 reruns; same pattern as T008) |
 
 ---
 

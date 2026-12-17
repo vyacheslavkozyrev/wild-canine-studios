@@ -39,7 +39,7 @@ describe("@wcs/jobs", () => {
     await expect(import("../src/index")).resolves.toBeTypeOf("object");
   });
 
-  it("F-01 AC-020 the entry module sets up the app and registers the F-15 queue trigger, the F-16 timer, the F-17 and F-20 queue triggers only", async () => {
+  it("F-01 AC-020 the entry module sets up the app and registers the F-15 queue trigger, the F-16 timer, the F-17 and F-20 queue triggers and the F-21 timer only", async () => {
     await import("../src/index");
     expect(appCalls).toEqual([
       "setup",
@@ -47,6 +47,7 @@ describe("@wcs/jobs", () => {
       "timer",
       "storageQueue",
       "storageQueue",
+      "timer",
     ]);
   });
 
