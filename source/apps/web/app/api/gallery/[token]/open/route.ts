@@ -1,4 +1,8 @@
-import { openGallery, type UnlockCookie } from "@wcs/server";
+import {
+  openGallery,
+  paymentGatewayFromEnv,
+  type UnlockCookie,
+} from "@wcs/server";
 import { contentRepositories } from "../../../../../site/content";
 import { clientAddress, readBookingBody } from "../../../book/book-endpoint";
 import {
@@ -56,6 +60,7 @@ export async function POST(
   const guard = galleryGuard();
   const result = await openGallery(token, password, {
     repositories: contentRepositories(),
+    gateway: paymentGatewayFromEnv(),
     guard,
     now: new Date(),
     address: clientAddress(request),
