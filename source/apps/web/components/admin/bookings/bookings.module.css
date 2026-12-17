@@ -741,3 +741,21 @@
     margin: 0;
   }
 }
+
+/* F-21 screen 10: the gallery columns. On a phone the table is cards, so each date cell carries its own label. */
+.galleryState,
+.galleryDate {
+  font-size: var(--text-xs);
+}
+
+.cellLabel {
+  color: var(--bark-soft);
+  font-weight: 700;
+}
+
+/* From 1024 px the column header names the cell, so the label is removed, not repeated for screen readers. */
+@media (min-width: 1024px) {
+  .cellLabel {
+    display: none;
+  }
+}

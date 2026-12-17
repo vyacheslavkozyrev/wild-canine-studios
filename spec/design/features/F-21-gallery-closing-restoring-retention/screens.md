@@ -22,6 +22,8 @@ The gallery after a restore (password page, then the gallery) reuses the F-18 pa
 | 12 | `12-email-deletion-reminder.svg` | Email: deletion reminder, deletion date, restoring offer with the fee | AC-039 |
 | 13 | `13-payment-not-started.svg` | Desktop: Checkout could not be started; red banner, nothing charged, button enabled to try again | AC-014, AC-015 |
 
+_Screen 10 draws six columns. The built list keeps the Service, Date asked or slot, Release and Deposit due columns that F-14, F-15 (AC-029) and F-16 need, and adds Gallery, Closes and Deletion date; on a phone each date cell shows its own label._
+
 Criteria with no screen, because nothing is seen: AC-001 to AC-007, AC-012, AC-016, AC-019, AC-021 to AC-026, AC-029 to AC-031, AC-033, AC-034, AC-036 to AC-038, AC-040, AC-041, AC-043, AC-044, AC-049 to AC-052. AC-013 (device) is checked on screen 02 on a real phone; AC-020 (device) is the walkthrough of screens 01, 04 and the F-18 password page with a Stripe test card.
 
 ## Legend

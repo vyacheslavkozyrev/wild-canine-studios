@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | 🔄 In Progress |      | 19 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 20 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -46,6 +46,7 @@ _Format: While a task is in flight, this holds its ID and the step reached: `imp
 | T017 | Web closed page | 1 warning, 3 suggestions fixed (dead notice code removed, banner styles) | 346 files, 7968 passed |
 | T018 | Web return from Checkout | 3 suggestions fixed | 347 files, 7979 passed |
 | T019 | Web admin lifecycle panel | 0 findings; 3 deviations settled (see Amendments) | 348 files, 7989 passed (first run failed on flaky F-18 AC-019 focus test, see Deferred Findings) |
+| T020 | Web bookings list columns | 2 warnings, 1 suggestion fixed (dash and label accessibility, screens note) | 349 files, 7993 passed |
 
 ---
 

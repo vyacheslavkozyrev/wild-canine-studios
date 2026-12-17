@@ -1,10 +1,15 @@
 import { BOOKING_FILTERS, type BookingFilter } from "@wcs/core";
-import type { BookingRequestRow, FirstChoice } from "@wcs/server";
+import type {
+  BookingRequestRow,
+  FirstChoice,
+  GalleryLifecycleSummary,
+} from "@wcs/server";
 import Link from "next/link";
 import { adminTranslator } from "../../../i18n/admin";
 import {
   formatAdminDate,
   formatAdminDateTime,
+  formatAdminInstantDay,
   formatAdminInstantMonthDay,
   formatSlotTime,
 } from "../../../site/format";
@@ -63,6 +68,50 @@ function ChoiceText({
     : `${text} ${t("Bookings.moreChoices", { count: more })}`;
 }
 
+const GALLERY_TONES = {
+  open: styles.toneActive,
+  restored: styles.toneActive,
+  closed: styles.toneClosed,
+  photos_deleted: styles.toneEnded,
+} as const;
+
+/** F-21 AC-047 (screen 10): the gallery's status and dates; a dash for each when none is published. */
+function GalleryCells({
+  summary,
+}: {
+  summary: GalleryLifecycleSummary | undefined;
+}) {
+  const t = adminTranslator();
+  const none = (
+    <span role="img" aria-label={t("Bookings.noGallery")}>
+      {t("Photos.lifecycle.none")}
+    </span>
+  );
+  const date = (label: "closes" | "deletion", instant: string | undefined) => (
+    <td className={styles.galleryDate}>
+      <span className={styles.cellLabel}>
+        {t("Bookings.cellLabel", { name: t(`Bookings.columns.${label}`) })}{" "}
+      </span>
+      {instant === undefined ? none : formatAdminInstantDay(instant)}
+    </td>
+  );
+  return (
+    <>
+      <td className={styles.galleryState}>
+        {summary === undefined ? (
+          none
+        ) : (
+          <span className={`${styles.tag} ${GALLERY_TONES[summary.status]}`}>
+            {t(`Photos.lifecycle.status.${summary.status}`)}
+          </span>
+        )}
+      </td>
+      {date("closes", summary?.closesAt)}
+      {date("deletion", summary?.deleteAfter)}
+    </>
+  );
+}
+
 export function BookingsList({
   rows,
   total,
@@ -88,6 +137,9 @@ export function BookingsList({
                 "status",
                 "release",
                 "deposit",
+                "gallery",
+                "closes",
+                "deletion",
               ] as const
             ).map((column) => (
               <th key={column} scope="col">
@@ -134,6 +186,7 @@ export function BookingsList({
                   formatAdminDateTime(row.depositDeadline)
                 )}
               </td>
+              <GalleryCells summary={row.gallery} />
               <td className={styles.open}>
                 {/* The name already links here; this is the same link for a pointer, kept out of the tab order. */}
                 <Link

@@ -975,6 +975,8 @@
       "emptyFilterHint": "Choose another state above.",
       "overdueNote": "An overdue deposit expires at the next hourly run.",
       "noDeposit": "—",
+      "noGallery": "No gallery published",
+      "cellLabel": "{name}:",
       "overdue": "Overdue · {date}",
       "holidaySlot": "{date} · {time} slot",
       "holidaySlotNoDate": "{time} slot",
@@ -995,7 +997,10 @@
         "asked": "Date asked or slot",
         "status": "Status",
         "release": "Release",
-        "deposit": "Deposit due"
+        "deposit": "Deposit due",
+        "gallery": "Gallery",
+        "closes": "Closes",
+        "deletion": "Deletion date"
       },
       "summary": "{signed} of {required} signed",
       "status": {
