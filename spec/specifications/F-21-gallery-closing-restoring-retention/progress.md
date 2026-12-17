@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | 🔄 In Progress |      | 8 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 9 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -17,7 +17,7 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 
 ## Current Task
 
-_None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
+None
 
 _Format: While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
@@ -35,6 +35,7 @@ _Format: While a task is in flight, this holds its ID and the step reached: `imp
 | T006 | closeDueGalleries | 1 warning fixed (pay path test) | 335 files, 7839 passed |
 | T007 | Storage deletion ports | 0 findings | 336 files, 7848 passed |
 | T008 | Retention deleteExpiredGalleries | 0 findings | 337 files, 7856 passed (one unexplained failure on a first run, not reproduced in 4 reruns) |
+| T009 | Reminder texts and sendDueReminders | 0 findings, 1 suggestion deferred | 338 files, 7884 passed |
 
 ---
 
@@ -42,6 +43,7 @@ _Format: While a task is in flight, this holds its ID and the step reached: `imp
 
 _Review suggestions intentionally not applied, with the reason._
 - T004 source/packages/core/src/gallery-restore.ts:11-19: `OPEN_STATUSES` and the gallery date type duplicate `gallery.ts`; sharing them needs new exports from core, left for a later task.
+- T009 source/packages/server/src/gallery/reminders.ts:sendOne: a reminder is claimed as `sent` before the send, so a crash between claim and send loses that reminder (no retry). Kept: claiming as `failed` first would let an overlapping run that lists after the claim send a second email, breaking AC-040 (at-most-once); a lost reminder is the milder error, and a handled send failure is still settled as `failed` and retried (AC-042).
 
 ---
 
@@ -59,3 +61,7 @@ _Criteria coverage matrix and manual checklist outcome._
 **Reason**: [why]
 **Impact**: [tasks or phases that must re-run]
 ```
+
+### Amendment — 2026-12-17
+**Changed**: none (process only)
+**Reason**: The user waived the 400-line size guard for F-21 and approved T009 as one task. T006 (472 lines), T008 (544) and T009 (684) exceed it; later tasks of F-21 may also exceed it without a stop.

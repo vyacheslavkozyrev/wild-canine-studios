@@ -12,6 +12,8 @@ const CLIENT_KEYS = [
   "booking-cancelled-by-studio",
   "gallery-published",
   "gallery-access-resent",
+  "gallery-closing-reminder",
+  "gallery-deletion-reminder",
   "delivery",
   "review-invitation",
 ];
@@ -23,10 +25,10 @@ const STUDIO_KEYS = [
 ];
 
 describe("F-09 AC-001 the message catalog", () => {
-  it("F-09 AC-001 lists the 16 messages with unique keys", () => {
+  it("F-09 AC-001 lists the 18 messages with unique keys", () => {
     const keys = EMAIL_MESSAGES.map((m) => m.key);
-    expect(keys).toHaveLength(16);
-    expect(new Set(keys).size).toBe(16);
+    expect(keys).toHaveLength(18);
+    expect(new Set(keys).size).toBe(18);
     expect(keys.filter((k) => CLIENT_KEYS.includes(k))).toEqual(CLIENT_KEYS);
     expect(keys.filter((k) => STUDIO_KEYS.includes(k))).toEqual(STUDIO_KEYS);
   });

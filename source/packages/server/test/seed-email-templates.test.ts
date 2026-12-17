@@ -25,11 +25,11 @@ const texts = templates.flatMap((template) =>
 );
 
 describe("F-09 AC-005 the launch texts", () => {
-  it("F-09 AC-005 covers all 16 catalog keys, once each", () => {
+  it("F-09 AC-005 covers all 18 catalog keys, once each", () => {
     expect(templates.map((t) => t.key).sort()).toEqual(
       EMAIL_MESSAGES.map((m) => m.key).sort(),
     );
-    expect(templates).toHaveLength(16);
+    expect(templates).toHaveLength(18);
   });
 
   it.each(templates.map((t) => [t.key, t] as const))(
