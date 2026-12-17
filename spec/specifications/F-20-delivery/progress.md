@@ -52,7 +52,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 _Review suggestions intentionally not applied, with the reason._
 
-- T012, `infra/modules/storage.bicep` and `infra/README.md` "Delivery (F-20)": AC-034 says the zip job's identity has read on `originals` and write on `deliveries` only. Not met by roles: T012 added no role assignments; both identities keep the account-wide Storage Blob Data Contributor and queue roles of F-15/F-17, which cover both containers. Narrowing would change earlier features. The code only reads `originals` and writes `deliveries`, and the runbook and test say the roles are account-wide. Needs an owner decision at Verify (accept as is, or narrow roles in a separate task). Counts as unresolved for AC-034.
+- T012, `infra/modules/storage.bicep` and `infra/README.md` "Delivery (F-20)": AC-034 says the zip job's identity has read on `originals` and write on `deliveries` only. Not met by roles: T012 added no role assignments; both identities keep the account-wide Storage Blob Data Contributor and queue roles of F-15/F-17, which cover both containers. Narrowing would change earlier features. The code only reads `originals` and writes `deliveries`, and the runbook and test say the roles are account-wide. Resolved at Verify 2026-12-17: the owner accepted the account-wide roles and AC-034 was amended.
 
 ---
 
@@ -63,11 +63,11 @@ _Criteria coverage matrix and manual checklist outcome._
 Verify run 2026-12-15: `source/scripts/task-check.sh` PASS, 330 files, 7718 tests passed; type check, lint, format and build clean.
 
 - AC-001 to AC-046 `[auto]` (42 criteria): each is named by at least one passing test (`F-20 AC-0xx` in `source/{apps,packages,scripts}/**/test`), searched per criterion. Several tests name more than one criterion (AC-026 and AC-030 in `packages/server/test/delivery-email.test.ts`; AC-033 in `packages/core/test/delivery-rules.test.ts` and `delivery-download.test.ts`; AC-038 and AC-040 in `apps/web/test/gallery-delivered.test.tsx`).
-- AC-034 GAP, needs the owner: tests pass (`scripts/test/infra-delivery.test.ts`, `delivery-layers.test.ts`) but they check the runbook text and private containers only. The "zip job identity has read on `originals` and write on `deliveries` only" clause is not met: both identities keep account-wide Storage Blob Data Contributor (see Deferred Findings). Decision needed: accept and amend AC-034, or narrow the roles in a separate task.
+- AC-034 RESOLVED (owner accepted account-wide roles; wording amended 2026-12-17): tests pass (`scripts/test/infra-delivery.test.ts`, `delivery-layers.test.ts`) but they check the runbook text and private containers only. The "zip job identity has read on `originals` and write on `deliveries` only" clause is not met: both identities keep account-wide Storage Blob Data Contributor (see Deferred Findings). 
 - AC-031, AC-036, AC-042, AC-043 `[device]`: in `checklist.md` (written in T017, covers all four, results empty).
 - Feature scope in `features.md` F-20 is covered (Requirement Coverage table).
 
-Verify is not complete: AC-034 open and the manual checklist not run.
+Verify is not complete: the manual checklist is not run. The zip builds and downloads on the owner's machine (reported 2026-12-17).
 
 ---
 
@@ -95,3 +95,8 @@ Verify is not complete: AC-034 open and the manual checklist not run.
 **Reason**: the owner's jobs log showed `TypeError: source.copy is not a function` from the Azure storage SDK when the zip job uploaded the zip: the store passed `Uint8Array` pieces where the SDK needs `Buffer`, and the error was thrown inside the SDK's stream handling, so it crashed the worker. T004's tests used a fake blob client and never touched the SDK.
 **Impact**: one new task T020; Verify re-runs after it.
 
+
+### Amendment — 2026-12-17 (AC-034)
+**Changed**: `stories.md` AC-034 and AC-045: the zip job's least-privilege clause is replaced by "reads only `originals`, writes only `deliveries` in code; roles stay account-wide".
+**Reason**: the owner accepted the account-wide storage roles of F-15 and F-17; narrowing would change earlier features.
+**Impact**: none; the tests already match the new wording.

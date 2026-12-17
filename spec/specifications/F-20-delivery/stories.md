@@ -120,7 +120,7 @@ Every automated test names the feature and criterion it covers (`F-20 AC-003`).
 
 - [ ] AC-032 `[auto]`: Before payment (selecting, awaiting payment) no function of `server` and no route of `web` returns a URL, SAS or bytes of an original to the client; the preview list is unchanged from F-18.
 - [ ] AC-033 `[auto]`: A delivered photo is identified by the order's delivered list, not by a client-supplied flag; a request that names extra photo ids, a path, `..` or another booking's id never widens what is returned.
-- [ ] AC-034 `[auto]`: The `originals` and `deliveries` containers stay private: the infrastructure test fails if either has public access, and the zip job's identity has read on `originals` and write on `deliveries` only.
+- [ ] AC-034 `[auto]`: The `originals` and `deliveries` containers stay private: the infrastructure test fails if either has public access, and the zip job reads only `originals` and writes only `deliveries` in code. The identities keep the account-wide Storage Blob Data Contributor and queue roles of F-15 and F-17; narrowing them to container scope is not part of F-20.
 - [ ] AC-035 `[auto]`: No response, log line, queue message, error or job output holds a file name, a SAS URL, a token, an email address or a name (tested with sentinel values).
 - [ ] AC-036 `[device]`: With real storage, a link copied from a download works once opened, stops working after its expiry, and an original's plain blob URL (without SAS) answers 404/403.
 
@@ -157,7 +157,7 @@ Every automated test names the feature and criterion it covers (`F-20 AC-003`).
 #### Acceptance Criteria
 
 - [ ] AC-044 `[auto]`: Rules (is a photo downloadable now, zip states and their legal changes, the zip entry names, the delivered list, the window) are pure functions in `core` with the time passed in; `server` issues SAS, queues and sends mail; the route handlers in `web/app/api/*` only wrap read and change functions; the lint boundaries pass.
-- [ ] AC-045 `[auto]`: The zip job is registered in `jobs` as a queue trigger (`delivery-zip`) with a built-entry test as for the other jobs; the Bicep templates declare the `deliveries` container, the `delivery-zip` queue and its poison queue, and the role assignments of AC-034 (checked offline by the infra tests).
+- [ ] AC-045 `[auto]`: The zip job is registered in `jobs` as a queue trigger (`delivery-zip`) with a built-entry test as for the other jobs; the Bicep templates declare the `deliveries` container, the `delivery-zip` queue and its poison queue, and the app settings (the roles stay account-wide, AC-034; checked offline by the infra tests).
 - [ ] AC-046 `[auto]`: Local runs work with Azurite: `DELIVERY_QUEUE_CONNECTION` (and the blob connection of F-17) are read from `.env.local` and `local.settings.json`; without the queue setting the app runs, single downloads work, the zip stays `preparing` with a note on the admin page that the queue is not set up. `infra/README.md` and `CLAUDE.md` setup notes describe the new settings.
 
 ---
