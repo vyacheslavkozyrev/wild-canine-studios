@@ -169,3 +169,11 @@ describe("F-19 AC-043 balance payment kind", () => {
     expect(validatePaymentDocument({ ...payment, kind: "tip" }).ok).toBe(false);
   });
 });
+
+describe("F-21 AC-024 restoring payment document", () => {
+  it("accepts a payment of kind restoring", () => {
+    expect(validatePaymentDocument({ ...payment, kind: "restoring" }).ok).toBe(
+      true,
+    );
+  });
+});

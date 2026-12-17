@@ -1021,7 +1021,8 @@
         "kind": {
           "deposit": "Deposit",
           "balance": "Final payment",
-          "refund": "Refund"
+          "refund": "Refund",
+          "restoring": "Restoring fee"
         },
         "status": {
           "pending": "Pending",
