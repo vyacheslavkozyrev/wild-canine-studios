@@ -305,6 +305,8 @@ async function handleCheckout(
 ): Promise<StripeEventResult> {
   const { repositories, now } = context;
   if (!event.paid || event.bookingId === undefined) return ignored;
+  // A restoring session (F-21) is never a deposit or a balance.
+  if (event.paymentKind === "restoring") return ignored;
   if (event.orderId !== undefined) {
     return handleBalance({ ...event, bookingId: event.bookingId }, context);
   }

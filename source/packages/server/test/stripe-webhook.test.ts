@@ -181,6 +181,15 @@ describe("handleStripeEvent, deposit", () => {
     });
   });
 
+  it("F-21 AC-023 a restoring session is never taken for the deposit", async () => {
+    const t = await approvedSetup();
+    expect(await t.hook(t.paid({ paymentKind: "restoring" }))).toEqual({
+      status: "ignored",
+    });
+    expect((await t.get()).status).toBe("awaiting_deposit");
+    expect(await t.payments()).toEqual([]);
+  });
+
   it("F-16 AC-020 books the held holiday slot with the confirmation", async () => {
     const t = await approvedSetup();
     await t.repositories.holidayDates.put(holidayDate);

@@ -38,6 +38,21 @@ export interface BalanceCheckoutRequest {
   readonly expiresAt: number;
 }
 
+export interface RestoringCheckoutRequest {
+  readonly bookingId: string;
+  /** One attempt of the booking; metadata, and the idempotency key is made from it, so a retry never opens two sessions. */
+  readonly attemptId: string;
+  /** Integer cents: the restoring fee of the studio setting, read on the server (`core` `restoringFee`), never from a request. */
+  readonly amountCents: number;
+  readonly customerEmail: string;
+  /** The site path of the gallery link, for example `/en/gallery/<token>`; Stripe returns there on success and on cancel. */
+  readonly returnPath: string;
+  /** The booking's language, for the Checkout page. */
+  readonly locale: "en" | "es";
+  /** Unix seconds, from the caller's clock: between 30 minutes and 24 hours ahead (Stripe's limits). */
+  readonly expiresAt: number;
+}
+
 export interface DepositRefundRequest {
   /** The refund payment's id; the idempotency key is made from it, so a retry never refunds twice. */
   readonly paymentId: string;
@@ -60,6 +75,8 @@ export type GatewayEvent =
       readonly bookingId?: string;
       /** Set on a session opened for a balance (F-19); a deposit session has none. */
       readonly orderId?: string;
+      /** The `kind` metadata of the session (F-21: `restoring`); a deposit or balance session has none. */
+      readonly paymentKind?: string;
       readonly amountCents: number;
       readonly currency: string;
       readonly paid: boolean;
@@ -89,6 +106,10 @@ export interface PaymentGateway {
   createBalanceCheckout(
     request: BalanceCheckoutRequest,
   ): Promise<GatewayResult<DepositCheckout>>;
+  /** F-21: a Checkout session for the restoring fee; metadata `kind` is `restoring`. */
+  createRestoringCheckout(
+    request: RestoringCheckoutRequest,
+  ): Promise<GatewayResult<DepositCheckout>>;
   /** Expires an open Checkout Session so it can no longer be paid. */
   expireCheckout(sessionId: string): Promise<GatewayResult<true>>;
   refundDeposit(
@@ -106,6 +127,9 @@ export const refundIdempotencyKey = (paymentId: string): string =>
 export const balanceIdempotencyKey = (orderId: string): string =>
   `balance-${orderId}`;
 
+export const restoringIdempotencyKey = (attemptId: string): string =>
+  `restoring-${attemptId}`;
+
 /** A gateway for no key: every call answers `not_configured`. */
 export function createUnconfiguredGateway(): PaymentGateway {
   return {
@@ -115,6 +139,10 @@ export function createUnconfiguredGateway(): PaymentGateway {
       error: "not_configured",
     }),
     createBalanceCheckout: async () => ({
+      ok: false,
+      error: "not_configured",
+    }),
+    createRestoringCheckout: async () => ({
       ok: false,
       error: "not_configured",
     }),
@@ -129,6 +157,11 @@ export interface FakePaymentGateway extends PaymentGateway {
   /** Every balance checkout request, with its idempotency key. */
   readonly balanceCheckouts: {
     readonly request: BalanceCheckoutRequest;
+    readonly idempotencyKey: string;
+  }[];
+  /** Every restoring checkout request, with its idempotency key. */
+  readonly restoringCheckouts: {
+    readonly request: RestoringCheckoutRequest;
     readonly idempotencyKey: string;
   }[];
   /** The ids of the sessions expired, in order. */
@@ -156,6 +189,9 @@ export function createFakePaymentGateway(): FakePaymentGateway {
   const checkouts: DepositCheckoutRequest[] = [];
   const refunds: FakePaymentGateway["refunds"][number][] = [];
   const balanceCheckouts: FakePaymentGateway["balanceCheckouts"][number][] = [];
+  const restoringCheckouts: FakePaymentGateway["restoringCheckouts"][number][] =
+    [];
+  const restoringSessions = new Map<string, DepositCheckout>();
   const balanceSessions = new Map<string, DepositCheckout>();
   const expired: string[] = [];
   const answers = new Map<
@@ -168,6 +204,7 @@ export function createFakePaymentGateway(): FakePaymentGateway {
     configured: true,
     checkouts,
     balanceCheckouts,
+    restoringCheckouts,
     expired,
     refunds,
     failWith(error) {
@@ -195,6 +232,18 @@ export function createFakePaymentGateway(): FakePaymentGateway {
         url: `https://checkout.fake.test/cs_fake_balance_${balanceSessions.size + 1}`,
       };
       balanceSessions.set(idempotencyKey, session);
+      return { ok: true, value: session };
+    },
+    async createRestoringCheckout(request) {
+      if (failure) return { ok: false, error: failure };
+      const idempotencyKey = restoringIdempotencyKey(request.attemptId);
+      restoringCheckouts.push({ request, idempotencyKey });
+      const next = restoringSessions.size + 1;
+      const session = restoringSessions.get(idempotencyKey) ?? {
+        sessionId: `cs_fake_restoring_${next}`,
+        url: `https://checkout.fake.test/cs_fake_restoring_${next}`,
+      };
+      restoringSessions.set(idempotencyKey, session);
       return { ok: true, value: session };
     },
     async expireCheckout(sessionId) {

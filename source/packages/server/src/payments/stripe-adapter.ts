@@ -10,6 +10,7 @@ import {
   balanceIdempotencyKey,
   createUnconfiguredGateway,
   refundIdempotencyKey,
+  restoringIdempotencyKey,
 } from "./gateway.js";
 
 // The `stripe` SDK adapter (F-16, decision 43): the only file that imports the
@@ -78,6 +79,7 @@ export function mapStripeEvent(event: Stripe.Event): GatewayEvent {
       const paymentIntentId = idOf(session.payment_intent);
       const bookingId = session.metadata?.bookingId;
       const orderId = session.metadata?.orderId;
+      const paymentKind = session.metadata?.kind;
       return {
         kind: "checkout_completed",
         eventId: event.id,
@@ -85,6 +87,7 @@ export function mapStripeEvent(event: Stripe.Event): GatewayEvent {
         ...(paymentIntentId ? { paymentIntentId } : {}),
         ...(bookingId ? { bookingId } : {}),
         ...(orderId ? { orderId } : {}),
+        ...(paymentKind ? { paymentKind } : {}),
         amountCents: session.amount_total ?? 0,
         currency: session.currency ?? "",
         paid: session.payment_status === "paid",
@@ -193,6 +196,39 @@ export function createStripeGateway(
             cancel_url: `${siteUrl}${request.returnPath}?payment=cancelled`,
           },
           { idempotencyKey: balanceIdempotencyKey(request.orderId) },
+        ),
+      );
+      if (!result.ok) return result;
+      if (!result.value.url) return { ok: false, error: "rejected" };
+      return {
+        ok: true,
+        value: { sessionId: result.value.id, url: result.value.url },
+      };
+    },
+    async createRestoringCheckout(request) {
+      const result = await attempt(() =>
+        client.checkout.sessions.create(
+          {
+            mode: "payment",
+            customer_email: request.customerEmail,
+            client_reference_id: request.bookingId,
+            locale: request.locale,
+            metadata: { bookingId: request.bookingId, kind: "restoring" },
+            line_items: [
+              {
+                quantity: 1,
+                price_data: {
+                  currency: "usd",
+                  unit_amount: request.amountCents,
+                  product_data: { name: "Gallery restoring" },
+                },
+              },
+            ],
+            expires_at: request.expiresAt,
+            success_url: `${siteUrl}${request.returnPath}?restoring=done`,
+            cancel_url: `${siteUrl}${request.returnPath}?restoring=cancelled`,
+          },
+          { idempotencyKey: restoringIdempotencyKey(request.attemptId) },
         ),
       );
       if (!result.ok) return result;

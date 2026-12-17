@@ -282,6 +282,7 @@ export default tseslint.config(
       "packages/server/src/payments/stripe-adapter.ts",
       // The adapter test signs sample payloads with the SDK, offline.
       "packages/server/test/payment-gateway.test.ts",
+      "packages/server/test/payments-restoring-gateway.test.ts",
     ],
     rules: boundary({ ...serverBoundary, stripe: false }),
   },
