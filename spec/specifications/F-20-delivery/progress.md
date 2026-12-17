@@ -9,7 +9,7 @@
 | UX       | ✅ Complete | 2026-12-15 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-15 | Approved by the user |
 | Build    | ✅ Complete |      | 20 of 20 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | ✅ Complete | 2026-12-17 | 42 auto covered by tests; 4 device checks passed; AC-034 amended |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -67,7 +67,7 @@ Verify run 2026-12-15: `source/scripts/task-check.sh` PASS, 330 files, 7718 test
 - AC-031, AC-036, AC-042, AC-043 `[device]`: in `checklist.md` (written in T017, covers all four, results empty).
 - Feature scope in `features.md` F-20 is covered (Requirement Coverage table).
 
-Verify is not complete: the manual checklist is not run. The zip builds and downloads on the owner's machine (reported 2026-12-17).
+Verify complete 2026-12-17: AC-031, AC-036, AC-042 and AC-043 passed (owner). The zip builds and downloads on the owner's machine (reported 2026-12-17).
 
 ---
 

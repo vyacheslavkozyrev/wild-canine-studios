@@ -29,7 +29,7 @@ Use two paid bookings with a real mailbox as the client address, one in English 
 4. Press Resend the delivery email in the admin panel.
    Expected: a second email arrives and the panel shows the new time.
 
-Result:
+Result: passed (owner, 2026-12-17)
 
 ## AC-036 [device] short-lived links and private originals
 
@@ -48,7 +48,7 @@ Run against Azurite first, then against Azure storage once it is available.
 6. Check the blob rename or copy that writeZip uses to publish the finished zip, on Azurite and on Azure (the tests use a fake).
    Expected: the final zip blob exists once with the right size and no temporary blob is left in `deliveries`.
 
-Result:
+Result: passed (owner, 2026-12-17)
 
 ## AC-042 [device] downloads on a phone
 
@@ -63,7 +63,7 @@ Run the dev server with `npx next dev -H 0.0.0.0` in `source/apps/web` and open 
 4. Repeat in Spanish (`/es/gallery/<token>`).
    Expected: the same layout, texts with "usted", nothing cut off.
 
-Result:
+Result: passed (owner, 2026-12-17)
 
 ## AC-043 [device] local walkthrough
 
@@ -80,4 +80,4 @@ Result:
 6. Check the admin panel.
    Expected: the email state is sent and the zip state is ready.
 
-Result:
+Result: passed (owner, 2026-12-17)
