@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | 🔄 In Progress |      | 12 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 13 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -39,6 +39,7 @@ _Format: While a task is in flight, this holds its ID and the step reached: `imp
 | T010 | Gateway restoring checkout | 1 warning fixed (guard test) | 339 files, 7891 passed |
 | T011 | startRestoring and closed-page data | 1 warning fixed (void unstored session) | 340 files, 7911 passed |
 | T012 | Webhook restoring branch | 1 warning, 1 suggestion fixed (AC-029 test, architecture.md) | 341 files, 7929 passed |
+| T013 | Admin lifecycle read and list rows | 1 warning fixed (plan file list) | 342 files, 7943 passed |
 
 ---
 
@@ -70,3 +71,7 @@ _Criteria coverage matrix and manual checklist outcome._
 ### Amendment — 2026-12-17
 **Changed**: none (process only)
 **Reason**: The user waived the 400-line size guard for F-21 and approved T009 as one task. T006 (472 lines), T008 (544) and T009 (684) exceed it; later tasks of F-21 may also exceed it without a stop.
+
+## Deferred Findings (T013 review)
+- AC-049 (English only, read functions, admin sign-in) is covered by the web tasks T016-T020, not by T013.
+- `source/packages/server/src/gallery/lifecycle-admin.ts` status is derived from the booking state, so a gallery past its close date shows "open" until the daily job closes it; accepted, the job is the closer (decision 48 D1, D8).

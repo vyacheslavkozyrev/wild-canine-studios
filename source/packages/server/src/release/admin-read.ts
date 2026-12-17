@@ -16,6 +16,10 @@ import {
   type SignatureRequestDocument,
   type SignerRole,
 } from "@wcs/core";
+import {
+  lifecycleSummaryOf,
+  type GalleryLifecycleSummary,
+} from "../gallery/lifecycle-admin.js";
 import type { AgreementStore } from "./agreement-store.js";
 import type { Repositories } from "../repositories/types.js";
 
@@ -50,6 +54,8 @@ export interface BookingRequestRow {
   /** For a booking awaiting the deposit: the deadline, and whether it has passed. */
   readonly depositDeadline?: string;
   readonly overdue: boolean;
+  /** F-21 AC-047: the gallery's dates and status; absent without a published gallery. */
+  readonly gallery?: GalleryLifecycleSummary;
 }
 
 export type FirstChoice =
@@ -315,12 +321,16 @@ export async function listBookingRequests(
   const { repositories } = context;
   const { filter = DEFAULT_BOOKING_FILTER, now = new Date() } = options;
   try {
-    const [bookings, names, dates] = await Promise.all([
+    const [bookings, names, dates, galleries] = await Promise.all([
       repositories.bookings.list(),
       serviceNames(repositories),
       holidayDates(repositories),
+      repositories.galleries.list(),
     ]);
-    if (!bookings.ok || names === null || dates === null) return unavailable;
+    if (!bookings.ok || names === null || dates === null || !galleries.ok) {
+      return unavailable;
+    }
+    const galleryOf = new Map(galleries.value.map((g) => [g.bookingId, g]));
     const lists = await Promise.all(
       bookings.value.map((b) => repositories.releases.listByBooking(b.id)),
     );
@@ -340,6 +350,7 @@ export async function listBookingRequests(
       const choice = firstChoice(booking, dates);
       const more = Math.max((booking.preferredChoices?.length ?? 0) - 1, 0);
       const awaiting = booking.status === "awaiting_deposit";
+      const gallery = galleryOf.get(booking.id);
       entries.push({
         status: booking.status,
         createdAt: new Date(booking.createdAt),
@@ -363,6 +374,9 @@ export async function listBookingRequests(
               depositDeadline: booking.depositDeadline,
             }),
           overdue: overdueAt(booking, now),
+          ...(gallery !== undefined && {
+            gallery: lifecycleSummaryOf(gallery, booking),
+          }),
         },
       });
     }

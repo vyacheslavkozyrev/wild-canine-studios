@@ -68,6 +68,7 @@ export * from "./gallery/reminders.js";
 export * from "./gallery/access-change.js";
 export * from "./gallery/closed-offer.js";
 export * from "./gallery/restore.js";
+export * from "./gallery/lifecycle-admin.js";
 export * from "./gallery/open.js";
 export * from "./gallery/view.js";
 export * from "./gallery/preview.js";
