@@ -15,7 +15,10 @@ import { isPositiveWhole } from "./validate.js";
 type GalleryDates = Pick<
   SessionGallery,
   "publishedAt" | "closesAt" | "reopenedUntil" | "deleteAfter"
->;
+> & {
+  /** F-21: set once the photos are deleted. */
+  readonly photosDeletedAt?: Instant | undefined;
+};
 
 /** A gallery with the status of its booking, as the daily job reads them. */
 export interface GalleryWithStatus {
@@ -47,7 +50,9 @@ const OPEN_STATUSES: readonly BookingStatus[] = ["gallery_open", "delivered"];
 export function publishGallery(
   publishedAt: Instant,
   settings: Pick<PricingSettings, "galleryWindowDays" | "storageDays">,
-): Result<Required<Omit<GalleryDates, "reopenedUntil">>> {
+): Result<
+  Required<Pick<GalleryDates, "publishedAt" | "closesAt" | "deleteAfter">>
+> {
   const at = (field: keyof typeof settings) => {
     if (!isPositiveWhole(settings[field])) {
       return err<Date>("invalid_days", ["settings", field]);
@@ -132,7 +137,11 @@ export function reopenedUntil(
   return ok(new Date(Math.min(until.value.getTime(), deleteAfter.value)));
 }
 
-/** The daily job's lists; each status fits at most one, `expired` none (F-04 AC-030). */
+/**
+ * The daily job's lists (F-04 AC-030, F-21 AC-030). A gallery whose photos are
+ * deleted, and an `expired` one, is in neither. A gallery past `deleteAfter`
+ * that is still open is in both: closed first, then deleted in the same run.
+ */
 export function galleriesDue(
   galleries: readonly GalleryWithStatus[],
   now: Instant,
@@ -142,6 +151,7 @@ export function galleriesDue(
   const toClose: GalleryToClose[] = [];
   const toDelete: GalleryToDelete[] = [];
   for (const [i, { gallery, status }] of galleries.entries()) {
+    if (gallery.photosDeletedAt) continue;
     const ids = { galleryId: gallery.id, bookingId: gallery.bookingId };
     const path = (sub: FieldPath = []) => ["galleries", i, "gallery", ...sub];
     if (status === "closed") {
@@ -151,15 +161,37 @@ export function galleriesDue(
     } else if (OPEN_STATUSES.includes(status)) {
       const open = isGalleryOpen(gallery, status, now);
       if (!open.ok) return err(open.error.code, path(open.error.path));
+      if (open.value || !gallery.publishedAt) continue;
       const reopened = gallery.reopenedUntil !== undefined;
-      if (!open.value && gallery.publishedAt) {
-        toClose.push({
-          ...ids,
-          event: reopened ? "closeAgain" : "close",
-          reopened,
-        });
-      }
+      toClose.push({
+        ...ids,
+        event: reopened ? "closeAgain" : "close",
+        reopened,
+      });
+      const end = timeOf(gallery.deleteAfter, path(["deleteAfter"]));
+      if (!end.ok) return end;
+      if (current.value >= end.value) toDelete.push(ids);
     }
   }
   return ok({ toClose, toDelete });
+}
+
+export type GalleryLifecycleStatus =
+  "open" | "closed" | "restored" | "photos_deleted";
+
+/**
+ * The status the admin sees (F-21 AC-045): open, closed, restored (open after
+ * a restoring) or photos deleted; `undefined` when no gallery is published.
+ */
+export function galleryLifecycleStatus(
+  gallery: GalleryDates,
+  status: BookingStatus,
+): GalleryLifecycleStatus | undefined {
+  if (!gallery.publishedAt) return undefined;
+  if (gallery.photosDeletedAt || status === "expired") return "photos_deleted";
+  if (status === "closed") return "closed";
+  if (OPEN_STATUSES.includes(status)) {
+    return gallery.reopenedUntil ? "restored" : "open";
+  }
+  return undefined;
 }

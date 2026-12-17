@@ -3,6 +3,7 @@ import { changeBooking } from "../src/booking-transitions";
 import type { Booking, BookingStatus } from "../src/entities";
 import {
   galleriesDue,
+  galleryLifecycleStatus,
   isGalleryOpen,
   publishGallery,
   reopenedUntil,
@@ -188,5 +189,60 @@ describe("F-04 AC-030 daily job", () => {
     expect(
       galleriesDue([item("a", "delivered", { closesAt: undefined })], now),
     ).toEqual(fail("invalid_time", ["galleries", 0, "gallery", "closesAt"]));
+  });
+});
+
+describe("F-21 AC-030 galleries past deleteAfter", () => {
+  const past = d("2027-09-16T05:00:00Z");
+  const g = (id: string, more = {}) => ({
+    id,
+    bookingId: `b-${id}`,
+    ...dates,
+    ...more,
+  });
+
+  it("F-21 AC-030 a gallery still open past deleteAfter is closed and deleted; none before the edge or once photos are deleted", () => {
+    const result = galleriesDue(
+      [
+        { gallery: g("open"), status: "gallery_open" },
+        { gallery: g("closed"), status: "closed" },
+        {
+          gallery: g("deleted", { photosDeletedAt: past }),
+          status: "closed",
+        },
+      ],
+      past,
+    );
+    expect(result).toMatchObject({ ok: true });
+    if (!result.ok) return;
+    expect(result.value.toClose.map((c) => c.galleryId)).toEqual(["open"]);
+    expect(result.value.toDelete.map((c) => c.galleryId)).toEqual([
+      "open",
+      "closed",
+    ]);
+    const edge = galleriesDue(
+      [{ gallery: g("open"), status: "gallery_open" }],
+      new Date(deleteAfter.getTime() - 1),
+    );
+    expect(edge).toMatchObject({ value: { toDelete: [] } });
+  });
+});
+
+describe("F-21 AC-045 galleryLifecycleStatus", () => {
+  const reopenedAt = d("2027-01-25T05:59:59.999Z");
+  it.each([
+    ["gallery_open", {}, "open"],
+    ["delivered", {}, "open"],
+    ["gallery_open", { reopenedUntil: reopenedAt }, "restored"],
+    ["closed", { reopenedUntil: reopenedAt }, "closed"],
+    ["closed", {}, "closed"],
+    ["expired", {}, "photos_deleted"],
+    ["closed", { photosDeletedAt: reopenedAt }, "photos_deleted"],
+    ["in_editing", {}, undefined],
+    ["gallery_open", { publishedAt: undefined }, undefined],
+  ] as const)("F-21 AC-045 %s %j shows %s", (status, more, expected) => {
+    expect(galleryLifecycleStatus({ ...dates, ...more }, status)).toBe(
+      expected,
+    );
   });
 });
