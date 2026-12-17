@@ -15,6 +15,7 @@ import { applyBalancePayment } from "../orders/apply-payment.js";
 import { bookingEntity } from "./booking-entity.js";
 import type { GatewayEvent, PaymentGateway } from "./gateway.js";
 import { bookBookingSlot } from "./slot.js";
+import { handleRestoring } from "./webhook-restoring.js";
 import { handleRefundEvent } from "./webhook-refund.js";
 
 // The Stripe webhook of F-16, deposit part (AC-020 to AC-024). The route
@@ -35,7 +36,9 @@ export type StripeEventResult =
         | "refund_failed"
         | "amount_mismatch"
         | "balance_paid"
-        | "balance_refused";
+        | "balance_refused"
+        | "restored"
+        | "restoring_refund_needed";
     }
   | { readonly status: "duplicate" }
   | { readonly status: "ignored" }
@@ -306,7 +309,9 @@ async function handleCheckout(
   const { repositories, now } = context;
   if (!event.paid || event.bookingId === undefined) return ignored;
   // A restoring session (F-21) is never a deposit or a balance.
-  if (event.paymentKind === "restoring") return ignored;
+  if (event.paymentKind === "restoring") {
+    return handleRestoring({ ...event, bookingId: event.bookingId }, context);
+  }
   if (event.orderId !== undefined) {
     return handleBalance({ ...event, bookingId: event.bookingId }, context);
   }

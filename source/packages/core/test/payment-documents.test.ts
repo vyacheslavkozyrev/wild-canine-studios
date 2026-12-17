@@ -177,3 +177,26 @@ describe("F-21 AC-024 restoring payment document", () => {
     );
   });
 });
+
+describe("F-21 AC-027 needsRefund", () => {
+  it("F-21 AC-027 accepts a restoring payment flagged as needing a refund and refuses another reason", () => {
+    const base = {
+      id: "r1",
+      type: "payment",
+      bookingId: "b1",
+      kind: "restoring",
+      stripeEventIds: ["evt"],
+      amountCents: 2500,
+      status: "succeeded",
+      at: "2026-12-14T10:00:00.000Z",
+      createdAt: "2026-12-14T10:00:00.000Z",
+      updatedAt: "2026-12-14T10:00:00.000Z",
+    };
+    expect(
+      validatePaymentDocument({ ...base, needsRefund: "gallery_open" }).ok,
+    ).toBe(true);
+    expect(validatePaymentDocument({ ...base, needsRefund: "other" }).ok).toBe(
+      false,
+    );
+  });
+});

@@ -22,6 +22,8 @@ export interface PaymentDocument extends Omit<Payment, "at" | "kind"> {
   readonly at: DocumentTime;
   /** Ids of the verified Stripe events already applied to this payment. */
   readonly stripeEventIds: readonly string[];
+  /** F-21: a restoring payment that changed nothing and is owed back, with the reason (AC-027). */
+  readonly needsRefund?: "gallery_open" | "photos_deleted" | undefined;
   readonly createdAt: DocumentTime;
   readonly updatedAt: DocumentTime;
 }
@@ -41,6 +43,9 @@ export const paymentDocumentSchema = z.object(
     stripePaymentIntentId: optionalText,
     stripeRefundId: optionalText,
     stripeEventIds: z.array(text, { error: missingOr("invalid_input") }),
+    needsRefund: z
+      .enum(["gallery_open", "photos_deleted"], "invalid_input")
+      .optional(),
     amountCents: z
       .number({ error: missingOr("invalid_amount") })
       .refine((value) => Number.isSafeInteger(value) && value > 0, {
