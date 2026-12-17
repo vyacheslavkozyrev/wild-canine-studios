@@ -99,6 +99,16 @@ export function createBlobDeliveryStore(blobs: DeliveryBlobs): DeliveryStore {
         return deliveryFailed(isMissing(error) ? "not_found" : "unavailable");
       }
     },
+    async deleteZip(zipName) {
+      if (!isZipBlobName(zipName)) return deliveryFailed("not_found");
+      try {
+        await blobs.deleteIfExists(zipName);
+        await blobs.deleteIfExists(zipTempName(zipName));
+        return deliveryDone(undefined);
+      } catch {
+        return deliveryFailed("unavailable");
+      }
+    },
     async writeZip(zipName, source) {
       if (!isZipBlobName(zipName)) return deliveryFailed("unavailable");
       const temp = zipTempName(zipName);

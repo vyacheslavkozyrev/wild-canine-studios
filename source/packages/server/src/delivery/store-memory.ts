@@ -69,6 +69,12 @@ export function createMemoryDeliveryStore(): MemoryDeliveryStore {
         })(),
       );
     },
+    async deleteZip(zipName) {
+      if (!isZipBlobName(zipName)) return deliveryFailed("not_found");
+      zips.delete(zipName);
+      zips.delete(zipTempName(zipName));
+      return deliveryDone(undefined);
+    },
     async writeZip(zipName, source) {
       if (!isZipBlobName(zipName)) return deliveryFailed("unavailable");
       const temp = zipTempName(zipName);

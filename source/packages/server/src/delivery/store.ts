@@ -49,6 +49,11 @@ export interface DeliveryStore {
     zipBlobName: string,
     source: AsyncIterable<Uint8Array>,
   ): Promise<DeliveryResult<{ readonly size: number }>>;
+  /**
+   * Removes the zip and any unfinished temporary zip of a booking (F-21
+   * AC-033); a zip that is already gone is not an error.
+   */
+  deleteZip(zipBlobName: string): Promise<DeliveryResult<void>>;
 }
 
 // `<booking id>.zip`; anything else could reach another blob.
@@ -104,6 +109,7 @@ export const notConfiguredDeliveryStore: DeliveryStore = {
   zipReadLink: async () => originalFailed("not_configured"),
   openOriginalStream: async () => originalFailed("not_configured"),
   writeZip: async () => originalFailed("not_configured"),
+  deleteZip: async () => originalFailed("not_configured"),
 };
 
 export { originalDone as deliveryDone, originalFailed as deliveryFailed };

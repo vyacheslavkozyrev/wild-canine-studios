@@ -71,6 +71,7 @@ export * from "./orders/selection.js";
 export * from "./orders/pay.js";
 export * from "./orders/apply-payment.js";
 export * from "./orders/share.js";
+export * from "./photos/storage-delete.js";
 export * from "./delivery/store.js";
 export * from "./delivery/store-memory.js";
 export * from "./delivery/store-blob.js";

@@ -261,6 +261,7 @@ export default tseslint.config(
       "packages/server/src/release/agreement-store.ts",
       "packages/server/src/photos/original-store-blob.ts",
       "packages/server/src/delivery/store-blob.ts",
+      "packages/server/src/photos/storage-delete.ts",
       "packages/server/src/photos/preview-store.ts",
       "packages/server/src/photos/preview-queue.ts",
       "packages/server/src/delivery/queue.ts",
