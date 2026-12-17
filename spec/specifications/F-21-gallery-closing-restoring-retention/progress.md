@@ -9,7 +9,7 @@
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
 | Build    | ✅ Complete |      | 23 of 23 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | ⏳ Pending  |      | Automated checks pass (50 of 50 auto criteria covered); awaiting the two device checks (AC-013, AC-020) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -70,9 +70,9 @@ _Review suggestions intentionally not applied, with the reason._
 
 _Criteria coverage matrix and manual checklist outcome._
 
-### Verify run, 2026-12-17
+### Verify run 2, 2026-12-17 (after T023)
 
-`source/scripts/task-check.sh`: PASS — tests: 350 files, 8004 passed (type check, lint, format, build included).
+`source/scripts/task-check.sh`: PASS - tests: 351 files, 8029 passed (type check, lint, format, build included). Working tree clean, on `main`, all 23 tasks committed, Current Task None.
 
 | Criterion | Type | Covering tests (files with `F-21 AC-0NN`) |
 | --- | --- | --- |
@@ -110,7 +110,7 @@ _Criteria coverage matrix and manual checklist outcome._
 | AC-032 | auto | storage-delete.test.ts |
 | AC-033 | auto | gallery-retention.test.ts, storage-delete.test.ts |
 | AC-034 | auto | gallery-retention.test.ts, storage-delete.test.ts |
-| AC-035 | auto | **GAP: no test names it** |
+| AC-035 | auto | gallery-no-issue-after-deletion.test.ts |
 | AC-036 | auto | gallery-retention.test.ts, repositories-gallery-lifecycle.test.ts, storage-delete.test.ts |
 | AC-037 | auto | gallery-lifecycle.test.ts, gallery-retention.test.ts |
 | AC-038 | auto | gallery-reminders.test.ts |
@@ -129,7 +129,7 @@ _Criteria coverage matrix and manual checklist outcome._
 | AC-051 | auto | built-entry.test.ts, gallery-lifecycle.test.ts, infra-lifecycle.test.ts, lifecycle-layers.test.ts |
 | AC-052 | auto | lifecycle-layers.test.ts |
 
-Result: 49 of 50 [auto] criteria covered by passing tests; 2 [device] (AC-013, AC-020) in checklist.md, not run. **Gap: AC-035** (no download, preview URL or zip link after deletion or past `deleteAfter` before the job runs). Verify not complete.
+Result: 50 of 50 [auto] criteria covered by passing tests (AC-035 now by gallery-no-issue-after-deletion.test.ts); 2 [device] (AC-013, AC-020) in checklist.md, neither run or verified. The scope of F-21 in features.md is covered (see the scope table at the end of stories.md). Status: AWAITING CONFIRMATION of the two device checks; Verify not marked complete.
 
 ---
 
