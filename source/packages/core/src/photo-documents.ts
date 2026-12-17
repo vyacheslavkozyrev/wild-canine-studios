@@ -45,6 +45,8 @@ export interface PhotoDocument {
   readonly previewWidth?: number | undefined;
   readonly previewHeight?: number | undefined;
   readonly previewBytes?: number | undefined;
+  /** F-21: set when the files of the photo were deleted; the record stays. */
+  readonly deletedAt?: DocumentTime | undefined;
   readonly uploadedAt: DocumentTime;
   readonly updatedAt: DocumentTime;
   readonly version: number;
@@ -71,6 +73,7 @@ export const photoDocumentSchema = z.object(
     previewWidth: optionalCount,
     previewHeight: optionalCount,
     previewBytes: optionalCount,
+    deletedAt: documentTime.optional(),
     uploadedAt: documentTime,
     updatedAt: documentTime,
     version: count,

@@ -315,6 +315,15 @@ export function createMemoryPaymentRepository(): PaymentRepository {
           .filter((payment) => payment.bookingId === bookingId)
           .sort((a, b) => oldestFirst(a.createdAt, b.createdAt) || byId(a, b)),
       ),
+    listRestoringByBooking: async (bookingId) =>
+      succeed(
+        (await all())
+          .filter(
+            (payment) =>
+              payment.bookingId === bookingId && payment.kind === "restoring",
+          )
+          .sort((a, b) => oldestFirst(a.createdAt, b.createdAt) || byId(a, b)),
+      ),
     listByPaymentIntent: async (paymentIntentId) =>
       succeed(
         (await all())
@@ -341,11 +350,16 @@ export function createMemoryPhotoRepository(): PhotoRepository {
   );
   // The check and the write run one at a time, as one conditional write does.
   let queue: Promise<unknown> = Promise.resolve();
+  const serial = <T>(run: () => Promise<T>): Promise<T> => {
+    const result = queue.then(run);
+    queue = result.catch(() => undefined);
+    return result;
+  };
   return {
     get: collection.get,
     delete: collection.delete,
-    put: (document, expectedVersion) => {
-      const run = async () => {
+    put: (document, expectedVersion) =>
+      serial(async () => {
         const found = await collection.get(document.id);
         if (!found.ok) return found;
         if ((found.value?.version ?? null) !== expectedVersion) {
@@ -358,11 +372,20 @@ export function createMemoryPhotoRepository(): PhotoRepository {
           };
         }
         return collection.put(document);
-      };
-      const result = queue.then(run);
-      queue = result.catch(() => undefined);
-      return result;
-    },
+      }),
+    markDeleted: (id, at) =>
+      serial(async () => {
+        const found = await collection.get(id);
+        if (!found.ok) return found;
+        const photo = found.value;
+        if (photo === null || photo.deletedAt !== undefined) return found;
+        return collection.put({
+          ...photo,
+          deletedAt: at,
+          updatedAt: at,
+          version: photo.version + 1,
+        });
+      }),
     listByBooking: async (bookingId, { offset, limit }) => {
       const listed = await collection.list();
       if (!listed.ok) return listed;
@@ -390,6 +413,7 @@ export function createMemoryGalleryRepository(): GalleryRepository {
       where((gallery) => gallery.bookingId === bookingId),
     getByLinkTokenHash: (hash) =>
       where((gallery) => gallery.linkTokenHash === hash),
+    list: () => collection.list(),
     put: (document, expectedVersion) => {
       const run = async () => {
         const found = await collection.get(document.id);

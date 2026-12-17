@@ -107,11 +107,13 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
       get: answer,
       put: answer,
       listByBooking: answer,
+      markDeleted: answer,
       delete: answer,
     },
     galleries: {
       getByBooking: answer,
       getByLinkTokenHash: answer,
+      list: answer,
       put: answer,
     },
     orders: {
@@ -124,6 +126,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
       put: answer,
       getBySession: answer,
       listByBooking: answer,
+      listRestoringByBooking: answer,
       listByPaymentIntent: answer,
       putIfAbsent: answer,
     },

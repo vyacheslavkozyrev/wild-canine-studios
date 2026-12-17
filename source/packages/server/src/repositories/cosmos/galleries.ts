@@ -32,6 +32,24 @@ export const createCosmosGalleryRepository = (
   return {
     getByBooking: (bookingId) => where("bookingId", bookingId),
     getByLinkTokenHash: (hash) => where("linkTokenHash", hash),
+    async list() {
+      const listed = await documents.query({
+        query: "SELECT * FROM c WHERE c.type = @type",
+        parameters: [{ name: "@type", value: "gallery" }],
+      });
+      return listed.ok
+        ? {
+            ok: true,
+            value: [...listed.value].sort((a, b) =>
+              a.bookingId < b.bookingId
+                ? -1
+                : a.bookingId > b.bookingId
+                  ? 1
+                  : 0,
+            ),
+          }
+        : listed;
+    },
     async put(document, expectedVersion) {
       const item = container.item(document.id, "gallery");
       let resource: unknown;

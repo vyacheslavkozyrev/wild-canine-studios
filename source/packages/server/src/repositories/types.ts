@@ -264,6 +264,10 @@ export interface PaymentRepository {
   listByBooking(
     bookingId: string,
   ): Promise<RepositoryResult<readonly PaymentDocument[]>>;
+  /** The `restoring` payments of a booking (F-21), oldest first, then by id. */
+  listRestoringByBooking(
+    bookingId: string,
+  ): Promise<RepositoryResult<readonly PaymentDocument[]>>;
   /** The payments of this Stripe payment intent (the deposit and its refund), oldest first, then by id. */
   listByPaymentIntent(
     paymentIntentId: string,
@@ -312,6 +316,15 @@ export interface PhotoRepository {
   ): Promise<RepositoryResult<PhotoPage>>;
   /** Deletes the photo; one that is not stored is not an error. */
   delete(id: string): Promise<RepositoryResult<null>>;
+  /**
+   * Marks the photo deleted (F-21): sets `deletedAt` and raises the version,
+   * keeping the record. A photo already marked is left as it is; one that is
+   * not stored answers `null`; a photo that moved in between is `conflict`.
+   */
+  markDeleted(
+    id: string,
+    at: string,
+  ): Promise<RepositoryResult<PhotoDocument | null>>;
 }
 
 /** The client galleries of F-18 (decision 45), in the `bookings` container. */
@@ -320,6 +333,8 @@ export interface GalleryRepository {
   getByBooking(bookingId: string): Promise<Found<GalleryDocument>>;
   /** The gallery whose `linkTokenHash` is this hash, or `null`. */
   getByLinkTokenHash(linkTokenHash: string): Promise<Found<GalleryDocument>>;
+  /** Every gallery, by booking id (F-21: the daily job). */
+  list(): Promise<RepositoryResult<readonly GalleryDocument[]>>;
   /**
    * Writes the gallery only while the stored `version` is `expectedVersion`
    * (`null`: no gallery of this booking is stored yet). A gallery that moved

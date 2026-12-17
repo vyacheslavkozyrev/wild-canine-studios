@@ -66,6 +66,16 @@ export const createCosmosPhotoRepository = (
         );
       }
     },
+    async markDeleted(id, at) {
+      const found = await documents.get(id);
+      if (!found.ok) return found;
+      const photo = found.value;
+      if (photo === null || photo.deletedAt !== undefined) return found;
+      return this.put(
+        { ...photo, deletedAt: at, updatedAt: at, version: photo.version + 1 },
+        photo.version,
+      );
+    },
     async listByBooking(bookingId, { offset, limit }) {
       const listed = await documents.query({
         query:
