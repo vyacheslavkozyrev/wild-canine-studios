@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | 🔄 In Progress |      | 21 of 22 tasks committed |
+| Build    | ✅ Complete |      | 22 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -48,6 +48,7 @@ _Format: While a task is in flight, this holds its ID and the step reached: `imp
 | T019 | Web admin lifecycle panel | 0 findings; 3 deviations settled (see Amendments) | 348 files, 7989 passed (first run failed on flaky F-18 AC-019 focus test, see Deferred Findings) |
 | T020 | Web bookings list columns | 2 warnings, 1 suggestion fixed (dash and label accessibility, screens note) | 349 files, 7993 passed |
 | T021 | Setup notes and manual checklist | 4 suggestions fixed | 349 files, 7993 passed |
+| T022 | Repository-level layer tests | 3 warnings, 3 suggestions fixed (comment stripping, scoped CLAUDE.md checks) | 350 files, 8004 passed |
 
 ---
 
