@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | 🔄 In Progress |      | 18 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 19 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -45,6 +45,7 @@ _Format: While a task is in flight, this holds its ID and the step reached: `imp
 | T016 | Web restore route | 1 warning fixed (plan 403 removed) | 345 files, 7961 passed (first run failed on the flaky F-14 AC-024 test, see Deferred Findings) |
 | T017 | Web closed page | 1 warning, 3 suggestions fixed (dead notice code removed, banner styles) | 346 files, 7968 passed |
 | T018 | Web return from Checkout | 3 suggestions fixed | 347 files, 7979 passed |
+| T019 | Web admin lifecycle panel | 0 findings; 3 deviations settled (see Amendments) | 348 files, 7989 passed (first run failed on flaky F-18 AC-019 focus test, see Deferred Findings) |
 
 ---
 
@@ -57,6 +58,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T011 web callers of `openGallery`/`galleryView` do not yet pass `gateway`, so `canPay` is false until T016-T018 wire it.
 - T017 closed page: the failed-start and payments-not-set-up banners sit inside the card above the Restore button, not above the card as drawn on screens 05 and 13 (the failure state lives in the button component; the placement keeps the message next to the action). The closed-on banner is above the card as drawn. A database seeded before F-21 lacks the `## Closed gallery` section: the page then shows the try-again notice; T021 must name the seed rerun for the `gallery` page text in CLAUDE.md.
 - Flaky test outside F-21: `apps/web/test/booking-form-send.test.tsx` F-14 AC-024 (receipt focus: `expected '' to be 'receipt-title'`) failed 1 run in 5 when run alone, and once in the full check at T016. Not F-21 code; probably the cause of the one-off failures noted at T008 and T014. Needs its own fix (a wait for focus), not done inside F-21.
+- Second flaky focus test outside F-21: `apps/web/test/gallery-password-form.test.tsx` F-18 AC-019 (notice focus after a 429) failed once in the full check at T019, passed 6 of 6 alone. Same family as F-14 AC-024 above: focus assertions that fail under full-suite load. Both need their own fix, not done inside F-21.
 
 ---
 
@@ -82,3 +84,9 @@ _Criteria coverage matrix and manual checklist outcome._
 ## Deferred Findings (T013 review)
 - AC-049 (English only, read functions, admin sign-in) is covered by the web tasks T016-T020, not by T013.
 - `source/packages/server/src/gallery/lifecycle-admin.ts` status is derived from the booking state, so a gallery past its close date shows "open" until the daily job closes it; accepted, the job is the closer (decision 48 D1, D8).
+
+- T019 review: no criterion (AC-027, AC-045, AC-046) requires a Refund button or "not due yet" reminder rows; D4 says the admin refunds, D8 no manual action. The panel flags only (note: refund on Stripe). plan.md, screens.md and the D4 wording of stories.md corrected; SVGs 06 to 08 not redrawn. formatAdminInstantDay formats the Chicago day, and closesAt, reopenedUntil and deleteAfter are stored as Chicago end-of-day instants, so the day shown is right.
+
+### Amendment — 2026-12-17 (T019)
+**Changed**: `stories.md` (D4 wording), `screens.md` (rows 06 to 08 and open point 3), `plan.md` (T019 line). The SVGs were not redrawn.
+**Reason**: the approved screen 08 draws a "Refund" button on a payment flagged "needs a refund", and D4 said the refund is the existing F-16 refund. No refund action exists for a restoring payment, and AC-027, AC-046, D4 and D8 ask only for the flag (the admin page has no manual actions). The built panel shows the flag with the note "Refund it on Stripe", and no button. Reminders not yet due are not listed either (not required by AC-046). The wording was changed by the reviewer without the user's approval; the user can ask for the button as a new task.

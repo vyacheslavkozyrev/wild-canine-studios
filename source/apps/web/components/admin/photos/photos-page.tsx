@@ -18,6 +18,7 @@ export function PhotosPage({
   bookingId,
   previewsConfigured,
   delivery,
+  lifecycle,
   children,
 }: {
   result: Shown;
@@ -25,6 +26,8 @@ export function PhotosPage({
   previewsConfigured: boolean;
   /** The delivery section of a paid booking (F-20 screens 09 to 11). */
   delivery?: ReactNode;
+  /** The gallery dates, payments and reminders (F-21 screens 06 to 09). */
+  lifecycle?: ReactNode;
   children?: ReactNode;
 }) {
   const t = adminTranslator();
@@ -48,6 +51,7 @@ export function PhotosPage({
             {t("Photos.unavailable.openBooking")}
           </Link>
         </section>
+        {lifecycle}
       </>
     );
   }
@@ -60,6 +64,7 @@ export function PhotosPage({
           <h2 className={styles.noticeTitle}>{t("Photos.published.title")}</h2>
           <p className={styles.noticeText}>{t("Photos.published.text")}</p>
         </section>
+        {lifecycle}
         {delivery}
         <div key="workspace" className={styles.workspace}>
           {children}

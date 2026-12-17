@@ -1,6 +1,7 @@
 import {
   createDeliveryZipQueue,
   readDelivery,
+  readGalleryLifecycle,
   sessionPhotos,
 } from "@wcs/server";
 import { photoStores } from "../app/api/admin/photo-endpoint";
@@ -39,4 +40,12 @@ export async function storedDelivery(bookingId: string) {
     now: new Date(),
     zipQueue: createDeliveryZipQueue(process.env),
   });
+}
+
+/** The gallery lifecycle of a booking (F-21 AC-045, AC-046, AC-048); `null` while no gallery is published or the read fails. */
+export async function storedLifecycle(bookingId: string) {
+  const result = await readGalleryLifecycle(bookingId, {
+    repositories: contentRepositories(),
+  });
+  return result.ok ? result.value : null;
 }

@@ -705,6 +705,50 @@
       }
     },
     "Photos": {
+      "lifecycle": {
+        "title": "Gallery dates",
+        "published": "Published",
+        "closes": "Closes",
+        "reopenedUntil": "Reopened until",
+        "deletion": "Deletion date",
+        "none": "—",
+        "endOfDay": "{date}, end of day (Chicago)",
+        "done": "{date} (done)",
+        "status": {
+          "label": "Status",
+          "open": "Open",
+          "closed": "Closed",
+          "restored": "Restored (open)",
+          "photos_deleted": "Photos deleted"
+        },
+        "payments": {
+          "title": "Restoring payments",
+          "none": "None.",
+          "line": "{date} · {amount}",
+          "status": {
+            "pending": "Pending",
+            "succeeded": "Reopened",
+            "failed": "Failed"
+          },
+          "needsRefund": "Needs a refund",
+          "gallery_open": "Paid while the gallery was already open, so no date changed. Refund it on Stripe.",
+          "photos_deleted": "Paid after the photos were deleted, so nothing was reopened. Refund it on Stripe."
+        },
+        "reminders": {
+          "title": "Reminders",
+          "none": "No reminder sent yet.",
+          "closing": "{date} · Closing reminder (for {forDate})",
+          "deletion": "{date} · Deletion reminder (for {forDate})",
+          "sent": "Sent",
+          "failed": "Failed: {code}",
+          "texts": "Reminder texts: Content → Emails."
+        },
+        "deleted": {
+          "title": "Photos",
+          "text": "The originals, previews and zip were deleted on {date}.",
+          "kept": "The booking, order, payments and the signed release are kept."
+        }
+      },
       "breadcrumb": "Breadcrumb",
       "back": "← Sessions",
       "title": "{client} · {service}",

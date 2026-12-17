@@ -1,4 +1,8 @@
-import type { BookingDocument, PhotoDocument } from "@wcs/core";
+import type {
+  BookingDocument,
+  GalleryDocument,
+  PhotoDocument,
+} from "@wcs/core";
 import {
   createInMemoryPreviewQueue,
   createMemoryOriginalStore,
@@ -246,5 +250,60 @@ describe("F-17 the Photos page", () => {
   it("F-17 AC-001 shows Photos under Sessions in the navigation", () => {
     expect(currentSection("/admin/bookings/b1/photos")).toBe("sessions");
     expect(currentSection("/admin/bookings/b1")).toBe("requests");
+  });
+});
+
+const gallery = (over: Partial<GalleryDocument> = {}): GalleryDocument => ({
+  id: "gallery-b1",
+  type: "gallery",
+  bookingId: "b1",
+  linkTokenHash: "h",
+  passwordHash: "p",
+  passwordVersion: 1,
+  publishedAt: "2026-12-14T18:00:00.000Z",
+  closesAt: "2027-02-12T18:00:00.000Z",
+  deleteAfter: "2027-12-14T18:00:00.000Z",
+  email: { state: "sent", sentAt: "2026-12-14T18:00:00.000Z" },
+  history: [],
+  updatedAt: "2026-12-14T18:00:00.000Z",
+  version: 1,
+  ...over,
+});
+
+describe("F-21 the lifecycle on the Photos page", () => {
+  it("F-21 AC-045 AC-049 shows the dates of a published gallery, read through the read function", async () => {
+    await repositories.bookings.put(booking("gallery_open"));
+    await repositories.galleries.put(gallery(), null);
+    await renderPage();
+    expect(screen.getByText(texts.lifecycle.title)).toBeDefined();
+    expect(
+      screen.getByText("Feb 12, 2027, end of day (Chicago)"),
+    ).toBeDefined();
+    expect(screen.getByText(texts.lifecycle.status.open)).toBeDefined();
+  });
+
+  it("F-21 AC-045 shows no lifecycle for a booking without a published gallery", async () => {
+    await repositories.bookings.put(booking("confirmed"));
+    await renderPage();
+    expect(screen.queryByText(texts.lifecycle.title)).toBeNull();
+  });
+
+  it("F-21 AC-048 shows no photo and no delivery section once the photos are deleted", async () => {
+    await repositories.bookings.put(booking("expired"));
+    await repositories.galleries.put(
+      gallery({ photosDeletedAt: "2027-12-14T18:00:00.000Z" }),
+      null,
+    );
+    await repositories.photos.put(
+      { ...photo, id: "p9", fileName: "IMG_9.jpg", state: "ready" },
+      null,
+    );
+    await renderPage();
+    expect(
+      screen.getByText(
+        "The originals, previews and zip were deleted on Dec 14, 2027.",
+      ),
+    ).toBeDefined();
+    expect(screen.queryByText("IMG_9.jpg")).toBeNull();
   });
 });

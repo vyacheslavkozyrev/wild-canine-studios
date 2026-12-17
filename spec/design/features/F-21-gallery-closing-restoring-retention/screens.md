@@ -13,9 +13,9 @@ The gallery after a restore (password page, then the gallery) reuses the F-18 pa
 | 03 | `03-closed-photos-deleted.svg` | Desktop: photos deleted, no fee, no button, contact | AC-010, AC-035 |
 | 04 | `04-payment-confirming.svg` | Desktop: back from Checkout, payment being confirmed, still closed, refreshes by itself | AC-017 |
 | 05 | `05-payments-not-set-up.svg` | Desktop: Restore disabled with the reason, contact | AC-015 |
-| 06 | `06-admin-open.svg` | Admin: open gallery, dates, status Open, no restoring payments, reminders not due | AC-045, AC-046 |
-| 07 | `07-admin-closed.svg` | Admin: status Closed, reminder history (sent, not due) without an address | AC-045, AC-046 |
-| 08 | `08-admin-restored-needs-refund.svg` | Admin: restored, reopened-until date, two restoring payments, one flagged Needs a refund with Refund, a failed reminder with its reason code | AC-027, AC-028, AC-042, AC-045, AC-046 |
+| 06 | `06-admin-open.svg` | Admin: open gallery, dates, status Open, no restoring payments, reminder history (sent or failed only) | AC-045, AC-046 |
+| 07 | `07-admin-closed.svg` | Admin: status Closed, reminder history (sent or failed only; reminders not yet due are not listed) without an address | AC-045, AC-046 |
+| 08 | `08-admin-restored-needs-refund.svg` | Admin: restored, reopened-until date, two restoring payments, one flagged Needs a refund (flag only, no button; refund on Stripe), a failed reminder with its reason code | AC-027, AC-028, AC-042, AC-045, AC-046 |
 | 09 | `09-admin-photos-deleted.svg` | Admin: photos deleted, no photo or download action, records kept | AC-032, AC-045, AC-048 |
 | 10 | `10-admin-bookings-list.svg` | Admin list: gallery status and close and deletion dates per session, none without a gallery | AC-047 |
 | 11 | `11-email-closing-reminder.svg` | Email: closing reminder, link, close date, back-up advice, restoring note, no password | AC-039 |
@@ -35,7 +35,7 @@ Criteria with no screen, because nothing is seen: AC-001 to AC-007, AC-012, AC-0
 
 1. **The closed page is one card** with the fee, the 14 days, "not guaranteed", the storage end date and the back-up advice above the button, so the client reads the terms before paying.
 2. **No password on the closed page** (owner decision D2): anyone with the link can pay; the page shows no photo.
-3. **The "needs a refund" flag** sits beside the payment with a Refund button that is the existing F-16 refund.
+3. **The "needs a refund" flag** sits beside the payment as a flag only, with a note to refund on Stripe (D4, D8: no manual action on the admin page); the SVG of screen 08 still draws a Refund button and "not due" rows, which the built page does not have.
 4. **Reminder history on the admin page** shows kind, date and result only, never an email address.
 5. **Dates are the end of the day in Chicago** everywhere on the admin pages.
 

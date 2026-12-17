@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdminPage } from "../../../../../../auth/guard";
 import { DeliveryPanel } from "../../../../../../components/admin/bookings/delivery-panel";
+import { LifecyclePanel } from "../../../../../../components/admin/bookings/lifecycle-panel";
 import { MessageBand } from "../../../../../../components/admin/form/message-band";
 import { PhotoWorkspace } from "../../../../../../components/admin/photos/photo-workspace";
 import { PhotosPage } from "../../../../../../components/admin/photos/photos-page";
@@ -10,6 +11,7 @@ import { adminTranslator } from "../../../../../../i18n/admin";
 import {
   PHOTO_PAGE_SIZE,
   storedDelivery,
+  storedLifecycle,
   storedSessionPhotos,
 } from "../../../../../../site/admin-photos";
 
@@ -47,19 +49,25 @@ export default async function SessionPhotosPage({ params }: PhotosProps) {
       </>
     );
   }
-  const delivery = await storedDelivery(id);
+  const lifecycle = await storedLifecycle(id);
+  // Deleted photos: no delivery action and no photo list (F-21 AC-048).
+  const deleted = lifecycle?.status === "photos_deleted";
+  const delivery = deleted ? null : await storedDelivery(id);
   return (
     <PhotosPage
       result={result}
       bookingId={id}
       previewsConfigured={previewsConfigured}
+      lifecycle={
+        lifecycle === null ? null : <LifecyclePanel lifecycle={lifecycle} />
+      }
       delivery={
         delivery === null ? null : (
           <DeliveryPanel bookingId={id} delivery={delivery} />
         )
       }
     >
-      {result.kind === "photos" ? (
+      {result.kind === "photos" && !deleted ? (
         <PhotoWorkspace
           bookingId={id}
           initial={result.value}
