@@ -1,5 +1,7 @@
 // @vitest-environment node
 import {
+  DEFAULT_PRICING_SETTINGS,
+  PRICING_SETTINGS_ID,
   normalisePassword,
   type BookingDocument,
   type GalleryDocument,
@@ -92,6 +94,12 @@ beforeEach(async () => {
     queue: { send: async () => ({ ok: true, value: undefined }) } as never,
   });
   await repositories.bookings.put(booking);
+  await repositories.pricingSettings.put({
+    ...DEFAULT_PRICING_SETTINGS,
+    id: PRICING_SETTINGS_ID,
+    type: "pricingSettings",
+    updatedAt: "2026-12-14T10:00:00.000Z",
+  });
   await repositories.galleries.put(gallery(), null);
   await repositories.photos.put(photo("p1"), null);
   await repositories.photos.put(photo("p2", { state: "processing" }), null);

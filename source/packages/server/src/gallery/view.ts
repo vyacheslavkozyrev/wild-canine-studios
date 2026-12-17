@@ -21,6 +21,7 @@ import type { PaymentGateway } from "../payments/gateway.js";
 import type { PreviewStore } from "../photos/preview-store.js";
 import { allPhotos } from "../photos/all-photos.js";
 import type { Repositories } from "../repositories/types.js";
+import { closedPageOf, type ClosedPage } from "./closed-offer.js";
 import { galleryEndsAt, galleryIsOpen } from "./open.js";
 import { formatStudioDate, linkSecretOf } from "./publish.js";
 import { hashSecret } from "./secrets.js";
@@ -118,11 +119,7 @@ export type GalleryViewResult =
   /** No valid unlock: show the password form. */
   | { readonly kind: "locked" }
   | { readonly kind: "unknown_link" }
-  | {
-      readonly kind: "closed";
-      readonly language: "en" | "es";
-      readonly closesAt: string;
-    }
+  | ClosedPage
   | { readonly kind: "unavailable" };
 
 export interface GalleryViewContext {
@@ -267,11 +264,16 @@ export async function galleryView(
 
     // A closed gallery shows the notice even with a valid cookie (AC-016).
     if (!galleryIsOpen(gallery, document, now))
-      return {
-        kind: "closed",
-        language: document.language,
-        closesAt: galleryEndsAt(gallery),
-      };
+      return (
+        (await closedPageOf(
+          gallery,
+          document,
+          galleryEndsAt(gallery),
+          repositories,
+          now,
+          context.gateway?.configured === true,
+        )) ?? unavailable
+      );
     const unlocked = readUnlock(
       cookie,
       secret,

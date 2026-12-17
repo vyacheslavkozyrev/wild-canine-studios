@@ -4,7 +4,9 @@ import {
   type BookingDocument,
   type GalleryDocument,
 } from "@wcs/core";
+import type { PaymentGateway } from "../payments/gateway.js";
 import type { Repositories } from "../repositories/types.js";
+import { closedPageOf, type ClosedPage } from "./closed-offer.js";
 import type { GalleryAttemptGuard } from "./attempt-guard.js";
 import { linkSecretOf } from "./publish.js";
 import { hashSecret, verifySecret } from "./secrets.js";
@@ -28,11 +30,7 @@ export type OpenGalleryResult =
   | { readonly kind: "wrong_password"; readonly triesLeft: number }
   | { readonly kind: "refused"; readonly retryAfterSeconds: number }
   /** Past its close date: the closed notice, no form, no photos. */
-  | {
-      readonly kind: "closed";
-      readonly language: "en" | "es";
-      readonly closesAt: string;
-    }
+  | ClosedPage
   | { readonly kind: "unavailable" };
 
 export interface OpenGalleryContext {
@@ -43,6 +41,8 @@ export interface OpenGalleryContext {
   readonly address?: string | undefined;
   /** The secret the unlock cookie is signed with; defaults to `GALLERY_COOKIE_SECRET`. */
   readonly linkSecret?: string | undefined;
+  /** The payment gateway; without one the closed page cannot offer Pay (F-21 AC-015). */
+  readonly gateway?: Pick<PaymentGateway, "configured"> | undefined;
 }
 
 /**
@@ -128,11 +128,16 @@ export async function openGallery(
     }
 
     if (!galleryIsOpen(gallery, document, now))
-      return {
-        kind: "closed",
-        language: document.language,
-        closesAt: galleryEndsAt(gallery),
-      };
+      return (
+        (await closedPageOf(
+          gallery,
+          document,
+          galleryEndsAt(gallery),
+          repositories,
+          now,
+          context.gateway?.configured === true,
+        )) ?? unavailable
+      );
 
     if (!verifySecret(normalisePassword(password), gallery.passwordHash)) {
       guard.recordWrong(token, address);
@@ -151,11 +156,16 @@ export async function openGallery(
       ),
     ).filter((cookie) => cookie !== undefined);
     if (cookies.length !== GALLERY_COOKIE_PATHS.length)
-      return {
-        kind: "closed",
-        language: document.language,
-        closesAt: galleryEndsAt(gallery),
-      };
+      return (
+        (await closedPageOf(
+          gallery,
+          document,
+          galleryEndsAt(gallery),
+          repositories,
+          now,
+          context.gateway?.configured === true,
+        )) ?? unavailable
+      );
     guard.clearLink(token);
     return { kind: "opened", cookies };
   } catch {

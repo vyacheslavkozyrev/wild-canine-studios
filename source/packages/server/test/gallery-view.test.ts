@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_PRICING_SETTINGS,
+  PRICING_SETTINGS_ID,
   normalisePassword,
   previewBlobName,
   type BookingDocument,
@@ -106,6 +108,12 @@ async function setup(
   const repositories = createMemoryRepositories();
   await repositories.bookings.put(booking(options.status));
   await repositories.galleries.put(gallery(options.gallery), null);
+  await repositories.pricingSettings.put({
+    ...DEFAULT_PRICING_SETTINGS,
+    id: PRICING_SETTINGS_ID,
+    type: "pricingSettings",
+    updatedAt: at,
+  });
   for (const p of options.photos ?? []) await repositories.photos.put(p, null);
   const previews = createMemoryPreviewStore();
   for (const p of options.photos ?? [])
@@ -198,7 +206,7 @@ describe("F-18 galleryView", () => {
       photos: [photo("p1", "ready", "2026-12-15T10:01:00.000Z")],
     });
     const result = await galleryView(TOKEN, cookieFor(), page, NOW, context);
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       kind: "closed",
       language: "es",
       closesAt: "2026-12-19T10:00:00.000Z",

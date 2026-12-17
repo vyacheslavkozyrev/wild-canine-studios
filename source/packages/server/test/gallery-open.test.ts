@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_PRICING_SETTINGS,
+  PRICING_SETTINGS_ID,
   normalisePassword,
   type BookingDocument,
   type GalleryDocument,
@@ -62,6 +64,12 @@ async function setup(
   const repositories = createMemoryRepositories();
   await repositories.bookings.put(booking(options.status));
   await repositories.galleries.put(gallery(options.gallery), null);
+  await repositories.pricingSettings.put({
+    ...DEFAULT_PRICING_SETTINGS,
+    id: PRICING_SETTINGS_ID,
+    type: "pricingSettings",
+    updatedAt: at,
+  });
   const guard = createGalleryAttemptGuard(() => NOW);
   const context: OpenGalleryContext = {
     repositories,
@@ -159,7 +167,7 @@ describe("F-18 openGallery", () => {
     const { context, guard } = await setup({
       gallery: { closesAt: "2026-12-19T10:00:00.000Z" },
     });
-    expect(await openGallery(TOKEN, PASSWORD, context)).toEqual({
+    expect(await openGallery(TOKEN, PASSWORD, context)).toMatchObject({
       kind: "closed",
       language: "en",
       closesAt: "2026-12-19T10:00:00.000Z",
@@ -210,5 +218,113 @@ describe("F-18 openGallery", () => {
     } finally {
       if (saved !== undefined) process.env["GALLERY_COOKIE_SECRET"] = saved;
     }
+  });
+});
+
+describe("F-21 closed page data from openGallery", () => {
+  const closedGallery = { closesAt: "2026-12-19T10:00:00.000Z" };
+  const configured = { configured: true } as const;
+
+  it("F-21 AC-008 a closed link answers closed with no password check, no photo and no link", async () => {
+    const { context, guard } = await setup({
+      status: "closed",
+      gallery: closedGallery,
+    });
+    const result = await openGallery(TOKEN, "", {
+      ...context,
+      gateway: configured,
+    });
+    expect(result.kind).toBe("closed");
+    expect(guard.triesLeft(TOKEN)).toBe(5);
+    const text = JSON.stringify(result);
+    for (const word of ["previewUrl", "download", "cookies", "photoIds", TOKEN])
+      expect(text).not.toContain(word);
+  });
+
+  it("F-21 AC-009 while the photos are stored the offer carries the fee and days of the setting", async () => {
+    const { context } = await setup({
+      status: "closed",
+      gallery: closedGallery,
+    });
+    const result = await openGallery(TOKEN, PASSWORD, {
+      ...context,
+      gateway: configured,
+    });
+    expect(result).toMatchObject({
+      kind: "closed",
+      restoring: {
+        photosStored: true,
+        feeCents: DEFAULT_PRICING_SETTINGS.restoringFeeCents,
+        reopenDays: DEFAULT_PRICING_SETTINGS.reopenDays,
+        storedUntilOn: expect.stringContaining("2027"),
+        canPay: true,
+      },
+    });
+  });
+
+  it("F-21 AC-009 the fee follows the setting, not a literal", async () => {
+    const { context } = await setup({
+      status: "closed",
+      gallery: closedGallery,
+    });
+    await context.repositories.pricingSettings.put({
+      ...DEFAULT_PRICING_SETTINGS,
+      id: PRICING_SETTINGS_ID,
+      type: "pricingSettings",
+      restoringFeeCents: 3500,
+      reopenDays: 7,
+      updatedAt: at,
+    });
+    const result = await openGallery(TOKEN, PASSWORD, context);
+    expect(result).toMatchObject({
+      restoring: { feeCents: 3500, reopenDays: 7, canPay: false },
+    });
+  });
+
+  it("F-21 AC-015 Pay is not offered before the job closes the booking", async () => {
+    const { context } = await setup({ gallery: closedGallery });
+    const result = await openGallery(TOKEN, PASSWORD, {
+      ...context,
+      gateway: configured,
+    });
+    expect(result).toMatchObject({ restoring: { canPay: false } });
+  });
+
+  it("F-21 AC-010 past deleteAfter or purged: no fee, no Pay", async () => {
+    for (const over of [
+      { ...closedGallery, deleteAfter: "2026-12-19T12:00:00.000Z" },
+      { ...closedGallery, photosDeletedAt: "2026-12-19T12:00:00.000Z" },
+    ]) {
+      const { context } = await setup({ status: "closed", gallery: over });
+      const result = await openGallery(TOKEN, PASSWORD, {
+        ...context,
+        gateway: configured,
+      });
+      expect(result).toMatchObject({
+        kind: "closed",
+        restoring: { photosStored: false },
+      });
+      expect(JSON.stringify(result)).not.toContain("feeCents");
+    }
+  });
+
+  it("F-21 AC-010 an expired booking has no stored photos", async () => {
+    const { context } = await setup({
+      status: "expired",
+      gallery: closedGallery,
+    });
+    expect(await openGallery(TOKEN, PASSWORD, context)).toMatchObject({
+      restoring: { photosStored: false },
+    });
+  });
+
+  it("F-21 AC-012 an unknown token says nothing of closing or restoring", async () => {
+    const { context } = await setup({
+      status: "closed",
+      gallery: closedGallery,
+    });
+    expect(await openGallery("nope", PASSWORD, context)).toEqual({
+      kind: "unknown_link",
+    });
   });
 });

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_PRICING_SETTINGS,
+  PRICING_SETTINGS_ID,
   normalisePassword,
   type BookingDocument,
   type GalleryDocument,
@@ -71,6 +73,12 @@ async function setup(
   }[],
 ) {
   const repositories = createMemoryRepositories();
+  await repositories.pricingSettings.put({
+    ...DEFAULT_PRICING_SETTINGS,
+    id: PRICING_SETTINGS_ID,
+    type: "pricingSettings",
+    updatedAt: "2026-12-14T10:00:00.000Z",
+  });
   for (const e of entries) {
     await repositories.bookings.put(booking(e.id, e.status));
     await repositories.galleries.put(gallery(e.id, e.gallery), null);
