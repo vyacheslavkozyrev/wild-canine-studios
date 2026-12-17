@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | 🔄 In Progress |      | 2 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 3 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -27,6 +27,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | ---- | ------- | ------ | ----- |
 | T001 | Record F-21 decisions in architecture.md | 0 findings | 330 files, 7724 passed |
 | T002 | Gallery document additions, payment kind restoring | 1 suggestion fixed | 330 files, 7735 passed |
+| T003 | Closing and reminder rules | 1 warning fixed (failed reminder stays due) | 332 files, 7776 passed |
 
 ---
 

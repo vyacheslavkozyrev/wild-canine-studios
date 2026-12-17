@@ -36,6 +36,7 @@ export * from "./gallery.js";
 export * from "./gallery-access.js";
 export * from "./gallery-publish.js";
 export * from "./gallery-attempts.js";
+export * from "./gallery-reminders.js";
 export * from "./review.js";
 export * from "./service-area.js";
 export * from "./studio.js";
