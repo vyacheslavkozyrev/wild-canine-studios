@@ -40,6 +40,12 @@ param blobEndpoint string
 @description('Queue endpoint of the photo storage account: the release-copies queue the trigger reads (F-15 AC-024).')
 param queueEndpoint string
 
+@description('Address of the site: the origin of the links in the lifecycle emails (F-21), the same value as SITE_URL of web.')
+param siteUrl string
+
+@description('Schedule of the daily gallery lifecycle timer, an NCRONTAB expression in UTC (F-21 AC-051).')
+param galleryLifecycleSchedule string = '0 0 3 * * *'
+
 // Built-in role "Storage Blob Data Owner": host containers and leases; host account only.
 var blobOwnerRoleId = 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b'
 // Built-in role "Storage Queue Data Contributor": host queues (blob triggers, retries).
@@ -171,6 +177,13 @@ resource app 'Microsoft.Web/sites@2024-04-01' = {
         { name: 'DELIVERY_QUEUE__queueServiceUri', value: queueEndpoint }
         { name: 'DELIVERY_QUEUE__credential', value: 'managedidentity' }
         { name: 'DELIVERY_QUEUE__clientId', value: clientId }
+        // Gallery lifecycle (F-21 AC-051): the daily timer's schedule (UTC), the origin of the links in
+        // its emails and the secret that derives the gallery link tokens (the same value as web).
+        // Deleting originals, previews and deliveries needs no new role: the jobs identity holds
+        // Storage Blob Data Contributor on the photo account (storage.bicep), which includes delete.
+        { name: 'GALLERY_LIFECYCLE_SCHEDULE', value: galleryLifecycleSchedule }
+        { name: 'SITE_URL', value: siteUrl }
+        { name: 'GALLERY_COOKIE_SECRET', value: '@Microsoft.KeyVault(SecretUri=${vaultUri}secrets/gallery-cookie-secret)' }
         // Secrets as Key Vault references read by the jobs identity; never values.
         { name: 'EMAIL_CONNECTION', value: '@Microsoft.KeyVault(SecretUri=${vaultUri}secrets/email-connection)' }
       ]

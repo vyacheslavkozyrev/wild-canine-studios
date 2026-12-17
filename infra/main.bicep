@@ -155,6 +155,7 @@ module jobs 'modules/jobs.bicep' = {
     cosmosDatabase: cosmos.outputs.databaseName
     blobEndpoint: storage.outputs.blobEndpoint
     queueEndpoint: storage.outputs.queueEndpoint
+    siteUrl: web.outputs.siteUrl
   }
 }
 

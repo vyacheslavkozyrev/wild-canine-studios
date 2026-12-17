@@ -200,6 +200,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployed) {
   }
 }
 
+output siteUrl string = siteUrl
 output appName string = deployed ? app.name : ''
 output environmentName string = environment.name
 output fqdn string = app.?properties.configuration.ingress.fqdn ?? ''

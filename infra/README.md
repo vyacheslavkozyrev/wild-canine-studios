@@ -110,7 +110,7 @@ The templates hold only the **names** of the secrets. The apps reference each on
 | `email-connection` | `web`, `jobs` (`EMAIL_CONNECTION`) | F-09 (email service) |
 | `auth-secret` | `web` (`AUTH_SECRET`) | F-08 ([Admin sign-in](#admin-sign-in)) |
 | `auth-google-secret` | `web` (`AUTH_GOOGLE_SECRET`) | F-08 ([Admin sign-in](#admin-sign-in), Google client secret) |
-| `gallery-cookie-secret` | `web` (`GALLERY_COOKIE_SECRET`) | F-18 (client gallery: signs the unlocked cookie and derives the link tokens) |
+| `gallery-cookie-secret` | `web`, `jobs` (`GALLERY_COOKIE_SECRET`) | F-18 (client gallery: signs the unlocked cookie and derives the link tokens); `jobs` derives the links of the F-21 reminders |
 
 To set a secret, read the value from a hidden prompt. `-o none` stops the CLI from printing the stored value back:
 
@@ -122,7 +122,7 @@ unset value
 
 For the first deployment, use any placeholder text as the value. Run the command again when the feature delivers the real value.
 
-The value of `gallery-cookie-secret` (F-18) is a long random string, for example `openssl rand -base64 48`, read from a hidden prompt as above. Rotating it invalidates every gallery link already sent and every unlocked session: the photographer then sends each link again from the booking's Photos page. The wrong-password limit is held in the memory of the one web replica, so a restart clears the counters.
+The value of `gallery-cookie-secret` (F-18) is a long random string, for example `openssl rand -base64 48`, read from a hidden prompt as above. Rotating it invalidates every gallery link already sent and every unlocked session: the photographer then sends each link again from the booking's Photos page. The wrong-password limit is held in the memory of the one web replica, so a restart clears the counters. `jobs` reads the same secret, so after a rotation refresh its references (command below) to keep the reminder links valid.
 
 `SITE_URL` (F-16: the base of the Stripe return pages) is set by the template to the same address as `AUTH_URL`: the app's own address (`https://<fqdn>`) until `customDomains` is `bound`, then `https://<domain>`. The pay link in the email starts with `SITE_URL` too (the site URL in the studio settings, Content → Studio, is only the fallback when `SITE_URL` is not set), so the link and Stripe's return pages always share one origin. Once the domain is bound, the studio setting should still name the same origin, for example `https://wildcaninestudios.com`, because the other email links use it.
 
@@ -172,6 +172,15 @@ After the balance is paid the client downloads the photos one by one or as a zip
 - **Containers.** The private `originals` container (read by `jobs` for the zip and by `web` for single downloads) and `deliveries` (the zip, written by `jobs`, read by `web`). Both use `PHOTOS_BLOB_ENDPOINT`. Public blob access is off; the client gets a short-lived user-delegation SAS from `web`, which needs no key.
 - **Roles.** The identities of `web` and `jobs` hold the data roles of [Signed release copies](#signed-release-copies) on the whole storage account (Storage Blob Data Contributor, which also allows the delegation key; queue roles), as for session photos. No new role is created, and no role is narrowed to one container: the zip job's identity can in principle write to `originals` too. The code only reads `originals` and writes `deliveries`; narrowing the roles is an open owner decision (F-20 progress, Deferred Findings).
 - **Look at the poison queue.** Portal: the storage account, Queues, `delivery-zip-poison`, Peek. A message is a booking id; the admin booking page shows the zip as failed and can queue it again. Delete the poison message afterwards.
+
+## Gallery lifecycle (F-21)
+
+A daily timer in `jobs` (`gallery-lifecycle`) closes galleries whose 60 days are over, sends the reminders, and deletes the originals, previews and zips of galleries closed past the retention. All of it is in `infra/main.bicep`; nothing is created by hand.
+
+- **Schedule.** The app setting `GALLERY_LIFECYCLE_SCHEDULE` is an NCRONTAB expression in UTC with six fields. The default is `0 0 3 * * *` (every day at 03:00 UTC), the template parameter `galleryLifecycleSchedule` of `infra/modules/jobs.bicep`. To change it, set the parameter in `main.bicep` and deploy, or edit the setting in the portal (Function App, Environment variables) and restart the app.
+- **Other settings.** `SITE_URL` (the origin of the links in the emails: the same value as the one of `web`, passed from the `web` module) and `GALLERY_COOKIE_SECRET` (a Key Vault reference to the secret `gallery-cookie-secret` of [Secrets](#secrets), read by the jobs identity). It must be the same value as `web` uses, or the links in the reminders do not open the gallery. Rotating it invalidates every link ever sent.
+- **Roles.** Deleting blobs needs no new role: the `jobs` identity already holds Storage Blob Data Contributor on the whole photo storage account (`originals`, `previews`, `deliveries`), which allows delete. No role is created or narrowed to a container.
+- **Check.** Portal: Function App `jobs`, Functions, `gallery-lifecycle`, Monitor shows each run with counts and ids only. To run it at once, use Code + Test, Test/Run.
 
 ## Stripe
 

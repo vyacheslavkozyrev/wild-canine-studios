@@ -124,6 +124,10 @@ describe("F-03 Functions app for jobs", () => {
       DELIVERY_QUEUE__queueServiceUri: "[parameters('queueEndpoint')]",
       DELIVERY_QUEUE__credential: "managedidentity",
       DELIVERY_QUEUE__clientId: "[parameters('clientId')]",
+      GALLERY_LIFECYCLE_SCHEDULE: "[parameters('galleryLifecycleSchedule')]",
+      SITE_URL: "[parameters('siteUrl')]",
+      GALLERY_COOKIE_SECRET:
+        "[format('@Microsoft.KeyVault(SecretUri={0}secrets/gallery-cookie-secret)', parameters('vaultUri'))]",
       EMAIL_CONNECTION:
         "[format('@Microsoft.KeyVault(SecretUri={0}secrets/email-connection)', parameters('vaultUri'))]",
     });
@@ -142,7 +146,7 @@ describe("F-03 Functions app for jobs", () => {
         "AzureWebJobsStorage__accountName",
       ]),
     );
-    expect(Object.keys(settings).join(" ")).not.toMatch(/STRIPE|SITE_URL/i);
+    expect(Object.keys(settings).join(" ")).not.toMatch(/STRIPE/i);
     expect(JSON.stringify(nested)).not.toMatch(/stripe/i);
     // The host roles on the host account already cover the timer's leases and state.
     expect(assignments).toHaveLength(2);
