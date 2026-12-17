@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | 🔄 In Progress |      | 17 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 18 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -44,6 +44,7 @@ _Format: While a task is in flight, this holds its ID and the step reached: `imp
 | T015 | Infra: schedule setting, cookie secret, runbook | 1 warning fixed (Secrets section of runbook) | 344 files, 7954 passed |
 | T016 | Web restore route | 1 warning fixed (plan 403 removed) | 345 files, 7961 passed (first run failed on the flaky F-14 AC-024 test, see Deferred Findings) |
 | T017 | Web closed page | 1 warning, 3 suggestions fixed (dead notice code removed, banner styles) | 346 files, 7968 passed |
+| T018 | Web return from Checkout | 3 suggestions fixed | 347 files, 7979 passed |
 
 ---
 

@@ -84,16 +84,27 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-const params = (locale: string, token = "tok-1", page?: string) => ({
+const params = (
+  locale: string,
+  token = "tok-1",
+  page?: string,
+  restoring?: string,
+) => ({
   params: Promise.resolve({ locale, token }),
-  searchParams: Promise.resolve(page === undefined ? {} : { page }),
+  searchParams: Promise.resolve({
+    ...(page === undefined ? {} : { page }),
+    ...(restoring === undefined ? {} : { restoring }),
+  }),
 });
 const text = (locale: string, key: string) =>
   String(messageAt(locale, `Gallery.${key}`));
 
-async function show(locale: string, result: unknown) {
+async function show(locale: string, result: unknown, restoring?: string) {
   view.result = result;
-  renderInLocale(locale, await GalleryPage(params(locale)));
+  renderInLocale(
+    locale,
+    await GalleryPage(params(locale, "tok-1", undefined, restoring)),
+  );
 }
 
 describe("F-18 the gallery page", () => {
@@ -177,6 +188,87 @@ describe("F-18 the gallery page", () => {
     ).toBeTruthy();
     expect(screen.getByText("Restore for $20.")).toBeTruthy();
     expect(screen.queryByLabelText(text("en", "form.label"))).toBeNull();
+  });
+
+  it("F-21 AC-017 back from Checkout while still closed: the payment is being confirmed, not reopened", async () => {
+    await show(
+      "en",
+      {
+        kind: "closed",
+        language: "en",
+        closesAt: "2027-03-04T05:59:00.000Z",
+        restoring: offer,
+      },
+      "done",
+    );
+    expect(
+      screen.getByText(String(messageAt("en", "Gallery.confirming.banner"))),
+    ).toBeTruthy();
+    expect(screen.queryByLabelText(text("en", "form.label"))).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: /Restore the gallery/ }),
+    ).toBeNull();
+  });
+
+  it("F-21 AC-017 back from Checkout once the webhook reopened the gallery: the password page", async () => {
+    await show("en", { kind: "locked" }, "done");
+    expect(screen.getByLabelText(text("en", "form.label"))).toBeTruthy();
+  });
+
+  it("F-21 AC-018 the cancel return shows the closed page again", async () => {
+    await show(
+      "en",
+      {
+        kind: "closed",
+        language: "en",
+        closesAt: "2027-03-04T05:59:00.000Z",
+        restoring: offer,
+      },
+      "cancelled",
+    );
+    expect(
+      screen.getByRole("button", { name: /Restore the gallery/ }),
+    ).toBeTruthy();
+  });
+
+  it.each(["bogus", "", "DONE"])(
+    "F-21 AC-023 an unknown ?restoring=%j shows the closed page, not the confirming page",
+    async (value) => {
+      await show(
+        "en",
+        {
+          kind: "closed",
+          language: "en",
+          closesAt: "2027-03-04T05:59:00.000Z",
+          restoring: offer,
+        },
+        value,
+      );
+      expect(
+        screen.queryByText(
+          String(messageAt("en", "Gallery.confirming.banner")),
+        ),
+      ).toBeNull();
+      expect(
+        screen.getByRole("button", { name: /Restore the gallery/ }),
+      ).toBeTruthy();
+    },
+  );
+
+  it("F-21 AC-023 ?restoring=done is ignored when the photos are deleted", async () => {
+    await show(
+      "en",
+      {
+        kind: "closed",
+        language: "en",
+        closesAt: "2027-03-04T05:59:00.000Z",
+        restoring: { ...offer, photosStored: false },
+      },
+      "done",
+    );
+    expect(
+      screen.queryByText(String(messageAt("en", "Gallery.confirming.banner"))),
+    ).toBeNull();
   });
 
   it("F-21 AC-011 a closed gallery without the closed text in the database says it is unavailable", async () => {

@@ -20,6 +20,7 @@ import {
   GalleryView,
 } from "../../../../components/gallery/gallery-view";
 import { paymentReturnOf } from "../../../../components/gallery/order-state";
+import { RestoreConfirming } from "../../../../components/gallery/restore-confirming";
 import { PasswordForm } from "../../../../components/gallery/password-form";
 import { routing } from "../../../../i18n/routing";
 import { contentRepositories } from "../../../../site/content";
@@ -30,6 +31,7 @@ interface GalleryProps {
   searchParams: Promise<{
     page?: string | string[];
     payment?: string | string[];
+    restoring?: string | string[];
   }>;
 }
 
@@ -93,6 +95,15 @@ export default async function GalleryPage({
       return <PasswordForm token={token} {...withEmail} />;
     case "closed": {
       const { restoring } = result;
+      // Back from Checkout (screen 04): the gallery is still closed, so the payment is
+      // being confirmed. The address alone reopens nothing (F-21 AC-023); `?restoring=
+      // cancelled` and any other value show the closed page again (AC-018).
+      const back = Array.isArray(query.restoring)
+        ? query.restoring[0]
+        : query.restoring;
+      if (back === "done" && restoring.photosStored) {
+        return <RestoreConfirming {...withEmail} />;
+      }
       const text = restoring.photosStored
         ? await loadClosedText(locale, {
             feeCents: restoring.feeCents,

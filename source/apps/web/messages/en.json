@@ -512,6 +512,15 @@
         "text1": "We could not load your gallery right now. Please try again in a few minutes."
       }
     },
+    "confirming": {
+      "banner": "Thank you. We are confirming your payment. This usually takes a few seconds.",
+      "title": "Your gallery is not open yet",
+      "refreshing": "This page refreshes by itself. Once the payment is confirmed you will enter your password.",
+      "stopped": "The payment is not confirmed yet. Press Refresh in a moment; once it is confirmed you will enter your password.",
+      "refresh": "Refresh",
+      "stillWaiting": "Still waiting after a few minutes? Write to us; you will not be charged twice.",
+      "write": "Write to us"
+    },
     "closed": {
       "closedOn": "This gallery closed on {date}.",
       "title": "Get your photos back",

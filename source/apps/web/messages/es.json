@@ -512,6 +512,15 @@
         "text1": "No pudimos cargar su galería en este momento. Vuelva a intentarlo en unos minutos."
       }
     },
+    "confirming": {
+      "banner": "Gracias. Estamos confirmando su pago. Normalmente tarda unos segundos.",
+      "title": "Su galería aún no está abierta",
+      "refreshing": "Esta página se actualiza sola. Cuando se confirme el pago, ingresará su contraseña.",
+      "stopped": "El pago aún no está confirmado. Pulse Actualizar en unos momentos; cuando se confirme, ingresará su contraseña.",
+      "refresh": "Actualizar",
+      "stillWaiting": "¿Sigue esperando después de unos minutos? Escríbanos; no se le cobrará dos veces.",
+      "write": "Escríbanos"
+    },
     "closed": {
       "closedOn": "Esta galería se cerró el {date}.",
       "title": "Recupere sus fotos",
