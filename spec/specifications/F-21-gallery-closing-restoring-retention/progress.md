@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | ✅ Complete |      | 22 of 22 tasks committed |
+| Build    | ✅ Complete |      | 23 of 23 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -49,6 +49,7 @@ _Format: While a task is in flight, this holds its ID and the step reached: `imp
 | T020 | Web bookings list columns | 2 warnings, 1 suggestion fixed (dash and label accessibility, screens note) | 349 files, 7993 passed |
 | T021 | Setup notes and manual checklist | 4 suggestions fixed | 349 files, 7993 passed |
 | T022 | Repository-level layer tests | 3 warnings, 3 suggestions fixed (comment stripping, scoped CLAUDE.md checks) | 350 files, 8004 passed |
+| T023 | AC-035 test and fix: nothing issued after deletion or past deleteAfter | 0 findings (production fix in galleryIsOpen) | 351 files, 8029 passed |
 
 ---
 
@@ -68,6 +69,67 @@ _Review suggestions intentionally not applied, with the reason._
 ## Test Results
 
 _Criteria coverage matrix and manual checklist outcome._
+
+### Verify run, 2026-12-17
+
+`source/scripts/task-check.sh`: PASS — tests: 350 files, 8004 passed (type check, lint, format, build included).
+
+| Criterion | Type | Covering tests (files with `F-21 AC-0NN`) |
+| --- | --- | --- |
+| AC-001 | auto | gallery-close.test.ts, gallery-due.test.ts |
+| AC-002 | auto | gallery-due.test.ts |
+| AC-003 | auto | gallery-close.test.ts |
+| AC-004 | auto | gallery-close.test.ts, repositories-gallery-lifecycle.test.ts |
+| AC-005 | auto | gallery-close.test.ts |
+| AC-006 | auto | gallery-lifecycle.test.ts |
+| AC-007 | auto | gallery-close.test.ts |
+| AC-008 | auto | gallery-open.test.ts, gallery-page.test.tsx |
+| AC-009 | auto | closed-gallery.test.tsx, gallery-open.test.ts |
+| AC-010 | auto | closed-gallery.test.tsx, gallery-open.test.ts |
+| AC-011 | auto | closed-gallery.test.tsx, gallery-page.test.tsx |
+| AC-012 | auto | gallery-open.test.ts, gallery-restore-start.test.ts, restore-route.test.ts |
+| AC-013 | device | checklist.md (not yet run) |
+| AC-014 | auto | closed-gallery.test.tsx, gallery-restore-start.test.ts, payments-restoring-gateway.test.ts, restore-route.test.ts |
+| AC-015 | auto | closed-gallery.test.tsx, gallery-open.test.ts, gallery-restore-start.test.ts, restore-route.test.ts |
+| AC-016 | auto | gallery-restore-start.test.ts, restore-route.test.ts |
+| AC-017 | auto | gallery-page.test.tsx, restore-confirming.test.tsx |
+| AC-018 | auto | gallery-page.test.tsx |
+| AC-019 | auto | gallery-restore-start.test.ts |
+| AC-020 | device | checklist.md (not yet run) |
+| AC-021 | auto | gallery-restore.test.ts |
+| AC-022 | auto | gallery-documents.test.ts, webhook-restoring.test.ts |
+| AC-023 | auto | gallery-page.test.tsx, payments-restoring-gateway.test.ts, stripe-webhook.test.ts, webhook-restoring.test.ts |
+| AC-024 | auto | payment-documents.test.ts, repositories-gallery-lifecycle.test.ts, webhook-restoring.test.ts |
+| AC-025 | auto | webhook-restoring.test.ts |
+| AC-026 | auto | gallery-restore.test.ts, webhook-restoring.test.ts |
+| AC-027 | auto | gallery-restore.test.ts, payment-documents.test.ts, webhook-restoring.test.ts |
+| AC-028 | auto | webhook-restoring.test.ts |
+| AC-029 | auto | gallery-documents.test.ts, webhook-restoring.test.ts |
+| AC-030 | auto | gallery-retention.test.ts, gallery.test.ts |
+| AC-031 | auto | gallery-retention.test.ts, storage-delete.test.ts |
+| AC-032 | auto | storage-delete.test.ts |
+| AC-033 | auto | gallery-retention.test.ts, storage-delete.test.ts |
+| AC-034 | auto | gallery-retention.test.ts, storage-delete.test.ts |
+| AC-035 | auto | **GAP: no test names it** |
+| AC-036 | auto | gallery-retention.test.ts, repositories-gallery-lifecycle.test.ts, storage-delete.test.ts |
+| AC-037 | auto | gallery-lifecycle.test.ts, gallery-retention.test.ts |
+| AC-038 | auto | gallery-reminders.test.ts |
+| AC-039 | auto | gallery-reminders.test.ts |
+| AC-040 | auto | gallery-reminders.test.ts |
+| AC-041 | auto | gallery-reminders.test.ts |
+| AC-042 | auto | gallery-reminders.test.ts |
+| AC-043 | auto | gallery-reminders.test.ts |
+| AC-044 | auto | gallery-reminders.test.ts |
+| AC-045 | auto | admin-lifecycle-panel.test.tsx, admin-photos-page.test.tsx, gallery-lifecycle-admin.test.ts, gallery.test.ts |
+| AC-046 | auto | admin-lifecycle-panel.test.tsx, gallery-lifecycle-admin.test.ts |
+| AC-047 | auto | bookings-list-lifecycle.test.tsx, gallery-lifecycle-admin.test.ts |
+| AC-048 | auto | admin-lifecycle-panel.test.tsx, admin-photos-page.test.tsx, gallery-lifecycle-admin.test.ts |
+| AC-049 | auto | bookings-list-lifecycle.test.tsx |
+| AC-050 | auto | lifecycle-layers.test.ts |
+| AC-051 | auto | built-entry.test.ts, gallery-lifecycle.test.ts, infra-lifecycle.test.ts, lifecycle-layers.test.ts |
+| AC-052 | auto | lifecycle-layers.test.ts |
+
+Result: 49 of 50 [auto] criteria covered by passing tests; 2 [device] (AC-013, AC-020) in checklist.md, not run. **Gap: AC-035** (no download, preview URL or zip link after deletion or past `deleteAfter` before the job runs). Verify not complete.
 
 ---
 
@@ -93,3 +155,7 @@ _Criteria coverage matrix and manual checklist outcome._
 ### Amendment — 2026-12-17 (T019)
 **Changed**: `stories.md` (D4 wording), `screens.md` (rows 06 to 08 and open point 3), `plan.md` (T019 line). The SVGs were not redrawn.
 **Reason**: the approved screen 08 draws a "Refund" button on a payment flagged "needs a refund", and D4 said the refund is the existing F-16 refund. No refund action exists for a restoring payment, and AC-027, AC-046, D4 and D8 ask only for the flag (the admin page has no manual actions). The built panel shows the flag with the note "Refund it on Stripe", and no button. Reminders not yet due are not listed either (not required by AC-046). The wording was changed by the reviewer without the user's approval; the user can ask for the button as a new task.
+
+### Amendment — 2026-12-17 (Verify)
+**Changed**: `plan.md` (new task T023).
+**Reason**: Verify found no test naming AC-035 (nothing is issued after deletion, or after `deleteAfter` before the job runs). T023 adds it.

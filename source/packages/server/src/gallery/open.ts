@@ -66,12 +66,21 @@ export function galleryEndsAt(gallery: GalleryDocument): string {
   return (gallery as Reopenable).reopenedUntil ?? gallery.closesAt;
 }
 
-/** A published gallery is open or closed by its dates and its booking's status. */
+/**
+ * A published gallery is open or closed by its dates and its booking's status. It is never
+ * open once its photos are deleted or `deleteAfter` has passed, even if the job has not yet
+ * closed the booking (F-21 AC-035).
+ */
 export function galleryIsOpen(
   gallery: GalleryDocument,
   booking: BookingDocument,
   now: Date,
 ): boolean {
+  if (
+    gallery.photosDeletedAt !== undefined ||
+    now.getTime() >= Date.parse(gallery.deleteAfter)
+  )
+    return false;
   const { reopenedUntil } = gallery as Reopenable;
   const state = galleryVisibleState(
     {
