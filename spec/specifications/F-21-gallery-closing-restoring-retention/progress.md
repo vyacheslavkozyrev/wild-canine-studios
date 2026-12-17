@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | 🔄 In Progress |      | 5 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 6 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -32,6 +32,7 @@ _Format: While a task is in flight, this holds its ID and the step reached: `imp
 | T003 | Closing and reminder rules | 1 warning fixed (failed reminder stays due) | 332 files, 7776 passed |
 | T004 | Restoring and retention rules | 0 findings, 1 suggestion deferred | 333 files, 7813 passed |
 | T005 | Gallery lifecycle repositories | 1 suggestion fixed | 334 files, 7828 passed |
+| T006 | closeDueGalleries | 1 warning fixed (pay path test) | 335 files, 7839 passed |
 
 ---
 

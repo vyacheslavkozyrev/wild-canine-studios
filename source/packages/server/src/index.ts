@@ -62,6 +62,7 @@ export * from "./gallery/secrets.js";
 export * from "./gallery/unlock-cookie.js";
 export * from "./gallery/attempt-guard.js";
 export * from "./gallery/publish.js";
+export * from "./gallery/close.js";
 export * from "./gallery/access-change.js";
 export * from "./gallery/open.js";
 export * from "./gallery/view.js";
