@@ -190,6 +190,22 @@ describe("admin gallery routes", () => {
     expect(kinds).toContain("link_resent");
   });
 
+  it("F-18 AC-044 resends the link when the request has no content type and an empty stream", async () => {
+    await publish();
+    const request = new Request(
+      `${origin}/api/admin/bookings/b1/gallery/resend`,
+      {
+        method: "POST",
+        headers: { origin },
+        body: new ReadableStream({ start: (c) => c.close() }),
+        // @ts-expect-error -- Node's fetch needs `duplex` for a stream body; the DOM types lack it.
+        duplex: "half",
+      },
+    );
+    const answer = await resendRoute.POST(request, forBooking());
+    expect(answer.status).toBe(200);
+  });
+
   it("F-18 AC-044 sends again after a failure: the password must be the held one", async () => {
     const first = (await (await publish()).json()) as { password: string };
     const wrong = await resendRoute.POST(

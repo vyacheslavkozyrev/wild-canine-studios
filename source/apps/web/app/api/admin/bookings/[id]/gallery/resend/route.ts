@@ -19,8 +19,9 @@ import {
 export const POST = withAdminRoute<GalleryRouteContext>(
   async (request, context) => {
     const { id } = await context.params;
-    // No body at all: the read below is size-limited, so nothing is buffered here.
-    if (request.body === null) {
+    // No body at all: the page sends no content type then. Next.js can still hand over an empty
+    // stream instead of `null`, so the body itself is not the test; the read below is size-limited.
+    if (request.body === null || request.headers.get("content-type") === null) {
       return galleryResult(await resendGalleryLink(id, galleryContext()));
     }
     const body = await readJsonBody(request);
