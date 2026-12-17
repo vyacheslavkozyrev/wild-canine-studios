@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="980" viewBox="0 0 390 980" role="img" aria-labelledby="t d">
+<title id="t">F-21 02 Closed gallery, restoring offered (phone, Spanish)</title>
+<desc id="d">Phone closed page: full-width 48 px Restore button, fee and not guaranteed above it.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#A4471F"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/><path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/><ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/><path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/></symbol></defs>
+<rect width="390" height="980" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="64" rx="0" fill="#FBF6EE"/>
+<line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" x="16" y="12" width="40" height="40"/>
+<text x="68" y="44" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="262" y="16" width="56" height="32" rx="16" fill="none" stroke="#E2D4C1" stroke-width="1.2"/>
+<text x="290" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle">EN</text>
+<rect x="326" y="10" width="48" height="44" rx="8" fill="none" stroke="#2B2118" stroke-width="1.5"/>
+<text x="350" y="38" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="22" font-weight="800" fill="#2B2118" text-anchor="middle">≡</text>
+<text x="16" y="110" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#2B2118" text-anchor="start">Galería de Sam</text>
+<text x="16" y="136" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Biscuit · sáb 5 dic 2026</text>
+<rect x="16" y="152" width="358" height="38" rx="10" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="32" y="176" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5C3B08" text-anchor="start">Esta galería se cerró el 12 feb 2027.</text>
+<rect x="16" y="220" width="358" height="450" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="32" y="256" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">Recupere sus fotos</text>
+<text x="32" y="288" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Sus fotos aún están guardadas.</text>
+<text x="32" y="310" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Puede restaurar la galería por una</text>
+<text x="32" y="332" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">tarifa de $20.</text>
+<text x="32" y="368" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">• La galería se reabre 14 días después</text>
+<text x="32" y="390" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">  de su pago, con la misma contraseña.</text>
+<text x="32" y="412" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">• La restauración no está garantizada.</text>
+<text x="32" y="434" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">• Sus fotos se guardan hasta el 14 dic 2027</text>
+<text x="32" y="456" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">  y luego se borran definitivamente.</text>
+<text x="32" y="478" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">• Al reabrirse, descárguelas y respáldelas</text>
+<text x="32" y="500" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">  en al menos dos lugares.</text>
+<rect x="32" y="542" width="326" height="48" rx="24.0" fill="#A4471F"/>
+<text x="195.0" y="571.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Restaurar la galería · $20</text>
+<text x="32" y="618" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Pagará en la página segura de Stripe.</text>
+<text x="32" y="642" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2F4A3A" text-anchor="start" text-decoration="underline">¿Preguntas? Escríbanos.</text>
+<rect x="0" y="920" width="390" height="60" rx="0" fill="#2B2118"/>
+<text x="16" y="955" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#FBF6EE" text-anchor="start">Footer as the F-05 frame</text>
+</svg>

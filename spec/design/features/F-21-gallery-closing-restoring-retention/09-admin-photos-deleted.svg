@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="t d">
+<title id="t">F-21 09 Admin: photos deleted</title>
+<desc id="d">No photo, preview or download action; records kept.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#A4471F"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/><path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/><ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/><path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/></symbol></defs>
+<rect width="1280" height="760" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="64" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="64.5" x2="1280" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" x="24" y="12" width="40" height="40"/>
+<text x="76" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="208" y="21" width="60" height="22" rx="11" fill="#EFE3D2"/>
+<text x="238" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#5E4D40" text-anchor="middle">Admin</text>
+<rect x="0" y="65" width="248" height="695" rx="0" fill="#FFFFFF"/>
+<line x1="248.5" y1="65" x2="248.5" y2="760" stroke="#E2D4C1"/>
+<text x="32" y="123" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Dashboard</text>
+<rect x="16" y="146" width="216" height="40" rx="8" fill="#EFE3D2"/>
+<text x="32" y="171" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Bookings</text>
+<text x="32" y="219" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Content</text>
+<text x="32" y="267" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Portfolio</text>
+<text x="32" y="315" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Settings</text>
+<text x="280" y="160" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" fill="#2B2118" text-anchor="start">Sam Ortiz · Standard</text>
+<rect x="280" y="176" width="77.19999999999999" height="26" rx="13" fill="#EFE3D2" stroke="#5E4D40" stroke-width="1.2"/>
+<text x="318.6" y="194" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5E4D40" text-anchor="middle">Expired</text>
+<text x="377.2" y="194" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Photos deleted Dec 14, 2027</text>
+<rect x="280" y="222" width="960" height="210" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="300" y="256" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Gallery dates</text>
+<text x="300" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Published</text>
+<text x="520" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Dec 14, 2026</text>
+<text x="300" y="320" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Closes</text>
+<text x="520" y="320" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Feb 12, 2027, end of day (Chicago)</text>
+<text x="300" y="350" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Reopened until</text>
+<text x="520" y="350" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">—</text>
+<text x="300" y="380" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Deletion date</text>
+<text x="520" y="380" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Dec 14, 2027 (done)</text>
+<text x="300" y="410" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Status</text>
+<text x="520" y="410" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Photos deleted</text>
+<rect x="280" y="456" width="960" height="150" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="300" y="490" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Photos</text>
+<text x="300" y="524" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">The originals, previews and zip were deleted on Dec 14, 2027.</text>
+<text x="300" y="552" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">The booking, order, payments and the signed release are kept.</text>
+</svg>

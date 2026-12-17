@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="820" viewBox="0 0 760 820" role="img" aria-labelledby="t d">
+<title id="t">F-21 11 Closing reminder email</title>
+<desc id="d">Your gallery closes in 7 days</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#A4471F"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/><path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/><ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/><path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/></symbol></defs>
+<rect width="760" height="820" fill="#FBF6EE"/>
+<rect x="40" y="40" width="680" height="740" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<rect x="40" y="40" width="680" height="56" rx="14" fill="#F4ECDF"/>
+<text x="64" y="75" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">From: Wild Canine Studios · Subject: Your gallery closes in 7 days</text>
+<use href="#mark" x="64" y="120" width="48" height="48"/>
+<text x="124" y="152" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine Studios</text>
+<text x="64" y="214" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="700" fill="#2B2118" text-anchor="start">Hi Sam,</text>
+<text x="64" y="246" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#2B2118" text-anchor="start">Your gallery for Biscuit closes on February 12, 2027.</text>
+<rect x="64" y="282" width="632" height="60" rx="10" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="80" y="310" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5C3B08" text-anchor="start">After that day you can no longer view or download your photos.</text>
+<text x="80" y="332" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#5C3B08" text-anchor="start">Please download them and back them up in at least two places.</text>
+<rect x="64" y="366" width="260" height="48" rx="24.0" fill="#A4471F"/>
+<text x="194.0" y="395.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Open your gallery</text>
+<text x="64" y="450" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">If it closes, you can restore it for $20 while the photos are stored (until December 14, 2027).</text>
+<text x="64" y="474" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Restoring is not guaranteed.</text>
+<text x="64" y="514" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2F4A3A" text-anchor="start" text-decoration="underline">Gallery rules</text>
+<text x="64" y="558" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">The gallery password is not in this email; you have it from the first one.</text>
+<text x="64" y="598" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Timofey · Wild Canine Studios</text>
+</svg>

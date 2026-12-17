@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1020" viewBox="0 0 1280 1020" role="img" aria-labelledby="t d">
+<title id="t">F-21 08 Admin: restored, and a late payment that needs a refund</title>
+<desc id="d">Restored gallery with its restoring payments; one payment flagged Needs a refund.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#A4471F"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/><path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/><ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/><path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/></symbol></defs>
+<rect width="1280" height="1020" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="64" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="64.5" x2="1280" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" x="24" y="12" width="40" height="40"/>
+<text x="76" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="208" y="21" width="60" height="22" rx="11" fill="#EFE3D2"/>
+<text x="238" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#5E4D40" text-anchor="middle">Admin</text>
+<rect x="0" y="65" width="248" height="955" rx="0" fill="#FFFFFF"/>
+<line x1="248.5" y1="65" x2="248.5" y2="1020" stroke="#E2D4C1"/>
+<text x="32" y="123" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Dashboard</text>
+<rect x="16" y="146" width="216" height="40" rx="8" fill="#EFE3D2"/>
+<text x="32" y="171" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Bookings</text>
+<text x="32" y="219" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Content</text>
+<text x="32" y="267" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Portfolio</text>
+<text x="32" y="315" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Settings</text>
+<text x="280" y="160" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" fill="#2B2118" text-anchor="start">Sam Ortiz · Standard</text>
+<rect x="280" y="176" width="92.39999999999999" height="26" rx="13" fill="#E6F0E8" stroke="#2F4A3A" stroke-width="1.2"/>
+<text x="326.2" y="194" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle">Delivered</text>
+<text x="392.4" y="194" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Gallery restored · open until Mar 6, 2027</text>
+<rect x="280" y="222" width="960" height="210" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="300" y="256" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Gallery dates</text>
+<text x="300" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Published</text>
+<text x="520" y="290" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Dec 14, 2026</text>
+<text x="300" y="320" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Closes</text>
+<text x="520" y="320" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Feb 12, 2027, end of day (Chicago)</text>
+<text x="300" y="350" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Reopened until</text>
+<text x="520" y="350" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Mar 6, 2027, end of day (Chicago)</text>
+<text x="300" y="380" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Deletion date</text>
+<text x="520" y="380" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Dec 14, 2027, end of day (Chicago)</text>
+<text x="300" y="410" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Status</text>
+<text x="520" y="410" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Restored (open)</text>
+<rect x="280" y="456" width="960" height="200" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="300" y="490" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Restoring payments</text>
+<text x="300" y="528" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Feb 20, 2027 · $20.00</text>
+<rect x="560" y="510" width="84.8" height="26" rx="13" fill="#E6F0E8" stroke="#2F4A3A" stroke-width="1.2"/>
+<text x="602.4" y="528" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle">Reopened</text>
+<text x="300" y="566" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Feb 24, 2027 · $20.00</text>
+<rect x="560" y="548" width="130.39999999999998" height="26" rx="13" fill="#FBE3DE" stroke="#8E2B1B" stroke-width="1.2"/>
+<text x="625.2" y="566" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#8E2B1B" text-anchor="middle">Needs a refund</text>
+<text x="300" y="598" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B1D10" text-anchor="start">Paid while the gallery was already open, so no date changed. Refund it on Stripe.</text>
+<rect x="1000" y="544" width="200" height="40" rx="20.0" fill="#FFFFFF" stroke="#2B2118" stroke-width="1.5"/>
+<text x="1100.0" y="569.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="middle">Refund $20.00</text>
+<rect x="280" y="680" width="960" height="160" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="300" y="714" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Reminders</text>
+<text x="300" y="752" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Feb 5, 2027 · Closing reminder (for Feb 12)</text>
+<rect x="760" y="734" width="54.4" height="26" rx="13" fill="#E6F0E8" stroke="#2F4A3A" stroke-width="1.2"/>
+<text x="787.2" y="752" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle">Sent</text>
+<text x="300" y="788" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#5E4D40" text-anchor="start">Feb 27, 2027 · Closing reminder (for Mar 6)</text>
+<rect x="760" y="770" width="191.2" height="26" rx="13" fill="#FBE3DE" stroke="#8E2B1B" stroke-width="1.2"/>
+<text x="855.6" y="788" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#8E2B1B" text-anchor="middle">Failed: not_configured</text>
+</svg>
