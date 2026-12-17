@@ -9,8 +9,12 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { photoStores } from "../../../api/admin/photo-endpoint";
+import { ClosedGallery } from "../../../../components/gallery/closed-gallery";
 import { GalleryNotice } from "../../../../components/gallery/gallery-notice";
-import { loadGalleryAdvice } from "../../../../components/gallery/gallery-text";
+import {
+  loadClosedText,
+  loadGalleryAdvice,
+} from "../../../../components/gallery/gallery-text";
 import {
   GALLERY_PAGE_SIZE,
   GalleryView,
@@ -87,14 +91,29 @@ export default async function GalleryPage({
       );
     case "locked":
       return <PasswordForm token={token} {...withEmail} />;
-    case "closed":
+    case "closed": {
+      const { restoring } = result;
+      const text = restoring.photosStored
+        ? await loadClosedText(locale, {
+            feeCents: restoring.feeCents,
+            days: restoring.reopenDays,
+            storedUntilOn: restoring.storedUntilOn,
+          })
+        : undefined;
+      // A database seeded before F-21 has no closed section in the `gallery` text.
+      if (restoring.photosStored && text === undefined) {
+        return <GalleryNotice kind="unavailable" {...withEmail} />;
+      }
       return (
-        <GalleryNotice
-          kind="closed"
+        <ClosedGallery
+          token={token}
           closesAt={result.closesAt}
+          restoring={restoring}
+          {...(text === undefined ? {} : { text })}
           {...withEmail}
         />
       );
+    }
     case "unknown_link":
       return <GalleryNotice kind="unknown_link" {...withEmail} />;
     default:

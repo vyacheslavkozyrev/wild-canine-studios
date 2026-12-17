@@ -12,7 +12,6 @@ import {
   ZIP_REFRESH_MS,
   formatSize,
 } from "../components/gallery/download-all";
-import { GalleryNotice } from "../components/gallery/gallery-notice";
 import { GalleryView } from "../components/gallery/gallery-view";
 import { renderInLocale } from "./intl-helpers";
 
@@ -233,30 +232,5 @@ describe("F-20 Download all", () => {
     expect(formatSize(412_000_000, "en")).toBe("412 MB");
     expect(formatSize(10, "en")).toBe("1 MB");
     expect(formatSize(1_240_000_000, "en")).toBe("1.2 GB");
-  });
-});
-
-describe("F-20 the closed gallery", () => {
-  it("F-20 AC-007 AC-008 says downloads have ended and how to ask for restoring, with no button", () => {
-    renderInLocale(
-      "en",
-      <GalleryNotice
-        kind="closed"
-        closesAt="2027-03-04T05:59:00.000Z"
-        email="hello@wildcaninestudios.com"
-      />,
-    );
-    expect(screen.getByText(/Your gallery closed on Mar 3, 2027/)).toBeTruthy();
-    expect(screen.getByText(/Downloads have ended/)).toBeTruthy();
-    expect(screen.getByText(/ask about restoring/)).toBeTruthy();
-    expect(screen.queryByRole("button")).toBeNull();
-  });
-
-  it("F-20 AC-007 the Spanish closed notice says downloads have ended", () => {
-    renderInLocale(
-      "es",
-      <GalleryNotice kind="closed" closesAt="2027-03-04T05:59:00.000Z" />,
-    );
-    expect(screen.getByText(/Las descargas han terminado/)).toBeTruthy();
   });
 });

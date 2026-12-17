@@ -812,3 +812,77 @@
   background: var(--error-tint);
   color: var(--error);
 }
+
+/* The closed gallery's page (F-21 screens 01, 02, 03, 05 and 13): one card with the terms
+   above the Restore button. The button is 48 px high and full width on a phone (screen 02),
+   a 46 px pill from 1024 px. */
+
+.closedCard {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.closedOn {
+  max-width: 640px;
+  margin-inline: auto;
+  margin-bottom: calc(var(--space) * 2);
+  overflow-wrap: anywhere;
+}
+
+.closedTitle {
+  margin: 0 0 calc(var(--space) * 2);
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.restoreButton {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: calc(var(--space) * 2);
+  border: 0;
+  border-radius: 999px;
+  background: var(--rust);
+  color: var(--paper);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.restoreButton:hover:not(:disabled) {
+  background: var(--rust-dark);
+}
+
+.restoreButton:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.restoreButton:disabled {
+  border: 1.5px solid var(--line);
+  background: var(--disabled-fill);
+  color: var(--disabled);
+  cursor: not-allowed;
+}
+
+.restoreNote {
+  margin: var(--space) 0 0;
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  .restoreButton {
+    display: inline-block;
+    width: auto;
+    min-height: 46px;
+    padding: 0 28px;
+  }
+}

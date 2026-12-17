@@ -507,15 +507,27 @@
         "text1": "Check that you opened the whole link from your email.",
         "text2": "If it still does not work, write to us and we will send it again."
       },
-      "closed": {
-        "title": "This gallery is closed",
-        "text1": "Your gallery closed on {date}.",
-        "text2": "Downloads have ended. Write to us to ask about restoring it.",
-        "text3": "Reopening has a fee and is not guaranteed."
-      },
       "unavailable": {
         "title": "Please try again",
         "text1": "We could not load your gallery right now. Please try again in a few minutes."
+      }
+    },
+    "closed": {
+      "closedOn": "This gallery closed on {date}.",
+      "title": "Get your photos back",
+      "button": "Restore the gallery · {fee}",
+      "retry": "Try again · {fee}",
+      "busy": "Opening the payment page…",
+      "stripeNote": "You will pay on Stripe's secure page. You will come back here when the payment is confirmed.",
+      "questions": "Questions?",
+      "write": "Write to us",
+      "failed": "We could not open the payment page. You were not charged. Please try again, or write to us.",
+      "notConfigured": "Online payment is not available right now. Please write to us to restore your gallery.",
+      "disabledReason": "Online payment is not available right now, so this button is off.",
+      "deleted": {
+        "title": "The photos are no longer stored",
+        "text1": "The photos are no longer stored, so this gallery cannot be restored.",
+        "text2": "We keep your booking and signed release on file. For anything else, write to us."
       }
     },
     "view": {

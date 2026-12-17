@@ -507,15 +507,27 @@
         "text1": "Compruebe que abrió el enlace completo de su correo.",
         "text2": "Si sigue sin funcionar, escríbanos y se lo enviaremos de nuevo."
       },
-      "closed": {
-        "title": "Esta galería está cerrada",
-        "text1": "Su galería se cerró el {date}.",
-        "text2": "Las descargas han terminado. Escríbanos para preguntar si se puede restaurar.",
-        "text3": "Reabrirla tiene un costo y no está garantizada."
-      },
       "unavailable": {
         "title": "Vuelva a intentarlo",
         "text1": "No pudimos cargar su galería en este momento. Vuelva a intentarlo en unos minutos."
+      }
+    },
+    "closed": {
+      "closedOn": "Esta galería se cerró el {date}.",
+      "title": "Recupere sus fotos",
+      "button": "Restaurar la galería · {fee}",
+      "retry": "Intentar de nuevo · {fee}",
+      "busy": "Abriendo la página de pago…",
+      "stripeNote": "Pagará en la página segura de Stripe. Volverá aquí cuando se confirme el pago.",
+      "questions": "¿Preguntas?",
+      "write": "Escríbanos",
+      "failed": "No pudimos abrir la página de pago. No se le cobró nada. Inténtelo de nuevo o escríbanos.",
+      "notConfigured": "El pago en línea no está disponible en este momento. Escríbanos para restaurar su galería.",
+      "disabledReason": "El pago en línea no está disponible en este momento, por eso este botón está desactivado.",
+      "deleted": {
+        "title": "Las fotos ya no se guardan",
+        "text1": "Las fotos ya no se guardan, por lo que esta galería no se puede restaurar.",
+        "text2": "Conservamos su reserva y su autorización firmada. Para cualquier otra cosa, escríbanos."
       }
     },
     "view": {

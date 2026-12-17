@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | 🔄 In Progress |      | 16 of 22 tasks committed |
+| Build    | 🔄 In Progress |      | 17 of 22 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -43,6 +43,7 @@ _Format: While a task is in flight, this holds its ID and the step reached: `imp
 | T014 | Daily timer gallery-lifecycle | 0 findings | 343 files, 7950 passed (one unexplained failure on the orchestrator's first run, not reproduced in 4 reruns; same pattern as T008) |
 | T015 | Infra: schedule setting, cookie secret, runbook | 1 warning fixed (Secrets section of runbook) | 344 files, 7954 passed |
 | T016 | Web restore route | 1 warning fixed (plan 403 removed) | 345 files, 7961 passed (first run failed on the flaky F-14 AC-024 test, see Deferred Findings) |
+| T017 | Web closed page | 1 warning, 3 suggestions fixed (dead notice code removed, banner styles) | 346 files, 7968 passed |
 
 ---
 
@@ -53,6 +54,7 @@ _Review suggestions intentionally not applied, with the reason._
 - T009 source/packages/server/src/gallery/reminders.ts:sendOne: a reminder is claimed as `sent` before the send, so a crash between claim and send loses that reminder (no retry). Kept: claiming as `failed` first would let an overlapping run that lists after the claim send a second email, breaking AC-040 (at-most-once); a lost reminder is the milder error, and a handled send failure is still settled as `failed` and retried (AC-042).
 - T011 source/packages/server/src/gallery/closed-offer.ts: new file not in the plan's file list; kept apart from open.ts/restore.ts to avoid an import cycle (open and view both use it).
 - T011 web callers of `openGallery`/`galleryView` do not yet pass `gateway`, so `canPay` is false until T016-T018 wire it.
+- T017 closed page: the failed-start and payments-not-set-up banners sit inside the card above the Restore button, not above the card as drawn on screens 05 and 13 (the failure state lives in the button component; the placement keeps the message next to the action). The closed-on banner is above the card as drawn. A database seeded before F-21 lacks the `## Closed gallery` section: the page then shows the try-again notice; T021 must name the seed rerun for the `gallery` page text in CLAUDE.md.
 - Flaky test outside F-21: `apps/web/test/booking-form-send.test.tsx` F-14 AC-024 (receipt focus: `expected '' to be 'receipt-title'`) failed 1 run in 5 when run alone, and once in the full check at T016. Not F-21 code; probably the cause of the one-off failures noted at T008 and T014. Needs its own fix (a wait for focus), not done inside F-21.
 
 ---

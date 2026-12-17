@@ -14,6 +14,7 @@ const view = vi.hoisted(() => ({
   result: undefined as unknown,
   calls: [] as unknown[][],
   pageTextMissing: false,
+  noClosedText: false,
 }));
 
 const content = vi.hoisted(() => ({
@@ -60,10 +61,15 @@ vi.mock("../site/content", () => ({
     view.pageTextMissing
       ? Promise.reject(new content.ContentReadError({ code: "not_found" }))
       : Promise.resolve({
-          body: {
-            en: "# Your gallery\n\nBack up your photos.",
-            es: "# Su galería\n\nGuarde sus fotos.",
-          },
+          body: view.noClosedText
+            ? {
+                en: "# Your gallery\n\nBack up your photos.",
+                es: "# Su galería\n\nGuarde sus fotos.",
+              }
+            : {
+                en: "# Your gallery\n\nBack up your photos.\n\n## Closed gallery\n\nRestore for {fee}.",
+                es: "# Su galería\n\nGuarde sus fotos.\n\n## Galería cerrada\n\nRestaure por {fee}.",
+              },
         }),
 }));
 vi.mock(
@@ -74,6 +80,7 @@ vi.mock(
 beforeEach(() => {
   view.calls = [];
   view.pageTextMissing = false;
+  view.noClosedText = false;
 });
 afterEach(cleanup);
 
@@ -144,22 +151,48 @@ describe("F-18 the gallery page", () => {
     },
   );
 
-  it("F-18 AC-016 a closed gallery shows the notice with the close date and no form", async () => {
+  const offer = {
+    photosStored: true,
+    feeCents: 2000,
+    reopenDays: 14,
+    storedUntilOn: "Dec 14, 2027",
+    canPay: true,
+  };
+
+  it("F-18 AC-016 F-21 AC-008 a closed gallery shows the closed page with the close date and no form", async () => {
     await show("en", {
       kind: "closed",
       language: "en",
       closesAt: "2027-03-04T05:59:00.000Z",
+      restoring: offer,
     });
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: text("en", "notices.closed.title"),
+        name: text("en", "closed.title"),
       }),
     ).toBeTruthy();
     expect(
-      screen.getByText("Your gallery closed on Mar 3, 2027."),
+      screen.getByText("This gallery closed on Mar 3, 2027."),
     ).toBeTruthy();
+    expect(screen.getByText("Restore for $20.")).toBeTruthy();
     expect(screen.queryByLabelText(text("en", "form.label"))).toBeNull();
+  });
+
+  it("F-21 AC-011 a closed gallery without the closed text in the database says it is unavailable", async () => {
+    view.noClosedText = true;
+    await show("en", {
+      kind: "closed",
+      language: "en",
+      closesAt: "2027-03-04T05:59:00.000Z",
+      restoring: offer,
+    });
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: text("en", "notices.unavailable.title"),
+      }),
+    ).toBeTruthy();
   });
 
   it("F-18 AC-016 an unavailable read shows the try-again notice", async () => {
@@ -191,11 +224,12 @@ describe("F-18 the gallery page", () => {
       kind: "closed",
       language: "es",
       closesAt: "2027-03-04T05:59:00.000Z",
+      restoring: offer,
     });
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: text("en", "notices.closed.title"),
+        name: text("en", "closed.title"),
       }),
     ).toBeTruthy();
   });
