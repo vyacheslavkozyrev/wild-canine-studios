@@ -30,6 +30,7 @@ const booking = (
       phone: "5551",
     },
     pets: [],
+    terms: { name: { en: "Standard", es: "Estándar" } },
     childrenFirstNames: [],
     otherAdults: [],
     preferredTimes: [],
@@ -142,6 +143,31 @@ describe("readDashboard", () => {
         "reviews.list",
       ]),
     );
+  });
+
+  it("F-23 AC-004 AC-005 AC-006 rows carry the service, pets and missing signatures", async () => {
+    const repositories = await seeded();
+    await repositories.bookings.put(
+      booking("b5", "confirmed", {
+        agreedTime: iso(2),
+        pets: [{ name: "Biscuit", breed: "Lab", age: "3" }],
+        childrenFirstNames: ["Ana"],
+      }),
+    );
+    const result = await readDashboard({
+      repositories,
+      isAdmin: true,
+      now: NOW,
+    });
+    if (!result.ok) throw new Error("expected a dashboard");
+    const requests = result.value.requests;
+    expect(requests.ok && requests.value.rows[0]?.serviceName).toBe("Standard");
+    const upcoming = result.value.upcoming;
+    const row =
+      upcoming.ok && upcoming.value.rows.find((r) => r.bookingId === "b5");
+    expect(row && row.petNames).toEqual(["Biscuit"]);
+    expect(row && row.signaturesMissing).toBeGreaterThan(0);
+    expect(JSON.stringify(row)).not.toMatch(/secret\.example|5551/);
   });
 
   it("F-23 AC-024 AC-025 counts only the submitted reviews as waiting", async () => {

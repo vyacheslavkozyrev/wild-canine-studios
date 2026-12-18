@@ -131,6 +131,44 @@
           "link": "Open Sessions"
         }
       },
+      "states": {
+        "requested": "Requested",
+        "awaiting_deposit": "Awaiting deposit",
+        "confirmed": "Confirmed",
+        "in_editing": "In editing",
+        "gallery_open": "Gallery open",
+        "delivered": "Delivered",
+        "closed": "Closed",
+        "expired": "Expired",
+        "declined": "Declined",
+        "cancelled_by_client": "Cancelled by client",
+        "cancelled_by_studio": "Cancelled by studio"
+      },
+      "rows": {
+        "requested": "requested {date}",
+        "session": "session {date}",
+        "due": "due {date}",
+        "noDue": "no due date",
+        "published": "{days, plural, =0 {Published today} one {Published # day ago} other {Published # days ago}}",
+        "delivered": "Delivered",
+        "notDelivered": "Not delivered",
+        "reminderSent": "reminder sent",
+        "reminderFailed": "reminder failed",
+        "reminderNotYetDue": "reminder not yet due"
+      },
+      "payments": {
+        "month": "This month",
+        "last30Days": "Last 30 days",
+        "deposits": "Deposits",
+        "balances": "Balances",
+        "restoring": "Restoring fees",
+        "refunded": "Refunded",
+        "net": "Net",
+        "needsRefund": "{count, plural, one {# payment needs a refund} other {# payments need a refund}}",
+        "needsRefundNote": "Restoring fee, photos already deleted.",
+        "openBooking": "Open the booking →"
+      },
+      "referralsOwed": "{amount} owed",
       "goTo": "Go to"
     },
     "NotAvailable": {

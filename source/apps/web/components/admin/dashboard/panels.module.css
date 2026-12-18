@@ -1,0 +1,122 @@
+/* The bodies of the dashboard panels (F-23 screens 01 to 04), mobile first. */
+
+.total {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-sm);
+}
+
+.states {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(var(--space) / 2) calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px; /* Touch target below 1024 px. */
+  padding: 0 var(--space);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--bark);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.state:hover {
+  text-decoration: underline;
+}
+
+.state:focus-visible,
+.refund a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.stateCount {
+  color: var(--rust);
+  font-weight: 800;
+}
+
+.bigFigure {
+  margin: 0;
+  color: var(--rust);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 600;
+}
+
+.payments {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.payments th,
+.payments td {
+  padding: calc(var(--space) / 2) 0;
+  text-align: right;
+}
+
+.payments th[scope="row"] {
+  text-align: left;
+  font-weight: 400;
+}
+
+.payments thead th {
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.payments tr[data-total="true"] {
+  background: var(--sand);
+  font-weight: 800;
+}
+
+.refund {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) / 2);
+  padding: var(--space);
+  border-radius: var(--radius-sm);
+  background: var(--warning-tint);
+  color: var(--warning);
+  font-size: var(--text-sm);
+}
+
+.refund ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.refund a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.footnote {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: var(--text-xs);
+}
+
+@media (min-width: 1024px) {
+  .states {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .refund a {
+    min-height: 0;
+  }
+}

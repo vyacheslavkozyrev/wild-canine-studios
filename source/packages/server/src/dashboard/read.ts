@@ -47,7 +47,10 @@ export type PanelResult<T> =
   | { readonly ok: false; readonly error: string };
 
 /** A row that links to a booking, with the name the Requests page shows. */
-export type Named<T> = T & { readonly clientName: string };
+export type Named<T> = T & {
+  readonly clientName: string;
+  readonly serviceName: string;
+};
 
 export interface RowList<T> {
   /** At most `DASHBOARD_ROW_LIMIT` rows. */
@@ -60,12 +63,17 @@ export interface RowList<T> {
 export interface RequestRow {
   readonly bookingId: string;
   readonly clientName: string;
+  readonly serviceName: string;
   readonly requestedAt: string;
 }
 
 export interface UpcomingRow {
   readonly bookingId: string;
   readonly clientName: string;
+  readonly serviceName: string;
+  readonly petNames: readonly string[];
+  /** Required signatures still missing; 0 when the release is complete. */
+  readonly signaturesMissing: number;
   readonly agreedTime: string;
 }
 
@@ -175,9 +183,14 @@ export async function readDashboard(
     createdAt: new Date(document.createdAt),
   }));
   const names = new Map(docs.map((d) => [d.id, d.client.name]));
+  const services = new Map(docs.map((d) => [d.id, d.terms.name.en]));
   const named = <T extends { readonly bookingId: string }>(
     row: T,
-  ): Named<T> => ({ ...row, clientName: names.get(row.bookingId) ?? "" });
+  ): Named<T> => ({
+    ...row,
+    clientName: names.get(row.bookingId) ?? "",
+    serviceName: services.get(row.bookingId) ?? "",
+  });
   const statusOf = new Map(docs.map((d) => [d.id, d.status]));
 
   const galleryRows = (): GalleryForDashboard[] =>
@@ -197,12 +210,19 @@ export async function readDashboard(
         requestsToAnswer(entities).map((b) => ({
           bookingId: b.id,
           clientName: b.client.name,
+          serviceName: b.terms.name.en,
           requestedAt: b.createdAt.toISOString(),
         })),
       ),
     ),
-    upcoming: panel("upcoming", [bookings], () =>
-      list(
+    upcoming: panel("upcoming", [bookings, releases], () => {
+      const missing = new Map(
+        missingSignatures(
+          entities,
+          releases.ok ? releases.value.map(releaseEntity) : [],
+        ).map((row) => [row.bookingId, row.missing]),
+      );
+      return list(
         upcomingSessions(entities, now).flatMap((b) =>
           b.agreedTime === undefined
             ? []
@@ -210,12 +230,15 @@ export async function readDashboard(
                 {
                   bookingId: b.id,
                   clientName: b.client.name,
+                  serviceName: b.terms.name.en,
+                  petNames: b.pets.map((pet) => pet.name),
+                  signaturesMissing: missing.get(b.id) ?? 0,
                   agreedTime: b.agreedTime.toISOString(),
                 },
               ],
         ),
-      ),
-    ),
+      );
+    }),
     missingSignatures: panel("missing_signatures", [bookings, releases], () =>
       list(
         missingSignatures(

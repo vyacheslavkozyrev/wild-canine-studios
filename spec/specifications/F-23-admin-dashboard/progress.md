@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-18 | Approved by the user: 39 criteria (38 auto, 1 device) |
 | UX       | ✅ Complete | 2026-12-18 | Approved by the user: 4 screens; usability review (1 minor fixed), visual review (1 major fixed) |
 | Plan     | ✅ Complete | 2026-12-18 | Approved by the user; 14 tasks |
-| Build    | 🔄 In Progress |      | 11 of 14 tasks committed |
+| Build    | 🔄 In Progress |      | 12 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -36,6 +36,7 @@ _None._
 | T009 | emulator contract run of the new list-all reads (Cosmos code landed in T007 and T008) | no code change | emulator: 124 passed |
 | T010 | readDashboard: one read-only server function with per-panel failure isolation | 1 warning, 1 suggestion fixed | 379 files, 8360 passed |
 | T011 | dashboard texts and panel building blocks (shell, row, error notice, and N more) | no findings | 380 files, 8367 passed |
+| T012 | the ten dashboard panels and the payments table, with row links | 1 suggestion fixed | 381 files, 8392 passed |
 
 ---
 

@@ -22,6 +22,8 @@ export interface PanelProps<T> {
   readonly result: PanelResult<T>;
   /** The number shown next to the title; omitted for a panel with none. */
   readonly count?: (value: T) => number;
+  /** A text figure (money) shown in place of the count; read as it is. */
+  readonly figure?: (value: T) => string;
   readonly subline?: string;
   readonly isEmpty?: (value: T) => boolean;
   readonly emptyMessage?: string;
@@ -36,6 +38,7 @@ export function Panel<T>({
   title,
   result,
   count,
+  figure,
   subline,
   isEmpty,
   emptyMessage,
@@ -46,6 +49,8 @@ export function Panel<T>({
   const t = adminTranslator();
   const headingId = `${id}-heading`;
   const shown = result.ok && count !== undefined ? count(result.value) : null;
+  const figureText =
+    result.ok && figure !== undefined ? figure(result.value) : null;
   return (
     <section className={styles.panel} aria-labelledby={headingId}>
       <div className={styles.header}>
@@ -59,6 +64,9 @@ export function Panel<T>({
               {t("Dashboard.panel.count", { count: shown })}
             </span>
           </span>
+        )}
+        {figureText === null ? null : (
+          <span className={styles.count}>{figureText}</span>
         )}
       </div>
       {subline === undefined ? null : (
@@ -95,7 +103,7 @@ export interface PanelRowProps {
   /** The booking or Photos page of the row; the client name is the link. */
   readonly href: string;
   readonly name: string;
-  readonly subline: string;
+  readonly subline?: string;
   /** A status as text, never colour alone. */
   readonly tag?: string;
   readonly tone?: TagTone;
@@ -114,7 +122,9 @@ export function PanelRow({
         <Link className={styles.name} href={href}>
           {name}
         </Link>
-        <span className={styles.rowSubline}>{subline}</span>
+        {subline === undefined ? null : (
+          <span className={styles.rowSubline}>{subline}</span>
+        )}
       </div>
       {tag === undefined ? null : (
         <span className={styles.tag} data-tone={tone}>
