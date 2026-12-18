@@ -85,7 +85,15 @@ async function closeOne(
       return stored.error.code === "conflict" ? "skipped" : "failed";
   }
   const moved = await repositories.bookings.putIfStatus(
-    { ...document, status: changed.value.booking.status, updatedAt: at },
+    {
+      ...document,
+      status: changed.value.booking.status,
+      // The state before closing, which a restoring payment returns to.
+      ...(changed.value.booking.statusBeforeClose !== undefined && {
+        statusBeforeClose: changed.value.booking.statusBeforeClose,
+      }),
+      updatedAt: at,
+    },
     document.status,
   );
   if (!moved.ok) return moved.error.code === "conflict" ? "skipped" : "failed";
