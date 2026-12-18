@@ -21,3 +21,6 @@ export const policyTag = (id: PolicyId) => `policy:${id}`;
 
 /** The holiday dates and their slots, shown in the offer band (F-12). */
 export const HOLIDAY_TAG = "holidays";
+
+/** The published reviews, shown on the reviews page (F-22). */
+export const REVIEWS_TAG = "reviews";
