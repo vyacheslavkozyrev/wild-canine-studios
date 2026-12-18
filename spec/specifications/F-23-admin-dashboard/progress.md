@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-18 | Approved by the user: 39 criteria (38 auto, 1 device) |
 | UX       | ✅ Complete | 2026-12-18 | Approved by the user: 4 screens; usability review (1 minor fixed), visual review (1 major fixed) |
 | Plan     | ✅ Complete | 2026-12-18 | Approved by the user; 14 tasks |
-| Build    | 🔄 In Progress |      | 9 of 14 tasks committed |
+| Build    | 🔄 In Progress |      | 10 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -34,6 +34,7 @@ _None._
 | T007 | list-all reads for payments and orders (memory and Cosmos) | 1 suggestion fixed | 378 files, 8347 passed |
 | T008 | list-all reads for releases, referral shares and payouts (memory and Cosmos) | 1 warning fixed | 378 files, 8353 passed |
 | T009 | emulator contract run of the new list-all reads (Cosmos code landed in T007 and T008) | no code change | emulator: 124 passed |
+| T010 | readDashboard: one read-only server function with per-panel failure isolation | 1 warning, 1 suggestion fixed | 379 files, 8360 passed |
 
 ---
 
@@ -62,3 +63,8 @@ _Criteria coverage matrix and manual checklist outcome._
 **Changed**: `plan.md` T003 and T008.
 **Reason**: `releaseStatus` works from releases alone (a signed request always has a release), so the signature-request list-all read is not needed.
 **Impact**: T003 takes `(bookings, releases)`; T008 does not add a signature-request list.
+
+### Amendment — 2026-12-18 (size guard)
+**Changed**: none (process waiver).
+**Reason**: T010 staged 495 changed lines; the user waived the 400-line size guard for the whole of F-23.
+**Impact**: tasks of F-23 may exceed 400 changed lines; the review agent must not stop on size.
