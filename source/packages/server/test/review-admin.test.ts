@@ -122,6 +122,9 @@ describe("review admin list", () => {
     ]);
     expect(listed.value.published).toHaveLength(1);
     expect(listed.value.removed[0]?.removalReason).toBe("spam");
+    expect(listed.value.removed[0]?.removedAt).toBe(at);
+    expect(listed.value.published[0]).not.toHaveProperty("removedAt");
+    expect(listed.value.waiting[0]).not.toHaveProperty("removedAt");
     expect(listed.value.published[0]?.disclosures).toEqual(["discountOrGift"]);
     const json = JSON.stringify(listed.value);
     expect(json).not.toContain("ann@x.com");

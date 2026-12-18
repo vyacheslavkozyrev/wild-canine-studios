@@ -5,6 +5,8 @@ import {
   HOLIDAY_TAG,
   createAdminContentReader,
   createAdminPortfolioImageReader,
+  listReviews,
+  reviewsWaitingCount,
   createContentReader,
   createEmailTemplateReader,
   createPortfolioImageReader,
@@ -17,6 +19,7 @@ import {
   REVIEWS_TAG,
   STUDIO_TAG,
   type BookingFormResult,
+  type AdminReviewList,
   type ContentReader,
   type PortfolioImageResult,
   type PortfolioImageStore,
@@ -245,6 +248,24 @@ export function publishedReviewList(): Promise<PublishedReviews> {
   return cachedRead("publishedReviews", [], [REVIEWS_TAG], async () =>
     valueOf(readPublishedReviews(contentRepositories())),
   );
+}
+
+/** Every review for the admin Reviews page, read fresh (F-22 AC-022); a
+ * failed read throws. */
+export function storedAdminReviews(): Promise<AdminReviewList> {
+  return valueOf(listReviews(contentRepositories()));
+}
+
+/** The count of reviews waiting for a check, for the navigation badge
+ * (F-22 AC-027), or `null` when it can't be read: the frame then shows no
+ * badge and the page still opens. */
+export async function storedReviewsWaiting(): Promise<number | null> {
+  try {
+    const result = await reviewsWaitingCount(contentRepositories());
+    return result.ok ? result.value : null;
+  } catch {
+    return null;
+  }
 }
 
 export const activeServices = cached(

@@ -437,6 +437,7 @@ describe("F-08 AC-021 colours of the admin area", () => {
     ["--error", "--error-tint", "the refused and failed messages"],
     ["--paper", "--forest", "the info icon's sign"],
     ["--paper", "--error", "the error icon's sign"],
+    ["--paper", "--rust", "the count of reviews waiting"],
   ];
 
   // The one background that carries no text: the dimmed page behind the

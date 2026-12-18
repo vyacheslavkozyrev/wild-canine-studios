@@ -44,6 +44,8 @@ export interface AdminReviewView {
   readonly submittedAt: string;
   readonly disclosures: readonly ReviewDisclosureKey[];
   readonly removalReason?: ReviewDocument["removalReason"];
+  /** When it was removed (ISO); only on a removed review. */
+  readonly removedAt?: string;
 }
 
 export interface AdminReviewList {
@@ -59,7 +61,7 @@ export async function listReviews(
   const listed = await guarded("review", () => repositories.reviews.list());
   if (!listed.ok) return listed;
   const views: AdminReviewView[] = adminReviewOrder(listed.value).map(
-    ({ id, status, submission, removalReason }) => ({
+    ({ id, status, submission, removalReason, updatedAt }) => ({
       id,
       status: status as AdminReviewView["status"],
       shownName: submission.shownName,
@@ -69,6 +71,7 @@ export async function listReviews(
       submittedAt: submission.submittedAt,
       disclosures: reviewDisclosureKeys(submission),
       ...(removalReason !== undefined && { removalReason }),
+      ...(status === "removed" && { removedAt: updatedAt }),
     }),
   );
   const of = (status: AdminReviewView["status"]) =>

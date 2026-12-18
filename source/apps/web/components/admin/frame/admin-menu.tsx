@@ -22,10 +22,13 @@ import styles from "./admin-frame.module.css";
 export function AdminMenu({
   bar,
   account,
+  waiting = null,
   children,
 }: {
   bar: ReactNode;
   account: ReactNode;
+  /** Reviews waiting for a check, shown on the closed button (F-22 screen 14). */
+  waiting?: number | null;
   children: ReactNode;
 }) {
   const t = useTranslations("Admin.Frame");
@@ -67,7 +70,11 @@ export function AdminMenu({
           aria-controls={adminNavigationId}
           onClick={() => setOpen((wasOpen) => !wasOpen)}
         >
-          {open ? t("close") : t("menu")}
+          {open
+            ? t("close")
+            : waiting !== null && waiting > 0
+              ? t("menuWaiting", { count: waiting })
+              : t("menu")}
         </button>
       </header>
       <div

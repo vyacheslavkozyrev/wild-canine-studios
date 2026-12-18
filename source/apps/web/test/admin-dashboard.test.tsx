@@ -84,7 +84,9 @@ describe("F-08 AC-023 the dashboard", () => {
         : texts.Dashboard.notAvailable;
       expect(card.getByText(status)).toBeDefined();
     });
-    expect(screen.getAllByText(texts.Dashboard.notAvailable)).toHaveLength(2);
+    expect(screen.getAllByText(texts.Dashboard.notAvailable)).toHaveLength(
+      unbuilt.length,
+    );
   });
 
   it.each([

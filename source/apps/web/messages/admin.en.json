@@ -15,7 +15,9 @@
       "signOut": "Sign out",
       "menu": "Menu",
       "close": "Close",
-      "navigationLabel": "Admin sections"
+      "navigationLabel": "Admin sections",
+      "waitingBadge": "{count} waiting for a check",
+      "menuWaiting": "Menu · {count}"
     },
     "Sections": {
       "dashboard": "Dashboard",
@@ -415,6 +417,47 @@
         "key": "The link key ({key}) stays the same.",
         "cancel": "Cancel"
       }
+    },
+    "Reviews": {
+      "lead": "Publish each review as written, or remove it only for a reason of the review policy.",
+      "unavailable": "The reviews could not be read. Try again in a moment.",
+      "groups": {
+        "waiting": "Waiting for a check ({count})",
+        "published": "Published ({count})",
+        "removed": "Removed ({count})"
+      },
+      "empty": {
+        "waiting": "No review is waiting for a check.",
+        "published": "No review is published.",
+        "removed": "No review is removed."
+      },
+      "stars": "{rating} out of 5 stars",
+      "writtenIn": "{date} · written in {language}",
+      "languages": {
+        "en": "English",
+        "es": "Spanish"
+      },
+      "disclosures": {
+        "discountOrGift": "Received a discount or gift",
+        "businessConnection": "Connected to the business"
+      },
+      "status": {
+        "submitted": "Waiting for a check",
+        "published": "Published",
+        "removed": "Removed: {reason}"
+      },
+      "reasons": {
+        "spam": "Spam",
+        "abuse": "Abuse",
+        "threat": "Threat",
+        "private_information": "Private information",
+        "unrelated": "Unrelated"
+      },
+      "removedNote": "Removed {date}. The review is kept for the record and is not shown on the site.",
+      "publish": "Publish",
+      "remove": "Remove",
+      "publishLabel": "Publish the review by {name}",
+      "removeLabel": "Remove the review by {name}"
     },
     "Referrals": {
       "lead": "Referrers, codes and what each is owed",

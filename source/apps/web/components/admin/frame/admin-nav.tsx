@@ -16,7 +16,7 @@ export const adminNavigationId = "admin-navigation";
 // The side navigation of the admin frame (F-08 AC-016, screen 03): the nine
 // sections of the one list (AC-019) in order, `aria-current="page"` on the
 // section shown. A client component: the current path is the router's.
-export function AdminNav() {
+export function AdminNav({ waiting = null }: { waiting?: number | null }) {
   const t = useTranslations("Admin");
   const current = currentSection(usePathname());
   return (
@@ -34,6 +34,16 @@ export function AdminNav() {
               aria-current={section.id === current ? "page" : undefined}
             >
               {t(sectionMessageKey(section.id))}
+              {section.id === "reviews" && waiting !== null && waiting > 0 && (
+                <>
+                  <span className={styles.badge} aria-hidden="true">
+                    {waiting}
+                  </span>
+                  <span className={styles.hiddenText}>
+                    {t("Frame.waitingBadge", { count: waiting })}
+                  </span>
+                </>
+              )}
             </LeaveLink>
           </li>
         ))}

@@ -15,9 +15,12 @@ import styles from "./admin-frame.module.css";
 // ask before leaving a form with unsaved edits (AC-050).
 export function AdminFrame({
   name,
+  reviewsWaiting = null,
   children,
 }: {
   name: string | null;
+  /** Reviews waiting for a check, or `null` when not known (F-22 AC-027). */
+  reviewsWaiting?: number | null;
   children: ReactNode;
 }) {
   const t = adminTranslator();
@@ -25,6 +28,7 @@ export function AdminFrame({
     <UnsavedChangesProvider>
       <div className={styles.frame}>
         <AdminMenu
+          waiting={reviewsWaiting}
           bar={
             <>
               <p className={styles.brand}>
@@ -63,7 +67,7 @@ export function AdminFrame({
             </>
           }
         >
-          <AdminNav />
+          <AdminNav waiting={reviewsWaiting} />
         </AdminMenu>
         <main className={styles.content}>{children}</main>
       </div>
