@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | Approved by the user: 44 criteria (41 auto, 3 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user: 16 screens |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user; 24 tasks |
-| Build    | 🔄 In Progress |      | 10 of 24 tasks committed |
+| Build    | 🔄 In Progress |      | 11 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -19,7 +19,9 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 
 ## Current Task
 
-_None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
+**T011 — reviewed: 0 blockers, 0 warnings, 1 suggestion fixed**
+
+_While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
 _While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
@@ -38,6 +40,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T007 | ReviewRepository interface, in-memory implementation and contract tests (`reviews` joins the Repositories aggregate in T008) | 0 findings | 8103 passed |
 | T009 | Review token (hashed, constant-time compare) and review link | 0 findings | 8108 passed |
 | T010 | sendReviewInvitation: created once, failure codes recorded | 1 suggestion fixed | 8118 passed |
+| T011 | Review invitation hooked into the paid path after the delivery email. Known: with no email service no review is created, so the admin resend (T015) must create a missing review | 1 suggestion fixed | 8122 passed |
 | T008 | Cosmos review repository and factory wiring; emulator contract tests 120 passed | 1 suggestion fixed | 8103 passed |
 
 ---

@@ -371,7 +371,10 @@ describe("F-20 delivery after the paid webhook", () => {
     });
     await send();
     await send();
-    expect(sendEmail).toHaveBeenCalledTimes(1);
+    const keys = (sendEmail.mock.calls as unknown as [{ key: string }][]).map(
+      (c) => c[0].key,
+    );
+    expect(keys.filter((k) => k === "delivery")).toHaveLength(1);
     expect((await orderOf(repositories))?.delivery?.emailState).toBe("sent");
   });
 

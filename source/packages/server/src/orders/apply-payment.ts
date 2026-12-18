@@ -15,6 +15,7 @@ import {
   type DeliveryZipQueue,
 } from "../delivery/queue.js";
 import { sendDeliveryEmail } from "../delivery/email.js";
+import { sendReviewInvitation } from "../reviews/invitation.js";
 import type { EmailService } from "../email/send.js";
 import { bookingEntity } from "../payments/booking-entity.js";
 import type { Repositories } from "../repositories/types.js";
@@ -98,8 +99,9 @@ export async function failZip(
 
 /**
  * F-20: the zip becomes `preparing` and its message is sent (once, when the state changed), then
- * the delivery email goes out (once per order). Neither step can fail the payment: a failure
- * leaves the zip `preparing` (not configured) or `failed` (a send failure), or the email marked failed, and the admin page shows both.
+ * the delivery email goes out (once per order), then the review invitation (once per booking).
+ * No step can fail the payment: a failure leaves the zip `preparing` (not configured) or `failed`
+ * (a send failure), or the email marked failed, and the admin page shows both.
  */
 async function startDelivery(
   order: OrderDocument,
@@ -145,6 +147,17 @@ async function startDelivery(
     });
   } catch {
     // Recorded by the sender where it can be; the payment stands.
+  }
+  // F-22: the review invitation follows the delivery email; created once, so a repeat is a no-op.
+  try {
+    await sendReviewInvitation(order.bookingId, {
+      repositories,
+      email,
+      now,
+      siteUrl: context.siteUrl,
+    });
+  } catch {
+    // Recorded by the sender where it can be; the payment and the delivery stand.
   }
 }
 

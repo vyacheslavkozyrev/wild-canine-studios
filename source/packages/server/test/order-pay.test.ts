@@ -263,7 +263,10 @@ describe("F-19 pay and confirm", () => {
   it("F-20 AC-012 AC-025 confirming a zero balance queues the zip and sends the delivery email once", async () => {
     const { repositories, context } = await setup({ depositCents: 10000 });
     const zipQueue = createInMemoryDeliveryZipQueue();
-    const sendEmail = vi.fn(async () => ({ ok: true }));
+    const sendEmail = vi.fn(async (input: { key: string }) => {
+      void input;
+      return { ok: true };
+    });
     const full = {
       ...context,
       siteUrl: "https://wild.example",
@@ -275,7 +278,10 @@ describe("F-19 pay and confirm", () => {
     const order = await repositories.orders.getByBooking("b1");
     expect(order.ok && order.value?.delivery?.zipState).toBe("preparing");
     expect(zipQueue.messages).toHaveLength(1);
-    expect(sendEmail).toHaveBeenCalledTimes(1);
+    const keys = (sendEmail.mock.calls as unknown as [{ key: string }][]).map(
+      (c) => c[0].key,
+    );
+    expect(keys.filter((k) => k === "delivery")).toHaveLength(1);
   });
 
   it("F-19 AC-041 a balance above 0 cannot be confirmed", async () => {
