@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | 52 criteria (50 auto, 2 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
-| Build    | ✅ Complete |      | 23 of 23 tasks committed |
+| Build    | 🔄 In Progress |      | 23 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Automated checks pass (50 of 50 auto criteria covered); awaiting the two device checks (AC-013, AC-020) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -159,3 +159,7 @@ Result: 50 of 50 [auto] criteria covered by passing tests (AC-035 now by gallery
 ### Amendment — 2026-12-17 (Verify)
 **Changed**: `plan.md` (new task T023).
 **Reason**: Verify found no test naming AC-035 (nothing is issued after deletion, or after `deleteAfter` before the job runs). T023 adds it.
+
+### Amendment — 2026-12-18 (manual check of AC-020)
+**Changed**: `plan.md` (new task T024).
+**Reason**: during AC-020 the restoring payment succeeded in Stripe and the webhook recorded the payment and reopened the gallery, but answered 503: the booking stayed `closed`. `closeDueGalleries` did not store `statusBeforeClose`, so `restoringPaid` had no state to return to. Tests missed it because they seeded `statusBeforeClose` by hand. T024 fixes the close step and adds a close-then-restore round-trip test.
