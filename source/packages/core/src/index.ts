@@ -31,6 +31,7 @@ export * from "./deposit.js";
 export * from "./booking-lists.js";
 export * from "./dashboard-bookings.js";
 export * from "./dashboard-delivery.js";
+export * from "./dashboard-money.js";
 export * from "./dashboard-signatures.js";
 export * from "./delivery.js";
 export * from "./delivery-rules.js";
