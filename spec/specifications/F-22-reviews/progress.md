@@ -53,6 +53,8 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 _Review suggestions intentionally not applied, with the reason._
 
+- T019: `review-list.tsx` keys each card by `submittedAt-shownName`, which could repeat for two same-name reviews at the same instant (no behaviour effect); a review id would be better if the view exposed one.
+
 - source/apps/web/components/reviews/review-list.tsx:60 list key `submittedAt-shownName` could repeat for two same-name reviews at the same instant; use a review id if the view exposes one (T019, no behaviour impact).
 
 ---
