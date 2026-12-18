@@ -640,5 +640,34 @@
         }
       }
     }
+  },
+  "Review": {
+    "metaTitle": "Your review — Wild Canine Studios",
+    "notices": {
+      "homeLink": "Go to the home page",
+      "received": {
+        "title": "Thank you, your review was received",
+        "text": "We publish every review as written after a check for the reasons in our review policy only. It will appear on the reviews page once we have looked at it.",
+        "text2": "You do not need to do anything else.",
+        "reviewsLink": "See the reviews page",
+        "policyLink": "Read the review policy"
+      },
+      "invalid": {
+        "title": "This link is not valid",
+        "text": "Please check that you opened the whole link from your email. If it still does not work, write to us at {email} and we will send a new one.",
+        "textNoEmail": "Please check that you opened the whole link from your email. If it still does not work, write to the studio and we will send a new one."
+      },
+      "closed": {
+        "title": "Reviews are closed for this link",
+        "text": "This review link is no longer accepting reviews.",
+        "text2": "This link works only while your gallery is open, and your gallery has closed. If you would still like to leave a review, write to us at {email}.",
+        "text2NoEmail": "This link works only while your gallery is open, and your gallery has closed."
+      },
+      "unavailable": {
+        "title": "We could not open this page",
+        "text": "Please try again in a few minutes, or write to us at {email}.",
+        "textNoEmail": "Please try again in a few minutes."
+      }
+    }
   }
 }

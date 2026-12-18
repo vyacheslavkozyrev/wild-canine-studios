@@ -640,5 +640,34 @@
         }
       }
     }
+  },
+  "Review": {
+    "metaTitle": "Su reseña — Wild Canine Studios",
+    "notices": {
+      "homeLink": "Ir a la página de inicio",
+      "received": {
+        "title": "Gracias, hemos recibido su reseña",
+        "text": "Publicamos cada reseña tal como la escribió, tras revisarla solo por los motivos de nuestra política de reseñas. Aparecerá en la página de reseñas cuando la hayamos revisado.",
+        "text2": "No necesita hacer nada más.",
+        "reviewsLink": "Ver la página de reseñas",
+        "policyLink": "Leer la política de reseñas"
+      },
+      "invalid": {
+        "title": "Este enlace no es válido",
+        "text": "Compruebe que abrió el enlace completo de su correo. Si sigue sin funcionar, escríbanos a {email} y le enviaremos uno nuevo.",
+        "textNoEmail": "Compruebe que abrió el enlace completo de su correo. Si sigue sin funcionar, escriba al estudio y le enviaremos uno nuevo."
+      },
+      "closed": {
+        "title": "Las reseñas están cerradas para este enlace",
+        "text": "Este enlace ya no admite reseñas.",
+        "text2": "Este enlace funciona solo mientras su galería está abierta, y su galería se ha cerrado. Si aun así desea dejar una reseña, escríbanos a {email}.",
+        "text2NoEmail": "Este enlace funciona solo mientras su galería está abierta, y su galería se ha cerrado."
+      },
+      "unavailable": {
+        "title": "No hemos podido abrir esta página",
+        "text": "Inténtelo de nuevo en unos minutos o escríbanos a {email}.",
+        "textNoEmail": "Inténtelo de nuevo en unos minutos."
+      }
+    }
   }
 }

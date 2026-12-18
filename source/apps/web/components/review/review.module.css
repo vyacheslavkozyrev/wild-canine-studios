@@ -1,0 +1,92 @@
+/* The review page of the client (F-22 screens 04 to 06): a centred card with the heading,
+   the explanation and the links. */
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding-block: calc(var(--space) * 5) calc(var(--space) * 9);
+  padding-inline: clamp(18px, 4.6vw, calc(var(--space) * 3));
+}
+
+.card {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.check {
+  display: block;
+  margin-bottom: var(--space);
+  color: var(--rust);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.title {
+  margin: 0 0 calc(var(--space) * 2);
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.text {
+  margin: 0 0 var(--space);
+  color: var(--bark-soft);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  margin-top: calc(var(--space) * 2);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  /* 46 px high outlined pill with a 2 px border (screens 04 to 06): above the 44 px touch target. */
+  min-height: 46px;
+  padding: 0 22px;
+  border: 2px solid var(--bark);
+  border-radius: 999px;
+  color: var(--bark);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--sand);
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--bark);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.button:focus-visible,
+.textLink:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-top: calc(var(--space) * 7);
+  }
+
+  .title {
+    font-size: var(--text-xl);
+  }
+}
