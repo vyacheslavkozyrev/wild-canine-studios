@@ -89,8 +89,11 @@ export type DashboardResult =
   | { readonly ok: true; readonly value: DashboardView }
   | { readonly ok: false; readonly error: { readonly code: "forbidden" } };
 
-const fromRead = <T>(read: ReadResult<T>): PanelResult<T> =>
-  read.ok ? read : { ok: false, error: read.error.code };
+function fromRead<T>(name: string, read: ReadResult<T>): PanelResult<T> {
+  if (read.ok) return read;
+  console.error("dashboard", name, read.error.code);
+  return { ok: false, error: read.error.code };
+}
 
 function panel<T>(
   name: string,
@@ -177,6 +180,14 @@ export async function readDashboard(
   ): Named<T> => ({ ...row, clientName: names.get(row.bookingId) ?? "" });
   const statusOf = new Map(docs.map((d) => [d.id, d.status]));
 
+  const galleryRows = (): GalleryForDashboard[] =>
+    galleries.ok
+      ? galleries.value.flatMap((g) => {
+          const status = statusOf.get(g.bookingId);
+          return status === undefined ? [] : [galleryForDashboard(g, status)];
+        })
+      : [];
+
   const value: DashboardView = {
     stateCounts: panel("state_counts", [bookings], () =>
       bookingStateCounts(entities),
@@ -254,30 +265,14 @@ export async function readDashboard(
       ),
     ),
     galleriesClosing: panel("galleries_closing", [bookings, galleries], () => {
-      const rows = galleries.ok
-        ? galleries.value.flatMap((g) => {
-            const status = statusOf.get(g.bookingId);
-            return status === undefined ? [] : [galleryForDashboard(g, status)];
-          })
-        : [];
-      return list(galleriesClosing(rows, now).map(named));
+      return list(galleriesClosing(galleryRows(), now).map(named));
     }),
     photosBeingDeleted: panel(
       "photos_being_deleted",
       [bookings, galleries],
-      () => {
-        const rows = galleries.ok
-          ? galleries.value.flatMap((g) => {
-              const status = statusOf.get(g.bookingId);
-              return status === undefined
-                ? []
-                : [galleryForDashboard(g, status)];
-            })
-          : [];
-        return list(photosBeingDeleted(rows, now).map(named));
-      },
+      () => list(photosBeingDeleted(galleryRows(), now).map(named)),
     ),
-    reviewsWaiting: fromRead(reviews),
+    reviewsWaiting: fromRead("reviews_waiting", reviews),
   };
   return { ok: true, value };
 }
