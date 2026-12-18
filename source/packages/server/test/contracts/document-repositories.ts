@@ -539,6 +539,19 @@ function appendOnlyContract<Doc extends { id: string; referrerId: string }>(
       });
     });
 
+    it("F-23 AC-033 lists every document of every referrer in one read, newest first, and none when empty", async () => {
+      expect(await (await make()).list()).toEqual({ ok: true, value: [] });
+      const repository = await store();
+      const listed = await repository.list();
+      if (!listed.ok) throw new Error("list failed");
+      expect(listed.value).toHaveLength(newestFirst.length + 1);
+      expect(new Set(listed.value.map((d) => d.id))).toEqual(
+        new Set([...newestFirst, other].map((d) => d.id)),
+      );
+      const own = listed.value.filter((d) => d.referrerId === first.referrerId);
+      expect(own).toEqual(newestFirst);
+    });
+
     it("F-13 AC-002 lists nothing for a referrer with none", async () => {
       const repository = await store();
       expect(await repository.listByReferrer("referrer-none")).toEqual({
@@ -564,6 +577,7 @@ function appendOnlyContract<Doc extends { id: string; referrerId: string }>(
       const repository = await make();
       expect(Object.keys(repository).sort()).toEqual([
         "append",
+        "list",
         "listByReferrer",
       ]);
     });

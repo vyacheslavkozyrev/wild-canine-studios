@@ -153,6 +153,8 @@ export type ReferrerRepository = CollectionRepository<ReferrerDocument>;
  * nothing is written.
  */
 export interface AppendOnlyRepository<Doc> {
+  /** Every document, in the same order (the dashboard, F-23: one read). */
+  list(): Promise<RepositoryResult<readonly Doc[]>>;
   /** The referrer's documents, newest first, then by id. */
   listByReferrer(referrerId: string): Promise<RepositoryResult<readonly Doc[]>>;
   append(document: Doc): Promise<RepositoryResult<Doc>>;
@@ -215,6 +217,8 @@ export interface ReleaseRepository {
   put(document: ReleaseDocument): Promise<RepositoryResult<ReleaseDocument>>;
   /** Deletes the release (a rolled-back request); one not stored is no error. */
   delete(id: string): Promise<RepositoryResult<null>>;
+  /** Every release, oldest signed first, then by id (the dashboard, F-23: one read). */
+  list(): Promise<RepositoryResult<readonly ReleaseDocument[]>>;
   /** The releases of a booking, oldest signed first, then by id. */
   listByBooking(
     bookingId: string,

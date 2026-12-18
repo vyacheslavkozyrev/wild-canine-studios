@@ -73,6 +73,17 @@ export const releaseContract = (make: Make<ReleaseRepository>) => {
       });
     });
 
+    it("F-23 AC-033 lists every release in one read, oldest signed first then by id, and none when empty", async () => {
+      const repository = await make();
+      expect(await repository.list()).toEqual({ ok: true, value: [] });
+      await putAll(repository);
+      const [one, two, three] = samples.releases;
+      expect(await repository.list()).toEqual({
+        ok: true,
+        value: [one, three, two],
+      });
+    });
+
     it("F-15 AC-039 marks the copy as sent once and keeps the first time", async () => {
       const repository = await make();
       await putAll(repository);

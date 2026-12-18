@@ -407,6 +407,20 @@ export const createCosmosReleaseRepository = (
     get: documents.get,
     put: documents.put,
     delete: documents.delete,
+    async list() {
+      const listed = await documents.query({
+        query: "SELECT * FROM c WHERE c.type = @type",
+        parameters: [{ name: "@type", value: "release" }],
+      });
+      return listed.ok
+        ? {
+            ok: true,
+            value: listed.value.sort(
+              (a, b) => oldestFirst(a.signedAt, b.signedAt) || byId(a, b),
+            ),
+          }
+        : listed;
+    },
     async listByBooking(bookingId) {
       const listed = await documents.query({
         query:
@@ -655,6 +669,15 @@ function appendOnly<
 ): AppendOnlyRepository<Doc> {
   return {
     append: documents.create,
+    async list() {
+      const listed = await documents.query({
+        query: "SELECT * FROM c WHERE c.type = @type",
+        parameters: [{ name: "@type", value: documents.documentType }],
+      });
+      return listed.ok
+        ? { ok: true, value: listed.value.sort(newest) }
+        : listed;
+    },
     async listByReferrer(referrerId) {
       // The type is the partition and the first parameter, as in `list`.
       const listed = await documents.query({

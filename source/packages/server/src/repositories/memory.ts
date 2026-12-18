@@ -218,6 +218,17 @@ export function createMemoryReleaseRepository(): ReleaseRepository {
     get: collection.get,
     put: collection.put,
     delete: collection.delete,
+    list: async () => {
+      const listed = await collection.list();
+      return listed.ok
+        ? {
+            ok: true as const,
+            value: [...listed.value].sort(
+              (a, b) => oldestFirst(a.signedAt, b.signedAt) || byId(a, b),
+            ),
+          }
+        : listed;
+    },
     listByBooking: async (bookingId) => {
       const listed = await collection.list();
       return listed.ok
@@ -546,6 +557,8 @@ function memoryAppendOnly<
 ): AppendOnlyRepository<Doc> {
   const stored = new Map<string, Doc>();
   return {
+    list: () =>
+      succeed(structuredClone([...stored.values()].sort(newestFirst))),
     listByReferrer: (referrerId) =>
       succeed(
         structuredClone(
