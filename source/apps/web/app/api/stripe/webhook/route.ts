@@ -44,6 +44,7 @@ export async function POST(request: Request): Promise<Response> {
       repositories: contentRepositories(),
       gateway: paymentGatewayFromEnv(),
       email: emailService(),
+      siteUrl: process.env["SITE_URL"]?.trim() || undefined,
       zipQueue: createDeliveryZipQueue(process.env),
       now: new Date(),
       newId: randomUUID,
