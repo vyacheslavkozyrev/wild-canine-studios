@@ -12,12 +12,15 @@ import {
   pageTag,
   policyTag,
   PORTFOLIO_TAG,
+  readPublishedReviews,
   repositoriesFromEnv,
+  REVIEWS_TAG,
   STUDIO_TAG,
   type BookingFormResult,
   type ContentReader,
   type PortfolioImageResult,
   type PortfolioImageStore,
+  type PublishedReviews,
   type PublicHolidayOffer,
   type ReferrerDetail,
   type ReadError,
@@ -88,14 +91,23 @@ function cached<Args extends string[], T>(
   tags: (...args: Args) => string[],
   read: (reader: ContentReader, ...args: Args) => Promise<ReadResult<T>>,
 ): (...args: Args) => Promise<T> {
-  return (...args) => {
-    const readNow = async () => valueOf(read(contentReader(), ...args));
-    if (process.env.NODE_ENV === "development") return readNow();
-    return unstable_cache(readNow, ["content", name, ...args], {
-      tags: tags(...args),
-      revalidate: CONTENT_REVALIDATE_SECONDS,
-    })();
-  };
+  return (...args) =>
+    cachedRead(name, args, tags(...args), async () =>
+      valueOf(read(contentReader(), ...args)),
+    );
+}
+
+function cachedRead<T>(
+  name: string,
+  args: string[],
+  tags: string[],
+  readNow: () => Promise<T>,
+): Promise<T> {
+  if (process.env.NODE_ENV === "development") return readNow();
+  return unstable_cache(readNow, ["content", name, ...args], {
+    tags,
+    revalidate: CONTENT_REVALIDATE_SECONDS,
+  })();
 }
 
 /** The studio settings as stored now, never cached: the admin form edits
@@ -224,6 +236,16 @@ export const policyVersion = cached<
   (id) => [policyTag(id)],
   async (r, id, version) => orNull(await r.policyVersion(id, version)),
 );
+
+/** The published reviews with their average (F-22 AC-037), cached under the
+ * reviews tag that publish and remove revalidate. A failed read throws: an
+ * earlier cached page keeps being served, an uncached one answers with the
+ * site's error page (decision 30 D5). */
+export function publishedReviewList(): Promise<PublishedReviews> {
+  return cachedRead("publishedReviews", [], [REVIEWS_TAG], async () =>
+    valueOf(readPublishedReviews(contentRepositories())),
+  );
+}
 
 export const activeServices = cached(
   "activeServices",

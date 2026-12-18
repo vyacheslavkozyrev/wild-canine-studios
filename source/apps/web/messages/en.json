@@ -722,5 +722,32 @@
         }
       }
     }
+  },
+  "Reviews": {
+    "title": "Reviews",
+    "lead": "Real clients, published as written.",
+    "listLabel": "Published reviews",
+    "count": "{count, plural, one {# published review} other {# published reviews}}",
+    "stars": "{rating} out of 5",
+    "policyStatement": "Every review is published unedited. We remove one only for the reasons in our review policy.",
+    "policyLink": "Read the review policy",
+    "empty": {
+      "title": "No reviews yet",
+      "text": "Reviews appear here after clients who had a session send them. We never post sample or invented reviews."
+    },
+    "language": {
+      "en": {
+        "short": "EN",
+        "label": "Written in English"
+      },
+      "es": {
+        "short": "ES",
+        "label": "Written in Spanish"
+      }
+    },
+    "disclosure": {
+      "discountOrGift": "Received a discount or gift",
+      "businessConnection": "Connected to the business"
+    }
   }
 }

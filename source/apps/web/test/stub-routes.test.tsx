@@ -76,6 +76,7 @@ const written: readonly PageId[] = [
   "faq",
   "contact",
   "portfolio",
+  "reviews",
   "book",
   ...policyIds.map((id) => `policies/${id}` as const),
 ];
@@ -88,7 +89,7 @@ const cases = (["en", "es"] as const).flatMap((locale) =>
 
 describe("F-05 stub routes", () => {
   it("F-05 AC-016 covers every page of the D1 list not yet written", () => {
-    expect(stubPages.map((page) => page.id)).toEqual(["reviews"]);
+    expect(stubPages.map((page) => page.id)).toEqual([]);
   });
 
   it.each(cases)(

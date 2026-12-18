@@ -722,5 +722,32 @@
         }
       }
     }
+  },
+  "Reviews": {
+    "title": "Reseñas",
+    "lead": "Clientes reales, publicadas tal cual.",
+    "listLabel": "Reseñas publicadas",
+    "count": "{count, plural, one {# reseña publicada} other {# reseñas publicadas}}",
+    "stars": "{rating} de 5",
+    "policyStatement": "Publicamos cada reseña sin editarla. Solo la retiramos por los motivos de nuestra política de reseñas.",
+    "policyLink": "Leer la política de reseñas",
+    "empty": {
+      "title": "Todavía no hay reseñas",
+      "text": "Las reseñas aparecen aquí cuando las envían los clientes que tuvieron una sesión. Nunca publicamos reseñas de ejemplo ni inventadas."
+    },
+    "language": {
+      "en": {
+        "short": "EN",
+        "label": "Escrita en inglés"
+      },
+      "es": {
+        "short": "ES",
+        "label": "Escrita en español"
+      }
+    },
+    "disclosure": {
+      "discountOrGift": "Recibió un descuento o regalo",
+      "businessConnection": "Tiene relación con el negocio"
+    }
   }
 }

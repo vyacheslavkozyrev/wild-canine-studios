@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | Approved by the user: 44 criteria (41 auto, 3 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user: 16 screens |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user; 24 tasks |
-| Build    | 🔄 In Progress |      | 18 of 24 tasks committed |
+| Build    | 🔄 In Progress |      | 19 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -45,12 +45,15 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T008 | Cosmos review repository and factory wiring; emulator contract tests 120 passed | 1 suggestion fixed | 8103 passed |
 | T017 | Review page and its notices: thank you, link not valid, link closed; placeholder form (T018 replaces it) | 0 findings | 8209 passed |
 | T018 | Review form (screens 01, 02, 03, 07): star input, client pre-check of all fields, honeypot and stamp, rate-limit state | 2 warnings, 1 suggestion fixed | 8228 passed |
+| T019 | Public reviews page (screens 08, 09, 10), cached read with REVIEWS_TAG. Not compared with the SVGs in a browser; the AC-039 device check covers it | 1 suggestion deferred (list key) | 8237 passed |
 
 ---
 
 ## Deferred Findings
 
 _Review suggestions intentionally not applied, with the reason._
+
+- source/apps/web/components/reviews/review-list.tsx:60 list key `submittedAt-shownName` could repeat for two same-name reviews at the same instant; use a review id if the view exposes one (T019, no behaviour impact).
 
 ---
 
