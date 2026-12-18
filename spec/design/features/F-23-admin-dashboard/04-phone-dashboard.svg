@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="4276" viewBox="0 0 390 4276" role="img" aria-labelledby="t d">
+<title id="t">F-23 04 Dashboard (phone)</title><desc id="d">The panels stack in one column; section links in two columns below.</desc><defs><symbol id="mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#A4471F"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/><path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/><ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/><path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/></symbol></defs>
+<rect x="0" y="0" width="390" height="4276" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="390" height="64" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="64.5" x2="390" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" x="18" y="12" width="40" height="40"/>
+<text x="64" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="180" y="21" width="60" height="22" rx="11" fill="#EFE3D2"/>
+<text x="210" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#4A3B2E" text-anchor="middle">Admin</text>
+<rect x="296" y="10" width="76" height="44" rx="22" fill="#FFFFFF" stroke="#A4471F" stroke-width="1.5"/>
+<text x="334" y="38" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#A4471F" text-anchor="middle">Menu</text>
+<text x="18" y="120" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#2B2118" text-anchor="start">Hello, Timofey</text>
+<text x="18" y="148" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">Today&#x27;s bookings, money and deadlines at a glance.</text>
+<rect x="18" y="176" width="354" height="654" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="208" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#2B2118" text-anchor="start">Bookings by state</text>
+<text x="352" y="208" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#A4471F" text-anchor="end">30 bookings</text>
+<rect x="38" y="240" width="314" height="42" rx="8" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="50" y="267" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Requested</text>
+<text x="340" y="267" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="end">3</text>
+<rect x="38" y="292" width="314" height="42" rx="8" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="50" y="319" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Awaiting deposit</text>
+<text x="340" y="319" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="end">1</text>
+<rect x="38" y="344" width="314" height="42" rx="8" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="50" y="371" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Confirmed</text>
+<text x="340" y="371" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="end">4</text>
+<rect x="38" y="396" width="314" height="42" rx="8" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="50" y="423" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">In editing</text>
+<text x="340" y="423" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="end">2</text>
+<rect x="38" y="448" width="314" height="42" rx="8" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="50" y="475" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Gallery open</text>
+<text x="340" y="475" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="end">3</text>
+<rect x="38" y="500" width="314" height="42" rx="8" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="50" y="527" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Delivered</text>
+<text x="340" y="527" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="end">12</text>
+<rect x="38" y="552" width="314" height="42" rx="8" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="50" y="579" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Closed</text>
+<text x="340" y="579" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="end">2</text>
+<rect x="38" y="604" width="314" height="42" rx="8" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="50" y="631" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Expired</text>
+<text x="340" y="631" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#5E4D40" text-anchor="end">0</text>
+<rect x="38" y="656" width="314" height="42" rx="8" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="50" y="683" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Declined</text>
+<text x="340" y="683" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="end">2</text>
+<rect x="38" y="708" width="314" height="42" rx="8" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="50" y="735" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Cancelled by client</text>
+<text x="340" y="735" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#A4471F" text-anchor="end">1</text>
+<rect x="38" y="760" width="314" height="42" rx="8" fill="#FBF6EE" stroke="#E2D4C1" stroke-width="1"/>
+<text x="50" y="787" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Cancelled by studio</text>
+<text x="340" y="787" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="800" fill="#5E4D40" text-anchor="end">0</text>
+<rect x="18" y="850" width="354" height="280" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="882" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#2B2118" text-anchor="start">Requests to answer</text>
+<text x="352" y="882" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#A4471F" text-anchor="end">3</text>
+<text x="38" y="904" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Oldest first</text>
+<text x="38" y="938" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Maria G.</text>
+<text x="38" y="958" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Standard · requested Dec 14</text>
+<line x1="38" y1="968" x2="352" y2="968" stroke="#E2D4C1"/>
+<text x="38" y="992" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Pat R.</text>
+<text x="38" y="1012" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Gotcha Day · requested Dec 16</text>
+<line x1="38" y1="1022" x2="352" y2="1022" stroke="#E2D4C1"/>
+<text x="38" y="1046" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Lee T.</text>
+<text x="38" y="1066" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Holiday mini · requested Dec 17</text>
+<text x="352" y="1100" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="end">Open Requests →</text>
+<rect x="18" y="1146" width="354" height="310" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="1178" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#2B2118" text-anchor="start">Upcoming sessions</text>
+<text x="352" y="1178" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#A4471F" text-anchor="end">3</text>
+<text x="38" y="1200" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Next 14 days</text>
+<text x="38" y="1234" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Sat Dec 19, 10:00 am</text>
+<text x="38" y="1254" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Sam O. · Biscuit · Standard</text>
+
+<rect x="38" y="1260" width="158" height="24" rx="12" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="117.0" y="1277" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5C3B08" text-anchor="middle">1 signature missing</text>
+<line x1="38" y1="1294" x2="352" y2="1294" stroke="#E2D4C1"/>
+<text x="38" y="1318" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Sun Dec 20, 2:00 pm</text>
+<text x="38" y="1338" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Jo K. · Rex, Mia · Gotcha Day</text>
+<line x1="38" y1="1348" x2="352" y2="1348" stroke="#E2D4C1"/>
+<text x="38" y="1372" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Sat Dec 26, 9:30 am</text>
+<text x="38" y="1392" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Ana P. · Luna · Standard</text>
+<text x="352" y="1426" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="end">Open Sessions →</text>
+<rect x="18" y="1472" width="354" height="286" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="1504" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#2B2118" text-anchor="start">Missing signatures</text>
+<text x="352" y="1504" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#A4471F" text-anchor="end">2</text>
+<text x="38" y="1526" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Approved sessions not yet shot</text>
+<text x="38" y="1560" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Sam O.</text>
+<text x="38" y="1580" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Standard · session Dec 19</text>
+
+<rect x="38" y="1586" width="86" height="24" rx="12" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="81.0" y="1603" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5C3B08" text-anchor="middle">1 missing</text>
+<line x1="38" y1="1620" x2="352" y2="1620" stroke="#E2D4C1"/>
+<text x="38" y="1644" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Kim L.</text>
+<text x="38" y="1664" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Standard · session Jan 9</text>
+
+<rect x="38" y="1670" width="86" height="24" rx="12" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="81.0" y="1687" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5C3B08" text-anchor="middle">2 missing</text>
+<text x="352" y="1728" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="end">Open Sessions →</text>
+<rect x="18" y="1774" width="354" height="340" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="1806" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#2B2118" text-anchor="start">Photos to deliver</text>
+<text x="352" y="1806" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#A4471F" text-anchor="end">3</text>
+<text x="38" y="1828" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">By delivery due date</text>
+<text x="38" y="1862" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Lee T.</text>
+<text x="38" y="1882" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Holiday mini · due Dec 17</text>
+
+<rect x="38" y="1888" width="72" height="24" rx="12" fill="#FDECEA" stroke="#B42318" stroke-width="1.2"/>
+<text x="74.0" y="1905" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#9B2C1F" text-anchor="middle">Overdue</text>
+<line x1="38" y1="1922" x2="352" y2="1922" stroke="#E2D4C1"/>
+<text x="38" y="1946" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Ana P.</text>
+<text x="38" y="1966" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Standard · due Dec 21</text>
+
+<rect x="38" y="1972" width="79" height="24" rx="12" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="77.5" y="1989" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5C3B08" text-anchor="middle">Due soon</text>
+<line x1="38" y1="2006" x2="352" y2="2006" stroke="#E2D4C1"/>
+<text x="38" y="2030" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Sam O.</text>
+<text x="38" y="2050" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Standard · due Dec 27</text>
+<text x="352" y="2084" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="end">Open Sessions →</text>
+<rect x="18" y="2130" width="354" height="370" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="2162" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#2B2118" text-anchor="start">Waiting for the client</text>
+<text x="352" y="2162" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#A4471F" text-anchor="end">3</text>
+<text x="38" y="2184" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Open galleries, not delivered</text>
+<text x="38" y="2218" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Jo K.</text>
+<text x="38" y="2238" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Published 9 days ago</text>
+
+<rect x="38" y="2244" width="86" height="24" rx="12" fill="#EFE3D2" stroke="#8C7D70" stroke-width="1.2"/>
+<text x="81.0" y="2261" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#4A3B2E" text-anchor="middle">Selecting</text>
+<line x1="38" y1="2278" x2="352" y2="2278" stroke="#E2D4C1"/>
+<text x="38" y="2302" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Mia R.</text>
+<text x="38" y="2322" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Published 6 days ago</text>
+
+<rect x="38" y="2328" width="137" height="24" rx="12" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="106.5" y="2345" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5C3B08" text-anchor="middle">Awaiting payment</text>
+<line x1="38" y1="2362" x2="352" y2="2362" stroke="#E2D4C1"/>
+<text x="38" y="2386" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Tom B.</text>
+<text x="38" y="2406" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Published 2 days ago</text>
+
+<rect x="38" y="2412" width="86" height="24" rx="12" fill="#EFE3D2" stroke="#8C7D70" stroke-width="1.2"/>
+<text x="81.0" y="2429" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#4A3B2E" text-anchor="middle">Selecting</text>
+<text x="352" y="2470" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="end">Open Sessions →</text>
+<rect x="18" y="2516" width="354" height="440" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="2548" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#2B2118" text-anchor="start">Payments</text>
+<text x="38" y="2570" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Received and refunded</text>
+<text x="242" y="2594" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5E4D40" text-anchor="end">This month</text>
+<text x="352" y="2594" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5E4D40" text-anchor="end">Last 30 days</text>
+<rect x="38" y="2604" width="314" height="1" rx="0" fill="#E2D4C1"/>
+<text x="46" y="2628" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Deposits</text>
+<text x="242" y="2628" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="end">$80.00</text>
+<text x="352" y="2628" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="end">$140.00</text>
+<text x="46" y="2664" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Balances</text>
+<text x="242" y="2664" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="end">$610.00</text>
+<text x="352" y="2664" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="end">$820.00</text>
+<text x="46" y="2700" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Restoring fees</text>
+<text x="242" y="2700" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="end">$20.00</text>
+<text x="352" y="2700" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="end">$20.00</text>
+<text x="46" y="2736" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="600" fill="#2B2118" text-anchor="start">Refunded</text>
+<text x="242" y="2736" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="end">−$20.00</text>
+<text x="352" y="2736" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="end">−$20.00</text>
+<rect x="38" y="2750" width="314" height="34" rx="6" fill="#EFE3D2"/>
+<text x="46" y="2772" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Net</text>
+<text x="242" y="2772" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="end">$690.00</text>
+<text x="344" y="2772" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="end">$960.00</text>
+<rect x="38" y="2808" width="314" height="84" rx="8" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.5"/>
+<text x="52" y="2830" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5C3B08" text-anchor="start">1 payment needs a refund</text>
+<text x="52" y="2848" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C3B08" text-anchor="start">Restoring fee, photos already deleted.</text>
+<text x="52" y="2866" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5C3B08" text-anchor="start">Open the booking →</text>
+<text x="38" y="2908" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Amounts as recorded at payment time;</text>
+<text x="38" y="2926" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Chicago calendar.</text>
+<rect x="18" y="2972" width="354" height="286" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="3004" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#2B2118" text-anchor="start">Referral shares owed</text>
+<text x="352" y="3004" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#A4471F" text-anchor="end">$84.00</text>
+<text x="38" y="3026" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Shares earned minus payouts</text>
+<text x="38" y="3060" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Ana P.</text>
+<text x="38" y="3080" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">3 bookings</text>
+
+<rect x="38" y="3086" width="65" height="24" rx="12" fill="#EFE3D2" stroke="#8C7D70" stroke-width="1.2"/>
+<text x="70.5" y="3103" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#4A3B2E" text-anchor="middle">$54.00</text>
+<line x1="38" y1="3120" x2="352" y2="3120" stroke="#E2D4C1"/>
+<text x="38" y="3144" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Rex Walks</text>
+<text x="38" y="3164" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">1 booking</text>
+
+<rect x="38" y="3170" width="65" height="24" rx="12" fill="#EFE3D2" stroke="#8C7D70" stroke-width="1.2"/>
+<text x="70.5" y="3187" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#4A3B2E" text-anchor="middle">$30.00</text>
+<text x="352" y="3228" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="end">Open Referrals →</text>
+<rect x="18" y="3274" width="354" height="186" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="3306" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#2B2118" text-anchor="start">Reviews waiting</text>
+<text x="38" y="3368" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" fill="#2B2118" text-anchor="start">2 waiting</text>
+<text x="38" y="3392" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Publish each as written, or remove with a reason.</text>
+<text x="352" y="3430" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="end">Open Reviews →</text>
+<rect x="18" y="3476" width="354" height="286" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="3508" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#2B2118" text-anchor="start">Galleries closing</text>
+<text x="352" y="3508" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#A4471F" text-anchor="end">2</text>
+<text x="38" y="3530" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Next 30 days</text>
+<text x="38" y="3564" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Sam O.</text>
+<text x="38" y="3584" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Delivered · reminder sent</text>
+
+<rect x="38" y="3590" width="108" height="24" rx="12" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="92.0" y="3607" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5C3B08" text-anchor="middle">Closes Jan 3</text>
+<line x1="38" y1="3624" x2="352" y2="3624" stroke="#E2D4C1"/>
+<text x="38" y="3648" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Jo K.</text>
+<text x="38" y="3668" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Not delivered · reminder not yet due</text>
+
+<rect x="38" y="3674" width="115" height="24" rx="12" fill="#EFE3D2" stroke="#8C7D70" stroke-width="1.2"/>
+<text x="95.5" y="3691" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#4A3B2E" text-anchor="middle">Closes Jan 12</text>
+<text x="352" y="3732" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="end">Open Sessions →</text>
+<rect x="18" y="3778" width="354" height="202" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="38" y="3810" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#2B2118" text-anchor="start">Photos being deleted</text>
+<text x="352" y="3810" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="19" font-weight="800" fill="#A4471F" text-anchor="end">1</text>
+<text x="38" y="3832" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Next 30 days</text>
+<text x="38" y="3866" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Kim L.</text>
+<text x="38" y="3886" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Reminder not yet due</text>
+
+<rect x="38" y="3892" width="122" height="24" rx="12" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="99.0" y="3909" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5C3B08" text-anchor="middle">Deletes Jan 10</text>
+<text x="352" y="3950" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="end">Open Sessions →</text>
+<text x="18" y="4018" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#5E4D40" text-anchor="start">Go to</text>
+<rect x="18" y="4032" width="174" height="44" rx="22" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="105" y="4060" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="middle">Requests</text>
+<rect x="198" y="4032" width="174" height="44" rx="22" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="285" y="4060" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="middle">Sessions</text>
+<rect x="18" y="4084" width="174" height="44" rx="22" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="105" y="4112" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="middle">Holiday dates</text>
+<rect x="198" y="4084" width="174" height="44" rx="22" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="285" y="4112" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="middle">Portfolio</text>
+<rect x="18" y="4136" width="174" height="44" rx="22" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="105" y="4164" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="middle">Services</text>
+<rect x="198" y="4136" width="174" height="44" rx="22" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="285" y="4164" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="middle">Referrals</text>
+<rect x="18" y="4188" width="174" height="44" rx="22" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="105" y="4216" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="middle">Reviews</text>
+<rect x="198" y="4188" width="174" height="44" rx="22" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="285" y="4216" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="middle">Content</text>
+</svg>
