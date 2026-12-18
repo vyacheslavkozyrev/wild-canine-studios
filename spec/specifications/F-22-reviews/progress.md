@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | Approved by the user: 44 criteria (41 auto, 3 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user: 16 screens |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user; 24 tasks |
-| Build    | ✅ Complete | 2026-12-18 | 24 of 24 tasks committed |
+| Build    | 🔄 In Progress |      | 24 of 25 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -68,11 +68,24 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-_Criteria coverage matrix and manual checklist outcome._
+Verify run 2026-12-18: `task-check.sh` PASS, 373 files, 8295 tests passed. All 24 plan tasks ticked, branch main, tree clean.
+
+Matrix (tests naming `F-22 AC-0xx`): AC-001 to AC-015, AC-017 to AC-020, AC-022 to AC-029, AC-031 to AC-038 and AC-040 to AC-044 are covered by passing tests.
+
+- AC-006: covered (email-catalog.test.ts, review-invitation.test.ts).
+- AC-016: **GAP.** No test names it. review-form.test.tsx checks the disclosure checkboxes and the policy link under AC-008, but nothing asserts the "a discount or gift never depends on the rating" text. Add a test named `F-22 AC-016`.
+- AC-021, AC-030, AC-039 `[device]`: in checklist.md, not yet run (AC-021 also has a test naming it for the Spanish form; it does not replace the device check).
+
+Verify stays Pending until the AC-016 gap is closed and the checklist is run.
 
 ---
 
 ## Amendments
+
+### Amendment — 2026-12-18
+**Changed**: `plan.md` gains T025 (a test named `F-22 AC-016` for the review form).
+**Reason**: Verify found no test naming AC-016; the form test checked the checkboxes and the policy link under AC-008 and did not assert the text that a discount or gift never depends on the rating.
+**Impact**: only T025 runs; Verify re-runs after it.
 
 ```
 ### Amendment — YYYY-MM-DD

@@ -34,6 +34,7 @@ Each task is **one implement → review → test → commit cycle** and produces
 - [x] T022 [Web] The invitation panel on the admin photos page (screen 15): status, failure reason, Resend enabled only while `invited`, disabled with its reason after a submit — `source/apps/web/components/admin/photos/review-invitation-panel.tsx`, `source/apps/web/components/admin/photos/photos-page.tsx`, `source/apps/web/messages/admin.en.json`, `source/apps/web/test/review-invitation-panel.test.tsx` — covers AC-003, AC-005
 - [x] T023 [Docs] Setup notes and the manual checklist: `CLAUDE.md` paragraph (the seed rerun for the `review-invitation` text with `{closesOn}`, the local walkthrough), `checklist.md` for AC-021, AC-030, AC-039 — `CLAUDE.md`, `spec/specifications/F-22-reviews/checklist.md` — covers AC-021, AC-030, AC-039
 - [x] T024 [Build] Repository-level tests in the `scripts` project: review modules sit in their layers (`core` review modules pure; client files never import `@wcs/server`; routes and pages call only `@wcs/server` and `@wcs/core`; no review code logs a name, text, token or address; no edit function for a submission) — `source/scripts/test/reviews-layers.test.ts` — covers AC-007, AC-020, AC-026, AC-044
+- [ ] T025 [Web] Amendment: a test named `F-22 AC-016` for the review form that asserts the disclosure checkboxes with their labels, the text that a discount or gift never depends on the rating and the link to the review policy, in English and Spanish — `source/apps/web/test/review-form.test.tsx` — covers AC-016
 
 ## Rationale
 
