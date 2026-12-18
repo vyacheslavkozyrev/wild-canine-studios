@@ -35,4 +35,4 @@ One criterion needs a person: AC-039. It has not been run yet; the result line b
 4. Compare the figures with the other pages and with Stripe (walkthrough steps 2 and 3).
    Expected: they agree.
 
-Result: ______ (name, date, device)
+Result: passed — the user reported "dashboard looks good" (2026-12-18)

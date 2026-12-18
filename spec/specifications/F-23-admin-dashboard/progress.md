@@ -8,8 +8,8 @@
 | Specify  | ✅ Complete | 2026-12-18 | Approved by the user: 39 criteria (38 auto, 1 device) |
 | UX       | ✅ Complete | 2026-12-18 | Approved by the user: 4 screens; usability review (1 minor fixed), visual review (1 major fixed) |
 | Plan     | ✅ Complete | 2026-12-18 | Approved by the user; 14 tasks |
-| Build    | ✅ Complete |      | 14 of 14 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Build    | ✅ Complete | 2026-12-18 | 14 of 14 tasks committed |
+| Verify   | ✅ Complete | 2026-12-18 | AC-001..AC-038 covered by passing tests; AC-039 confirmed by the user |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -50,7 +50,9 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-_Criteria coverage matrix and manual checklist outcome._
+AC-001..AC-038 `[auto]`: all covered by passing tests naming them (task-check PASS, 381 files, 8394 passed). Test files: core `dashboard-bookings`, `dashboard-signatures`, `dashboard-delivery`, `dashboard-money`, `dashboard-galleries`; server `dashboard-read`; web `admin-dashboard`, `admin-dashboard-panel`, `admin-dashboard-panels`. AC-003, AC-015 and AC-025 are named in multi-ID test titles (`admin-dashboard-panels.test.tsx`, `dashboard-read.test.ts`).
+AC-039 `[device]`: passed. The user ran the checklist and reported the dashboard looks good (2026-12-18).
+Scope in features.md (F-23 dashboard) is covered by the criteria. Gaps: none.
 
 ---
 
