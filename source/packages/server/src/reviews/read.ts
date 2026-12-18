@@ -3,7 +3,9 @@ import {
   reviewAverage,
   reviewDisclosureKeys,
   reviewLinkState,
+  type BookingDocument,
   type GalleryDocument,
+  type ReviewDocument,
   type ReviewDisclosureKey,
 } from "@wcs/core";
 import { fail, guarded, type ReadResult } from "../content/read-result.js";
@@ -61,48 +63,83 @@ function datesOf(gallery: GalleryDocument | null, now: Date) {
   };
 }
 
+/** The link as it stands at `now`, with the stored review and booking when it is not invalid. */
+export type ResolvedReviewLink =
+  | { readonly kind: "invalid" }
+  | {
+      readonly kind: "received" | "closed" | "open";
+      readonly language: "en" | "es";
+      readonly review: ReviewDocument;
+      readonly booking: BookingDocument;
+    };
+
+/** Finds the review of a token and its state; shared by the read and the submit. */
+export async function resolveReviewLink(
+  token: string,
+  now: Date,
+  repositories: Repositories,
+): Promise<ReadResult<ResolvedReviewLink>> {
+  const invalid: ReadResult<ResolvedReviewLink> = {
+    ok: true,
+    value: { kind: "invalid" },
+  };
+  if (token === "" || token.length > MAX_TOKEN_LENGTH) return invalid;
+  const found = await repositories.reviews.getByTokenHash(
+    hashReviewToken(token),
+  );
+  if (!found.ok) return found;
+  const review = found.value;
+  if (review === null || !reviewTokenMatches(token, review.invitationTokenHash))
+    return invalid;
+  const { language } = review;
+  const booking = await repositories.bookings.get(review.bookingId);
+  if (!booking.ok) return booking;
+  if (booking.value === null) return invalid;
+  if (review.status !== "invited") {
+    return {
+      ok: true,
+      value: {
+        kind: "received",
+        language,
+        review,
+        booking: booking.value,
+      },
+    };
+  }
+  const gallery = await repositories.galleries.getByBooking(review.bookingId);
+  if (!gallery.ok) return gallery;
+  const state = reviewLinkState(
+    review,
+    datesOf(gallery.value, now),
+    booking.value.status,
+    now,
+  );
+  return {
+    ok: true,
+    value: {
+      kind: state === "open" ? "open" : "closed",
+      language,
+      review,
+      booking: booking.value,
+    },
+  };
+}
+
 /** What the link shows at `now`. Creates and changes nothing. */
 export async function readReviewForm(
   token: string,
   now: Date,
   context: ReviewReadContext,
 ): Promise<ReadResult<ReviewFormState>> {
-  const invalid: ReadResult<ReviewFormState> = {
-    ok: true,
-    value: { kind: "invalid" },
-  };
   try {
-    if (token === "" || token.length > MAX_TOKEN_LENGTH) return invalid;
-    const { repositories } = context;
-    const found = await repositories.reviews.getByTokenHash(
-      hashReviewToken(token),
-    );
-    if (!found.ok) return found;
-    const review = found.value;
-    if (
-      review === null ||
-      !reviewTokenMatches(token, review.invitationTokenHash)
-    )
-      return invalid;
-    const { language } = review;
-    if (review.status !== "invited") {
-      return { ok: true, value: { kind: "received", language } };
-    }
-
-    const booking = await repositories.bookings.get(review.bookingId);
-    if (!booking.ok) return booking;
-    const gallery = await repositories.galleries.getByBooking(review.bookingId);
-    if (!gallery.ok) return gallery;
-    if (booking.value === null) return invalid;
-    const state = reviewLinkState(
-      review,
-      datesOf(gallery.value, now),
-      booking.value.status,
-      now,
-    );
-    if (state !== "open")
-      return { ok: true, value: { kind: "closed", language } };
-
+    const resolved = await resolveReviewLink(token, now, context.repositories);
+    if (!resolved.ok) return resolved;
+    const link = resolved.value;
+    if (link.kind === "invalid")
+      return { ok: true, value: { kind: "invalid" } };
+    const { language } = link;
+    if (link.kind !== "open")
+      return { ok: true, value: { kind: link.kind, language } };
     const secret = linkSecretOf(context);
     if (secret === undefined) return unavailable;
     return {

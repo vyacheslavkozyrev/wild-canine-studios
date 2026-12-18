@@ -90,3 +90,4 @@ export * from "./reviews/invitation.js";
 export * from "./reviews/form-stamp.js";
 export * from "./reviews/submit-guard.js";
 export * from "./reviews/read.js";
+export * from "./reviews/submit.js";
