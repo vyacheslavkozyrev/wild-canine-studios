@@ -101,6 +101,7 @@ export const COSMOS_CONTAINERS = {
       "photo",
       "gallery",
       "order",
+      "review",
     ],
   },
   referrers: {

@@ -601,6 +601,7 @@ export function createMemoryRepositories(): Repositories {
     photos: createMemoryPhotoRepository(),
     galleries: createMemoryGalleryRepository(),
     orders,
+    reviews: createMemoryReviewRepository(),
     referredBookings: createReferredBookingReader(bookings, orders),
     emailTemplates: createMemoryEmailTemplateRepository(),
   };

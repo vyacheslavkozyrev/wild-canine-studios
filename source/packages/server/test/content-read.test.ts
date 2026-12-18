@@ -121,6 +121,13 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
       getBySession: answer,
       put: answer,
     },
+    reviews: {
+      get: answer,
+      getByBooking: answer,
+      getByTokenHash: answer,
+      list: answer,
+      put: answer,
+    },
     payments: {
       get: answer,
       put: answer,

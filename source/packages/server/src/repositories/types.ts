@@ -471,6 +471,7 @@ export interface Repositories {
   readonly photos: PhotoRepository;
   readonly galleries: GalleryRepository;
   readonly orders: OrderRepository;
+  readonly reviews: ReviewRepository;
   readonly referrers: ReferrerRepository;
   readonly referralShares: ReferralShareRepository;
   readonly payouts: PayoutRepository;
