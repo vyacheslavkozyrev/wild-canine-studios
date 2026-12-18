@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | Approved by the user: 44 criteria (41 auto, 3 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user: 16 screens |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user; 24 tasks |
-| Build    | 🔄 In Progress |      | 15 of 24 tasks committed |
+| Build    | 🔄 In Progress |      | 16 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -20,6 +20,8 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 ## Current Task
 
 _None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
+
+_While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
 _While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
@@ -49,6 +51,7 @@ _While a task is in flight, this holds its ID and the step reached: `implemented
 | T013 | Submit guard: in-memory per-link and per-address limiter, form timing check | 0 findings | 8142 passed |
 | T014 | submitReview: guard, honeypot, timing, validation, conditional write, studio email. AC-019 "recorded" is met by the email service's own send log (no field on the review) | 1 warning fixed | 8161 passed |
 | T015 | Admin functions: list, publish, remove, resend (creates a missing review), invitation status, waiting count | 0 findings | 8179 passed |
+| T016 | Routes: public submit, admin publish, remove and resend | 2 warnings fixed | 8197 passed |
 | T008 | Cosmos review repository and factory wiring; emulator contract tests 120 passed | 1 suggestion fixed | 8103 passed |
 
 ---
