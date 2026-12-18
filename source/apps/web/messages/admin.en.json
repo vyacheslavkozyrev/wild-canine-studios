@@ -33,7 +33,7 @@
     "Dashboard": {
       "greeting": "Hello, {name}",
       "greetingNoName": "Hello",
-      "intro": "Choose what to work on.",
+      "intro": "Today's bookings, money and deadlines at a glance.",
       "notAvailable": "Not available yet",
       "open": "Open →",
       "descriptions": {
@@ -45,7 +45,93 @@
         "referrals": "Referrers, codes and what each is owed",
         "reviews": "Client reviews to publish or remove",
         "content": "Studio settings, page texts and policies"
-      }
+      },
+      "panel": {
+        "count": "{count, plural, one {# item} other {# items}}",
+        "more": "and {count} more",
+        "error": "This panel could not be loaded (code: {code}).",
+        "retry": "Try again",
+        "link": "{target} →"
+      },
+      "tags": {
+        "overdue": "Overdue",
+        "dueSoon": "Due soon",
+        "missing": "{count} missing",
+        "signatureMissing": "{count, plural, one {# signature missing} other {# signatures missing}}",
+        "selecting": "Selecting",
+        "awaitingPayment": "Awaiting payment",
+        "closes": "Closes {date}",
+        "deletes": "Deletes {date}"
+      },
+      "panels": {
+        "states": {
+          "title": "Bookings by state",
+          "total": "{count, plural, one {# booking} other {# bookings}}"
+        },
+        "requests": {
+          "title": "Requests to answer",
+          "subline": "Oldest first",
+          "empty": "No requests are waiting.",
+          "link": "Open Requests"
+        },
+        "upcoming": {
+          "title": "Upcoming sessions",
+          "subline": "Next 14 days",
+          "empty": "No sessions in the next 14 days.",
+          "link": "Open Sessions"
+        },
+        "missingSignatures": {
+          "title": "Missing signatures",
+          "subline": "Approved sessions not yet shot",
+          "empty": "No signatures are missing.",
+          "link": "Open Sessions"
+        },
+        "toDeliver": {
+          "title": "Photos to deliver",
+          "subline": "By delivery due date",
+          "empty": "No photos are waiting to be delivered.",
+          "link": "Open Sessions"
+        },
+        "waiting": {
+          "title": "Waiting for the client",
+          "subline": "Open galleries, not delivered",
+          "empty": "No client is being waited for.",
+          "link": "Open Sessions"
+        },
+        "payments": {
+          "title": "Payments",
+          "subline": "Received and refunded",
+          "empty": "No payments yet.",
+          "footnote": "Amounts as recorded at payment time; Chicago calendar.",
+          "link": "Open Sessions"
+        },
+        "referrals": {
+          "title": "Referral shares owed",
+          "subline": "Shares earned minus payouts",
+          "empty": "No referral share is owed.",
+          "link": "Open Referrals"
+        },
+        "reviews": {
+          "title": "Reviews waiting",
+          "subline": "Publish each as written, or remove with a reason.",
+          "empty": "No reviews waiting.",
+          "link": "Open Reviews",
+          "waiting": "{count} waiting"
+        },
+        "closing": {
+          "title": "Galleries closing",
+          "subline": "Next 30 days",
+          "empty": "No galleries close in the next 30 days.",
+          "link": "Open Sessions"
+        },
+        "deleting": {
+          "title": "Photos being deleted",
+          "subline": "Next 30 days",
+          "empty": "No photos will be deleted in the next 30 days.",
+          "link": "Open Sessions"
+        }
+      },
+      "goTo": "Go to"
     },
     "NotAvailable": {
       "title": "This section isn't available yet.",
