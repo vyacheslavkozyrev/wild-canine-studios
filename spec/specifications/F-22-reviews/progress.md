@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | Approved by the user: 44 criteria (41 auto, 3 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user: 16 screens |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user; 24 tasks |
-| Build    | 🔄 In Progress |      | 8 of 24 tasks committed |
+| Build    | 🔄 In Progress |      | 9 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -20,6 +20,8 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 ## Current Task
 
 _None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
+
+_While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
 
 ---
 
@@ -34,6 +36,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T005 | Spam rules in core: minimum form time, honeypot, 15-minute submit limit | 1 suggestion fixed | 8096 passed |
 | T006 | closesOn placeholder in the review-invitation catalog entry; seeded texts follow screen 16 (done here, so T009 covers the token and link only) | 1 suggestion fixed | 8097 passed |
 | T007 | ReviewRepository interface, in-memory implementation and contract tests (`reviews` joins the Repositories aggregate in T008) | 0 findings | 8103 passed |
+| T009 | Review token (hashed, constant-time compare) and review link | 0 findings | 8108 passed |
 | T008 | Cosmos review repository and factory wiring; emulator contract tests 120 passed | 1 suggestion fixed | 8103 passed |
 
 ---
