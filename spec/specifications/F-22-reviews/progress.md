@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | Approved by the user: 44 criteria (41 auto, 3 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user: 16 screens |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user; 24 tasks |
-| Build    | 🔄 In Progress |      | 5 of 24 tasks committed |
+| Build    | 🔄 In Progress |      | 6 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -32,6 +32,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T003 | Review document and invitation rules in core (531 lines, guard waived) | 1 suggestion fixed | 8075 passed |
 | T004 | Review read models in core: published list, average, disclosures, admin order, waiting count | 2 suggestions fixed | 8083 passed |
 | T005 | Spam rules in core: minimum form time, honeypot, 15-minute submit limit | 1 suggestion fixed | 8096 passed |
+| T006 | closesOn placeholder in the review-invitation catalog entry; seeded texts follow screen 16 (done here, so T009 covers the token and link only) | 1 suggestion fixed | 8097 passed |
 
 ---
 

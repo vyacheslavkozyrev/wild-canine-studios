@@ -66,6 +66,19 @@ describe("F-09 AC-001 the message catalog", () => {
     });
   });
 
+  it("F-22 AC-001 AC-006 review-invitation has an optional closesOn date with a sample", () => {
+    const m = emailMessage("review-invitation");
+    expect(m?.placeholders.find((p) => p.name === "closesOn")).toEqual({
+      name: "closesOn",
+      required: false,
+      kind: "text",
+    });
+    expect(m?.sample["closesOn"]).toBeTruthy();
+    expect(m?.placeholders.find((p) => p.name === "reviewLink")?.required).toBe(
+      true,
+    );
+  });
+
   it("F-09 AC-001 emailMessage finds a key and answers undefined for an unknown one", () => {
     expect(emailMessage("delivery")?.key).toBe("delivery");
     expect(emailMessage("nope")).toBeUndefined();

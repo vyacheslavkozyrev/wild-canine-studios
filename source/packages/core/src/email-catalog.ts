@@ -254,7 +254,12 @@ export const EMAIL_MESSAGES: readonly EmailMessageDefinition[] = [
     "client",
     "Review invitation",
     "Some time after delivery, asking for a review.",
-    [text("clientName", true), text("petName"), link("reviewLink", true)],
+    [
+      text("clientName", true),
+      text("petName"),
+      link("reviewLink", true),
+      text("closesOn"),
+    ],
   ),
   message(
     "new-booking-request",
