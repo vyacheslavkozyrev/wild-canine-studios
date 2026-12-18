@@ -6,6 +6,7 @@ import {
   createAdminContentReader,
   createAdminPortfolioImageReader,
   listReviews,
+  readDashboard,
   reviewsWaitingCount,
   createContentReader,
   createEmailTemplateReader,
@@ -20,6 +21,7 @@ import {
   STUDIO_TAG,
   type BookingFormResult,
   type AdminReviewList,
+  type DashboardResult,
   type ContentReader,
   type PortfolioImageResult,
   type PortfolioImageStore,
@@ -254,6 +256,15 @@ export function publishedReviewList(): Promise<PublishedReviews> {
  * failed read throws. */
 export function storedAdminReviews(): Promise<AdminReviewList> {
   return valueOf(listReviews(contentRepositories()));
+}
+
+/** The admin dashboard's panels, read fresh with the clock the page passes
+ * in (F-23 AC-031); a caller that is not the admin gets `forbidden`. */
+export function storedDashboard(
+  isAdmin: boolean,
+  now: Date,
+): Promise<DashboardResult> {
+  return readDashboard({ repositories: contentRepositories(), isAdmin, now });
 }
 
 /** The count of reviews waiting for a check, for the navigation badge

@@ -8,6 +8,7 @@ import SectionPage, * as sectionPage from "../app/admin/(frame)/[section]/page";
 import DashboardPage, * as dashboardPage from "../app/admin/(frame)/page";
 import { dashboardShortcuts } from "../components/admin/dashboard/dashboard";
 import { ADMIN_LOCALE, adminMessages, adminTranslator } from "../i18n/admin";
+import * as content from "../site/content";
 import { setLaunchContent } from "./content-helpers";
 
 // The dashboard and the sections not built yet (F-08 screens 03, 04, 06).
@@ -63,30 +64,53 @@ describe("F-08 AC-023 the dashboard", () => {
     );
   });
 
-  it('F-08 AC-023 AC-019 shows the eight sections but the Dashboard in navigation order: name, description, "Not available yet" or "Open →"', async () => {
+  it("F-23 AC-036 keeps the eight section links in a Go to row below the panels, each to the same address as before", async () => {
     await renderInAdmin(DashboardPage());
-    const cards = within(screen.getByRole("list")).getAllByRole("link");
+    const nav = screen.getByRole("navigation", { name: texts.Dashboard.goTo });
+    const links = within(nav).getAllByRole("link");
     expect(dashboardShortcuts).toEqual(adminSections.slice(1));
-    expect(Object.keys(texts.Dashboard.descriptions)).toEqual(
-      dashboardShortcuts.map((section) => section.id),
-    );
-    expect(cards).toHaveLength(8);
+    expect(links).toHaveLength(8);
     dashboardShortcuts.forEach((section, index) => {
-      const card = within(cards[index] ?? document.body);
-      expect(cards[index]?.getAttribute("href")).toBe(section.path);
-      const name = t(sectionMessageKey(section.id));
-      expect(card.getByRole("heading", { level: 2, name })).toBeDefined();
-      expect(
-        card.getByText(texts.Dashboard.descriptions[section.id]),
-      ).toBeDefined();
-      const status = section.built
-        ? texts.Dashboard.open
-        : texts.Dashboard.notAvailable;
-      expect(card.getByText(status)).toBeDefined();
+      expect(links[index]?.getAttribute("href")).toBe(section.path);
+      expect(links[index]?.textContent).toBe(t(sectionMessageKey(section.id)));
     });
-    expect(screen.getAllByText(texts.Dashboard.notAvailable)).toHaveLength(
-      unbuilt.length,
-    );
+  });
+
+  it("F-23 AC-037 shows every panel under a heading, from the admin texts, with the greeting kept", async () => {
+    await renderInAdmin(DashboardPage());
+    expect(heading(1, "Hello, Timofey")).toBeDefined();
+    const panels = texts.Dashboard.panels;
+    for (const title of [
+      panels.states.title,
+      panels.requests.title,
+      panels.upcoming.title,
+      panels.missingSignatures.title,
+      panels.toDeliver.title,
+      panels.waiting.title,
+      panels.payments.title,
+      panels.referrals.title,
+      panels.reviews.title,
+      panels.closing.title,
+      panels.deleting.title,
+    ]) {
+      expect(heading(2, title)).toBeDefined();
+    }
+  });
+
+  it("F-23 AC-031 reads the panels with the clock of the page and never as a non-admin", async () => {
+    vi.mocked(getServerSession).mockResolvedValue(null);
+    const read = vi.spyOn(content, "storedDashboard");
+    await expect(DashboardPage()).rejects.toBeDefined();
+    expect(read).not.toHaveBeenCalled();
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-18T15:00:00Z"));
+    vi.mocked(getServerSession).mockResolvedValue({
+      user: { email: "owner@example.com", name: "Google Name" },
+      expires: "2027-01-01",
+    });
+    await DashboardPage();
+    expect(read).toHaveBeenCalledWith(true, new Date("2026-12-18T15:00:00Z"));
+    vi.useRealTimers();
   });
 
   it.each([
@@ -108,7 +132,11 @@ describe("F-08 AC-023 the dashboard", () => {
       const logged = vi.spyOn(console, "error").mockReturnValue();
       await renderInAdmin(DashboardPage());
       expect(heading(1, texts.Dashboard.greetingNoName)).toBeDefined();
-      expect(screen.getAllByRole("link")).toHaveLength(8);
+      expect(
+        within(
+          screen.getByRole("navigation", { name: texts.Dashboard.goTo }),
+        ).getAllByRole("link"),
+      ).toHaveLength(8);
       expect(logged.mock.calls).toEqual([
         [`content read failed: studioSettings ${code}`],
       ]);

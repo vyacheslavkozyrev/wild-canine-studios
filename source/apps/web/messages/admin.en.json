@@ -34,18 +34,6 @@
       "greeting": "Hello, {name}",
       "greetingNoName": "Hello",
       "intro": "Today's bookings, money and deadlines at a glance.",
-      "notAvailable": "Not available yet",
-      "open": "Open →",
-      "descriptions": {
-        "requests": "Booking requests to approve or decline",
-        "sessions": "Booked sessions, galleries and uploads",
-        "holidays": "Holiday mini sessions and their slots",
-        "portfolio": "Portfolio photos, captions and filters",
-        "services": "Services, lengths and prices",
-        "referrals": "Referrers, codes and what each is owed",
-        "reviews": "Client reviews to publish or remove",
-        "content": "Studio settings, page texts and policies"
-      },
       "panel": {
         "count": "{count, plural, one {# item} other {# items}}",
         "more": "and {count} more",

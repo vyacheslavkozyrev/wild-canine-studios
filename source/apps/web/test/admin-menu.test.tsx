@@ -234,8 +234,6 @@ describe("F-08 AC-017 AC-022 the menu's layout", () => {
     for (const [, , body] of notice) {
       expect(body).not.toMatch(/(?<!-)height:\s*100%/);
     }
-    const card = /\n\.card \{([^}]*)\}/.exec(dashboard)?.[1] ?? "";
-    expect(card).toContain("height: 100%;");
   });
 
   it("F-08 AC-017 keeps the brand's focus outline: no rule removes it", () => {

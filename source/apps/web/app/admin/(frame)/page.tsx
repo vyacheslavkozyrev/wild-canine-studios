@@ -3,7 +3,11 @@ import { ADMIN_ROOT_PATH } from "../../../admin/sections";
 import { requireAdminPage } from "../../../auth/guard";
 import { Dashboard } from "../../../components/admin/dashboard/dashboard";
 import { adminTranslator } from "../../../i18n/admin";
-import { ContentReadError, studioSettings } from "../../../site/content";
+import {
+  ContentReadError,
+  storedDashboard,
+  studioSettings,
+} from "../../../site/content";
 
 const t = adminTranslator();
 
@@ -25,9 +29,15 @@ async function ownerFirstName(): Promise<string | null> {
   }
 }
 
-// The admin dashboard at `/admin` (F-08 AC-023, AC-024, screens 03 and 04).
+// The admin dashboard at `/admin` (F-08 AC-023, AC-024; F-23 AC-031): the
+// panels are read fresh with the current clock, only for the admin session.
 export default async function DashboardPage() {
   const session = await requireAdminPage(ADMIN_ROOT_PATH);
   if (session.status !== "admin") return null;
-  return <Dashboard firstName={await ownerFirstName()} />;
+  const [firstName, dashboard] = await Promise.all([
+    ownerFirstName(),
+    storedDashboard(true, new Date()),
+  ]);
+  if (!dashboard.ok) return null;
+  return <Dashboard firstName={firstName} view={dashboard.value} />;
 }
