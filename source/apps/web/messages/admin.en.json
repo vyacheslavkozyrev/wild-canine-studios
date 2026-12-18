@@ -1024,6 +1024,33 @@
           "cancel": "Cancel",
           "confirm": "Change password"
         }
+      },
+      "reviewInvitation": {
+        "title": "Review invitation",
+        "states": {
+          "none": "Not invited yet",
+          "sent": "Sent",
+          "notSent": "Not sent",
+          "received": "Review submitted"
+        },
+        "noneHint": "No invitation has been made for this booking yet. Resend creates it and sends the email.",
+        "sentOn": "Invited {date}.",
+        "sentUntil": "Invited {date}. The link works while the gallery is open (until {closes}).",
+        "reason": "Reason: {code}. The booking is delivered and paid.",
+        "submittedOn": "Review submitted {date}.",
+        "receivedHint": "Open it in Reviews to publish or remove it.",
+        "resend": "Resend invitation",
+        "sending": "Sending…",
+        "newLink": "A resend makes a new link; the old link stops working.",
+        "disabled": "Off: the review was already submitted, so there is nothing to resend.",
+        "result": {
+          "sent": "The invitation was sent.",
+          "skipped": "The invitation was not sent: nothing to send.",
+          "failed": "The invitation could not be sent (reason: {code}).",
+          "not_found": "The booking was not found.",
+          "transition_not_allowed": "The review was already submitted, so there is nothing to resend.",
+          "unavailable": "The invitation could not be resent. Try again in a moment."
+        }
       }
     },
     "Bookings": {

@@ -19,6 +19,7 @@ export function PhotosPage({
   previewsConfigured,
   delivery,
   lifecycle,
+  invitation,
   children,
 }: {
   result: Shown;
@@ -28,6 +29,8 @@ export function PhotosPage({
   delivery?: ReactNode;
   /** The gallery dates, payments and reminders (F-21 screens 06 to 09). */
   lifecycle?: ReactNode;
+  /** The review invitation of a delivered booking (F-22 screen 15). */
+  invitation?: ReactNode;
   children?: ReactNode;
 }) {
   const t = adminTranslator();
@@ -66,6 +69,7 @@ export function PhotosPage({
         </section>
         {lifecycle}
         {delivery}
+        {invitation}
         <div key="workspace" className={styles.workspace}>
           {children}
         </div>

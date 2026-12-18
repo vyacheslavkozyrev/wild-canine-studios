@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | Approved by the user: 44 criteria (41 auto, 3 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user: 16 screens |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user; 24 tasks |
-| Build    | 🔄 In Progress |      | 21 of 24 tasks committed |
+| Build    | 🔄 In Progress |      | 22 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -48,6 +48,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T019 | Public reviews page (screens 08, 09, 10), cached read with REVIEWS_TAG. Not compared with the SVGs in a browser; the AC-039 device check covers it | 1 suggestion deferred (list key) | 8237 passed |
 | T020 | Admin Reviews page at /admin/reviews and the waiting badge (screens 11, 14); row actions are placeholders for T021. Browser comparison deferred to Verify | 1 warning fixed | 8256 passed |
 | T021 | Admin publish and remove dialogs (screens 12, 13); ConfirmDialog gained confirmDisabled and disabledReason | 1 suggestion fixed | 8271 passed |
+| T022 | Invitation panel on the admin photos page (screen 15), with submittedAt in InvitationView; hidden once photos are deleted | 0 defects, submittedAt added | 8283 passed |
 
 ---
 

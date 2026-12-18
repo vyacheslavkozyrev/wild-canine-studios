@@ -2,6 +2,7 @@ import {
   createDeliveryZipQueue,
   readDelivery,
   readGalleryLifecycle,
+  readInvitation,
   sessionPhotos,
 } from "@wcs/server";
 import { photoStores } from "../app/api/admin/photo-endpoint";
@@ -47,5 +48,11 @@ export async function storedLifecycle(bookingId: string) {
   const result = await readGalleryLifecycle(bookingId, {
     repositories: contentRepositories(),
   });
+  return result.ok ? result.value : null;
+}
+
+/** The review invitation of a booking (F-22 AC-003, AC-005); `null` when the read fails. */
+export async function storedInvitation(bookingId: string) {
+  const result = await readInvitation(bookingId, contentRepositories());
   return result.ok ? result.value : null;
 }

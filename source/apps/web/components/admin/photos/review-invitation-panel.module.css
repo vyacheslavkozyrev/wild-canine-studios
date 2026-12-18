@@ -1,0 +1,63 @@
+/* The review invitation panel of the Photos page (F-22 screen 15), mobile first. */
+.panel {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  margin-top: calc(var(--space) * 3);
+  padding: calc(var(--space) * 2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: var(--text-sm);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space) calc(var(--space) * 2);
+}
+
+.detail,
+.note,
+.disabledReason {
+  margin: 0;
+}
+
+.note {
+  color: var(--bark-soft);
+}
+
+.disabledReason {
+  color: var(--error);
+}
+
+.pill {
+  padding: 2px calc(var(--space) * 1.25);
+  border-radius: var(--radius-lg);
+  background: var(--sand);
+  color: var(--bark);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.pillOk {
+  background: var(--success-tint);
+  color: var(--success);
+}
+
+.pillBad {
+  background: var(--error-tint);
+  color: var(--error);
+}
+
+.action {
+  display: grid;
+  justify-items: start;
+  gap: var(--space);
+}

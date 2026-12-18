@@ -300,6 +300,12 @@ describe("resendReviewInvitation and readInvitation", () => {
     });
     const done = await readInvitation("b2", s.repositories);
     expect(done.ok && done.value.canResend).toBe(false);
+    const stored = await s.repositories.reviews.getByBooking("b2");
+    const submittedAt = stored.ok ? stored.value?.submission?.submittedAt : "";
+    expect(submittedAt).toBeTruthy();
+    expect(done.ok && done.value.submittedAt).toBe(submittedAt);
+    const invited = await readInvitation("b1", s.repositories);
+    expect(invited.ok && invited.value.submittedAt).toBeUndefined();
     const none = await readInvitation("b3", s.repositories);
     expect(none).toEqual({
       ok: true,

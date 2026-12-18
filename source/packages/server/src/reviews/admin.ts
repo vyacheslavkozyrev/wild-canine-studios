@@ -226,6 +226,8 @@ export interface InvitationView {
   readonly status: "none" | "invited" | "submitted" | "published" | "removed";
   readonly sentAt?: string | undefined;
   readonly failureCode?: string | undefined;
+  /** When the client submitted the review (ISO); only for a submitted, published or removed review. */
+  readonly submittedAt?: string | undefined;
   /** Resend is allowed: no review yet, or still `invited`. */
   readonly canResend: boolean;
 }
@@ -248,6 +250,10 @@ export async function readInvitation(
       status: review.status,
       sentAt: review.invitation.sentAt,
       failureCode: review.invitation.failureCode,
+      submittedAt:
+        review.status === "invited"
+          ? undefined
+          : review.submission?.submittedAt,
       canResend: review.status === "invited",
     },
   };

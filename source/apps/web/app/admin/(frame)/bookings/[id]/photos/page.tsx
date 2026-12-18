@@ -4,6 +4,7 @@ import { requireAdminPage } from "../../../../../../auth/guard";
 import { DeliveryPanel } from "../../../../../../components/admin/bookings/delivery-panel";
 import { LifecyclePanel } from "../../../../../../components/admin/bookings/lifecycle-panel";
 import { MessageBand } from "../../../../../../components/admin/form/message-band";
+import { ReviewInvitationPanel } from "../../../../../../components/admin/photos/review-invitation-panel";
 import { PhotoWorkspace } from "../../../../../../components/admin/photos/photo-workspace";
 import { PhotosPage } from "../../../../../../components/admin/photos/photos-page";
 import styles from "../../../../../../components/admin/photos/photos.module.css";
@@ -11,6 +12,7 @@ import { adminTranslator } from "../../../../../../i18n/admin";
 import {
   PHOTO_PAGE_SIZE,
   storedDelivery,
+  storedInvitation,
   storedLifecycle,
   storedSessionPhotos,
 } from "../../../../../../site/admin-photos";
@@ -53,6 +55,7 @@ export default async function SessionPhotosPage({ params }: PhotosProps) {
   // Deleted photos: no delivery action and no photo list (F-21 AC-048).
   const deleted = lifecycle?.status === "photos_deleted";
   const delivery = deleted ? null : await storedDelivery(id);
+  const invitation = delivery === null ? null : await storedInvitation(id);
   return (
     <PhotosPage
       result={result}
@@ -60,6 +63,15 @@ export default async function SessionPhotosPage({ params }: PhotosProps) {
       previewsConfigured={previewsConfigured}
       lifecycle={
         lifecycle === null ? null : <LifecyclePanel lifecycle={lifecycle} />
+      }
+      invitation={
+        invitation === null ? null : (
+          <ReviewInvitationPanel
+            bookingId={id}
+            invitation={invitation}
+            closesAt={lifecycle?.closesAt}
+          />
+        )
       }
       delivery={
         delivery === null ? null : (
