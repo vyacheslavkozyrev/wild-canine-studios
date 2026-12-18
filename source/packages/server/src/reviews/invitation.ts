@@ -1,4 +1,8 @@
-import { newInvitedReview, type ReviewDocument } from "@wcs/core";
+import {
+  newInvitedReview,
+  type BookingDocument,
+  type ReviewDocument,
+} from "@wcs/core";
 import type { EmailService, SendEmailReason } from "../email/send.js";
 import { formatStudioDate } from "../gallery/publish.js";
 import type { Repositories } from "../repositories/types.js";
@@ -56,11 +60,17 @@ async function record(
   }
 }
 
-export async function sendReviewInvitation(
-  bookingId: string,
+/**
+ * Emails the link of a stored `invited` review and records the sent time or a
+ * failure code on it. Shared by the first send and the admin resend. Never throws.
+ */
+export async function emailInvitation(
+  booking: BookingDocument,
+  token: string,
   context: ReviewInvitationContext,
 ): Promise<ReviewInvitationResult> {
   const { repositories } = context;
+  const bookingId = booking.id;
   const at = context.now.toISOString();
   const failed = async (
     reason: ReviewInvitationFailure,
@@ -72,6 +82,43 @@ export async function sendReviewInvitation(
     }
     return { result: "failed", reason };
   };
+  try {
+    const studio = await repositories.studioSettings.get();
+    const siteUrl =
+      context.siteUrl ?? (studio.ok ? studio.value?.siteUrl : undefined);
+    const gallery = await repositories.galleries.getByBooking(bookingId);
+    const link =
+      siteUrl === undefined
+        ? undefined
+        : reviewLink(token, booking.language, siteUrl);
+    if (link === undefined) return failed("not_configured");
+    if (!gallery.ok || gallery.value === null) return failed("send_failed");
+
+    const petName = booking.pets[0]?.name;
+    const sent = await context.email.sendEmail({
+      key: "review-invitation",
+      language: booking.language,
+      to: booking.client.email,
+      data: {
+        clientName: booking.client.name,
+        ...(petName !== undefined && { petName }),
+        reviewLink: link,
+        closesOn: formatStudioDate(gallery.value.closesAt, booking.language),
+      },
+    });
+    if (!sent.ok) return failed(failureOf(sent.reason));
+    await record(bookingId, repositories, at, { sentAt: at });
+    return { result: "sent" };
+  } catch {
+    return { result: "failed", reason: "send_failed" };
+  }
+}
+
+export async function sendReviewInvitation(
+  bookingId: string,
+  context: ReviewInvitationContext,
+): Promise<ReviewInvitationResult> {
+  const { repositories } = context;
   try {
     const found = await repositories.bookings.get(bookingId);
     if (!found.ok || found.value === null) {
@@ -102,32 +149,7 @@ export async function sendReviewInvitation(
         : { result: "failed", reason: "send_failed" };
     }
 
-    const studio = await repositories.studioSettings.get();
-    const siteUrl =
-      context.siteUrl ?? (studio.ok ? studio.value?.siteUrl : undefined);
-    const gallery = await repositories.galleries.getByBooking(bookingId);
-    const link =
-      siteUrl === undefined
-        ? undefined
-        : reviewLink(token, booking.language, siteUrl);
-    if (link === undefined) return failed("not_configured");
-    if (!gallery.ok || gallery.value === null) return failed("send_failed");
-
-    const petName = booking.pets[0]?.name;
-    const sent = await context.email.sendEmail({
-      key: "review-invitation",
-      language: booking.language,
-      to: booking.client.email,
-      data: {
-        clientName: booking.client.name,
-        ...(petName !== undefined && { petName }),
-        reviewLink: link,
-        closesOn: formatStudioDate(gallery.value.closesAt, booking.language),
-      },
-    });
-    if (!sent.ok) return failed(failureOf(sent.reason));
-    await record(bookingId, repositories, at, { sentAt: at });
-    return { result: "sent" };
+    return await emailInvitation(booking, token, context);
   } catch {
     return { result: "failed", reason: "send_failed" };
   }
