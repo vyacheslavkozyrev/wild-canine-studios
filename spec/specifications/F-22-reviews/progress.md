@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-17 | Approved by the user: 44 criteria (41 auto, 3 device) |
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user: 16 screens |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user; 24 tasks |
-| Build    | 🔄 In Progress |      | 22 of 24 tasks committed |
+| Build    | 🔄 In Progress |      | 23 of 24 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -49,6 +49,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T020 | Admin Reviews page at /admin/reviews and the waiting badge (screens 11, 14); row actions are placeholders for T021. Browser comparison deferred to Verify | 1 warning fixed | 8256 passed |
 | T021 | Admin publish and remove dialogs (screens 12, 13); ConfirmDialog gained confirmDisabled and disabledReason | 1 suggestion fixed | 8271 passed |
 | T022 | Invitation panel on the admin photos page (screen 15), with submittedAt in InvitationView; hidden once photos are deleted | 0 defects, submittedAt added | 8283 passed |
+| T023 | CLAUDE.md paragraph and the manual checklist for AC-021, AC-030, AC-039 | 4 warnings fixed (docs) | 8283 passed |
 
 ---
 
