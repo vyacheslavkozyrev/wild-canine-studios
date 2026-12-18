@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000" role="img" aria-labelledby="t d">
+<title id="t">F-22 11 Admin reviews list (desktop)</title>
+<desc id="d">Waiting, published and removed reviews; Publish and Remove; the navigation badge counts reviews waiting.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#A4471F"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/><path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/><ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/><path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/></symbol></defs>
+<rect x="0" y="0" width="1280" height="1000" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="64" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="64.5" x2="1280" y2="64.5" stroke="#E2D4C1"/>
+<use href="#mark" x="24" y="12" width="40" height="40"/>
+<text x="76" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="18" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<rect x="208" y="21" width="60" height="22" rx="11" fill="#EFE3D2"/>
+<text x="238" y="37" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="800" fill="#4A3B2E" text-anchor="middle">Admin</text>
+<text x="1256" y="38" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#2F4A3A" text-anchor="end">Sign out</text>
+<rect x="0" y="65" width="248" height="935" rx="0" fill="#FFFFFF"/>
+<line x1="248.5" y1="65" x2="248.5" y2="1000" stroke="#E2D4C1"/>
+<text x="32" y="108" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2118" text-anchor="start">Dashboard</text>
+<text x="32" y="152" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2118" text-anchor="start">Requests</text>
+<text x="32" y="196" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2118" text-anchor="start">Sessions</text>
+<text x="32" y="240" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2118" text-anchor="start">Holiday dates</text>
+<text x="32" y="284" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2118" text-anchor="start">Portfolio</text>
+<text x="32" y="328" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2118" text-anchor="start">Services</text>
+<text x="32" y="372" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2118" text-anchor="start">Referrals</text>
+<rect x="16" y="390" width="216" height="40" rx="8" fill="#EFE3D2"/>
+<text x="32" y="416" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#2B2118" text-anchor="start">Reviews</text>
+<rect x="184" y="398" width="32" height="24" rx="12" fill="#A4471F"/>
+<text x="200" y="415" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="32" y="460" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="600" fill="#2B2118" text-anchor="start">Content</text>
+<text x="280" y="120" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" fill="#2B2118" text-anchor="start">Reviews</text>
+<text x="280" y="148" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#5E4D40" text-anchor="start">Publish each review as written, or remove it only for a reason of the review policy.</text>
+<text x="280" y="194" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#2B2118" text-anchor="start">Waiting for a check (2)</text>
+<rect x="280" y="208" width="960" height="118" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="300" y="240" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="800" fill="#2B2118" text-anchor="start">Sam O.</text>
+<text x="372" y="242" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="392" y="242" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="412" y="242" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="432" y="242" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="452" y="242" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="300" y="262" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Dec 18, 2026 · written in English</text>
+<text x="300" y="286" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Biscuit was nervous at first, but Timofey was patient and the photos caught his big</text>
+<text x="300" y="306" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">grin. We love them.</text>
+<rect x="508" y="244" width="244" height="24" rx="13" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="630.0" y="260.5" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5C3B08" text-anchor="middle">Received a discount or gift</text>
+<rect x="1040" y="222" width="180" height="26" rx="13" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="1130.0" y="240" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5C3B08" text-anchor="middle">Waiting for a check</text>
+<rect x="1110" y="268" width="110" height="40" rx="20.0" fill="#FFFFFF" stroke="#9B2C1F" stroke-width="1.5"/>
+<text x="1165.0" y="293.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#9B2C1F" text-anchor="middle">Remove</text>
+<rect x="992" y="268" width="110" height="40" rx="20.0" fill="#A4471F"/>
+<text x="1047.0" y="293.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Publish</text>
+<rect x="280" y="340" width="960" height="118" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="300" y="372" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="800" fill="#2B2118" text-anchor="start">Pat R.</text>
+<text x="372" y="374" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="392" y="374" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#CDBFAD" text-anchor="start">★</text>
+<text x="412" y="374" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#CDBFAD" text-anchor="start">★</text>
+<text x="432" y="374" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#CDBFAD" text-anchor="start">★</text>
+<text x="452" y="374" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#CDBFAD" text-anchor="start">★</text>
+<text x="300" y="394" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Dec 17, 2026 · written in English</text>
+<text x="300" y="418" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Terrible, do not book. Call me on 555 0100 if you want the real story.</text>
+<rect x="1040" y="354" width="180" height="26" rx="13" fill="#FBEFD2" stroke="#8A5A12" stroke-width="1.2"/>
+<text x="1130.0" y="372" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#5C3B08" text-anchor="middle">Waiting for a check</text>
+<rect x="1110" y="400" width="110" height="40" rx="20.0" fill="#FFFFFF" stroke="#9B2C1F" stroke-width="1.5"/>
+<text x="1165.0" y="425.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#9B2C1F" text-anchor="middle">Remove</text>
+<rect x="992" y="400" width="110" height="40" rx="20.0" fill="#A4471F"/>
+<text x="1047.0" y="425.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Publish</text>
+<text x="280" y="506" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#2B2118" text-anchor="start">Published (1)</text>
+<rect x="280" y="520" width="960" height="118" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="300" y="552" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="800" fill="#2B2118" text-anchor="start">Maria G.</text>
+<text x="392" y="554" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="412" y="554" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="432" y="554" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="452" y="554" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="472" y="554" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#CDBFAD" text-anchor="start">★</text>
+<text x="300" y="574" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Dec 9, 2026 · written in Spanish</text>
+<text x="300" y="598" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Fue una sesión tranquila y divertida. Las fotos son hermosas.</text>
+<rect x="1120" y="534" width="100" height="26" rx="13" fill="#E6F0E8" stroke="#2F4A3A" stroke-width="1.2"/>
+<text x="1170.0" y="552" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#1F3A2B" text-anchor="middle">Published</text>
+<rect x="1110" y="580" width="110" height="40" rx="20.0" fill="#FFFFFF" stroke="#9B2C1F" stroke-width="1.5"/>
+<text x="1165.0" y="605.0" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#9B2C1F" text-anchor="middle">Remove</text>
+<text x="280" y="686" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#2B2118" text-anchor="start">Removed (1)</text>
+<rect x="280" y="700" width="960" height="118" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="300" y="732" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="17" font-weight="800" fill="#2B2118" text-anchor="start">Lee T.</text>
+<text x="372" y="734" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="392" y="734" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="412" y="734" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#A4471F" text-anchor="start">★</text>
+<text x="432" y="734" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#CDBFAD" text-anchor="start">★</text>
+<text x="452" y="734" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#CDBFAD" text-anchor="start">★</text>
+<text x="300" y="754" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Nov 30, 2026 · written in English</text>
+<text x="300" y="778" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">Buy cheap followers at example dot com, best prices.</text>
+<rect x="1088" y="714" width="132" height="26" rx="13" fill="#FBE3DF" stroke="#9B2C1F" stroke-width="1.2"/>
+<text x="1154.0" y="732" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#6E1B12" text-anchor="middle">Removed: Spam</text>
+<text x="300" y="800" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">Removed Dec 1, 2026. The review is kept for the record and is not shown on the site.</text>
+</svg>

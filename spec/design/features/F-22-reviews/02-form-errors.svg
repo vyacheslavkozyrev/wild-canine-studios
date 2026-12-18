@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000" role="img" aria-labelledby="t d">
+<title id="t">F-22 02 Review form with errors (desktop, English)</title>
+<desc id="d">Server validation errors keep what was typed and name each field.</desc>
+<defs><symbol id="mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#A4471F"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7CF" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M31 20 L50 41 Q60 37 70 41 L89 20 Q93 40 88 53 Q97 63 95 70 L77 88 Q68 99 60 101 Q52 99 43 88 L25 70 Q23 63 32 53 Q27 40 31 20 Z" fill="#F6E7CF"/><path d="M35 29 L46 43 L37 49 Z M85 29 L74 43 L83 49 Z" fill="#E8A33D"/><ellipse cx="47" cy="60" rx="5" ry="5.5" fill="#2B2118"/><ellipse cx="73" cy="60" rx="5" ry="5.5" fill="#2B2118"/><path d="M53 81 Q60 77 67 81 Q64 88 60 89 Q56 88 53 81 Z" fill="#2B2118"/></symbol></defs>
+<rect x="0" y="0" width="1280" height="1000" rx="0" fill="#FBF6EE"/>
+<rect x="0" y="0" width="1280" height="1000" rx="0" fill="#FBF6EE"/>
+<line x1="0" y1="76.5" x2="1280" y2="76.5" stroke="#E2D4C1"/>
+<use href="#mark" x="74" y="14" width="48" height="48"/>
+<text x="134" y="41" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">Wild Canine</text>
+<text x="135" y="57" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="11" font-weight="800" fill="#A4471F" text-anchor="start">STUDIOS</text>
+<rect x="946" y="23" width="72" height="30" rx="15" fill="none" stroke="#E2D4C1" stroke-width="1"/>
+<rect x="946" y="23" width="36" height="30" rx="15" fill="#2B2118"/>
+<text x="964" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#FBF6EE" text-anchor="middle">EN</text>
+<text x="1000" y="42" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="800" fill="#2F4A3A" text-anchor="middle" text-decoration="underline">ES</text>
+<rect x="1042" y="14" width="164" height="48" rx="24" fill="#A4471F"/>
+<text x="1124" y="43" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Book a session</text>
+<rect x="0" y="904" width="1280" height="96" rx="0" fill="#2B2118"/>
+<text x="74" y="948" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#FBF6EE" text-anchor="start">Footer as the F-05 frame</text>
+<text x="74" y="144" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="40" font-weight="600" fill="#2B2118" text-anchor="start">How was your session?</text>
+<text x="74" y="176" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="16" font-weight="400" fill="#5E4D40" text-anchor="start">Your review is shown on our reviews page with the name you type. No password is needed.</text>
+<rect x="74" y="204" width="760" height="38" rx="10" fill="#FBE3DF" stroke="#9B2C1F" stroke-width="1.2"/>
+<text x="90" y="228" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="700" fill="#6E1B12" text-anchor="start">Please fix the 4 fields marked below. What you typed was kept.</text>
+<rect x="74" y="256" width="760" height="624" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="98" y="292" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#2B2118" text-anchor="start">Your review</text>
+<text x="98" y="320" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Name as shown *</text>
+<rect x="98" y="328" width="712" height="44" rx="8" fill="#FFFFFF" stroke="#9B2C1F" stroke-width="2"/>
+<text x="98" y="392" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#9B2C1F" text-anchor="start">Enter the name to show, 1 to 60 characters.</text>
+<text x="98" y="418" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Your rating *</text>
+<rect x="98" y="428" width="40" height="40" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="118.0" y="457.6" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="24.8" font-weight="800" fill="#CDBFAD" text-anchor="middle">★</text>
+<rect x="146" y="428" width="40" height="40" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="166.0" y="457.6" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="24.8" font-weight="800" fill="#CDBFAD" text-anchor="middle">★</text>
+<rect x="194" y="428" width="40" height="40" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="214.0" y="457.6" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="24.8" font-weight="800" fill="#CDBFAD" text-anchor="middle">★</text>
+<rect x="242" y="428" width="40" height="40" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="262.0" y="457.6" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="24.8" font-weight="800" fill="#CDBFAD" text-anchor="middle">★</text>
+<rect x="290" y="428" width="40" height="40" rx="8" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="310.0" y="457.6" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="24.8" font-weight="800" fill="#CDBFAD" text-anchor="middle">★</text>
+<text x="98" y="478" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#9B2C1F" text-anchor="start">Choose a rating from 1 to 5 stars.</text>
+<text x="98" y="518" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2B2118" text-anchor="start">Your review *</text>
+<rect x="98" y="526" width="712" height="90" rx="8" fill="#FFFFFF" stroke="#9B2C1F" stroke-width="2"/>
+<text x="112" y="552" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="400" fill="#2B2118" text-anchor="start">Great!</text>
+<text x="810" y="634" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="12" font-weight="700" fill="#6B5C4E" text-anchor="end">6 / 2000</text>
+<text x="98" y="634" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#9B2C1F" text-anchor="start">Write at least 10 characters.</text>
+<rect x="98" y="652" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#8B7A68" stroke-width="1.5"/>
+<text x="110" y="671" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="800" fill="#2F4A3A" text-anchor="middle">✓</text>
+<text x="134" y="670" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">I received a discount, a gift or anything of value for this review or my session</text>
+<rect x="98" y="686" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#8B7A68" stroke-width="1.5"/>
+<text x="134" y="704" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">I am connected to the business (family, friend, partner or referrer)</text>
+<rect x="98" y="720" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#9B2C1F" stroke-width="2"/>
+<text x="134" y="738" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">I am 18 or older *</text>
+<text x="134" y="764" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="700" fill="#9B2C1F" text-anchor="start">Confirm that you are 18 or older.</text>
+<text x="98" y="784" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="13" font-weight="400" fill="#5E4D40" text-anchor="start">A discount or gift never depends on your rating.</text>
+<rect x="98" y="804" width="200" height="46" rx="23.0" fill="#A4471F"/>
+<text x="198.0" y="832" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Send review</text>
+<rect x="858" y="256" width="348" height="340" rx="14" fill="#FFFFFF" stroke="#E2D4C1" stroke-width="1"/>
+<text x="882" y="296" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#2B2118" text-anchor="start">Before you write</text>
+<text x="882" y="328" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">We publish every review as written,</text>
+<text x="882" y="348" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">good or bad, and never edit it.</text>
+<text x="882" y="376" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">We remove one only if it is spam,</text>
+<text x="882" y="396" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">abusive, threatening, shares private</text>
+<text x="882" y="416" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">information or is not about our</text>
+<text x="882" y="436" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">services.</text>
+<text x="882" y="464" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">A discount or gift never depends on</text>
+<text x="882" y="484" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">a rating. If you had one, tick the</text>
+<text x="882" y="504" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="400" fill="#2B2118" text-anchor="start">box so readers can see it.</text>
+<text x="882" y="540" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="14" font-weight="800" fill="#2F4A3A" text-anchor="start" text-decoration="underline">Read the review policy</text>
+</svg>
