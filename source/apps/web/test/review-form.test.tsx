@@ -330,4 +330,21 @@ describe("F-22 review form", () => {
       (screen.getByLabelText(text("en", "name")) as HTMLInputElement).value,
     ).toBe("Sam O.");
   });
+
+  it.each(["en", "es"])(
+    "F-22 AC-016 shows the disclosure boxes, the no-dependence text and the policy link in %s",
+    (locale) => {
+      show(locale);
+      const discount = screen.getByLabelText(text(locale, "discount"));
+      const connected = screen.getByLabelText(text(locale, "connected"));
+      expect(discount.getAttribute("type")).toBe("checkbox");
+      expect(connected.getAttribute("type")).toBe("checkbox");
+      expect(screen.getAllByText(text(locale, "noDependence")).length).toBe(1);
+      expect(
+        screen
+          .getAllByRole("link", { name: text(locale, "policyLink") })[0]
+          ?.getAttribute("href"),
+      ).toBe("/policies/reviews");
+    },
+  );
 });

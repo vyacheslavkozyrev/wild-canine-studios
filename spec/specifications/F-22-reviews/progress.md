@@ -51,6 +51,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 | T022 | Invitation panel on the admin photos page (screen 15), with submittedAt in InvitationView; hidden once photos are deleted | 0 defects, submittedAt added | 8283 passed |
 | T023 | CLAUDE.md paragraph and the manual checklist for AC-021, AC-030, AC-039 | 4 warnings fixed (docs) | 8283 passed |
 | T024 | Repository-level layer and privacy tests for the review code | 0 findings | 8295 passed |
+| T025 | Amendment: a test named F-22 AC-016 for the review form (en and es) | 0 findings | 8297 passed |
 
 ---
 
