@@ -29,6 +29,7 @@ export * from "./booking-state.js";
 export * from "./booking-transitions.js";
 export * from "./deposit.js";
 export * from "./booking-lists.js";
+export * from "./dashboard-bookings.js";
 export * from "./delivery.js";
 export * from "./delivery-rules.js";
 export * from "./reschedule.js";
