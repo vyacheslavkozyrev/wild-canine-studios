@@ -8,6 +8,7 @@ import {
   type PaymentDocument,
   type PayoutDocument,
   type GalleryDocument,
+  type ReviewDocument,
   type OrderDocument,
   type PhotoDocument,
   type PortfolioPhotoDocument,
@@ -28,6 +29,7 @@ import type {
   PaymentRepository,
   PayoutRepository,
   GalleryRepository,
+  ReviewRepository,
   OrderRepository,
   PhotoRepository,
   PortfolioPhotoRepository,
@@ -424,6 +426,45 @@ export function createMemoryGalleryRepository(): GalleryRepository {
             error: {
               code: "conflict" as const,
               documentType: "gallery" as const,
+            },
+          };
+        }
+        return collection.put(document);
+      };
+      const result = queue.then(run);
+      queue = result.catch(() => undefined);
+      return result;
+    },
+  };
+}
+
+export function createMemoryReviewRepository(): ReviewRepository {
+  const collection = memoryCollection<ReviewDocument, string>(byId);
+  // The check and the write run one at a time, as one conditional write does.
+  let queue: Promise<unknown> = Promise.resolve();
+  const where = async (
+    match: (review: ReviewDocument) => boolean,
+  ): Promise<Found<ReviewDocument>> => {
+    const listed = await collection.list();
+    return listed.ok ? succeed(listed.value.find(match) ?? null) : listed;
+  };
+  return {
+    get: (id) => where((review) => review.id === id),
+    getByBooking: (bookingId) =>
+      where((review) => review.bookingId === bookingId),
+    getByTokenHash: (hash) =>
+      where((review) => review.invitationTokenHash === hash),
+    list: () => collection.list(),
+    put: (document, expectedVersion) => {
+      const run = async () => {
+        const found = await collection.get(document.id);
+        if (!found.ok) return found;
+        if ((found.value?.version ?? null) !== expectedVersion) {
+          return {
+            ok: false as const,
+            error: {
+              code: "conflict" as const,
+              documentType: "review" as const,
             },
           };
         }

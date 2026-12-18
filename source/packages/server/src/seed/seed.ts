@@ -49,6 +49,7 @@ type SeededType = Exclude<
   | "photo"
   | "gallery"
   | "order"
+  | "review"
 >;
 
 export type SeedReport = Readonly<Record<SeededType, SeedCount>>;

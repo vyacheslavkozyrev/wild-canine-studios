@@ -5,6 +5,7 @@ import type {
   DomainError,
   EmailTemplateDocument,
   GalleryDocument,
+  ReviewDocument,
   HolidayDateDocument,
   OrderDocument,
   PageTextDocument,
@@ -49,6 +50,7 @@ export type DocumentType =
   | "payment"
   | "photo"
   | "gallery"
+  | "review"
   | "order"
   | "referrer"
   | "referralShare"
@@ -345,6 +347,29 @@ export interface GalleryRepository {
     document: GalleryDocument,
     expectedVersion: number | null,
   ): Promise<RepositoryResult<GalleryDocument>>;
+}
+
+/** The reviews of F-22 (decision 49), in the `bookings` container. */
+export interface ReviewRepository {
+  /** The review with this id, or `null`. */
+  get(id: string): Promise<Found<ReviewDocument>>;
+  /** The review of a booking, or `null`. */
+  getByBooking(bookingId: string): Promise<Found<ReviewDocument>>;
+  /** The review whose `invitationTokenHash` is this hash, or `null`. */
+  getByTokenHash(tokenHash: string): Promise<Found<ReviewDocument>>;
+  /** Every review, by booking id. */
+  list(): Promise<RepositoryResult<readonly ReviewDocument[]>>;
+  /**
+   * Writes the review only while the stored `version` is `expectedVersion`
+   * (`null`: no review of this booking is stored yet). A review that moved or
+   * already exists is refused as `conflict` and nothing is written, so two
+   * submits with one token store one review. The document is stored as given:
+   * the caller raises its version.
+   */
+  put(
+    document: ReviewDocument,
+    expectedVersion: number | null,
+  ): Promise<RepositoryResult<ReviewDocument>>;
 }
 
 /** The orders of F-19 (decision 46), in the `bookings` container. */

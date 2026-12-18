@@ -9,6 +9,7 @@ import {
   type EmailTemplateDocument,
   type GalleryDocument,
   type OrderDocument,
+  type ReviewDocument,
   type HolidayDateDocument,
   type PageTextDocument,
   type PayoutDocument,
@@ -490,4 +491,23 @@ const order = (bookingId: string, sessionId: string): OrderDocument => ({
 export const orders: readonly OrderDocument[] = [
   order("booking-a", "cs_a"),
   order("booking-b", "cs_b"),
+];
+
+const review = (bookingId: string, hash: string): ReviewDocument => ({
+  id: `review-${bookingId}`,
+  type: "review",
+  bookingId,
+  language: "en",
+  invitationTokenHash: hash,
+  invitation: { sentAt: "2026-12-12T10:00:00.000Z" },
+  status: "invited",
+  createdAt: "2026-12-12T10:00:00.000Z",
+  updatedAt: "2026-12-12T10:00:00.000Z",
+  version: 1,
+});
+
+/** Two reviews, one per booking, each with its own token hash. */
+export const reviews: readonly ReviewDocument[] = [
+  review("booking-a", "hash-a"),
+  review("booking-b", "hash-b"),
 ];
