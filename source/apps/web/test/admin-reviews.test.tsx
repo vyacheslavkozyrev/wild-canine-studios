@@ -12,7 +12,10 @@ import { ADMIN_LOCALE, adminMessages } from "../i18n/admin";
 // The admin Reviews page and the waiting badge (F-22 screens 11 and 14;
 // AC-022, AC-023, AC-025, AC-027, AC-028, AC-030).
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/admin/reviews" }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/admin/reviews",
+  useRouter: () => ({ refresh: () => undefined }),
+}));
 
 afterEach(cleanup);
 

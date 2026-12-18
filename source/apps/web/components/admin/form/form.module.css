@@ -181,6 +181,21 @@
   color: var(--paper);
 }
 
+.dangerSolid:disabled {
+  background: var(--disabled-fill);
+  color: var(--disabled);
+  cursor: default;
+}
+
+/* The reason beside a disabled confirm button (F-22 screen 12): error red. */
+.disabledReason {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--error);
+  font-size: var(--text-sm);
+  text-align: right;
+}
+
 /* The legal review choice of the publish confirmation (screen 18). */
 .choices {
   margin: calc(var(--space) * 3) 0 0;

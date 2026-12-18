@@ -65,6 +65,11 @@ export function ReviewRow({ review }: { review: AdminReviewView }) {
         <ReviewActions
           id={review.id}
           name={review.shownName}
+          summary={t("Reviews.dialogSummary", {
+            name: review.shownName,
+            rating: review.rating,
+            date: formatAdminInstantDay(review.submittedAt),
+          })}
           canPublish={review.status === "submitted"}
         />
       )}

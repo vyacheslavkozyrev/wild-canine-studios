@@ -457,7 +457,33 @@
       "publish": "Publish",
       "remove": "Remove",
       "publishLabel": "Publish the review by {name}",
-      "removeLabel": "Remove the review by {name}"
+      "removeLabel": "Remove the review by {name}",
+      "dialogSummary": "{name} · {rating, plural, one {# star} other {# stars}} · {date}",
+      "cancel": "Cancel",
+      "publishDialog": {
+        "title": "Publish this review?",
+        "text": "It is shown on the public reviews page exactly as written, with its disclosures. You cannot edit it afterwards.",
+        "confirm": "Publish"
+      },
+      "removeDialog": {
+        "title": "Remove this review?",
+        "reasonLegend": "Reason (required)",
+        "note": "The reason and the time are recorded. The review is not edited and cannot be published again.",
+        "confirm": "Remove review",
+        "reasons": {
+          "spam": "Spam",
+          "abuse": "Abuse",
+          "threat": "Threats",
+          "private_information": "Private information",
+          "unrelated": "Not about the studio's services"
+        },
+        "needReason": "Remove is off until you choose a reason."
+      },
+      "errors": {
+        "not_found": "This review no longer exists. Refresh the page.",
+        "transition_not_allowed": "This review was already changed. Refresh the page.",
+        "failed": "The change was not saved. Try again in a moment."
+      }
     },
     "Referrals": {
       "lead": "Referrers, codes and what each is owed",

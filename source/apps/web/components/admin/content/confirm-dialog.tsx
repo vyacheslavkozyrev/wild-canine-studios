@@ -18,6 +18,22 @@ import { MessageBand } from "../form/message-band";
 
 /** The dialog's tab stops: its buttons and the chosen option of a group. */
 const TAB_STOPS = "button:not(:disabled), input:checked";
+const CANDIDATES = `${TAB_STOPS}, input[type="radio"]`;
+
+/** The tab stops in order; a radio group with no chosen option offers its first option. */
+function tabStops(root: HTMLElement): HTMLElement[] {
+  const seen = new Set<string>();
+  return [...root.querySelectorAll<HTMLElement>(CANDIDATES)].filter((el) => {
+    if (!(el instanceof HTMLInputElement) || el.type !== "radio") return true;
+    if (seen.has(el.name)) return false;
+    const chosen = root.querySelector(
+      `input[type="radio"][name="${el.name}"]:checked`,
+    );
+    if (chosen !== null && chosen !== el) return false;
+    seen.add(el.name);
+    return true;
+  });
+}
 
 export function ConfirmDialog(props: {
   readonly title: string;
@@ -26,6 +42,9 @@ export function ConfirmDialog(props: {
   readonly confirmLabel: string;
   readonly tone: "danger" | "primary";
   readonly error: string | null;
+  /** The confirm button is off; `disabledReason` says why, beside it. */
+  readonly confirmDisabled?: boolean;
+  readonly disabledReason?: string;
   readonly children?: ReactNode;
   readonly onCancel: () => void;
   readonly onConfirm: () => void;
@@ -35,7 +54,7 @@ export function ConfirmDialog(props: {
 
   useEffect(() => {
     const opener = document.activeElement;
-    dialog.current?.querySelector<HTMLElement>(TAB_STOPS)?.focus();
+    if (dialog.current !== null) tabStops(dialog.current)[0]?.focus();
     return () => {
       if (opener instanceof HTMLElement) opener.focus();
     };
@@ -49,7 +68,7 @@ export function ConfirmDialog(props: {
       return;
     }
     if (event.key !== "Tab" || dialog.current === null) return;
-    const stops = [...dialog.current.querySelectorAll<HTMLElement>(TAB_STOPS)];
+    const stops = tabStops(dialog.current);
     const edge = event.shiftKey ? stops[0] : stops.at(-1);
     const wrapTo = event.shiftKey ? stops.at(-1) : stops[0];
     if (
@@ -97,10 +116,17 @@ export function ConfirmDialog(props: {
                 ? `${formStyles.danger} ${formStyles.dangerSolid}`
                 : formStyles.primary
             }
+            disabled={props.confirmDisabled === true}
             onClick={props.onConfirm}
           >
             {props.confirmLabel}
           </button>
+          {props.confirmDisabled === true &&
+            props.disabledReason !== undefined && (
+              <p className={formStyles.disabledReason} role="status">
+                {props.disabledReason}
+              </p>
+            )}
         </div>
       </div>
     </>,
