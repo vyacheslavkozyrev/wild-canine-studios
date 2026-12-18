@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-18 | Approved by the user: 39 criteria (38 auto, 1 device) |
 | UX       | ✅ Complete | 2026-12-18 | Approved by the user: 4 screens; usability review (1 minor fixed), visual review (1 major fixed) |
 | Plan     | ✅ Complete | 2026-12-18 | Approved by the user; 14 tasks |
-| Build    | 🔄 In Progress |      | 5 of 14 tasks committed |
+| Build    | 🔄 In Progress |      | 6 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -30,6 +30,7 @@ _None._
 | T003 | missing signatures in core | no findings | 375 files, 8310 passed |
 | T004 | delivery panels in core: photos to deliver, waiting for the client | no findings | 376 files, 8324 passed |
 | T005 | money panels in core: payment totals, referral shares owed | 1 suggestion fixed | 377 files, 8334 passed |
+| T006 | gallery deadlines in core: galleries closing, photos being deleted | no findings | 378 files, 8343 passed |
 
 ---
 
