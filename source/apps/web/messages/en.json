@@ -668,6 +668,59 @@
         "text": "Please try again in a few minutes, or write to us at {email}.",
         "textNoEmail": "Please try again in a few minutes."
       }
+    },
+    "form": {
+      "title": "How was your session?",
+      "lead": "Your review is shown on our reviews page with the name you type. No password is needed.",
+      "heading": "Your review",
+      "name": "Name as shown *",
+      "rating": "Your rating *",
+      "ratingOption": "{rating} out of 5 stars",
+      "text": "Your review *",
+      "textHint": "Tell others what the session was like (10 to 2000 characters)",
+      "counter": "{count} / {max}",
+      "discount": "I received a discount, a gift or anything of value for this review or my session",
+      "connected": "I am connected to the business (family, friend, partner or referrer)",
+      "adult": "I am 18 or older *",
+      "noDependence": "A discount or gift never depends on your rating.",
+      "honeypot": "Leave this field empty",
+      "send": "Send review",
+      "sending": "Sending…",
+      "limited": "Too many tries from this link or address. Please wait about {minutes, plural, one {# minute} other {# minutes}} and try again.",
+      "limitedReason": "Send is off for now: wait about {minutes, plural, one {# minute} other {# minutes}}.",
+      "unavailable": "We could not send your review. What you typed was kept. Please try again in a few minutes.",
+      "policyLink": "Read the review policy",
+      "side": {
+        "title": "Before you write",
+        "publish": "We publish every review as written, good or bad, and never edit it.",
+        "remove": "We remove one only if it is spam, abusive, threatening, shares private information or is not about our services.",
+        "discount": "A discount or gift never depends on a rating. If you had one, tick the box so readers can see it."
+      },
+      "errors": {
+        "summary": "Please fix the {count, plural, one {# field} other {# fields}} marked below. What you typed was kept.",
+        "generic": "We could not accept your review. What you typed was kept. Please check the form.",
+        "shownName": {
+          "required": "Enter the name to show, 1 to 60 characters.",
+          "too_long": "Enter the name to show, 1 to 60 characters.",
+          "invalid": "Enter the name to show, 1 to 60 characters."
+        },
+        "rating": {
+          "invalid_rating": "Choose a rating from 1 to 5 stars.",
+          "required": "Choose a rating from 1 to 5 stars.",
+          "invalid": "Choose a rating from 1 to 5 stars."
+        },
+        "text": {
+          "required": "Write at least 10 characters.",
+          "too_short": "Write at least 10 characters.",
+          "too_long": "Keep the review to 2000 characters or fewer.",
+          "invalid": "Write between 10 and 2000 characters."
+        },
+        "adultConfirmed": {
+          "age_not_confirmed": "Confirm that you are 18 or older.",
+          "required": "Confirm that you are 18 or older.",
+          "invalid": "Confirm that you are 18 or older."
+        }
+      }
     }
   }
 }

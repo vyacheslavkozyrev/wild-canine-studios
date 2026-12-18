@@ -12,6 +12,7 @@ const sameInBothLanguages = new Set([
   "Gallery.view.subtitle",
   "Gallery.view.order.extras",
   "Brand.name",
+  "Review.form.counter",
   "Booking.choiceNumber",
   "Booking.slotWhen",
   "Booking.receiptChoice",

@@ -155,7 +155,9 @@ describe("F-22 the review page", () => {
       ok: true,
       value: { kind: "open", language: "en", formOpened: "stamp" },
     });
-    expect(document.querySelector("[data-form-opened='stamp']")).not.toBeNull();
+    expect(
+      document.querySelector("input[name='formOpened'][value='stamp']"),
+    ).not.toBeNull();
   });
 
   it("F-22 AC-009 a read that fails shows the try-again page", async () => {

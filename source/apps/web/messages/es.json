@@ -668,6 +668,59 @@
         "text": "Inténtelo de nuevo en unos minutos o escríbanos a {email}.",
         "textNoEmail": "Inténtelo de nuevo en unos minutos."
       }
+    },
+    "form": {
+      "title": "¿Cómo fue su sesión?",
+      "lead": "Su reseña se muestra en nuestra página de reseñas con el nombre que escriba. No necesita contraseña.",
+      "heading": "Su reseña",
+      "name": "Nombre que se mostrará *",
+      "rating": "Su valoración *",
+      "ratingOption": "{rating} de 5 estrellas",
+      "text": "Su reseña *",
+      "textHint": "Cuente a otras personas cómo fue la sesión (de 10 a 2000 caracteres)",
+      "counter": "{count} / {max}",
+      "discount": "Recibí un descuento, un regalo o algo de valor por esta reseña o por mi sesión",
+      "connected": "Tengo relación con el negocio (familia, amistad, socio o recomendador)",
+      "adult": "Soy mayor de 18 años *",
+      "noDependence": "Un descuento o un regalo nunca depende de su valoración.",
+      "honeypot": "Deje este campo vacío",
+      "send": "Enviar reseña",
+      "sending": "Enviando…",
+      "limited": "Demasiados intentos desde este enlace o esta dirección. Espere unos {minutes, plural, one {# minuto} other {# minutos}} e inténtelo de nuevo.",
+      "limitedReason": "El envío está desactivado por ahora: espere unos {minutes, plural, one {# minuto} other {# minutos}}.",
+      "unavailable": "No pudimos enviar su reseña. Lo que escribió se conservó. Inténtelo de nuevo en unos minutos.",
+      "policyLink": "Leer la política de reseñas",
+      "side": {
+        "title": "Antes de escribir",
+        "publish": "Publicamos todas las reseñas tal como se escriben, buenas o malas, y nunca las editamos.",
+        "remove": "Solo retiramos una si es spam, ofensiva, amenazante, revela información privada o no trata de nuestros servicios.",
+        "discount": "Un descuento o un regalo nunca depende de una valoración. Si recibió uno, marque la casilla para que los lectores lo vean."
+      },
+      "errors": {
+        "summary": "Corrija {count, plural, one {# campo marcado} other {# campos marcados}} más abajo. Lo que escribió se conservó.",
+        "generic": "No pudimos aceptar su reseña. Lo que escribió se conservó. Revise el formulario.",
+        "shownName": {
+          "required": "Escriba el nombre que se mostrará, de 1 a 60 caracteres.",
+          "too_long": "Escriba el nombre que se mostrará, de 1 a 60 caracteres.",
+          "invalid": "Escriba el nombre que se mostrará, de 1 a 60 caracteres."
+        },
+        "rating": {
+          "invalid_rating": "Elija una valoración de 1 a 5 estrellas.",
+          "required": "Elija una valoración de 1 a 5 estrellas.",
+          "invalid": "Elija una valoración de 1 a 5 estrellas."
+        },
+        "text": {
+          "required": "Escriba al menos 10 caracteres.",
+          "too_short": "Escriba al menos 10 caracteres.",
+          "too_long": "La reseña no puede pasar de 2000 caracteres.",
+          "invalid": "Escriba entre 10 y 2000 caracteres."
+        },
+        "adultConfirmed": {
+          "age_not_confirmed": "Confirme que es mayor de 18 años.",
+          "required": "Confirme que es mayor de 18 años.",
+          "invalid": "Confirme que es mayor de 18 años."
+        }
+      }
     }
   }
 }

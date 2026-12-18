@@ -56,7 +56,11 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
   switch (state.kind) {
     case "open":
       return (
-        <ReviewForm formOpened={state.formOpened} language={state.language} />
+        <ReviewForm
+          token={token}
+          formOpened={state.formOpened}
+          language={state.language}
+        />
       );
     case "received":
       return <ReviewNotice kind="received" {...withEmail} />;
