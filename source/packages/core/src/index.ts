@@ -41,6 +41,7 @@ export * from "./gallery-restore.js";
 export * from "./review.js";
 export * from "./review-documents.js";
 export * from "./review-invitation.js";
+export * from "./review-view.js";
 export * from "./service-area.js";
 export * from "./studio.js";
 export * from "./content.js";
