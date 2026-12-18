@@ -162,7 +162,7 @@ _Superseded on 2026-12-05 by F-07: the written text, the policies and the studio
 
 ### F-22 — Reviews
 
-**Scope:** after delivery the client gets an invitation link to leave a review; only invited clients can submit (idea decision 31); the review form (name as shown, rating and text, disclosure of any discount or gift and of a connection to the business, confirmation of being 18 or older, spam protection); the photographer publishes every review without editing, or removes one only for a reason allowed by the review policy (spam, abuse, threats, private information, unrelated), with the reason recorded; the public reviews page shows published reviews with their disclosures, and an empty state with no sample reviews; the review policy page (F-06) is linked.
+**Scope:** after delivery the client gets an invitation link to leave a review; only invited clients can submit (idea decision 31); the review form (name as shown, rating and text, disclosure of any discount or gift and of a connection to the business, confirmation of being 18 or older, spam protection); the photographer publishes every review without editing, or removes one only for a reason allowed by the review policy (spam, abuse, threats, private information, unrelated), with the reason recorded; the public reviews page shows published reviews with their disclosures, and an empty state with no sample reviews; the review policy page (F-06) is linked. Decisions in `architecture.md` decision 49: the invitation goes out from the paid path, the link works while the gallery is open, no new secret.
 **Where:** `web`, `server`, `core`.
 
 ### F-23 — Admin dashboard
