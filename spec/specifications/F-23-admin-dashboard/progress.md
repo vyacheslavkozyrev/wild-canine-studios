@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-18 | Approved by the user: 39 criteria (38 auto, 1 device) |
 | UX       | ✅ Complete | 2026-12-18 | Approved by the user: 4 screens; usability review (1 minor fixed), visual review (1 major fixed) |
 | Plan     | ✅ Complete | 2026-12-18 | Approved by the user; 14 tasks |
-| Build    | 🔄 In Progress |      | 3 of 14 tasks committed |
+| Build    | 🔄 In Progress |      | 4 of 14 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -28,6 +28,7 @@ _None._
 | T001 | record the F-23 decisions in architecture.md | no findings | 373 files, 8297 passed |
 | T002 | booking panels in core: state counts, requests, upcoming sessions, row limit | no findings | 374 files, 8306 passed |
 | T003 | missing signatures in core | no findings | 375 files, 8310 passed |
+| T004 | delivery panels in core: photos to deliver, waiting for the client | no findings | 376 files, 8324 passed |
 
 ---
 
