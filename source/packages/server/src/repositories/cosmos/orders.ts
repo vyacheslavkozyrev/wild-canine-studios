@@ -36,6 +36,20 @@ export const createCosmosOrderRepository = (
         "@bookingId",
         bookingId,
       ),
+    async list() {
+      const listed = await documents.query({
+        query: "SELECT * FROM c WHERE c.type = @type",
+        parameters: [{ name: "@type", value: "order" }],
+      });
+      return listed.ok
+        ? ({
+            ok: true,
+            value: listed.value.sort((a, b) =>
+              a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
+            ),
+          } as const)
+        : listed;
+    },
     getBySession: (sessionId) =>
       one(
         "SELECT * FROM c WHERE c.type = @type AND (c.checkoutSessionId = @sessionId OR c.voided.sessionId = @sessionId)",

@@ -306,6 +306,12 @@ export function createMemoryPaymentRepository(): PaymentRepository {
   return {
     get: collection.get,
     put: collection.put,
+    list: async () =>
+      succeed(
+        [...(await all())].sort(
+          (a, b) => oldestFirst(a.createdAt, b.createdAt) || byId(a, b),
+        ),
+      ),
     getBySession: async (sessionId) =>
       succeed(
         (await all()).find((p) => p.stripeCheckoutSessionId === sessionId) ??
@@ -490,6 +496,7 @@ export function createMemoryOrderRepository(): OrderRepository {
   return {
     getByBooking: (bookingId) =>
       where((order) => order.bookingId === bookingId),
+    list: () => collection.list(),
     getBySession: (sessionId) =>
       where(
         (order) =>

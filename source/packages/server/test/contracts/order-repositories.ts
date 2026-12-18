@@ -41,6 +41,17 @@ export const orderContract = (make: Make<OrderRepository>) => {
       }
     });
 
+    it("F-23 AC-033 lists every order in one read, by id, and none when empty", async () => {
+      const repository = await make();
+      expect(await repository.list()).toEqual({ ok: true, value: [] });
+      await putAll(repository);
+      const listed = await repository.list();
+      if (!listed.ok) throw new Error("list failed");
+      const ids = listed.value.map((order) => order.id);
+      expect(ids).toEqual([...ids].sort());
+      expect(new Set(ids)).toEqual(new Set(samples.orders.map((o) => o.id)));
+    });
+
     it("F-19 AC-004 finds an order by its current or voided Checkout Session, and none for an unknown one", async () => {
       const repository = await make();
       await putAll(repository);

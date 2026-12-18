@@ -527,6 +527,20 @@ export const createCosmosPaymentRepository = (
       const listed = await where("stripeCheckoutSessionId", sessionId);
       return listed.ok ? { ok: true, value: listed.value[0] ?? null } : listed;
     },
+    async list() {
+      const listed = await documents.query({
+        query: "SELECT * FROM c WHERE c.type = @type",
+        parameters: [{ name: "@type", value: "payment" }],
+      });
+      return listed.ok
+        ? {
+            ok: true,
+            value: listed.value.sort(
+              (a, b) => oldestFirst(a.createdAt, b.createdAt) || byId(a, b),
+            ),
+          }
+        : listed;
+    },
     async listByBooking(bookingId) {
       const listed = await where("bookingId", bookingId);
       return listed.ok

@@ -49,6 +49,20 @@ export const paymentContract = (make: Make<PaymentRepository>) => {
       });
     });
 
+    it("F-23 AC-033 lists every payment in one read, oldest first then by id, and none when empty", async () => {
+      const repository = await make();
+      expect(await repository.list()).toEqual({ ok: true, value: [] });
+      await putAll(repository);
+      const listed = await repository.list();
+      if (!listed.ok) throw new Error("list failed");
+      expect(listed.value).toHaveLength(samples.payments.length);
+      const times = listed.value.map((payment) => payment.createdAt);
+      expect([...times].sort()).toEqual(times);
+      expect(new Set(listed.value.map((p) => p.id))).toEqual(
+        new Set(samples.payments.map((p) => p.id)),
+      );
+    });
+
     it("F-16 AC-033 lists the payments of a payment intent, and none for an unknown one", async () => {
       const repository = await make();
       const [sample] = samples.payments;

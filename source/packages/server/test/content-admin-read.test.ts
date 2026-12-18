@@ -109,6 +109,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
     },
     orders: {
       getByBooking: answer,
+      list: answer,
       getBySession: answer,
       put: answer,
     },
@@ -121,6 +122,7 @@ function brokenRepositories(answer: () => Promise<never>): Repositories {
     },
     payments: {
       get: answer,
+      list: answer,
       put: answer,
       getBySession: answer,
       listByBooking: answer,

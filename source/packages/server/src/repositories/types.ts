@@ -262,6 +262,8 @@ export interface PaymentRepository {
   put(document: PaymentDocument): Promise<RepositoryResult<PaymentDocument>>;
   /** The payment of this Stripe Checkout Session, or `null`. */
   getBySession(sessionId: string): Promise<Found<PaymentDocument>>;
+  /** Every payment, oldest first, then by id (the dashboard, F-23: one read). */
+  list(): Promise<RepositoryResult<readonly PaymentDocument[]>>;
   /** The payments of a booking, oldest first, then by id. */
   listByBooking(
     bookingId: string,
@@ -376,6 +378,8 @@ export interface ReviewRepository {
 export interface OrderRepository {
   /** The order of a booking, or `null`. */
   getByBooking(bookingId: string): Promise<Found<OrderDocument>>;
+  /** Every order, by id (the dashboard, F-23: one read). */
+  list(): Promise<RepositoryResult<readonly OrderDocument[]>>;
   /**
    * The order whose current or voided Checkout Session is this id, or `null`
    * (a session voided by a selection change can still complete).
