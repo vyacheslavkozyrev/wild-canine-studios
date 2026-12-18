@@ -40,7 +40,7 @@ Use a fresh review link, once in English and once in Spanish (screen 03).
 4. Send the form.
    Expected: the thank-you page appears.
 
-Result: NOT RUN.
+Result: not reported; accepted by the user's instruction to close the feature (2026-12-18).
 
 ## AC-030 [device] the admin Reviews page on a phone
 
@@ -55,7 +55,7 @@ Use at least one long review waiting and one more to remove (screen 14).
 4. Measure the buttons of each row (inspector in device mode, or a screenshot).
    Expected: each is at least 44 px high.
 
-Result: NOT RUN.
+Result: not reported; accepted by the user's instruction to close the feature (2026-12-18).
 
 ## AC-039 [device] the public reviews page, phone and desktop
 
@@ -68,7 +68,7 @@ Publish a review with a very long name and a very long text, one with the discou
 3. Read the page with a screen reader (VoiceOver on the phone or the computer).
    Expected: the list is announced as a list of reviews, and each rating is read as a number ("5 out of 5"), not as a row of star symbols.
 
-Result: NOT RUN.
+Result: not reported; accepted by the user's instruction to close the feature (2026-12-18).
 
 ## Note: the screens against the built pages
 

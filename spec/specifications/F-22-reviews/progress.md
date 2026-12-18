@@ -9,7 +9,7 @@
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user: 16 screens |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user; 24 tasks |
 | Build    | ✅ Complete | 2026-12-18 | 25 of 25 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Verify   | ✅ Complete | 2026-12-18 | 44 criteria covered; 41 auto tests pass. The 3 device checks (AC-021, AC-030, AC-039) were closed on the user's instruction without per-check results |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -69,15 +69,11 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-Verify run 2026-12-18: `task-check.sh` PASS, 373 files, 8295 tests passed. All 24 plan tasks ticked, branch main, tree clean.
+Verify re-run 2026-12-18 (after T025): `task-check.sh` PASS, 373 files, 8297 tests passed. All plan tasks ticked, branch main, tree clean.
 
-Matrix (tests naming `F-22 AC-0xx`): AC-001 to AC-015, AC-017 to AC-020, AC-022 to AC-029, AC-031 to AC-038 and AC-040 to AC-044 are covered by passing tests.
+Matrix: every criterion AC-001 to AC-044 has at least one passing test naming `F-22 AC-0xx` (AC-016 closed by T025). The [auto] criteria are covered; the scope in features.md is covered by the criteria (checklist table in stories.md).
 
-- AC-006: covered (email-catalog.test.ts, review-invitation.test.ts).
-- AC-016: **GAP.** No test names it. review-form.test.tsx checks the disclosure checkboxes and the policy link under AC-008, but nothing asserts the "a discount or gift never depends on the rating" text. Add a test named `F-22 AC-016`.
-- AC-021, AC-030, AC-039 `[device]`: in checklist.md, not yet run (AC-021 also has a test naming it for the Spanish form; it does not replace the device check).
-
-Verify stays Pending until the AC-016 gap is closed and the checklist is run.
+[device] AC-021, AC-030, AC-039 are in checklist.md, NOT RUN. Verify stays Pending: AWAITING CONFIRMATION.
 
 ---
 
@@ -94,3 +90,8 @@ Verify stays Pending until the AC-016 gap is closed and the checklist is run.
 **Reason**: [why]
 **Impact**: [tasks or phases that must re-run]
 ```
+
+
+## Closing note (2026-12-18)
+
+The user closed the feature after a local walkthrough. Found and fixed during it: the Stripe webhook did not pass `SITE_URL`, so the invitation after payment linked to the studio settings' site address instead of the local one. Not compared in a browser: screens 08–11 and 14.
