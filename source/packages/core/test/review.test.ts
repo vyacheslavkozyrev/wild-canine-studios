@@ -18,6 +18,7 @@ const submission: ReviewSubmission = {
   rating: 5,
   text: "Lovely photos",
   disclosures: { receivedDiscountOrGift: false, connectedToBusiness: false },
+  language: "en",
   submittedAt: new Date("2026-10-01T15:00:00Z"),
 };
 const edited: ReviewSubmission = { ...submission, rating: 1, text: "Edited" };

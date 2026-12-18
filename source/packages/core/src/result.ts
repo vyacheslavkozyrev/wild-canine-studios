@@ -47,6 +47,7 @@ export const ERROR_CODES = [
   "removal_reason_invalid",
   "required",
   "too_long",
+  "too_short",
   "invalid_email",
   "invalid_phone",
   "duplicate_email",

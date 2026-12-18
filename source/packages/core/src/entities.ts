@@ -293,6 +293,8 @@ export interface ReviewSubmission {
     readonly receivedDiscountOrGift: boolean;
     readonly connectedToBusiness: boolean;
   };
+  /** The language of the form the review was written in. */
+  readonly language: Language;
   readonly submittedAt: Instant;
 }
 
