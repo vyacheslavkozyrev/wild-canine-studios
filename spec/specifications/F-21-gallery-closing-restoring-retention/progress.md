@@ -9,7 +9,7 @@
 | UX       | ✅ Complete | 2026-12-17 | Approved by the user |
 | Plan     | ✅ Complete | 2026-12-17 | Approved by the user |
 | Build    | ✅ Complete |      | 24 of 24 tasks committed |
-| Verify   | ⏳ Pending  |      | Automated checks pass (50 of 50 auto criteria covered); awaiting the two device checks (AC-013, AC-020) |
+| Verify   | ✅ Complete | 2026-12-18 | 50 of 50 auto criteria covered. Device checks: AC-020 run on a computer only (not a phone), AC-013 not run; the user accepted the feature as complete (see Amendments) |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -165,3 +165,8 @@ Result: 50 of 50 [auto] criteria covered by passing tests (AC-035 now by gallery
 ### Amendment — 2026-12-18 (manual check of AC-020)
 **Changed**: `plan.md` (new task T024).
 **Reason**: during AC-020 the restoring payment succeeded in Stripe and the webhook recorded the payment and reopened the gallery, but answered 503: the booking stayed `closed`. `closeDueGalleries` did not store `statusBeforeClose`, so `restoringPaid` had no state to return to. Tests missed it because they seeded `statusBeforeClose` by hand. T024 fixes the close step and adds a close-then-restore round-trip test.
+
+### Amendment — 2026-12-18 (completion)
+**Changed**: Verify marked complete by the user's explicit decision.
+**Reason**: the manual checklist was not fully run. AC-020 (restore with a Stripe test card) was run by the user on a computer: Checkout, payment, the webhook recording the payment and reopening the gallery, the password page, the gallery opening, the admin panel. It found the T024 bug, which is fixed and covered by a test; the booking was repaired by hand and the event resent. It was not run on a phone. AC-013 (the closed page on a phone, English and Spanish, 44 px button, photos-deleted state) was not run; the closed page was seen on a computer only. Neither `[device]` criterion is verified on a phone. The user asked for the feature to be marked complete anyway.
+**Open items**: the upload notice on the photos page for a closed booking is misleading (the F-17 "Photos cannot be uploaded yet / This booking is closed" card shows above the lifecycle panel); a booking closed before T024 has no `statusBeforeClose` (see Deferred Findings); the flaky F-14 AC-024 and F-18 AC-019 focus tests; the zip of the test booking was stuck on `preparing` from Dec 16 (F-20, cause unknown) and was rebuilt by hand.

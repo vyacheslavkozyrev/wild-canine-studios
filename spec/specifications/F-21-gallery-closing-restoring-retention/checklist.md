@@ -30,7 +30,7 @@ Use a closed gallery whose photos are still stored (the walkthrough above), once
 4. Set `deleteAfter` to a past instant and reload.
    Expected: the page says the photos are no longer stored, with no fee, no Restore button and a way to contact the studio.
 
-Result:
+Result: NOT RUN. The closed page was seen on a computer only; the phone checks (English, Spanish, 44 px button, photos-deleted state) were not done. Accepted by the user on 2026-12-18.
 
 ## AC-020 [device] restoring with a Stripe test card on a phone
 
@@ -51,4 +51,4 @@ Use a closed gallery whose photos are still stored, with `stripe listen` running
 7. Optional: pay a restoring fee for a gallery that is already open again, or one past its deletion date, if you can reproduce it.
    Expected: the admin panel flags the payment "needs a refund" and has no button; the refund is made on Stripe.
 
-Result:
+Result: PARTLY RUN, on a computer, not a phone (2026-12-18). Steps 1 to 6 worked after the T024 fix: Checkout, payment, the webhook, the password page, the gallery with its photos and the admin panel (restored, reopened until Dec 31, the $20 payment listed). The first attempt failed with a 503 (booking not returned to `delivered`; fixed in T024, the booking repaired by hand and the event resent). Step 2 (Back from Checkout) and step 7 (late payment) were not run. Not run on a phone. Accepted by the user on 2026-12-18.
