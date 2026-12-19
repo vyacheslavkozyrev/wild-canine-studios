@@ -885,6 +885,30 @@
         "lastActive": "At least one service must stay active."
       }
     },
+    "Sessions": {
+      "title": "Sessions",
+      "subtitle": "Approved bookings by day. Times are Chicago time.",
+      "monthNav": "Month",
+      "previous": "← Previous",
+      "next": "Next →",
+      "today": "Today",
+      "previousLabel": "Previous month, {month}",
+      "nextLabel": "Next month, {month}",
+      "todayLabel": "Today, back to the current month",
+      "empty": "No sessions in {month}.",
+      "error": "The sessions of this month could not be loaded (code: {code}). Nothing is shown for this month; if it keeps failing, note the code.",
+      "retry": "Try again",
+      "chicago": "Chicago time",
+      "states": {
+        "confirmed": "Confirmed",
+        "awaiting_deposit": "Deposit not paid"
+      },
+      "request": "Request",
+      "photos": "Photos",
+      "requestLabel": "Request, {client}",
+      "photosLabel": "Photos, {client}",
+      "subline": "{pets} · {service}"
+    },
     "Photos": {
       "lifecycle": {
         "title": "Gallery dates",

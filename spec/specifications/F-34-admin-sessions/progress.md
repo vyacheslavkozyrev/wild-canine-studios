@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-18 | Approved by the user: 24 criteria (23 auto, 1 device) |
 | UX       | ✅ Complete | 2026-12-18 | Approved by the user: 5 screens; usability review (3 minor fixed), visual review (2 minor, 1 fixed) |
 | Plan     | ✅ Complete | 2026-12-18 | Approved by the user; 7 tasks |
-| Build    | 🔄 In Progress |      | 3 of 7 tasks committed |
+| Build    | 🔄 In Progress |      | 4 of 7 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -28,6 +28,7 @@ _None._
 | T001 | record the F-34 decisions in architecture.md | no findings | 381 files, 8394 passed |
 | T002 | sessions in core: which bookings, month parsing, month bounds, grouping by Chicago day | no findings | 382 files, 8428 passed |
 | T003 | readSessions in server: admin only, one read, names only, errors as a code | no findings | 383 files, 8432 passed |
+| T004 | Sessions texts and building blocks: month bar, day heading, session row, empty and error notices | no findings | 384 files, 8448 passed |
 
 ---
 
@@ -51,3 +52,9 @@ _Criteria coverage matrix and manual checklist outcome._
 **Reason**: [why]
 **Impact**: [tasks or phases that must re-run]
 ```
+
+### Amendment — 2026-12-19 (size guard)
+**Changed**: none (process waiver).
+**Reason**: T004 staged 564 changed lines; the user waived the 400-line size guard for the whole of F-34.
+**Impact**: tasks of F-34 may exceed 400 changed lines; the review agent must not stop on size.
+
