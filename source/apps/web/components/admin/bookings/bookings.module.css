@@ -567,7 +567,7 @@
   }
 }
 
-/* The link to the session's Photos page, under the heading. */
+/* The Photos button under the heading (F-34 screen 05): an outlined pill that is still a link. */
 .photosLink {
   margin: var(--space) 0 0;
   font-size: var(--text-sm);
@@ -577,8 +577,19 @@
 .photosLink a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
+  min-width: 124px;
+  padding: 0 calc(var(--space) * 2);
+  border: 1.5px solid var(--forest);
+  border-radius: 22px;
+  background: var(--paper);
   color: var(--forest);
+  text-decoration: none;
+}
+
+.photosLink a:hover {
+  background: var(--sand);
 }
 
 .photosLink a:focus-visible {

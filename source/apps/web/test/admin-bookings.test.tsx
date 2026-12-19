@@ -309,6 +309,15 @@ describe("F-15 AC-030 AC-031 AC-032 the request page", () => {
     expect(screen.getByText("Recorded Dec 13, 2026")).toBeDefined();
   });
 
+  it("F-34 AC-018 shows the Photos link as a button with the same destination, still announced as a link", async () => {
+    await store();
+    await open();
+    const photos = screen.getByRole("link", { name: "Photos" });
+    expect(photos.getAttribute("href")).toBe("/admin/bookings/b1/photos");
+    expect(photos.parentElement?.className).toContain("photosLink");
+    expect(screen.getAllByRole("link", { name: "Photos" })).toHaveLength(1);
+  });
+
   it("F-15 AC-030 an unknown id answers not found", async () => {
     await store();
     await expect(
