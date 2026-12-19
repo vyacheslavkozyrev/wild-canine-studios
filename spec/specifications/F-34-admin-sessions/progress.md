@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-18 | Approved by the user: 24 criteria (23 auto, 1 device) |
 | UX       | ✅ Complete | 2026-12-18 | Approved by the user: 5 screens; usability review (3 minor fixed), visual review (2 minor, 1 fixed) |
 | Plan     | ✅ Complete | 2026-12-18 | Approved by the user; 7 tasks |
-| Build    | 🔄 In Progress |      | 6 of 7 tasks committed |
+| Build    | ✅ Complete |      | 7 of 7 tasks committed |
 | Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -31,6 +31,7 @@ _None._
 | T004 | Sessions texts and building blocks: month bar, day heading, session row, empty and error notices | no findings | 384 files, 8448 passed |
 | T005 | the Sessions page: month from the address, read through storedSessions, empty and error notices, section marked built | no findings | 385 files, 8458 passed |
 | T006 | the Photos link on the request page becomes an outlined button | no findings | 385 files, 8459 passed |
+| T007 | the manual checklist and the CLAUDE.md note for the Sessions page | no findings | 385 files, 8459 passed |
 
 ---
 
