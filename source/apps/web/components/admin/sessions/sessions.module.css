@@ -190,3 +190,22 @@
     min-height: 36px;
   }
 }
+
+.header {
+  display: grid;
+  gap: var(--space);
+  margin-bottom: calc(var(--space) * 3);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.875rem; /* The 30 px phone page title, as the other sections. */
+  font-weight: 600;
+}
+
+.lead {
+  margin: 0;
+  color: var(--bark-soft);
+  font-size: 1rem;
+}

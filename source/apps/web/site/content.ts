@@ -7,6 +7,8 @@ import {
   createAdminPortfolioImageReader,
   listReviews,
   readDashboard,
+  readSessions,
+  type SessionsResult,
   reviewsWaitingCount,
   createContentReader,
   createEmailTemplateReader,
@@ -265,6 +267,22 @@ export function storedDashboard(
   now: Date,
 ): Promise<DashboardResult> {
   return readDashboard({ repositories: contentRepositories(), isAdmin, now });
+}
+
+/** The sessions of one month for the admin Sessions page, read fresh with
+ * the clock the page passes in (F-34 AC-017); a caller that is not the admin
+ * gets `forbidden`. */
+export function storedSessions(
+  isAdmin: boolean,
+  month: unknown,
+  now: Date,
+): Promise<SessionsResult> {
+  return readSessions({
+    repositories: contentRepositories(),
+    isAdmin,
+    month,
+    now,
+  });
 }
 
 /** The count of reviews waiting for a check, for the navigation badge

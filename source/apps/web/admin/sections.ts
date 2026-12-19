@@ -14,7 +14,7 @@ export const ADMIN_ROOT_PATH = "/admin";
 export const adminSections = [
   { id: "dashboard", path: ADMIN_ROOT_PATH, built: true },
   { id: "requests", path: "/admin/bookings", built: true },
-  { id: "sessions", path: "/admin/sessions", built: false },
+  { id: "sessions", path: "/admin/sessions", built: true },
   { id: "holidays", path: "/admin/holidays", built: true },
   { id: "portfolio", path: "/admin/portfolio", built: true },
   { id: "services", path: "/admin/services", built: true },
