@@ -34,7 +34,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 | F-31 | Portfolio filters managed in the admin area | ✅ Complete | F-10 |
 | F-32 | Production deployment: the production resources from the runbook, the launch content, the studio's domain with HTTPS, the email domain, the staging and promote pipeline on the live site | ⏳ Pending | F-03 |
 | F-33 | One Cosmos DB container per entity: `services`, `bookings`, `referrers`, `settings`, `holidays` (owner, 2026-12-10); replaces the shared `catalog` container | ✅ Complete | F-03, F-14 |
-| F-34 | Admin Sessions: a calendar of the approved bookings with a paid deposit, each leading to its photos; the Photos link on the booking page becomes a button (owner, 2026-12-18) | ⏳ Pending | F-16, F-17, F-23 |
+| F-34 | Admin Sessions: a calendar of the approved bookings with a paid deposit, each leading to its photos; the Photos link on the booking page becomes a button (owner, 2026-12-18) | ✅ Complete | F-16, F-17, F-23 |
 
 ## 2. Post MVP
 

@@ -38,4 +38,4 @@ One criterion needs a person: AC-024. It has not been run yet; the result line b
 4. Compare the rows with the Requests page for the same bookings (walkthrough step 6).
    Expected: they agree.
 
-Result:
+Result: not run. The user closed the feature on 2026-12-19 without the phone and laptop check; run it when convenient.

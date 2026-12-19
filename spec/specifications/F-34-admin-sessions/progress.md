@@ -8,8 +8,8 @@
 | Specify  | ✅ Complete | 2026-12-18 | Approved by the user: 24 criteria (23 auto, 1 device) |
 | UX       | ✅ Complete | 2026-12-18 | Approved by the user: 5 screens; usability review (3 minor fixed), visual review (2 minor, 1 fixed) |
 | Plan     | ✅ Complete | 2026-12-18 | Approved by the user; 7 tasks |
-| Build    | ✅ Complete |      | 7 of 7 tasks committed |
-| Verify   | ⏳ Pending  |      | Criteria coverage and the manual checklist |
+| Build    | ✅ Complete | 2026-12-19 | 7 of 7 tasks committed |
+| Verify   | ✅ Complete | 2026-12-19 | 23 auto criteria covered by tests; AC-024 not run on a device, the feature accepted by the user |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
 
@@ -43,7 +43,16 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-_Criteria coverage matrix and manual checklist outcome._
+```
+AC-001..AC-007: core/test/sessions.test.ts (AC-012..014 also)
+AC-008, 010, 011, 015, 016, 023: web/test/admin-sessions-parts.test.tsx (AC-009, 014, 022 also)
+AC-009, 021, 022: server/test/sessions-read.test.ts
+AC-012, 013, 017, 019, 020, 021, 022: web/test/admin-sessions.test.tsx
+AC-018: web/test/admin-bookings.test.tsx
+AC-024 [device]: not run on a phone and a laptop. The user closed the feature on 2026-12-19; the checklist stays for a later check.
+
+task-check.sh (2026-12-19): PASS, 385 files, 8459 passed. 23 auto criteria covered, no gaps. Feature closed by the user on 2026-12-19.
+```
 
 ---
 
