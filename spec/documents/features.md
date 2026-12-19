@@ -34,6 +34,7 @@ Modules (the "Where" of each feature) are those of `architecture.md` §1: `core`
 | F-31 | Portfolio filters managed in the admin area | ✅ Complete | F-10 |
 | F-32 | Production deployment: the production resources from the runbook, the launch content, the studio's domain with HTTPS, the email domain, the staging and promote pipeline on the live site | ⏳ Pending | F-03 |
 | F-33 | One Cosmos DB container per entity: `services`, `bookings`, `referrers`, `settings`, `holidays` (owner, 2026-12-10); replaces the shared `catalog` container | ✅ Complete | F-03, F-14 |
+| F-34 | Admin Sessions: a calendar of the approved bookings with a paid deposit, each leading to its photos; the Photos link on the booking page becomes a button (owner, 2026-12-18) | ⏳ Pending | F-16, F-17, F-23 |
 
 ## 2. Post MVP
 
@@ -184,6 +185,11 @@ _Superseded on 2026-12-05 by F-07: the written text, the policies and the studio
 
 **Scope:** the documents of the shared `catalog` container move into their own containers, and the `content` container keeps only the editable texts: `services` (the service documents), `bookings` (booking requests and bookings), `referrers` (referrers, with their shares and payouts), `settings` (the pricing settings, the studio settings and other site settings), `holidays` (the holiday dates and their slots); `content` keeps the page texts, policies and email templates, and `portfolio` is unchanged. The Bicep templates and their tests, the container list and the Cosmos factory, the seed, the repositories and their contract tests, `architecture.md` (§3, §4, a new decision) and the runbook follow. No data is migrated: nothing is deployed and the Cosmos DB emulator holds only test data. Done before the first deployment (F-32), so production starts with the final layout. Owner request while verifying F-14, 2026-12-10.
 **Where:** `infra`, `server`, `core`.
+
+### F-34 — Admin Sessions
+
+**Scope:** the Sessions section of the admin area (`/admin/sessions`, today a "not available yet" page) becomes a calendar of the scheduled sessions. A session is a booking that is approved and whose deposit is paid (owner, 2026-12-18); on-location only, as there is no studio yet (F-24). Each session on the calendar shows the date and time, the client and pet names and the service, and opens the booking's Photos page (`/admin/bookings/<id>/photos`). On the booking detail page the Photos link becomes a button. The dashboard's Sessions links (F-23) open this page.
+**Where:** `web` (admin), `server`, `core`.
 
 ## 4. Order
 
