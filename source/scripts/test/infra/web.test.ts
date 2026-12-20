@@ -347,6 +347,7 @@ describe("F-08 admin sign-in settings", () => {
       { name: "STRIPE_WEBHOOK_SECRET", secretRef: "stripe-webhook-secret" },
       { name: "SITE_URL", value: siteUrl },
       { name: "GALLERY_COOKIE_SECRET", secretRef: "gallery-cookie-secret" },
+      { name: "EMAIL_CONNECTION", secretRef: "email-connection" },
     ]);
   });
 

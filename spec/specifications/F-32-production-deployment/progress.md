@@ -8,7 +8,7 @@
 | Specify  | ✅ Complete | 2026-12-19 | Approved by the user: 19 criteria, all `[device]` (US-006 and D6 added 2026-12-19) |
 | UX       | ➖ Not needed | 2026-12-10 | Infrastructure only; no screens |
 | Plan     | ✅ Complete | 2026-12-19 | Approved by the user; 3 tasks |
-| Build    | ⏳ Pending  |      | 0 of 3 tasks committed |
+| Build    | 🔄 In Progress |      | 1 of 3 tasks committed |
 | Verify   | ⏳ Pending  |      | The manual checklist (`checklist.md`) is the work of this feature |
 
 Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional / not needed · ⛔ Blocked
@@ -19,7 +19,7 @@ Status values: ⏳ Pending · 🔄 In Progress · ✅ Complete · ➖ Optional /
 
 ## Current Task
 
-_None. While a task is in flight, this holds its ID and the step reached: `implemented`, `reviewed` or `tested`. Cleared in the commit that completes the task._
+_None._
 
 ---
 
@@ -27,6 +27,7 @@ _None. While a task is in flight, this holds its ID and the step reached: `imple
 
 | Task | Summary | Review | Tests |
 | ---- | ------- | ------ | ----- |
+| T001 | settings audit: web gets EMAIL_CONNECTION, a test checks every variable the code reads against the templates | no findings | 386 files, 8463 passed |
 
 ---
 

@@ -186,6 +186,8 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployed) {
             { name: 'SITE_URL', value: siteUrl }
             // Client gallery (F-18 AC-042): signs the unlocked cookie and derives the link tokens; a Key Vault reference.
             { name: 'GALLERY_COOKIE_SECRET', secretRef: 'gallery-cookie-secret' }
+            // Email sending (F-09, F-14 to F-22): the web app sends the receipt, approval and review emails; a Key Vault reference.
+            { name: 'EMAIL_CONNECTION', secretRef: 'email-connection' }
           ]
           probes: [
             for type in ['Liveness', 'Readiness']: {
