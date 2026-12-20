@@ -214,3 +214,78 @@ These two checks of F-17 need the deployed site on the custom domain (the blob C
 
 **Expected:** no step needed outside knowledge; both pointers exist.
 **Result:** ____
+
+---
+
+## Part I — The built features on the live site (runbook: Secrets, Stripe, Email sending, Signed release copies, Session photos, Delivery, Gallery lifecycle)
+
+Do this part after Parts B to E, on the staging revision or the promoted site, in test mode of Stripe. Every live action (a secret, the webhook, a payment) waits for the owner's word. Use one test booking for AC-014, AC-017 and AC-018, with a real address of your own as the client.
+
+### AC-013 — The secrets hold real values, none typed on a command line
+
+1. Read the names and versions of the five secrets: `az keyvault secret list --vault-name <vault> --query "[].name" -o tsv`, then for each of `stripe-secret-key`, `stripe-webhook-secret`, `email-connection`, `gallery-cookie-secret`, `auth-google-secret` check that the version was created after the first deployment: `az keyvault secret show --vault-name <vault> -n <name> --query attributes.updated -o tsv`. Do not print the values.
+2. Confirm each was set from a hidden prompt (`read -rs`), with `-o none`, and that no value is in the shell history or a file.
+3. Run the `jobs` refresh of the runbook (Secrets, `configreferences/appsettings/refresh`), then in the portal open Environment variables of `web` and of `jobs`: the Key Vault references show the status Resolved (green).
+4. `gallery-cookie-secret` is a long random value (`openssl rand -base64 48`), not a word.
+
+**Expected:** five real values, all references Resolved in `web` and `jobs`, no value on a command line or in a file.
+**Result:** ____
+
+### AC-014 — The Stripe webhook and the test deposit
+
+1. Stripe (test mode), Developers, Webhooks: the endpoint `https://wildcaninestudios.com/api/stripe/webhook` lists exactly `checkout.session.completed`, `refund.created`, `refund.updated` and `charge.refunded`.
+2. Submit a booking request on the live site, approve it at `/admin`, open the pay link from the email (it starts with `https://wildcaninestudios.com`) and pay $20 with 4242 4242 4242 4242.
+3. Reload the booking in the admin.
+4. In Stripe, open the endpoint's event list.
+
+**Expected:** the booking shows Confirmed; the delivery of `checkout.session.completed` answered 200; no event is failing.
+**Result:** ____
+
+### AC-015 — The test email
+
+1. At Content → Emails, open `booking-received` and press **Send a test to the studio inbox**.
+2. Open the message: sender, folder, and the headers (Show original).
+3. In the test booking's mails, check the receipt and the approval email.
+
+**Expected:** the message is in the inbox, not in spam, from `info@wildcaninestudios.com`, with SPF and DKIM `PASS`; the receipt's links and the pay link start with `https://wildcaninestudios.com`.
+**Result:** ____
+
+### AC-016 — The seed run again
+
+1. Run the seed against the production database as the runbook (First deployment, step 8) says, with no value on a command line. Run it twice.
+2. Edit one text at Content → Emails (for example add a word to `booking-received`), run the seed again and reopen it.
+3. Open Content → Emails and Content → Pages.
+
+**Expected:** Emails lists `release-signing-request`, `gallery-published`, `gallery-access-resent`, `delivery`, `gallery-closing-reminder`, `gallery-deletion-reminder` and `review-invitation`; Pages lists "Client gallery"; the edit of step 2 is still there.
+**Result:** ____
+
+### AC-017 — The release copy and the session photos
+
+1. Submit the test booking with the release signed. Wait a minute.
+2. Open the inbox of the client address: the signed copy arrives with a PDF.
+3. In the portal, Storage account, container `agreements`: the PDF is there, and the container is private (an anonymous request to its URL is refused). Queues `release-copies` and `release-copies-poison`: 0 messages.
+4. After approval and payment, open `/admin/bookings/<id>/photos` on the studio's domain and upload 3 photos (JPEG, PNG, WebP).
+5. Watch them reach Ready. Check the queues `photo-previews` and `photo-previews-poison`.
+
+**Expected:** the PDF arrives and is stored; the browser upload is accepted (no CORS error in the console); the previews are Ready; all four queues are empty.
+**Result:** ____
+
+### AC-018 — Gallery, selection, balance, delivery and review
+
+1. Publish the gallery on the Photos page. Open the emailed link `https://wildcaninestudios.com/en/gallery/<token>` and enter the password.
+2. Select more photos than are included and pay the balance with the test card.
+3. After the payment, check the delivery panel: download one photo, then the zip (wait for it to be built).
+4. Check the queues `delivery-zip` and `delivery-zip-poison`.
+5. Open the review invitation email and its link.
+
+**Expected:** the gallery opens with the password; the balance payment is recorded; the single download and the zip work and the zip comes from the `delivery-zip` job; both delivery queues are empty; the invitation arrives and its link opens the review form.
+**Result:** ____
+
+### AC-019 — The jobs functions and gallery-lifecycle
+
+1. In the portal, the `jobs` Function App, Functions: the list.
+2. Run `gallery-lifecycle` once: Functions, `gallery-lifecycle`, Code + Test, Test/Run (or the admin endpoint with the master key from a hidden prompt).
+3. Open the log (Monitor, Logs) and read the lines of the run and of the other functions used above.
+
+**Expected:** the list has `release-copy`, `photo-preview`, `delivery-zip`, `expire-deposits` and `gallery-lifecycle`; the run ends with counts only; no line holds a name, an email, an address, a token or a secret.
+**Result:** ____
