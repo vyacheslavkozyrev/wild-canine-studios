@@ -61,6 +61,7 @@ describe("F-03 infrastructure runbook", () => {
       "GitHub setup",
       "Admin sign-in",
       "Deploy and promote",
+      "Going live",
       "Costs",
     ]);
   });

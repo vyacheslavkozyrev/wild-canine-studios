@@ -271,6 +271,22 @@ The photographer signs in to the admin area (`/admin`, F-08) with the studio's G
 
 **One run at a time.** Deploy and Promote share the concurrency group `deploy-production`, so only one of them runs at a time. GitHub keeps only one waiting run: if a newer run arrives, the queued run is cancelled. If that happens, start the cancelled run again.
 
+## Going live
+
+The order of the first push of F-14 to F-23 and F-34 to the live site. The base (steps 1 to 4 of [First deployment](#first-deployment)) is already done. Each step links to the section that has the commands; the checks of each step are in Part I of `spec/specifications/F-32-production-deployment/checklist.md`. Every live action (push, secret, DNS record, webhook, promote) is done by the owner or with the owner's word.
+
+1. **Checks.** Run `source/scripts/task-check.sh` on `main`; it must end in `PASS`. The Deploy workflow runs it again as its `check` job.
+2. **Secrets.** Replace each placeholder in Key Vault with its real value, from a hidden prompt and never on a command line ([Secrets](#secrets)). `web` reads the new values within 30 minutes, or restart its revision.
+3. **Push to `main`.** The Deploy workflow checks, builds the image and creates the `web` revision labelled `staging` with 0% of the traffic, and deploys `jobs` ([Deploy and promote](#deploy-and-promote)). On the very first run there is no staging revision: the new image serves the site directly ([First deployment](#first-deployment), step 5).
+4. **Staging revision.** Open the staging URL from the end of the `deploy` job log. The live site still serves the previous revision.
+5. **Stripe webhook, test mode.** Register the endpoint on the live domain and set `stripe-webhook-secret` ([Stripe](#stripe), steps 1 to 5).
+6. **Email.** Verify the email domain, then send the test email ([Email sending](#email-sending)).
+7. **Seed again.** Run the seed as in [First deployment](#first-deployment), step 8, so the texts added by F-15 to F-22 and the client gallery text exist; it never overwrites an edit. Restart the `web` revision afterwards.
+8. **Jobs.** Check that the functions of `jobs` are listed, including `gallery-lifecycle` ([Signed release copies](#signed-release-copies), [Session photos (F-17)](#session-photos-f-17), [Delivery (F-20)](#delivery-f-20), [Gallery lifecycle (F-21)](#gallery-lifecycle-f-21)).
+9. **One test booking.** On the staging revision, take one booking from request to delivery with Stripe test cards, and the review.
+10. **Promote.** Run the Promote workflow ([Deploy and promote](#deploy-and-promote)); the domain then serves the staging revision.
+11. **Stripe live mode.** The owner's last step: repeat the key and webhook with live values, pay one real deposit and refund it ([Stripe](#stripe), step 6).
+
 ## Costs
 
 The estimate in `architecture.md` §5 (Cost estimate) is **about $16–26 a month**:
