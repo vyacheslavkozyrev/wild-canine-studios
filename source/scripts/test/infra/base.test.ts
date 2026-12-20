@@ -165,8 +165,8 @@ describe("F-03 infrastructure base", () => {
     for (const [name, { value }] of Object.entries(parameters)) {
       expect(String(value), name).toMatch(shapes[name] ?? /^$/);
     }
-    expect(parameters["customDomains"]?.value).toBe("off");
-    expect(parameters["linkEmailDomain"]?.value).toBe(false);
+    // The two DNS switches move forward by the runbook (off, added, bound; false,
+    // true), so only their shape is checked above, not a launch value.
     expect(parameters["location"]?.value).toBe("northcentralus");
     expect(parameters["domain"]?.value).toBe("wildcaninestudios.com");
   });
