@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { ContainerClient } from "@azure/storage-blob";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createMemoryOriginalStore,
   UPLOAD_LINK_MINUTES,
@@ -177,7 +178,14 @@ describe("F-17 AC-007 the Azurite link", () => {
   const AZURITE =
     "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;";
 
+  afterEach(() => vi.restoreAllMocks());
+
   it("signs write-only permission for one blob, expiring in an hour", async () => {
+    // The link is signed offline; only creating the container reaches the
+    // network, so it is faked (no Azurite is needed, as on the CI runner).
+    vi.spyOn(ContainerClient.prototype, "createIfNotExists").mockResolvedValue(
+      {} as Awaited<ReturnType<ContainerClient["createIfNotExists"]>>,
+    );
     const store = createBlobOriginalStoreFromConnection(AZURITE);
     const issued = await store.issueUploadUrl(NAME, NOW);
     expect(issued.ok).toBe(true);
