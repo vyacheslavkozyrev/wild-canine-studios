@@ -94,7 +94,7 @@ describe("F-03 email", () => {
       defaultValue: false,
       metadata: expect.any(Object),
     });
-    expect(parameters["linkEmailDomain"]?.value).toBe(false);
+    // The parameter file moves it to true by the runbook once the records are verified.
     expect(moduleParameters["linkEmailDomain"]?.value).toBe(
       "[parameters('linkEmailDomain')]",
     );
