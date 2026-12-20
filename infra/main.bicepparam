@@ -8,7 +8,7 @@ param domain = 'wildcaninestudios.com'
 // The two DNS switches: the owner changes them here (never on the command line), so every
 // later deployment keeps them (infra/README.md, First deployment).
 param customDomains = 'bound'
-param linkEmailDomain = false
+param linkEmailDomain = true
 // Admin sign-in (F-08): the OAuth client id, set here by the owner. The studio's account
 // (adminEmail) is personal data and is never committed: deploy-web.sh passes it from the
 // ADMIN_EMAIL repository secret. The client secret and AUTH_SECRET are in Key Vault.
