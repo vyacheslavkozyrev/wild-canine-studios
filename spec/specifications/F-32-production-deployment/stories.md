@@ -10,11 +10,12 @@ Decisions from Specify (owner, 2026-12-10; Claude's proposals marked):
 - **D3 — (proposed by Claude) The pipeline stays as F-03 D3 built it:** a push to `main` runs the checks, builds the image and deploys a `staging` revision at 0% of the traffic; the Promote workflow, started by hand, moves the traffic. Open question for the owner: should the promotion become automatic later (for example after a green deploy)? It is not part of this feature unless the owner says so.
 - **D4 — The studio's domain and email domain are part of this feature** (F-03 D5): `wildcaninestudios.com` with `www` redirecting to it, and the email domain verified and linked.
 - **D5 — Costs are watched by the owner.** The templates hold no budget; the owner keeps the budgets at subscription scope (decision 37).
+- **D6 — The features built since 2026-12-10 go live with this deployment (owner, 2026-12-19).** F-14 to F-23 and F-34 are only on the local `main` until the first push. For the live site to work end to end, the secrets they use get their real values (Stripe in test mode, email, gallery cookie, Google), the Stripe webhook is registered on the studio's domain, the launch content is seeded again for the new texts, and the queues, containers and jobs are checked with one test booking from request to delivery. The Azure resources for them are already in `infra/main.bicep`; this feature adds no resource.
 
 ## Out of Scope
 
 - A second environment, other regions, autoscaling beyond one replica, a CDN, a web application firewall (F-03 Out of Scope).
-- Real values for the Stripe secrets and `email-connection`: the features that use them enter them (F-16, F-09). They hold placeholders until then.
+- Switching Stripe to live mode: the owner's step after launch (runbook Stripe, step 6). This feature checks the whole path in test mode.
 - Cost budgets and their alerts (D5).
 - Changing the application's behaviour; this feature changes the runbook only where a deployment step was wrong or missing.
 
@@ -106,6 +107,26 @@ Every automated test names the feature and criterion it covers (`F-32 AC-003`).
 
 ---
 
+### US-006: The built features work on the live site
+
+**As the** owner
+**I want** a booking to go from request to delivery on `wildcaninestudios.com`
+**So that** I know the site works for the first real client before I switch Stripe to live mode
+
+**Requirements:** S6, D6
+
+#### Acceptance Criteria
+
+- [ ] AC-013 `[device]`: the Key Vault secrets `stripe-secret-key` (test key), `stripe-webhook-secret`, `email-connection`, `gallery-cookie-secret` (a long random value) and `auth-google-secret` hold real values, none is the placeholder text; `web` and `jobs` have read them (the `jobs` refresh of the runbook was run); no value was typed on a command line or written to a file.
+- [ ] AC-014 `[device]`: the Stripe webhook endpoint `https://wildcaninestudios.com/api/stripe/webhook` is registered with `checkout.session.completed`, `refund.created`, `refund.updated` and `charge.refunded`; a test request is approved, its $20 deposit is paid with the test card 4242 4242 4242 4242 on the live domain, the booking shows Confirmed, and the Stripe webhook page shows the delivery answered 200. (Runbook Stripe, steps 1 to 5.)
+- [ ] AC-015 `[device]`: at Content → Emails, **Send a test to the studio inbox** on `booking-received` arrives in the inbox from `info@wildcaninestudios.com`, not in spam, with SPF and DKIM passed; the receipt of the test request and the pay link in the approval email start with `https://wildcaninestudios.com`.
+- [ ] AC-016 `[device]`: the seed was run again after the deployment (it never overwrites an edit), so Content → Emails lists the texts added by F-15 to F-22 (`release-signing-request`, `gallery-published`, `gallery-access-resent`, `delivery`, `gallery-closing-reminder`, `gallery-deletion-reminder`, `review-invitation`) and Content → Pages lists the client gallery text.
+- [ ] AC-017 `[device]`: with the test booking, the signed release copy arrives by email as a PDF, the PDF is in the private `agreements` container, and the release queue and its poison queue are empty; photos uploaded from the admin Photos page on the studio's domain get previews (the browser upload is accepted by the storage account's CORS rule and the `photo-previews` queue drains).
+- [ ] AC-018 `[device]`: the test gallery is published, its emailed link opens on `https://wildcaninestudios.com/en/gallery/<token>` with the password, the selection and the test balance payment work, the zip is built by the `delivery-zip` job (poison queue empty), single and zip downloads work, and the review invitation arrives and its link opens the form.
+- [ ] AC-019 `[device]`: the `jobs` app lists its functions in the portal (`release-copy`, `photo-preview`, `delivery-zip`, `expire-deposits`, `gallery-lifecycle`); `gallery-lifecycle` run once on demand ends with counts only; no log line holds a name, an email, an address, a token or a secret.
+
+---
+
 ## Requirement Coverage
 
 | Requirement | Covered by |
@@ -119,4 +140,6 @@ Every automated test names the feature and criterion it covers (`F-32 AC-003`).
 | D2 The first deployment redone as `prod` | AC-001 |
 | D3 Staging by label, promoted by hand | AC-006, AC-010 |
 | D4 Domain and email domain in this feature | AC-009, AC-011, AC-012 |
+| S6 The built features work on the live site | AC-013, AC-014, AC-015, AC-016, AC-017, AC-018, AC-019 |
 | D5 Budgets kept by the owner | none (out of the templates) |
+| D6 Built features go live with this deployment | AC-013, AC-014, AC-015, AC-016, AC-017, AC-018, AC-019 |

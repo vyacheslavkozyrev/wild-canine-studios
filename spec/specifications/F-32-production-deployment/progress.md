@@ -5,7 +5,7 @@
 | Phase    | Status     | Date | Notes |
 | -------- | ---------- | ---- | ----- |
 | Research | ➖ Not needed | 2026-12-10 | F-03 research stands (`research.md` of F-03) |
-| Specify  | 🔄 In Progress | 2026-12-10 | `stories.md` drafted: 12 criteria, all `[device]`; waits for the owner's approval |
+| Specify  | ✅ Complete | 2026-12-19 | Approved by the user: 19 criteria, all `[device]` (US-006 and D6 added 2026-12-19) |
 | UX       | ➖ Not needed | 2026-12-10 | Infrastructure only; no screens |
 | Plan     | ⏳ Pending  |      | Approved by the user before any code is written |
 | Build    | ⏳ Pending  |      | Runbook amendments only, if a step proves wrong |
