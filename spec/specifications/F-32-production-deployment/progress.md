@@ -41,4 +41,10 @@ _Review suggestions intentionally not applied, with the reason._
 
 ## Test Results
 
-_Criteria coverage matrix and manual checklist outcome._
+Verify run 2026-12-19: `task-check.sh` PASS, 386 files, 8463 passed. The settings-audit test (T001, `source/scripts/test/infra-app-settings.test.ts`) passes.
+
+| Criterion | Kind | Coverage |
+|---|---|---|
+| AC-001 to AC-019 | `[device]` | Manual checklist `checklist.md` (Parts B to I); all Result lines empty |
+
+No `[auto]` criteria, so no automated gaps. Scope in `features.md` F-32 is covered by AC-001 to AC-019. Status: AWAITING CONFIRMATION of the manual checklist.
