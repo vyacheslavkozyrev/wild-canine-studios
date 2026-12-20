@@ -278,7 +278,8 @@ describe("F-08 admin sign-in settings", () => {
         `[parameters('${parameter}')]`,
       );
     }
-    expect(parameters["authGoogleId"]?.value).toBe("");
+    // The parameter file holds the Google client id once the owner sets it (a public
+    // identifier); its shape is checked in base.test.ts.
   });
 
   it("F-08 AC-046 the admin account is never in the committed parameter file", () => {
