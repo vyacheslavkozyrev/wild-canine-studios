@@ -1,7 +1,7 @@
 import { cleanup, screen } from "@testing-library/react";
 import { LAUNCH_SERVICES } from "@wcs/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import BookPage, { generateMetadata } from "../app/[locale]/book/page";
+import BookPage, { dynamic, generateMetadata } from "../app/[locale]/book/page";
 import { setContentRepositories } from "../site/content";
 import { formatUsd } from "../site/format";
 import { messageAt, renderInLocale } from "./intl-helpers";
@@ -54,6 +54,10 @@ const serviceRadios = () =>
     .filter((radio) => radio.getAttribute("name") === "service");
 
 describe("F-14 the booking page", () => {
+  it("F-14 AC-001 is rendered on every request, as it reads ?service= (the production build answered 500 otherwise)", () => {
+    expect(dynamic).toBe("force-dynamic");
+  });
+
   it.each(locales)(
     "F-14 AC-001 %s: the heading, intro and page title come from the message files",
     async (locale) => {

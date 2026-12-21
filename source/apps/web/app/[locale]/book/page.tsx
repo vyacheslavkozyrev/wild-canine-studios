@@ -10,6 +10,11 @@ import { bookingForm, studioSettings } from "../../../site/content";
 import { pageMetadata } from "../../../site/metadata";
 import { bookPage } from "../../../site/pages";
 
+// Rendered on every request: the page reads `?service=`, which a page built ahead
+// of time (the locale segment has `generateStaticParams`) cannot do: the
+// production build answered 500 (DYNAMIC_SERVER_USAGE) while `next dev` did not.
+export const dynamic = "force-dynamic";
+
 interface BookProps {
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ service?: string | string[] }>;
