@@ -1,3 +1,4 @@
+import { PLACEHOLDER } from "../components/policy/policy-placeholders";
 import {
   buildHolidayDate,
   PRICING_SETTINGS_ID,
@@ -46,7 +47,19 @@ export function seedText(
   if (body === undefined) {
     throw new Error(`the seed data has no "${locale}/${name}" text`);
   }
-  return fillValueFields(body, values, `${locale}/${name}.md`);
+  // A studio phone and Instagram handle not given show their placeholder marks,
+  // as the policy pages do while the studio settings have none.
+  return fillValueFields(
+    body,
+    {
+      ...values,
+      phone: values.phone?.trim() ? values.phone : PLACEHOLDER[locale].phone,
+      instagram: values.instagram?.trim()
+        ? values.instagram
+        : PLACEHOLDER[locale].instagram,
+    },
+    `${locale}/${name}.md`,
+  );
 }
 
 /** Fresh repositories with the launch content, read by the pages. */

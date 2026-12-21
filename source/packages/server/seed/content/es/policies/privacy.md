@@ -37,4 +37,4 @@ Recopilamos solo lo que estos fines necesitan. No usamos rastreadores publicitar
 
 **Cambios.** Mostramos la fecha y la versión de esta política en la parte superior de la página.
 
-**Contacto.** Wild Canine Studios, Buffalo Grove, Illinois · [{{email}}](mailto:{{email}}) · [[placeholder:teléfono]].
+**Contacto.** Wild Canine Studios, Buffalo Grove, Illinois · [{{email}}](mailto:{{email}}) · {{phone}}.

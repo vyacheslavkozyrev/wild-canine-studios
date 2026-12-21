@@ -261,6 +261,55 @@ describe("F-06 AC-025 a policy text's value fields", () => {
   });
 });
 
+describe("F-06 AC-025 a policy text's studio phone and Instagram fields", () => {
+  const body = {
+    en: "Call {{phone}}; credit {{instagram}}.",
+    es: "Llame al {{phone}}; mencione a {{instagram}}.",
+  };
+
+  async function publishWithFields(studio?: typeof launchStudio) {
+    const repositories = await setLaunchContent();
+    if (studio !== undefined) await repositories.studioSettings.put(studio);
+    const changes = createContentChanges(repositories, () => undefined);
+    const steps = [
+      await changes.createPolicyDraft(
+        { ...reviewed, policyId: "terms", body },
+        publishedAt,
+      ),
+      await changes.publishPolicy("terms", "v1.0", "reviewed", publishedAt),
+    ];
+    expect(steps.map((step) => step.ok)).toEqual([true, true]);
+  }
+
+  it("F-06 AC-025 fills the phone and the Instagram handle from the studio settings", async () => {
+    await publishWithFields({
+      ...launchStudio,
+      phone: "+1 847 555 0100",
+      instagramHandle: "wildcanine",
+    });
+    expect((await loadPolicyText("en", "terms"))?.body).toBe(
+      "Call +1 847 555 0100; credit @wildcanine.",
+    );
+  });
+
+  it.each([
+    [
+      "en",
+      "Call [[placeholder:phone]]; credit [[placeholder:Instagram handle]].",
+    ],
+    [
+      "es",
+      "Llame al [[placeholder:teléfono]]; mencione a [[placeholder:usuario de Instagram]].",
+    ],
+  ] as const)(
+    "F-06 AC-025 shows the placeholder marks (%s) while the settings have no phone or handle",
+    async (locale, expected) => {
+      await publishWithFields();
+      expect((await loadPolicyText(locale, "terms"))?.body).toBe(expected);
+    },
+  );
+});
+
 describe("F-06 AC-026 the policy list", () => {
   it.each(cases)(
     "F-06 AC-026 %s in %s lists the eight policies in order, the current one marked and not a link",

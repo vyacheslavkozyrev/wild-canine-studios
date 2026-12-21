@@ -1,12 +1,14 @@
 import { isUnderLegalReview, type PolicyId } from "@wcs/core";
+import { PLACEHOLDER } from "./policy-placeholders";
 import { fillValueFields } from "../../site/value-fields";
 import type { Locale } from "../../i18n/routing";
 import { publishedPolicyVersion, studioSettings } from "../../site/content";
 
 // A policy page's text (F-07 AC-016): the policy's current published version
 // in the page's language, never a draft. Policy texts state their numbers
-// literally (F-06 D5): the studio email is their only value field, so any
-// other field fails the page. Server code only: it reads the database.
+// literally (F-06 D5): the studio email, phone and Instagram handle (from the
+// studio settings) are their only value fields, so any other field fails the
+// page; an empty phone or handle shows its placeholder mark. Server code only: it reads the database.
 
 export interface PolicyText {
   readonly id: PolicyId;
@@ -31,7 +33,7 @@ export async function loadPolicyText(
 ): Promise<PolicyText | null> {
   const version = await publishedPolicyVersion(id);
   if (version === null) return null;
-  const { email } = await studioSettings();
+  const { email, phone, instagramHandle } = await studioSettings();
   const file = `${locale}/policies/${id}.md`;
   return {
     id,
@@ -40,6 +42,17 @@ export async function loadPolicyText(
     version: version.version,
     updatedAt: version.updatedAt,
     underLegalReview: isUnderLegalReview(version),
-    body: fillValueFields(version.body[locale], { email }, file),
+    body: fillValueFields(
+      version.body[locale],
+      {
+        email,
+        phone: phone === "" ? PLACEHOLDER[locale].phone : phone,
+        instagram:
+          instagramHandle === ""
+            ? PLACEHOLDER[locale].instagram
+            : `@${instagramHandle}`,
+      },
+      file,
+    ),
   };
 }

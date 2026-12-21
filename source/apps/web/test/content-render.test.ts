@@ -194,6 +194,8 @@ describe("F-06 AC-030 value fields", () => {
       "sessionMinutes",
       "radiusMiles",
       "email",
+      "phone",
+      "instagram",
     ]);
   });
 

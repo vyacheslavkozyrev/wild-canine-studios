@@ -10,6 +10,8 @@ export const VALUE_FIELDS = [
   "sessionMinutes",
   "radiusMiles",
   "email",
+  "phone",
+  "instagram",
 ] as const;
 
 export type ValueField = (typeof VALUE_FIELDS)[number];

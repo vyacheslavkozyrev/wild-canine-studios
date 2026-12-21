@@ -45,5 +45,8 @@ export async function catalogValues(
     sessionMinutes: sessionMinutesList(services, locale),
     radiusMiles: String(studio.serviceArea.radiusMiles),
     email: studio.email,
+    phone: studio.phone,
+    instagram:
+      studio.instagramHandle === "" ? "" : `@${studio.instagramHandle}`,
   };
 }

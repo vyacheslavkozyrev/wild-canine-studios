@@ -115,6 +115,8 @@ describe("catalogValues", () => {
       sessionMinutes: "20, 45, or 60",
       radiusMiles: "30",
       email: launchStudio.email,
+      phone: launchStudio.phone,
+      instagram: "",
     });
   });
 
@@ -126,6 +128,8 @@ describe("catalogValues", () => {
       studio: {
         ...launchStudio,
         email: "hello@example.com",
+        phone: "+1 847 555 0100",
+        instagramHandle: "wildcanine",
         serviceArea: { ...launchStudio.serviceArea, radiusMiles: 25 },
       },
     });
@@ -140,6 +144,8 @@ describe("catalogValues", () => {
       sessionMinutes: "30 or 90",
       radiusMiles: "25",
       email: "hello@example.com",
+      phone: "+1 847 555 0100",
+      instagram: "@wildcanine",
     });
     for (const field of VALUE_FIELDS) {
       expect(values[field]).not.toBe(launch[field]);
