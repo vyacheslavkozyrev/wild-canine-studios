@@ -25,7 +25,7 @@ We collect only what these purposes need. We do not use advertising trackers.
 **How long we keep it.**
 
 - Session photos: the gallery is open for 60 days; photos are deleted one year after the gallery is published.
-- Booking details: [[placeholder:retention period, proposed up to 3 years after the session]].
+- Booking details: 3 years after the session.
 - Signed releases and payment records: as long as the law requires for tax and legal purposes, and as long as any photo is used under the release [[placeholder:retention period, proposed up to 7 years]].
 - Published reviews: until the review is removed under the review policy, or you ask us to remove it.
 

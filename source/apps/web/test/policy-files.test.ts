@@ -148,7 +148,6 @@ describe("F-06 AC-022 AC-027 the English policy texts", () => {
 
   it("F-06 AC-027 the owner's items are named placeholders", () => {
     expect(marks(renderedText("privacy"), "placeholder")).toEqual([
-      "Placeholder: retention period, proposed up to 3 years after the session",
       "Placeholder: retention period, proposed up to 7 years",
       "Placeholder: phone",
     ]);

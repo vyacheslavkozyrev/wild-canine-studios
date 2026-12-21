@@ -25,7 +25,7 @@ Recopilamos solo lo que estos fines necesitan. No usamos rastreadores publicitar
 **Cuánto tiempo los guardamos.**
 
 - Fotos de la sesión: la galería está abierta durante 60 días; las fotos se eliminan un año después de que se publica la galería.
-- Datos de la reserva: [[placeholder:plazo de conservación, se propone hasta 3 años después de la sesión]].
+- Datos de la reserva: 3 años después de la sesión.
 - Autorizaciones firmadas y registros de pago: el tiempo que exija la ley para fines fiscales y legales, y mientras se use alguna foto según la autorización [[placeholder:plazo de conservación, se propone hasta 7 años]].
 - Reseñas publicadas: hasta que la reseña se elimine según la política de reseñas, o hasta que usted nos pida eliminarla.
 
