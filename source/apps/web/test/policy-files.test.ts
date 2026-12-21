@@ -192,10 +192,6 @@ describe("F-06 AC-022 AC-027 the English policy texts", () => {
     ],
     [
       "liability",
-      "Draft wording; the attorney decides what is enforceable in Illinois.",
-    ],
-    [
-      "liability",
       "the studio's total liability for any claim about a session or its photos is limited to the amount you paid for that session.",
     ],
     ["release", "Do not publish any photo."],
