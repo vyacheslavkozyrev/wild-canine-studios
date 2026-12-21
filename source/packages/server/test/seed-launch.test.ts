@@ -84,7 +84,7 @@ describe("F-07 AC-023 the launch documents hold the launch content", () => {
     }
   });
 
-  it("F-07 AC-023 the eight policies as v0.1, published, pending legal review, dated by their files", () => {
+  it("F-07 AC-023 the eight policies as v0.1, published, reviewed, dated by their files", () => {
     expect(documents.policyVersions.map((policy) => policy.policyId)).toEqual([
       ...POLICY_IDS,
     ]);
@@ -93,7 +93,7 @@ describe("F-07 AC-023 the launch documents hold the launch content", () => {
         id: `${policy.policyId}-v0.1`,
         version: "v0.1",
         status: "published",
-        legalReview: "pending",
+        legalReview: "reviewed",
         updatedAt: "2026-12-02T00:00:00.000Z",
         publishedAt: "2026-12-02T00:00:00.000Z",
       });

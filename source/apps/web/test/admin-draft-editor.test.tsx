@@ -180,7 +180,7 @@ describe("F-08 AC-035 a published or retired version is read-only", () => {
   it("F-08 AC-035 a published version shows the note, its texts rendered, its tags and no save, discard or publish control", async () => {
     await renderInAdmin(openVersion("privacy", "v0.1"));
     screen.getByRole("heading", { level: 1, name: "Privacy policy v0.1" });
-    expect(tags()).toEqual([texts.Policies.published, texts.Policies.pending]);
+    expect(tags()).toEqual([texts.Policies.published, texts.Policies.reviewed]);
     expect(screen.getByRole("status").textContent).toBe(
       texts.Policies.readOnly,
     );
@@ -201,7 +201,7 @@ describe("F-08 AC-035 a published or retired version is read-only", () => {
       "2026-12-07T18:00:00.000Z",
     );
     await renderInAdmin(openVersion("privacy", "v0.1"));
-    expect(tags()).toEqual([texts.Policies.retired, texts.Policies.pending]);
+    expect(tags()).toEqual([texts.Policies.retired, texts.Policies.reviewed]);
     screen.getByText(texts.Policies.readOnly);
     expect(screen.queryByRole("textbox")).toBeNull();
     expect(screen.queryAllByRole("button")).toEqual([]);

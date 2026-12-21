@@ -107,7 +107,7 @@ describe("F-08 AC-025 the Content section", () => {
     expect(notes()).toEqual([
       "Studio settings: Changed Dec 5, 2026",
       "Page texts: 7 texts",
-      "Policies: 8 under legal review",
+      "Policies: None under legal review",
       "Emails: 18 emails",
     ]);
   });
@@ -132,7 +132,7 @@ describe("F-08 AC-025 the Content section", () => {
     await repositories.policyVersions.publish(
       "privacy",
       "v0.2",
-      "reviewed",
+      "pending",
       now,
     );
     // A draft under legal review is not counted, only published versions.
@@ -145,7 +145,7 @@ describe("F-08 AC-025 the Content section", () => {
     expect(notes()).toEqual([
       "Studio settings: Changed Dec 6, 2026",
       "Page texts: 7 texts",
-      "Policies: 7 under legal review",
+      "Policies: 1 under legal review",
       "Emails: 18 emails",
     ]);
   });

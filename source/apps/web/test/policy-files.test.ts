@@ -76,12 +76,12 @@ describe("F-06 AC-023 front matter of the English policy files", () => {
   );
 
   it.each(policyIds)(
-    "F-06 AC-023 en/policies/%s.md is draft v0.1 of 2026-12-02, titled as the policy's link",
+    "F-06 AC-023 en/policies/%s.md is reviewed v0.1 of 2026-12-02, titled as the policy's link",
     (id) => {
       expect(frontMatterOf("en", id)).toEqual({
         title: en.Pages.policies[id],
         version: "v0.1",
-        status: "draft",
+        status: "reviewed",
         updated: "2026-12-02",
       });
     },

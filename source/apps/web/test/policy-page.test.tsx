@@ -186,9 +186,25 @@ describe("F-06 AC-022 the policy pages", () => {
 
 describe("F-06 AC-024 the draft banner", () => {
   it.each(cases)(
-    "F-06 AC-024 F-07 AC-016 %s in %s is pending legal review at launch and shows the banner above its text",
+    "F-06 AC-024 F-07 AC-016 %s in %s is reviewed at launch and shows no banner",
     async (id, locale) => {
       const { container } = await renderPolicy(locale, id);
+      expect(bannerOf(container)).toBeUndefined();
+      expect(container.textContent).not.toContain(texts[locale].banner[0]);
+    },
+  );
+
+  it.each(locales)(
+    "F-06 AC-024 F-07 AC-016 a version pending legal review in %s shows the banner above its text",
+    async (locale) => {
+      const repositories = await setLaunchContent();
+      const changes = createContentChanges(repositories, () => undefined);
+      const steps = [
+        await changes.createPolicyDraft(reviewed, publishedAt),
+        await changes.publishPolicy("booking", "v1.0", "pending", publishedAt),
+      ];
+      expect(steps.map((step) => step.ok)).toEqual([true, true]);
+      const { container } = await renderPolicy(locale, "booking");
       const banner = bannerOf(container);
       expect(
         [...(banner?.querySelectorAll("p") ?? [])].map((p) => p.textContent),

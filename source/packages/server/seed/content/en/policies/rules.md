@@ -1,7 +1,7 @@
 ---
 title: Session rules and safety
 version: v0.1
-status: draft
+status: reviewed
 updated: 2026-12-02
 ---
 

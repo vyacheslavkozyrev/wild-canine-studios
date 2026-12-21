@@ -1,7 +1,7 @@
 ---
 title: Gallery and download rules
 version: v0.1
-status: draft
+status: reviewed
 updated: 2026-12-02
 ---
 
