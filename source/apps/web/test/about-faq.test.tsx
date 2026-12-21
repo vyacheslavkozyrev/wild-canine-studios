@@ -47,7 +47,6 @@ const texts = {
       "calm handling",
       "fast delivery, with your gallery ready within 7 days",
     ],
-    story: "Placeholder: Timofey's story, to be added",
     invented: /\byears?\b|award|clients?\b|partner/i,
     faqEyebrow: "FAQ",
     faqTitle: "Good questions",
@@ -90,7 +89,6 @@ const texts = {
       "un trato tranquilo",
       "una entrega rápida, con su galería lista en un plazo de 7 días",
     ],
-    story: "Pendiente: la historia de Timofey, se añadirá",
     invented: /\baños?\b|premio|clientes?\b|socio/i,
     faqEyebrow: "Preguntas frecuentes",
     faqTitle: "Buenas preguntas",
@@ -175,12 +173,12 @@ describe("F-06 About page", () => {
   );
 
   it.each(locales)(
-    "F-06 AC-015 shows in %s the labelled placeholder for the owner's story and a Book a session link",
+    "F-06 AC-015 shows in %s no placeholder and a Book a session link",
     async (locale) => {
       const { container } = await renderAbout(locale);
       const t = texts[locale];
       const placeholder = container.querySelector('[data-mark="placeholder"]');
-      expect(placeholder?.textContent).toBe(t.story);
+      expect(placeholder).toBeNull();
       expect(
         within(container)
           .getByRole("link", { name: t.book })
